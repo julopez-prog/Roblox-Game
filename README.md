@@ -4,12 +4,20 @@
 
 With Studio open, run `.\SetupStudio.ps1` in PowerShell from this folder once per Studio version. Open **Tidewatch.rbxlx** in Roblox Studio, press Play and choose **Set Sail**. Each player runs a separate match against the coral fleet. The board in Edit mode is a static preview. Play creates a fresh board from seed 782.
 
+## First capture • M1.1
+
+1. Choose **3 Osprey** from the fleet, press **3**, or tap the lower-right mint ship or its HP badge.
+2. Choose **Sail • M12** or tap the gold dot over the lighthouse. The ship moves. The beacon stays neutral until the next turn.
+3. Choose **End Turn**. Select **Osprey** again and choose **Light • M12**. The Mint count should rise to 1.
+
 ## Play
 
-1. Pick a mint ship. Tap a highlighted tile to sail up to three spaces. Islands block routes. Pale reefs close at high tide. Enemy control stops movement.
-2. Reach a lighthouse and wait for your next turn. Select the ship and tap its tile again to light the beacon. A ship can fire after moving. Tap a red target to preview the exchange, then tap it again to fire.
-3. Use + to focus on a selected ship. End Turn lets the coral fleet respond.
-4. After round 30, the most beacons wins, with surviving HP breaking ties. On round one, the mode button switches to Sprint, where holding two beacons for three consecutive high tides wins early. Replay starts a fresh voyage.
+- Pick a ship with its card, number key (1–3), hull or HP badge. Compact layouts zoom in on selection. **Zoom out** restores the overview. Tap empty water to clear the selection.
+- Tap a marked tile to sail up to three spaces. Gold marks a suggestion. Choose a beacon label or a beacon in the side panel to preview a move toward it. Confirm with **Sail**. The suggestion considers legal destinations this turn only. Islands block routes, reefs close at high tide and enemy control stops movement.
+- Tap an adjacent enemy to preview damage, then choose **Fire** or tap that enemy again. A ship can fire after sailing. **End Turn** lets the coral fleet respond.
+- After round 30, the most beacons wins, with surviving HP breaking ties. On round one, the mode button switches to Sprint, where holding two beacons for three consecutive high tides wins early. **Replay** starts a fresh voyage.
+
+**Input regression check** — At the normal Studio top-bar inset, click each ship's badge and hull separately. The matching fleet card should gain a gold outline and legal destinations should appear. Repeat after resizing and zooming. Test the first capture above using both board targets and cards. Check **How to play**, **Bell on**, mode switching and a two-step attack through the HUD. VerifyClient alone cannot detect a broken click target.
 
 ## Development
 

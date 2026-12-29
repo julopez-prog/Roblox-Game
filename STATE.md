@@ -1,6 +1,8 @@
-# Tidewatch • M1 checkpoint
+# Tidewatch • M1.1 input and HUD checkpoint
 
-**Single-Board Sandbox is complete and frozen at [93f5927](https://github.com/julopez-prog/Roblox-Game/commit/93f5927).** This is the gameplay baseline. This session changed only STATE.md and M1.md. Use `git rev-parse --short HEAD` for the latest documentation revision. M2 has not started.
+**M1.1 updates controls and presentation on top of the [frozen M1 rules](https://github.com/julopez-prog/Roblox-Game/commit/93f5927).** Parent commit 0f76d47. Use `git rev-parse --short HEAD` for the current revision. M2 has not started.
+
+Helm.luau now projects clickable ship and order buttons into HUD coordinates. The previous ray used viewport coordinates with inset-relative input, a 58-pixel vertical error in the desktop test. The fleet cards, 1–3 keys, beacon course preview, contextual action button, help, compact zoom and match report provide alternate controls. Rebuilt Tidewatch.rbxlx with node build.mjs. Updated README.md, M1.md and STATE.md. No server, rules, map or media changes. The open project during M1.1 testing was Tidewatch.rbxlx. Separate copies of Place1 need the new Helm to use these controls.
 
 One player commands three mint ships against three coral AI ships on a 16×16 board (seed 782). Sail up to three orthogonal steps, preview and confirm fire, or light a beacon after starting the turn there. Enemy control stops movement. High tides close reefs on even turns. Control the most of three beacons after turn 30, with surviving HP breaking ties. Sprint can end early after holding at least two beacons through three consecutive high tides.
 
@@ -10,6 +12,9 @@ One player commands three mint ships against three coral AI ships on a 16×16 bo
 
 | Run | Evidence |
 | --- | --- |
+| M1.1 desktop HUD | Studio mouse clicks drove 30 turns using fleet cards, tile buttons, combat confirmation and End Turn. All 30 turn and revision checkpoints matched. Final Defeat at revision 116. Checked replay, mode toggle, help and match report. Separate clicks tested badges, hulls, lighting and 5 damage each way in combat. |
+| M1.1 simulated iPhone 16 Pro landscape | Selected Osprey, sailed to M12, ended turn and lit it for Mint using the HUD. Also tested compact zoom and beacon planning. No physical phone test. |
+| M1.1 rule regression | Node and Studio 24/24. Fresh VerifyClient runs before and after matched 39 sails, 4 fires, 5 lights, 116 revisions, Defeat at turn 30, zero mismatches in compared fields. |
 | Frozen Place1 baseline | Node and Studio passed 24/24. Desktop and simulated iPhone 16 Pro landscape each ended in Defeat on turn 30 with 39 sails, 4 fires, 5 captures, 116 revisions and 0 mismatches in compared fields. |
 | Earlier manual checks | Desktop replay and capture, simulated phone selection and movement, title art and nonzero audio peak on both layouts, desktop mute and unmute. Desktop and Phone HUD frames verified side by side in Figma. |
 | Documentation review | Node, Place1 server and standalone Studio server passed 24/24. A fresh Tidewatch.rbxlx run matched the baseline above. Separate remote checks verified result lock, restart, turn-one mode change and turn-two mode rejection. The active Place1 match was left in progress. |
