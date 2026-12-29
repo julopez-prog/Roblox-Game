@@ -2,7 +2,7 @@
 
 ![Tidewatch coastal concept art](Harbor.png)
 
-Open **Tidewatch.rbxlx** in Roblox Studio and press Play. Each player runs a separate match against the coral fleet. The board in Edit mode is a static preview. Play creates a fresh board from seed 782.
+With Studio open, run `.\SetupStudio.ps1` in PowerShell from this folder once per Studio version. Open **Tidewatch.rbxlx** in Roblox Studio, press Play and choose **Set Sail**. Each player runs a separate match against the coral fleet. The board in Edit mode is a static preview. Play creates a fresh board from seed 782.
 
 ## Play
 
@@ -17,4 +17,4 @@ Run npm ci and node check.mjs for the shared rule tests. Run node build.mjs to r
 
 For Studio integration testing, start fresh Play and run VerifyClient.luau in the client command bar. The script drives the remote directly and compares server state against a predicted game. Stop Play after testing, since this bypasses HUD updates. In the server command bar run `print(require(game.ServerStorage.TideTests)(require(game.ReplicatedStorage.TideRules)))`.
 
-The ship and beacon use native parts in Studio. Blender originals, the turn bell and the key art are source assets. The audio and key art are not loaded into Roblox. Desktop.svg and Phone.svg are importable HUD studies.
+The ship and beacon use native parts. The local Studio media installer copies Harbor.png and TurnBell.wav into version-specific TidewatchM1 folders under content/textures and content/sounds. It checks hashes and refuses conflicting files. The harbor appears on launch. The bell rings on launch and completed turns. Toggle Bell on or Muted in the HUD. For publication replace the local paths in HarborMedia.luau with approved Roblox image and audio IDs and rebuild. Desktop.svg and Phone.svg are importable HUD studies.

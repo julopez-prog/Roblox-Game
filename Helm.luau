@@ -19,6 +19,7 @@ local function box(name,str,active)
  Instance.new("UICorner",b).CornerRadius=UDim.new(0,10)
  return b
 end
+local ring=require(rs:WaitForChild("HarborMedia"))(gui)
 local head=box("Round","")
 local score=box("Signals","")
 local info=box("Orders","")
@@ -77,12 +78,13 @@ local function send(op,id)
  local ok,state=pcall(function() return remote:InvokeServer(s.rev,op,selected,id) end)
  busy=false
  if not ok then info.Text="Connection interrupted. Retry." return end
+ if op=="End" and state.rev>s.rev then ring() end
  s=state pending=nil
  if op~="Order" or s.fleet[selected].spent or s.fleet[selected].hp==0 then selected=nil close=false end
  redraw()
 end
 local function tap(pos)
- if busy or s.result then return end
+ if not gui.Enabled or busy or s.result then return end
  local ray=cam:ViewportPointToRay(pos.X,pos.Y)
  local p=ray.Origin+ray.Direction*((20-ray.Origin.Y)/ray.Direction.Y)
  local x,y=math.floor((p.X-68)/4),math.floor((p.Z+32)/4)

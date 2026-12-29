@@ -6,4 +6,4 @@ All 24 shared rule checks passed locally and on the Studio server. Desktop and s
 
 Appendix D remains unresolved for M2. Entries total 8150, not the printed 8550. Keep both fixtures until clarified. M1 uses beacon ownership and surviving HP.
 
-Use only the designated university Figma account for the mockups. No new Figma upload yet. Future work includes M2 economy, research, and expanded QA.
+Use only the designated university Figma account for the mockups. No new Figma upload yet. HarborMedia is integrated locally. Both device layouts loaded the title art and produced a nonzero audio peak. Desktop mute and unmute passed. Run SetupStudio.ps1 after updating Studio. Future work includes M2 economy, research, and expanded QA.

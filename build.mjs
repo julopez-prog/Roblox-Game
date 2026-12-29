@@ -18,7 +18,7 @@ function part([name,x,y,z,w,h,d,a,hex],type='Part'){
 const cam=item('Camera','Camera',cf('CFrame',100,154,69,[1,0,0,0,.34345,.93917,0,-.93917,.34345])+cf('Focus',100,20,0,[1,0,0,0,1,0,0,0,1])+'<float name="FieldOfView">29</float>')
 const world=item('Workspace','Workspace','<Ref name="CurrentCamera">RBX1</Ref>',cam+part(['Spawn',0,0,0,12,1,12,0,'FFFFFF'],'SpawnLocation')+item('Model','Tidewatch','',lines.map(v=>part(v)).join('')))
 const xml='<roblox version="4"><External>null</External><External>nil</External>'+world+
-item('ReplicatedStorage','ReplicatedStorage','',['TideRules','Voyage','Chart'].map(n=>script(n)).join(''))+
+item('ReplicatedStorage','ReplicatedStorage','',['TideRules','Voyage','Chart','HarborMedia'].map(n=>script(n)).join(''))+
 item('ServerStorage','ServerStorage','',script('TideTests'))+item('ServerScriptService','ServerScriptService','',script('HarborServer','Script'))+
 item('StarterPlayer','StarterPlayer','',item('StarterPlayerScripts','StarterPlayerScripts','',script('Helm','LocalScript')))+'</roblox>'
 writeFileSync(new URL('Tidewatch.rbxlx',import.meta.url),xml)
@@ -40,6 +40,7 @@ for(const [w,h,label] of [[1280,800,'Desktop'],[844,390,'Phone']]){
  tag(12,h-54,w-172,'Tap a mint ship. Control the most beacons on turn 30.')
  tag(w-150,h-54,138,'END TURN',true)
  tag(12,h/2-21,82,'30 turns',true)
+ tag(w-80,h/2+31,68,'Bell on',true)
  tag(w-54,h/2-21,42,'+',true)
  writeFileSync(new URL(label+'.svg',import.meta.url),svg+'</svg>')
 }

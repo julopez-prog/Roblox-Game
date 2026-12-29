@@ -837,7 +837,7 @@
 <Item class="Part" referent="RBX837"><Properties><string name="Name">Detail</string><bool name="Anchored">true</bool><bool name="CanCollide">false</bool><Color3uint8 name="Color3uint8">4294924359</Color3uint8><Vector3 name="size"><X>0.860</X><Y>0.360</Y><Z>0.180</Z></Vector3><CoordinateFrame name="CFrame"><X>81.140</X><Y>23.020</Y><Z>-26.000</Z><R0>1</R0><R1>0</R1><R2>0</R2><R3>0</R3><R4>1</R4><R5>0</R5><R6>0</R6><R7>0</R7><R8>1</R8></CoordinateFrame></Properties></Item>
 </Item>
 </Item>
-<Item class="ReplicatedStorage" referent="RBX843"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="ModuleScript" referent="RBX840"><Properties><string name="Name">TideRules</string><ProtectedString name="Source"><![CDATA[-- Tidewatch / pure shared rules. Caller owns state. Tile keys are integer IDs.
+<Item class="ReplicatedStorage" referent="RBX844"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="ModuleScript" referent="RBX840"><Properties><string name="Name">TideRules</string><ProtectedString name="Source"><![CDATA[-- Tidewatch / pure shared rules. Caller owns state. Tile keys are integer IDs.
 local Rules = {}
 local function round(n)
     return math.floor(n + 0.5)
@@ -1124,8 +1124,69 @@ function C.draw(m,s,selected,options)
  end
 end
 return C]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX843"><Properties><string name="Name">HarborMedia</string><ProtectedString name="Source"><![CDATA[-- Studio preview. Replace both URIs with approved asset IDs for a published build.
+local art="rbxasset://textures/TidewatchM1/Harbor.png"
+local audio="rbxasset://sounds/TidewatchM1/TurnBell.wav"
+local function make(class,parent,props)
+ local o=Instance.new(class)
+ for key,value in props do o[key]=value end
+ o.Parent=parent
+ return o
+end
+local U=UDim2.new
+local rgb=Color3.fromHex
+local navy=rgb("092336")
+local amber=rgb("FFBF57")
+local white=rgb("FFF4D7")
+return function(hud)
+ local bell=make("AudioPlayer",hud,{Name="TurnBell",Asset=audio,Volume=.6})
+ local speakers=make("AudioDeviceOutput",hud,{Name="Speakers"})
+ make("Wire",bell,{SourceInstance=bell,TargetInstance=speakers})
+ local function ring()
+  if bell.IsReady and bell.Volume>0 then
+   bell:Stop()
+   bell.TimePosition=0
+   bell:Play()
+  end
+ end
+ local function button(parent,name,text,pos,size)
+  local b=make("TextButton",parent,{Name=name,Text=text,Position=pos,Size=size,Font=Enum.Font.GothamBold,
+   TextColor3=navy,BackgroundColor3=amber,TextSize=15,BorderSizePixel=0})
+  make("UICorner",b,{CornerRadius=UDim.new(0,10)})
+  return b
+ end
+ local toggle=button(hud,"Audio","Bell on",U(1,-72,.5,31),U(0,65,0,35))
+ toggle.TextSize=12
+ toggle.Activated:Connect(function()
+  bell.Volume=bell.Volume==0 and .6 or 0
+  toggle.Text=bell.Volume==0 and "Muted" or "Bell on"
+  ring()
+ end)
+ local cover=make("ScreenGui",hud.Parent,{Name="HarborTitle",DisplayOrder=15,ResetOnSpawn=false,ScreenInsets=Enum.ScreenInsets.None})
+ local bg=make("ImageLabel",cover,{Name="Harbor",Image=art,ScaleType=Enum.ScaleType.Crop,Size=U(1,0,1,0),BackgroundColor3=navy,BorderSizePixel=0,Active=true})
+ local shade=make("Frame",bg,{Size=U(1,0,1,0),BackgroundColor3=navy,BorderSizePixel=0})
+ make("UIGradient",shade,{Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,.02),NumberSequenceKeypoint.new(.4,.26),NumberSequenceKeypoint.new(.78,1),NumberSequenceKeypoint.new(1,1)})})
+ local function line(name,text,y,h,color)
+  local t=make("TextLabel",shade,{Name=name,Text=text,BackgroundTransparency=1,Position=U(.105,0,y,0),Size=U(.46,0,h,0),TextColor3=color,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Left,TextScaled=true})
+  return t
+ end
+ local tag=line("Log","THE   REEF   CAMPAIGN     /     01",.285,.039,amber)
+ make("UITextSizeConstraint",tag,{MaxTextSize=17})
+ line("Title","TIDEWATCH",.345,.14,white)
+ local sub=line("Mission","Three beacons. Two fleets. One tide.",.49,.055,white)
+ make("UITextSizeConstraint",sub,{MaxTextSize=23})
+ local play=button(shade,"Launch","SET SAIL",U(.105,0,.625,0),U(.25,0,.12,0))
+ make("UISizeConstraint",play,{MinSize=Vector2.new(130,40),MaxSize=Vector2.new(235,58)})
+ hud.Enabled=false
+ play.Activated:Connect(function()
+  cover:Destroy()
+  hud.Enabled=true
+  ring()
+ end)
+ return ring
+end]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="ServerStorage" referent="RBX845"><Properties><string name="Name">ServerStorage</string></Properties><Item class="ModuleScript" referent="RBX844"><Properties><string name="Name">TideTests</string><ProtectedString name="Source"><![CDATA[return function(R)
+<Item class="ServerStorage" referent="RBX846"><Properties><string name="Name">ServerStorage</string></Properties><Item class="ModuleScript" referent="RBX845"><Properties><string name="Name">TideTests</string><ProtectedString name="Source"><![CDATA[return function(R)
     local n = 0
     local function check(label, ok)
         assert(ok,label)
@@ -1182,7 +1243,7 @@ return C]]></ProtectedString></Properties></Item>
     return n
 end]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="ServerScriptService" referent="RBX847"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX846"><Properties><string name="Name">HarborServer</string><ProtectedString name="Source"><![CDATA[local rs=game:GetService("ReplicatedStorage")
+<Item class="ServerScriptService" referent="RBX848"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX847"><Properties><string name="Name">HarborServer</string><ProtectedString name="Source"><![CDATA[local rs=game:GetService("ReplicatedStorage")
 local players=game:GetService("Players")
 local G=require(rs.Voyage)
 local preview=workspace:FindFirstChild("Tidewatch")
@@ -1214,7 +1275,7 @@ remote.OnServerInvoke=function(player,rev,op,k,id)
 end
 remote.Parent=rs]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="StarterPlayer" referent="RBX850"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX849"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX848"><Properties><string name="Name">Helm</string><ProtectedString name="Source"><![CDATA[local rs=game:GetService("ReplicatedStorage")
+<Item class="StarterPlayer" referent="RBX851"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX850"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX849"><Properties><string name="Name">Helm</string><ProtectedString name="Source"><![CDATA[local rs=game:GetService("ReplicatedStorage")
 local input=game:GetService("UserInputService")
 local player=game.Players.LocalPlayer
 local G=require(rs:WaitForChild("Voyage"))
@@ -1235,6 +1296,7 @@ local function box(name,str,active)
  Instance.new("UICorner",b).CornerRadius=UDim.new(0,10)
  return b
 end
+local ring=require(rs:WaitForChild("HarborMedia"))(gui)
 local head=box("Round","")
 local score=box("Signals","")
 local info=box("Orders","")
@@ -1293,12 +1355,13 @@ local function send(op,id)
  local ok,state=pcall(function() return remote:InvokeServer(s.rev,op,selected,id) end)
  busy=false
  if not ok then info.Text="Connection interrupted. Retry." return end
+ if op=="End" and state.rev>s.rev then ring() end
  s=state pending=nil
  if op~="Order" or s.fleet[selected].spent or s.fleet[selected].hp==0 then selected=nil close=false end
  redraw()
 end
 local function tap(pos)
- if busy or s.result then return end
+ if not gui.Enabled or busy or s.result then return end
  local ray=cam:ViewportPointToRay(pos.X,pos.Y)
  local p=ray.Origin+ray.Direction*((20-ray.Origin.Y)/ray.Direction.Y)
  local x,y=math.floor((p.X-68)/4),math.floor((p.Z+32)/4)
