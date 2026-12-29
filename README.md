@@ -1,12 +1,18 @@
+# Cloudmarch and Tidewatch
+
+Open **Tidewatch.rbxlx** in Roblox Studio and press **Play**. Choose **New Game** for Cloudmarch or **Play Tidewatch** for the naval campaign. See [controls and verified checks](Cloudmarch.md) and [the Figma design](https://www.figma.com/design/6uIkczmwCungiuv9m00y8s/Roblox-Game?node-id=9-3).
+
+Rebuild with `node build.mjs`. Install dependencies with `npm ci` and test with `node check.mjs`. Cloudmarch assets are embedded. Regenerate the model stream with Blender's Python runner and cloudkit.py. Run design.py on Windows with fontTools to regenerate the design SVG.
+
 # Tidewatch
 
 ![Tidewatch coastal concept art](Harbor.png)
 
-With Studio open, run `.\SetupStudio.ps1` in PowerShell from this folder once per Studio version. Open **Tidewatch.rbxlx** in Roblox Studio, press Play and choose **Set Sail**. Each player runs a separate match against the coral fleet. The board in Edit mode is a static preview. Play creates a fresh board from seed 782.
+With Studio open, run `.\SetupStudio.ps1` in PowerShell from this folder once per Studio version. Open **Tidewatch.rbxlx** in Roblox Studio, press Play, choose **Play Tidewatch** and then **Set Sail**. Each player runs a separate match against the coral fleet. The board in Edit mode is a static preview. Play creates a fresh board from seed 782.
 
 ## Sunlit coast
 
-Press **Play** and **Set Sail** to see the procedural islands and water. Edit mode still shows the original static board. The client chooses a graphics preset at startup from the shorter viewport edge. Below 520 pixels it uses low, below 690 it uses medium, otherwise it uses high. **Zoom blur** is optional on high. If the device cannot allocate dynamic meshes, Play falls back to the native board.
+Press **Play**, **Play Tidewatch** and **Set Sail** to see the procedural islands and water. Edit mode still shows the original static board. The client chooses a graphics preset at startup from the shorter viewport edge. Below 520 pixels it uses low, below 690 it uses medium, otherwise it uses high. **Zoom blur** is optional on high. If the device cannot allocate dynamic meshes, Play falls back to the native board.
 
 The command economy is at [Session A](M2.md). Run `node check.mjs` for both suites. In the Studio server command bar, run `print(require(game.ServerStorage.M2Tests)(require(game.ReplicatedStorage.Admiralty), require(game.ReplicatedStorage.Voyage)))` for the version 2 checks. Live matches use the original rules until server and HUD integration.
 

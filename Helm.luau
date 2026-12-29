@@ -1,3 +1,5 @@
+local playerGui=game.Players.LocalPlayer:WaitForChild("PlayerGui")
+if not playerGui:GetAttribute("Naval") then playerGui:GetAttributeChangedSignal("Naval"):Wait() end
 local rs=game:GetService("ReplicatedStorage")
 local input=game:GetService("UserInputService")
 local player=game.Players.LocalPlayer

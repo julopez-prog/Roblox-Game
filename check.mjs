@@ -26,4 +26,7 @@ local function require(m) return assert(m) end
 ${modules.map(n=>'modules.'+n+'='+mod(n)).join('\n')}
 return modules.M2Tests(modules.Admiralty,modules.Voyage)`
   console.log('M2 checks:', (await state.loadstring(source,'M2',true)())[0])
+  const realm = state.loadstring('local rules = '+mod('Realm')+'\nlocal test = '+mod('RealmTests')+'\nreturn test(rules)', 'Cloudmarch',true)
+  console.log('Cloudmarch | Passed checks:',(await realm())[0])
+  for(const n of ['CloudClient','CloudKit','CloudServer','Helm','Vista']) state.loadstring(mod(n).replace('(function()', 'return (function()'),n,true)
 } finally { state.destroy() }

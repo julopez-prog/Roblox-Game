@@ -1,3 +1,7 @@
+# Cloudmarch campaign
+
+The default Play entry is Cloudmarch. The naval campaign remains accessible from its title. See [Cloudmarch.md](Cloudmarch.md) for the acceptance matrix, seed 1429, assumptions and limitations. Realm owns the rules, CloudServer validates revisions and keeps sessions, and CloudClient draws the HUD and board using Vista and CloudKit. Studio passed 80 RealmTests. The earlier naval M2 integration remains separate.
+
 # Tidewatch • Sunlit coast and M2 Session A
 
 Parent commit 877ae8d. Use `git rev-parse --short HEAD` for the current revision. See [M2 design and contract](M2.md) and the [play guide](README.md).
