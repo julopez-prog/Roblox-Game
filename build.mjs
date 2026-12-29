@@ -18,8 +18,8 @@ function part([name,x,y,z,w,h,d,a,hex],type='Part'){
 const cam=item('Camera','Camera',cf('CFrame',100,154,69,[1,0,0,0,.34345,.93917,0,-.93917,.34345])+cf('Focus',100,20,0,[1,0,0,0,1,0,0,0,1])+'<float name="FieldOfView">29</float>')
 const world=item('Workspace','Workspace','<Ref name="CurrentCamera">RBX1</Ref>',cam+part(['Spawn',0,0,0,12,1,12,0,'FFFFFF'],'SpawnLocation')+item('Model','Tidewatch','',lines.map(v=>part(v)).join('')))
 const xml='<roblox version="4"><External>null</External><External>nil</External>'+world+
-item('ReplicatedStorage','ReplicatedStorage','',['TideRules','Voyage','Chart','HarborMedia'].map(n=>script(n)).join(''))+
-item('ServerStorage','ServerStorage','',script('TideTests'))+item('ServerScriptService','ServerScriptService','',script('HarborServer','Script'))+
+item('ReplicatedStorage','ReplicatedStorage','',['TideRules','Voyage','Chart','HarborMedia','GraphicsQuality','Coast','Daylight','Charts','Admiralty'].map(n=>script(n)).join(''))+
+item('ServerStorage','ServerStorage','',script('TideTests')+script('M2Tests'))+item('ServerScriptService','ServerScriptService','',script('HarborServer','Script'))+
 item('StarterPlayer','StarterPlayer','',item('StarterPlayerScripts','StarterPlayerScripts','',script('Helm','LocalScript')))+'</roblox>'
 writeFileSync(new URL('Tidewatch.rbxlx',import.meta.url),xml)
 for(const [w,h,label] of [[1280,800,'Desktop'],[844,390,'Phone']]){

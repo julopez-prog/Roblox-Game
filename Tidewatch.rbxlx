@@ -837,7 +837,7 @@
 <Item class="Part" referent="RBX837"><Properties><string name="Name">Detail</string><bool name="Anchored">true</bool><bool name="CanCollide">false</bool><Color3uint8 name="Color3uint8">4294924359</Color3uint8><Vector3 name="size"><X>0.860</X><Y>0.360</Y><Z>0.180</Z></Vector3><CoordinateFrame name="CFrame"><X>81.140</X><Y>23.020</Y><Z>-26.000</Z><R0>1</R0><R1>0</R1><R2>0</R2><R3>0</R3><R4>1</R4><R5>0</R5><R6>0</R6><R7>0</R7><R8>1</R8></CoordinateFrame></Properties></Item>
 </Item>
 </Item>
-<Item class="ReplicatedStorage" referent="RBX844"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="ModuleScript" referent="RBX840"><Properties><string name="Name">TideRules</string><ProtectedString name="Source"><![CDATA[-- Tidewatch / pure shared rules. Caller owns state. Tile keys are integer IDs.
+<Item class="ReplicatedStorage" referent="RBX849"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="ModuleScript" referent="RBX840"><Properties><string name="Name">TideRules</string><ProtectedString name="Source"><![CDATA[-- Tidewatch / pure shared rules. Caller owns state. Tile keys are integer IDs.
 local Rules = {}
 local function round(n)
     return math.floor(n + 0.5)
@@ -1036,7 +1036,7 @@ function G.finish(s)
  s.rev+=1
 end
 return G]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX842"><Properties><string name="Name">Chart</string><ProtectedString name="Source"><![CDATA[local G=require(script.Parent.Voyage)
+<Item class="ModuleScript" referent="RBX842"><Properties><string name="Name">Chart</string><ProtectedString name="Source"><![CDATA[local quality=require(script.Parent.GraphicsQuality)
 local C={}
 local V=Vector3.new
 local function color(c) return Color3.fromHex(c) end
@@ -1051,15 +1051,7 @@ local function part(m,p,x,y,z,w,h,d,c,name)
  b.TopSurface=Enum.SurfaceType.Smooth b.BottomSurface=Enum.SurfaceType.Smooth
  b.Parent=m return b
 end
-local function label(b,str,c)
- local g=Instance.new("BillboardGui",b)
- g.Adornee=b g.Size=UDim2.fromOffset(42,17) g.StudsOffset=V(0,1.2,0) g.AlwaysOnTop=true
- local t=Instance.new("TextLabel",g)
- t.Size=UDim2.fromScale(1,1) t.Text=str t.BackgroundColor3=color(ink)
- t.TextColor3=color(c) t.Font=Enum.Font.GothamBold t.TextSize=13
- Instance.new("UICorner",t)
-end
-function C.build(s)
+local function fallback(s)
  local m=Instance.new("Model") m.Name="Tidewatch"
  local rng=Random.new(47)
  part(m,V(100,20,0),0,-4.2,0,560,.6,400,"12364A","Sea")
@@ -1097,30 +1089,118 @@ function C.build(s)
  m.Parent=workspace
  return m
 end
-function C.draw(m,s,selected,options)
- local old=m:FindFirstChild("Fleet")
- if old then old:Destroy() end
- local f=Instance.new("Folder",m) f.Name="Fleet"
- for i,t in s.tiles do
-  local b=m[tostring(i)]
-  local c=options[i]
-  b.Color=c and color(c=="Fire" and "EC6748" or "67F5C8") or t.reef and s.turn%2==0 and color("254E73") or b:GetAttribute("Base")
-  if t.owner then
-   m["Lamp"..i].Color=color(teams[t.owner])
-   if not c then b.Color=color(teams[t.owner]) end
+local models=setmetatable({},{__mode="k"})
+local function ship(m,k,u,q)
+ local f=Instance.new("Model",m) f.Name="Ship"..k
+ local p=Vector3.zero
+ local c=teams[u.team]
+ local hull=part(f,p,0,.18,0,3.2,.48,1.44,ink,"Hull")
+ f.PrimaryPart=hull
+ part(f,p,0,.46,0,3,.19,1.25,"BE783F")
+ part(f,p,0,.56,.65,3,.17,.15,c)
+ part(f,p,-.47,1.45,0,.13,2.32,.13,ink)
+ for j=0,4 do
+  part(f,p,.39-j*.15,.85+j*.34,.22-j*.11,1.82-j*.29,.38,.2,j==1 and c or ivory).CFrame*=CFrame.Angles(-.32,0,0)
+ end
+ local flag=part(f,p,-.9,2.68,0,1,.4,.14,c)
+ if q.shadows then
+  local tween=game:GetService("TweenService")
+  tween:Create(flag,TweenInfo.new(.71+k*.057,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Size=V(.82,.32,.24)}):Play()
+  for _,sign in {-1,1} do
+   local wake=part(f,p,.22,-.105,.83*sign,2.14,.045,.14,"CCFFF9")
+   wake.CastShadow=false wake.Transparency=.33
+   tween:Create(wake,TweenInfo.new(1.25+k*.07,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Transparency=.82,Size=V(2.72,.045,.21)}):Play()
   end
  end
+ return f
+end
+function C.build(s)
+ for _=1,90 do
+  if workspace.CurrentCamera.ViewportSize.Y>100 then break end
+  game:GetService("RunService").RenderStepped:Wait()
+ end
+ local name=quality.choose(workspace.CurrentCamera.ViewportSize)
+ local q=quality[name]
+ local m=Instance.new("Model") m.Name="Tidewatch"
+ local ok,coast=pcall(require(script.Parent.Coast),m,s,q)
+ if not ok then
+  warn("Tidewatch terrain fallback",coast)
+  m:Destroy() m=fallback(s)
+ else
+  local v=V(100,20,0)
+  part(m,v,0,-8.6,0,500,1,420,"093651","Sea")
+  -- Offshore soundings mark the playable perimeter.
+  for i=0,16 do
+   local d=-32+4*i
+   for _,sign in {-1,1} do
+    part(m,v,d,.08,sign*32,.82,.09,.13,"FFE6AD")
+    part(m,v,sign*32,.08,d,.13,.09,.82,"FFE6AD")
+   end
+  end
+  for i,t in s.tiles do
+   local p=C.pos(i)
+   if t.reef then
+    local b=part(m,p,0,.07,0,2.2,.16,.66,"64EDD8","Reef"..i)
+    b.Shape=Enum.PartType.Ball
+    b.CFrame*=CFrame.Angles(0,.55,0)
+    part(m,p,.45,.09,.64,1.31,.13,.31,"CEFFEC").Shape=Enum.PartType.Ball
+   elseif t.owner then
+    local base=coast.getTerrainHeight(p.X,p.Z)-20
+    part(m,p,-.7,base-.12,0,2.5,.45,2.7,"B69260")
+    for j=0,4 do
+     local w=1.66-j*.16
+     local b=part(m,p,-.74,base+.32+j*.53,0,.58,w,w,j%2==0 and ivory or "C84631")
+     b.Shape=Enum.PartType.Cylinder b.CFrame*=CFrame.Angles(0,0,math.pi/2)
+    end
+    part(m,p,-.74,base+2.81,0,1.8,.22,1.8,ink)
+    part(m,p,-.74,base+3.35,0,1.18,1,1.18,gold,"Lamp"..i).Material=Enum.Material.Neon
+    part(m,p,-.74,base+3.92,0,1.66,.2,1.66,ink)
+   end
+  end
+  m.Parent=workspace
+ end
+ local f=Instance.new("Folder",m) f.Name="Fleet"
+ local data={fleet={},tiles={},focus=ok and require(script.Parent.Daylight)(q) or function() end}
+ for k,u in s.fleet do data.fleet[k]=ship(f,k,u,q) end
+ for i=1,25 do
+  local b=part(m,C.pos(1),0,.12,0,3.83,.045,3.83,teams[1],"Order"..i)
+  b.CastShadow=false b.Transparency=1 data.tiles[i]=b
+ end
+ models[m]=data
+ m:SetAttribute("Quality",name)
+ return m
+end
+function C.focus(m,dist,motion)
+ models[m].focus(dist,motion)
+end
+function C.draw(m,s,selected,options)
+ local data=models[m]
+ local used=0
+ for i,op in options do
+  used+=1
+  local b=data.tiles[used]
+  b.Position=C.pos(i)+V(0,.12,0)
+  b.Color=color(op=="Fire" and "FF6544" or "56FFBD")
+  b.Transparency=.42
+ end
+ for i=used+1,#data.tiles do data.tiles[i].Transparency=1 end
+ if data.turn~=s.turn then
+  for i,t in s.tiles do
+   if not t.reef then continue end
+   local reef=m:FindFirstChild("Reef"..i) or m[tostring(i)]
+   reef.Color=color(s.turn%2==0 and "183048" or "70FFE6")
+  end
+ end
+ for _,i in {68,136,189} do m["Lamp"..i].Color=color(teams[s.tiles[i].owner]) end
+ data.turn=s.turn
  for k,u in s.fleet do
-  if u.hp<=0 then continue end
-  local p=C.pos(u.tile)+V(s.tiles[u.tile].owner and 1 or 0,.12,0)
-  local c=teams[u.team]
-  part(f,p,0,.1,0,3.15,.18,2.3,selected==k and gold or c)
-  part(f,p,0,.4,0,2.7,.54,1.24,ink)
-  part(f,p,0,.73,0,2.55,.18,1.18,"DF944B")
-  local mast=part(f,p,-.48,1.75,0,.13,2.55,.13,ink)
-  for j=0,4 do part(f,p,.31-j*.13,1.03+j*.33,0,1.6-j*.25,.34,.18,j==1 and c or ivory) end
-  part(f,p,-.86,2.9,0,.86,.36,.18,c)
-  label(mast,(u.spent and "• " or "")..u.hp.." HP",c)
+  local f=data.fleet[k]
+  if u.hp<=0 then f.Parent=nil continue end
+  f.Parent=m.Fleet
+  local beacon=s.tiles[u.tile].owner
+  local p=C.pos(u.tile)+V(beacon and 1 or 0,beacon and .72 or .38,0)
+  f:PivotTo(CFrame.new(p)*CFrame.Angles(0,beacon and math.pi/2 or .25,0))
+  f.Hull.Color=color(selected==k and gold or teams[u.team])
  end
 end
 return C]]></ProtectedString></Properties></Item>
@@ -1185,8 +1265,594 @@ return function(hud)
  end)
  return ring
 end]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX844"><Properties><string name="Name">GraphicsQuality</string><ProtectedString name="Source"><![CDATA[local Q={
+ low={samples=4,trees=1,shadows=false,rays=false,dof=false,blur=false},
+ medium={samples=6,trees=2,shadows=true,rays=true,dof=false,blur=false},
+ high={samples=8,trees=3,shadows=true,rays=true,dof=true,blur=true},
+}
+function Q.choose(v)
+ local side=math.min(v.X,v.Y)
+ return side<520 and "low" or side<690 and "medium" or "high"
+end
+return table.freeze(Q)]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX845"><Properties><string name="Name">Coast</string><ProtectedString name="Source"><![CDATA[-- World coordinates throughout. The sea surface is at Y=20.
+local A=game:GetService("AssetService")
+local V=Vector3.new
+local rgb=Color3.fromHex
+local seed=782
+local function sat(x) return math.clamp(x,0,1) end
+local function soft(x)
+ x=sat(x)
+ return x*x*(3-2*x)
+end
+local function grain(x,z,k)
+ return math.noise(x*.37,z*.37,k)+.48*math.noise(x*1.1,z*1.1,k)
+end
+local function batch()
+ local mesh=assert(A:CreateEditableMesh(),"EditableMesh memory budget")
+ local colors={}
+ local function point(p,c,n)
+  local key=c:ToHex()
+  local ci=colors[key] or mesh:AddColor(c,1)
+  colors[key]=ci
+  return {mesh:AddVertex(p),ci,n and mesh:AddNormal(n)}
+ end
+ local function tri(a,b,c)
+  local f=mesh:AddTriangle(a[1],b[1],c[1])
+  mesh:SetFaceColors(f,{a[2],b[2],c[2]})
+  if a[3] then mesh:SetFaceNormals(f,{a[3],b[3],c[3]}) end
+ end
+ local function finish(parent,name)
+  local p=A:CreateMeshPartAsync(Content.fromObject(mesh),{CollisionFidelity=Enum.CollisionFidelity.Box})
+  p.Name=name p.Color=Color3.new(1,1,1) p.Position=Vector3.zero
+  p.Anchored=true p.CanCollide=false p.CanTouch=false p.CanQuery=false
+  p.DoubleSided=true p.Parent=parent
+  return p
+ end
+ return point,tri,finish
+end
+local function field(s)
+ local function height(x,z)
+  local gx,gz=(x-68)/4,(z+32)/4
+  local ix,iz=math.floor(gx),math.floor(gz)
+  local h=-4.6+grain(x*.35,z*.35,seed)*.48
+  for j=math.max(0,iz-2),math.min(15,iz+2) do
+   for i=math.max(0,ix-2),math.min(15,ix+2) do
+    local t=s.tiles[j*16+i+1]
+    if t.rock or t.reef or t.owner then
+     local dx,dz=math.abs(gx-i-.5)*4,math.abs(gz-j-.5)*4
+     local r=math.sqrt(dx*dx+dz*dz)
+     if t.rock then
+      local n=grain(x,z,seed)
+      local d=math.max(dx,dz)*.5+r*.5
+      local coast=math.min(1.63+.42*n-d,1.87-math.max(dx,dz))
+      -- Bridge shared edges only where both cells are impassable.
+      if i<15 and s.tiles[t.id+1].rock and gx>=i+.5 and gx<=i+1.5 then
+       coast=math.max(coast,1.3+.32*n-dz)
+      end
+      if j<15 and s.tiles[t.id+16].rock and gz>=j+.5 and gz<=j+1.5 then
+       coast=math.max(coast,1.3+.32*n-dx)
+      end
+      local top=.6+1.65*math.abs(math.noise(i*.47,j*.47,seed+3))+.42*n
+      h=math.max(h,coast>0 and .08+soft(coast*.88)*top or .08+coast*.62)
+     elseif t.owner then
+      h=math.max(h,.27-.69*math.max(0,r-.96))
+     else
+      h=math.max(h,-.48-.38*r+.14*grain(x,z,seed+5))
+     end
+    end
+   end
+  end
+  return 20+h
+ end
+ return height
+end
+local function surface(x,y,z,n)
+ local w=V(math.abs(n.X)^4,math.abs(n.Y)^4,math.abs(n.Z)^4)
+ w=w/(w.X+w.Y+w.Z)
+ local noise=w:Dot(V(grain(y,z,11),grain(x,z,29),grain(x,y,47)))
+ local c=rgb("093657"):Lerp(rgb("088CA0"),soft((y-15)/3.8))
+ c=c:Lerp(rgb("65FFCF"),soft((y-18)/1.8))
+ c=c:Lerp(rgb("C4AC77"),soft((y-19.72)/.32))
+ c=c:Lerp(rgb("FFE1A3"),soft((y-20)/.24))
+ c=c:Lerp(rgb("80AE43"),soft((y-20.22+noise*.14)/.29))
+ c=c:Lerp(rgb("655D50"),soft((.86-n.Y)*4)*soft((y-20.15)*4))
+ c=c:Lerp(rgb("B6AA8E"),soft((y-21.25)*1.7))
+ return c:Lerp(noise>0 and rgb("FFEDC5") or rgb("082C34"),sat(math.abs(noise)*.34))
+end
+local function ground(m,h,q,x0,z0)
+ local point,tri,finish=batch()
+ local N=9*q.samples
+ local step=36/N
+ local prev={}
+ for j=0,N do
+  local row={}
+  local z=j*step+z0
+  for i=0,N do
+   local x=x0+i*step
+   local y=h(x,z)
+   local n=V(h(x-.2,z)-h(x+.2,z),.4,h(x,z-.2)-h(x,z+.2)).Unit
+   local c=surface(x,y,z,n)
+   if x==64 or x==136 or z==-36 or z==36 then y=12 c=rgb("103D56") end
+   row[i]=point(V(x,y,z),c,n)
+   if j>0 and i>0 then
+    tri(prev[i-1],row[i-1],row[i])
+    tri(prev[i-1],row[i],prev[i])
+   end
+  end
+  prev=row
+ end
+ return finish(m,"ContinentalShelf")
+end
+local function surf(m,s,h)
+ local point,tri,finish=batch()
+ for _,t in ipairs(s.tiles) do
+  if not t.rock and not t.owner then continue end
+  local cx,cz=66+t.x*4,-34+t.y*4
+  local lastA,lastB
+  for i=0,32 do
+   local angle=i*math.pi/16
+   local d=V(math.cos(angle),0,math.sin(angle))
+   local r=1
+   while r<2.55 and h(cx+d.X*r,cz+d.Z*r)>19.91 do r+=.075 end
+   if r<2.55 and math.noise(i*.22,t.id*.34) > -.27 then
+    local a=V(cx,20.055,cz)+d*r
+    local p=point(a,rgb("FCFFF2"))
+    local b=point(a+d*.135,rgb("B2F6EA"))
+    if lastA and math.abs(r-lastA[4])<.42 then
+     tri(lastA,p,b) tri(lastA,b,lastB)
+    end
+    p[4]=r lastA,lastB=p,b
+   else lastA=nil end
+  end
+ end
+ local spray=finish(m,"Breakers")
+ spray.CastShadow=false spray.Transparency=.21
+ game:GetService("TweenService"):Create(spray,TweenInfo.new(2.3,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Transparency=.68,Position=V(.045,.046,.035)}):Play()
+end
+local function grove(m,s,h,q)
+ local point,tri,finish=batch()
+ local crowns={}
+ if q.trees>1 then
+  for j=1,2 do crowns[j]={batch()} end
+ end
+ local rng=Random.new(seed+47)
+ local function ring(p,r,rx,c,phase)
+  local a={}
+  for j=1,6 do
+   local angle=phase+j*math.pi/3
+   a[j]=point(p+V(r*math.cos(angle),0,rx*math.sin(angle)),c)
+  end
+  return a
+ end
+ local function cone(p,r,dy,c,phase)
+  local a=ring(p,r,r*.84,c,phase)
+  local top=point(p+V(0,dy,0),c:Lerp(rgb("FFEC88"),.23))
+  for j=1,6 do tri(a[j],top,a[j%6+1]) end
+ end
+ for id,t in ipairs(s.tiles) do
+  if not t.rock then continue end
+  local cx,cz=66+t.x*4,-34+t.y*4
+  for j=1,5 do
+   local a=rng:NextNumber()*6.28
+   local x,z=cx+math.cos(a)*1.42,cz+math.sin(a)*1.42
+   local p=V(x,h(x,z)-.17,z)
+   cone(p,rng:NextNumber(.28,.58),rng:NextNumber(.36,.87),rgb("706B59"),a)
+  end
+  for j=1,q.trees do
+   local a=rng:NextNumber()*6.28
+   local r=j==1 and .12 or rng:NextNumber(.42,.92)
+   local x,z=cx+r*math.cos(a),cz+r*math.sin(a)
+   local y=h(x,z)
+   if y<20.4 or math.abs(h(x+.2,z)-h(x-.2,z))+math.abs(h(x,z+.2)-h(x,z-.2))>.72 then continue end
+   local scale=rng:NextNumber(.65,1.24)
+   local p=V(x,y-.18,z)
+   cone(p,.16,1.48*scale,rgb("75441E"),a)
+   local c=rgb("0B6048"):Lerp(rgb("6C9C2E"),rng:NextNumber())
+   for l=0,2 do cone(p+V(0,(.42+l*.36)*scale,0),(.69-l*.13)*scale,.95*scale,c,a+l) end
+   if q.trees>1 then
+    local point,tri=table.unpack(crowns[(id+j)%2+1])
+    for k=1,7 do
+     local theta=a+k*6.28/7
+     local d=V(math.cos(theta),0,math.sin(theta))
+     local side=V(-d.Z,0,d.X)*.16
+     local b=p+V(0,1.55*scale,0)
+     local mid=b+d*.48*scale+V(0,.2,0)
+     local left,right=point(mid-side,c),point(mid+side,c)
+     tri(point(b,c),left,right)
+     tri(left,point(b+d*scale-V(0,.13,0),c),right)
+    end
+   end
+  end
+ end
+ for j,group in ipairs(crowns) do
+  local crown=group[3](m,"WindCrown"..j)
+  -- Native tween tracks move only the overlapping frond tips. Trunks stay fixed.
+  local tw=game:GetService("TweenService")
+  tw:Create(crown,TweenInfo.new(1.35+j*.64,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Position=V(.12,.04,.065)}):Play()
+ end
+ return finish(m,"CoastalGrove")
+end
+return function(m,s,q)
+ local height=field(s)
+ for _,x in {64,100} do for _,z in {-36,0} do ground(m,height,q,x,z) end end
+ grove(m,s,height,q)
+ if q.trees>1 then surf(m,s,height) end
+ return {getTerrainHeight=height}
+end]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX846"><Properties><string name="Name">Daylight</string><ProtectedString name="Source"><![CDATA[local L=game:GetService("Lighting")
+local T=workspace.Terrain
+local tweens=game:GetService("TweenService")
+local function effect(kind,props)
+ local obj=Instance.new(kind)
+ obj.Name="Tidewatch"..kind
+ for k,v in props do obj[k]=v end
+ obj.Parent=L
+ return obj
+end
+return function(q)
+ L.ClockTime=14.3 L.GeographicLatitude=27 L.Brightness=1.72
+ L.GlobalShadows=q.shadows L.ShadowSoftness=.36
+ L.Ambient=Color3.fromRGB(85,97,113)
+ L.OutdoorAmbient=Color3.fromRGB(137,151,161)
+ L.EnvironmentDiffuseScale=.55 L.EnvironmentSpecularScale=.8
+ effect("Atmosphere",{Density=.19,Haze=1.25,Glare=.19,Color=Color3.fromRGB(203,231,246),Decay=Color3.fromRGB(255,221,168)})
+ effect("SunRaysEffect",{Enabled=q.rays,Intensity=.055,Spread=.75})
+ local dof=effect("DepthOfFieldEffect",{Enabled=q.dof,FocusDistance=180,InFocusRadius=38,NearIntensity=.04,FarIntensity=.09})
+ local blur=effect("BlurEffect",{Size=0})
+ local waterArea=CFrame.new(100,16,0)
+ local extent=Vector3.new(480,8,400)
+ -- Only populate empty terrain in this local sandbox.
+ local region=Region3.new(waterArea.Position-extent/2,waterArea.Position+extent/2)
+ local _,occupancy=T:ReadVoxels(region,4)
+ for _,column in ipairs(occupancy) do
+  for _,row in column do
+   for _,v in row do if v>0 then return function() end end end
+  end
+ end
+ T.WaterColor=Color3.fromRGB(4,65,84)
+ T.WaterTransparency=q.shadows and .88 or .56 T.WaterReflectance=q.shadows and .23 or .12
+ T.WaterWaveSize=q.shadows and .065 or .012 T.WaterWaveSpeed=8
+ T:FillBlock(waterArea,extent,Enum.Material.Water)
+ local last
+ return function(dist,motion)
+  if not motion then blur.Size=0 end
+  if last and math.abs(last-dist)<.05 then return end
+  if last and motion and q.blur and math.abs(last-dist)>14 then
+   blur.Size=3
+   tweens:Create(blur,TweenInfo.new(.16),{Size=0}):Play()
+  end
+  last=dist
+  if q.dof then tweens:Create(dof,TweenInfo.new(.21),{FocusDistance=dist}):Play() end
+ end
+end]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX847"><Properties><string name="Name">Charts</string><ProtectedString name="Source"><![CDATA[local C={}
+C.branches={
+ {"Salvage Rights","Pearl Diving","Deep Salvage"},
+ {"Cutter Rig","Reinforced Hull","Frigate"},
+ {"Powder & Shot","Chain Shot","Salvo"},
+ {"Coastal Battery","Reef Pilots","Iron Hulls"},
+ {"Logbooks","Muster Rolls","Great Survey"},
+}
+C.nodes={}
+for _,branch in ipairs(C.branches) do
+ for tier,name in ipairs(branch) do
+  C.nodes[name]={tier=tier,requires=branch[tier-1]}
+ end
+end
+C.ships={
+ Sloop={cost=2,hp=10,power=2,guard=2,move=3,range=1},
+ Cutter={cost=4,hp=8,power=2,guard=1,move=4,range=1,requires="Cutter Rig"},
+ Bombard={cost=8,hp=10,power=4,guard=0,move=2,range=3,requires="Powder & Shot"},
+ Frigate={cost=7,hp=14,power=3,guard=2,move=3,range=1,requires="Frigate"},
+ Flagship={hp=30,power=4,guard=4,move=2,range=2},
+}
+C.rewards={
+ [2]={"Drydock","Prize Court"},[3]={"Sea Wall","Salvage Grant"},
+ [4]={"Supply Growth","Admiralty Grant"},[5]={"Admiralty Park","Flagship"},
+}
+C.difficulty={Easy={100,0},Normal={120,2},Hard={140,4},Crazy={180,8}}
+return table.freeze(C)]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX848"><Properties><string name="Name">Admiralty</string><ProtectedString name="Source"><![CDATA[-- Version 2 runs on a private copy of Voyage.new(). No M1 state mutation.
+local R=require(script.Parent.TideRules)
+local G=require(script.Parent.Voyage)
+local C=require(script.Parent.Charts)
+local M={catalog=C}
+local function dist(s,i,j)
+ local a,b=s.tiles[i],s.tiles[j]
+ return math.abs(a.x-b.x)+math.abs(a.y-b.y)
+end
+local function port(id,team,home)
+ return {id=id,owner=team,home=home,level=home and 2 or 1,progress=0,
+  drydock=home,parks=0,rewards={}}
+end
+local function navy(chart,bonus)
+ return {stars=5+bonus,charts={[chart]=true},sunk=0,supply=0,promotions=0}
+end
+local function bonus(f,class)
+ return (f.charts["Iron Hulls"] and 2 or 0)+
+  ((class=="Sloop" or class=="Cutter") and f.charts["Reinforced Hull"] and 2 or 0)
+end
+function M.new(difficulty,chart)
+ difficulty=difficulty or "Normal"
+ chart=chart or "Salvage Rights"
+ assert(C.difficulty[difficulty] and C.nodes[chart] and C.nodes[chart].tier==1)
+ local s=G.new()
+ s.voyageVersion=2 s.difficulty=difficulty
+ s.navies={navy(chart,0),navy("Salvage Rights",C.difficulty[difficulty][2])}
+ s.ports={[237]=port(237,1,true),[4]=port(4,2,true),[116]=port(116,0,false),[120]=port(120,0,false)}
+ for _,u in ipairs(s.fleet) do
+  u.class="Sloop" u.move=3 u.kills=0 u.port=u.team==1 and 237 or 4
+ end
+ local pool={}
+ for i,t in ipairs(s.tiles) do
+  if t.rock or t.reef or t.owner or s.ports[i] or G.at(s,i) then continue end
+  for _,site in {237,4,116,120,68,136,189} do
+   if dist(s,i,site)<=2 then table.insert(pool,i) break end
+  end
+ end
+ local seed=782
+ assert(#pool>=18)
+ for j=1,18 do
+  seed=seed*48271%2147483647
+  local i=table.remove(pool,1+seed%#pool)
+  s.tiles[i].resource=j<=12 and "Flotsam" or "Pearl Beds"
+ end
+ return s
+end
+function M.capacity(s,p)
+ return p.level+1+(p.owner>0 and s.navies[p.owner].charts["Muster Rolls"] and 1 or 0)
+end
+local function free(s,p)
+ local n=0
+ for _,u in ipairs(s.fleet) do if u.hp>0 and u.port==p.id then n+=1 end end
+ return n<M.capacity(s,p)
+end
+function M.income(s,team)
+ local n=s.navies[team].charts["Great Survey"] and G.count(s,team) or 0
+ for _,p in s.ports do
+  if p.owner==team then
+   local extra=(p.home and team==1 and 1 or 0)+(p.drydock and 1 or 0)+p.parks
+   n+=R.grow(p.level,p.progress,0,extra).income
+  end
+ end
+ return n
+end
+function M.cost(s,team,name)
+ local f,node=s.navies[team],C.nodes[name]
+ if not node or f.charts[name] or (node.requires and not f.charts[node.requires]) then return nil end
+ local n=0
+ for _,p in s.ports do if p.owner==team then n+=1 end end
+ return R.research(node.tier,n,f.charts.Logbooks)
+end
+local function grow(p,amount)
+ local g=R.grow(p.level,p.progress,amount)
+ for level=p.level+1,g.level do table.insert(p.rewards,level) end
+ p.level,p.progress=g.level,g.progress
+end
+local function spawn(s,p,class)
+ local t=C.ships[class]
+ if not free(s,p) then return false end
+ for _,i in {p.id,p.id-16,p.id-1,p.id+1,p.id+16} do
+  local a=s.tiles[i]
+  if not a or dist(s,p.id,i)>1 or a.rock or G.at(s,i) then continue end
+  if a.reef and s.turn%2==0 and not s.navies[p.owner].charts["Reef Pilots"] then continue end
+  local hp=t.hp+bonus(s.navies[p.owner],class)
+  table.insert(s.fleet,{tile=i,start=i,port=p.id,team=p.owner,class=class,hp=hp,max=hp,
+   guard=t.guard,power=t.power,range=t.range,move=t.move,kills=0,spent=true})
+  return true
+ end
+ return false
+end
+local function cover(s,u)
+ local battery=s.navies[u.team].charts["Coastal Battery"]
+ if battery and s.tiles[u.tile].reef then return 1.5 end
+ for _,p in s.ports do
+  if p.owner==u.team then
+   local d=dist(s,p.id,u.tile)
+   if (p.wall and d<=1) or (battery and d==1) then return 1.5 end
+  end
+ end
+ return 1
+end
+function M.preview(s,k,id)
+ local a,d=s.fleet[k],s.fleet[G.at(s,id)]
+ if not a or a.hp<=0 or not d or d.team==a.team or dist(s,a.tile,id)>a.range then return nil end
+ local v=R.exchange(a,d,cover(s,d),dist(s,a.tile,id))
+ local tech=s.navies[a.team].charts
+ v.splash={}
+ if a.class=="Bombard" and tech["Chain Shot"] then
+  for j,u in ipairs(s.fleet) do
+   if u.hp>0 and u.team~=a.team and dist(s,u.tile,id)==1 then
+    v.splash[j]=math.floor(v.hit*(tech.Salvo and .75 or .5)+.5)
+   end
+  end
+ end
+ return v
+end
+local function credit(s,u)
+ local f=s.navies[u.team]
+ f.sunk+=1 u.kills+=1
+ if u.kills==3 and u.class~="Flagship" and u.hp>0 then
+  u.max+=5 u.hp=u.max u.veteran=true f.promotions+=1
+ end
+end
+function M.options(s,k)
+ local u=s.fleet[k]
+ local opts={}
+ if not u or u.hp<=0 or u.spent or s.result then return opts end
+ if not u.fired then
+  for _,e in ipairs(s.fleet) do
+   if e.hp>0 and e.team~=u.team and dist(s,u.tile,e.tile)<=u.range then opts[e.tile]="Fire" end
+  end
+  if R.capture(u,s.tiles[u.tile]) and s.tiles[u.tile].owner then opts[u.tile]="Light" end
+ end
+ if u.moved then return opts end
+ local board={}
+ for i,t in ipairs(s.tiles) do
+  local b=table.clone(t)
+  b.occupied=G.at(s,i)
+  if s.navies[u.team].charts["Reef Pilots"] then b.buoy=u.team end
+  for _,e in ipairs(s.fleet) do
+   if e.hp>0 and e.team~=u.team and dist(s,i,e.tile)==1 then b.control=e.team break end
+  end
+  board[i]=b
+ end
+ local queue={{u.tile,u.move}}
+ local seen={[u.tile]=true}
+ for _,pair in ipairs(queue) do
+  local i,left=pair[1],pair[2]
+  for _,j in {i-16,i-1,i+1,i+16} do
+   if seen[j] then continue end
+   local pos,budget=R.route(board,i,{j},left,s.turn,u.team)
+   if pos then
+    seen[j]=true opts[j]="Sail"
+    if budget>0 then table.insert(queue,{j,budget}) end
+   end
+  end
+ end
+ return opts
+end
+local function execute(s,team,op,k,id)
+ local f=s.navies[team]
+ if op=="Chart" then
+  local cost=M.cost(s,team,k)
+  if not cost or f.stars<cost then return false end
+  for _,u in ipairs(s.fleet) do
+   if u.team==team and u.hp>0 and (k=="Iron Hulls" or (k=="Reinforced Hull" and (u.class=="Cutter" or u.class=="Sloop"))) then
+    u.max+=2 u.hp+=2
+   end
+  end
+  f.charts[k]=true f.stars-=cost
+  return true
+ end
+ if type(k)~="number" or k%1~=0 then return false end
+ if op=="Train" or op=="Reward" then
+  local p=s.ports[k]
+  if not p or p.owner~=team then return false end
+  if op=="Train" then
+   local ship=C.ships[id]
+   if not ship or not ship.cost or f.stars<ship.cost or (ship.requires and not f.charts[ship.requires]) then return false end
+   if not spawn(s,p,id) then return false end
+   f.stars-=ship.cost
+  else
+   local level=p.rewards[1]
+   if not level or not table.find(C.rewards[math.min(level,5)],id) then return false end
+   if id=="Flagship" then
+    if not spawn(s,p,id) then return false end
+   elseif id=="Admiralty Park" then p.parks+=1
+   elseif id=="Drydock" then p.drydock=true
+   elseif id=="Sea Wall" then p.wall=true
+   elseif id=="Supply Growth" then grow(p,3)
+   else f.stars+=id=="Prize Court" and 5 or 10 end
+   table.remove(p.rewards,1)
+  end
+  return true
+ end
+ local u=s.fleet[k]
+ if not u or u.hp<=0 or u.spent or u.team~=team then return false end
+ if op=="Order" then
+  if type(id)~="number" or id%1~=0 or not s.tiles[id] then return false end
+  local kind=M.options(s,k)[id]
+  if kind=="Sail" then
+   u.tile=id u.moved=true u.spent=u.fired or false
+  elseif kind=="Fire" then
+   local defender=s.fleet[G.at(s,id)]
+   local v=M.preview(s,k,id)
+   u.hp=v.attacker defender.hp=v.defender
+   if defender.hp==0 then credit(s,u) end
+   if u.hp==0 then credit(s,defender) end
+   for j,damage in v.splash do
+    local target=s.fleet[j]
+    target.hp=math.max(0,target.hp-damage)
+    if target.hp==0 then credit(s,u) end
+   end
+   u.fired=true u.spent=u.class~="Cutter" or u.moved or u.hp==0
+  elseif kind=="Light" then s.tiles[id],s.fleet[k]=R.capture(u,s.tiles[id])
+  else return false end
+  return true
+ end
+ if u.fired then return false end
+ if op=="Repair" then
+  if u.moved or (not u.poison and u.hp==u.max) then return false end
+  s.fleet[k]=R.recover(u)
+  return true
+ end
+ if id~=u.tile then return false end
+ if op=="Claim" then
+  local p=s.ports[id]
+  if not p or p.owner~=0 or p.home or u.start~=id then return false end
+  p.owner=team u.port=id
+ elseif op=="Harvest" then
+  local node=s.tiles[id]
+  local pearl=node.resource=="Pearl Beds"
+  local cost=pearl and 5 or 2
+  if not node.resource or not f.charts[pearl and "Pearl Diving" or "Salvage Rights"] or f.stars<cost then return false end
+  local supply=(pearl and 2 or 1)+(f.charts["Deep Salvage"] and 1 or 0)
+  grow(s.ports[u.port],supply)
+  f.supply+=supply f.stars-=cost node.resource=nil
+ else return false end
+ u.spent=true
+ return true
+end
+function M.act(s,rev,team,op,k,id)
+ if rev~=s.rev or s.result or (team~=1 and team~=2) then return false end
+ if not execute(s,team,op,k,id) then return false end
+ s.rev+=1
+ return true
+end
+function M.ledger(s,team)
+ local f=s.navies[team]
+ local entries={}
+ local function add(name,n,value)
+  table.insert(entries,{name=name,count=n,value=value})
+ end
+ local hp,levels,tiers,parks,flags=0,0,0,0,0
+ for _,p in s.ports do
+  if p.owner==team then levels+=p.level-1 parks+=p.parks end
+ end
+ for _,u in ipairs(s.fleet) do
+  if u.team==team and u.hp>0 then
+   hp+=u.hp
+   if u.class=="Flagship" then flags+=1 end
+  end
+ end
+ for name in f.charts do tiers+=C.nodes[name].tier end
+ add("Beacons",G.count(s,team),100)
+ add("Fleet HP",hp,1)
+ add("Port upgrades",levels,50)
+ add("Chart tiers",tiers,100)
+ add("Sunk",f.sunk,25)
+ add("Supply",f.supply,5)
+ add("Promotions",f.promotions,50)
+ add("Parks",parks,250)
+ add("Flagships",flags,50)
+ local percent=C.difficulty[s.difficulty][1]
+ local raw,score=R.score(entries,percent)
+ return {entries=entries,raw=raw,percent=percent,score=score}
+end
+-- Call after both teams have completed their orders.
+function M.settle(s,rev)
+ if rev~=s.rev or s.result then return false end
+ for team=1,2 do
+  s.streak[team]=R.signal(s.streak[team],G.count(s,team),s.turn)
+  if not s.practice and s.streak[team]>=3 then s.result=team==1 and "Victory" or "Defeat" end
+ end
+ if s.turn==30 or s.result then
+  s.ledgers={M.ledger(s,1),M.ledger(s,2)}
+  local a,b=s.ledgers[1].raw,s.ledgers[2].raw
+  s.result=s.result or (a==b and "Draw" or a>b and "Victory" or "Defeat")
+ else
+  s.turn+=1
+  for team=1,2 do s.navies[team].stars+=M.income(s,team) end
+  for _,u in ipairs(s.fleet) do u.start=u.tile u.moved=false u.spent=false u.fired=false end
+ end
+ s.rev+=1
+ return true
+end
+return table.freeze(M)]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="ServerStorage" referent="RBX846"><Properties><string name="Name">ServerStorage</string></Properties><Item class="ModuleScript" referent="RBX845"><Properties><string name="Name">TideTests</string><ProtectedString name="Source"><![CDATA[return function(R)
+<Item class="ServerStorage" referent="RBX852"><Properties><string name="Name">ServerStorage</string></Properties><Item class="ModuleScript" referent="RBX850"><Properties><string name="Name">TideTests</string><ProtectedString name="Source"><![CDATA[return function(R)
     local n = 0
     local function check(label, ok)
         assert(ok,label)
@@ -1242,8 +1908,172 @@ end]]></ProtectedString></Properties></Item>
     check("reset",R.signal(2,1,4)==0 and R.signal(2,0,5)==2)
     return n
 end]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX851"><Properties><string name="Name">M2Tests</string><ProtectedString name="Source"><![CDATA[return function(M,G)
+ local count=0
+ local function check(label,v)
+  assert(v,label)
+  count+=1
+ end
+ local function act(s,op,k,id)
+  return M.act(s,s.rev,1,op,k,id)
+ end
+ local s=M.new()
+ local p=s.ports[237]
+ local u=s.fleet[1]
+ local f=s.navies[1]
+ check("version",s.voyageVersion==2 and G.new().voyageVersion==nil)
+ check("ports",p.owner==1 and s.ports[4].owner==2 and s.ports[116].owner==0 and s.ports[120].owner==0)
+ check("income",M.income(s,1)==4 and M.income(s,2)==3)
+ check("capacity",M.capacity(s,p)==3)
+ check("Normal",s.navies[2].stars==7)
+ check("Crazy",M.new("Crazy").navies[2].stars==13)
+ local other=M.new()
+ local wood,pearls={},{}
+ for i,t in ipairs(s.tiles) do
+  assert(other.tiles[i].resource==t.resource)
+  if t.resource then
+   assert(not t.rock and not t.reef and not G.at(s,i) and not t.owner and not s.ports[i])
+   table.insert(t.resource=="Flotsam" and wood or pearls,i)
+  end
+ end
+ check("salvage",#wood==12 and #pearls==6)
+ check("stale",not M.act(s,-1,1,"Chart","Logbooks") and s.rev==0)
+ check("ownership",not act(s,"Order",4,29))
+ check("invalid",not act(s,"Order",1,1.25))
+ check("full",not act(s,"Train",237,"Sloop"))
+ check("hostile",not act(s,"Train",4,"Sloop"))
+ check("locked",not act(s,"Chart","Pearl DivingXX"))
+ check("prerequisite",not act(s,"Chart","Deep Salvage"))
+ check("cost",M.cost(s,1,"Pearl Diving")==6)
+ check("unaffordable",not act(s,"Chart","Pearl Diving") and f.stars==5)
+ check("logbooks",act(s,"Chart","Logbooks") and f.stars==0 and s.rev==1)
+ check("duplicate",not act(s,"Chart","Logbooks"))
+ check("discount",M.cost(s,1,"Pearl Diving")==4)
+ u.tile=116
+ check("wait",not act(s,"Claim",1,116))
+ u.start=116
+ check("claim",act(s,"Claim",1,116) and u.spent and u.port==116 and s.ports[116].owner==1)
+ check("price after claim",M.cost(s,1,"Pearl Diving")==6)
+ check("settle",M.settle(s,s.rev) and f.stars==5 and s.turn==2 and not u.spent)
+ check("home",not act(s,"Claim",1,116))
+ check("locked class",not act(s,"Train",116,"Cutter"))
+ check("new ship",act(s,"Train",116,"Sloop") and #s.fleet==7 and s.fleet[7].spent and s.fleet[7].tile~=116)
+ check("second full",not act(s,"Train",116,"Sloop"))
+ f.stars=100
+ u.tile=wood[1]
+ check("harvest",act(s,"Harvest",1,u.tile) and f.stars==98 and f.supply==1 and u.spent)
+ u.spent=false
+ check("depleted",not act(s,"Harvest",1,u.tile))
+ u.tile=pearls[1]
+ check("pearl lock",not act(s,"Harvest",1,u.tile))
+ check("diving",act(s,"Chart","Pearl Diving"))
+ check("pearl",act(s,"Harvest",1,u.tile))
+ local port=s.ports[116]
+ check("overflow",port.level==2 and port.progress==1)
+ check("bad reward",not act(s,"Reward",116,"Sea Wall"))
+ check("drydock",act(s,"Reward",116,"Drydock") and M.income(s,1)==7)
+ check("reward once",not act(s,"Reward",116,"Prize Court"))
+ check("deep",act(s,"Chart","Deep Salvage"))
+ u.tile=wood[2] u.spent=false
+ check("extra supply",act(s,"Harvest",1,u.tile) and port.level==3)
+ check("wall",act(s,"Reward",116,"Sea Wall") and port.wall)
+ check("muster",act(s,"Chart","Muster Rolls") and M.capacity(s,p)==4)
+ check("survey",act(s,"Chart","Great Survey"))
+ s.tiles[68].owner=1
+ check("beacon income",M.income(s,1)==9)
+ check("cutter",act(s,"Chart","Cutter Rig") and act(s,"Train",237,"Cutter") and s.fleet[8].move==4)
+ check("hulls",act(s,"Chart","Reinforced Hull") and u.max==12 and s.fleet[8].max==10)
+ check("repair full",not act(s,"Repair",2))
+ s.fleet[2].hp=4
+ check("repair",act(s,"Repair",2) and s.fleet[2].hp==6 and s.fleet[2].spent)
+ check("spent",not act(s,"Repair",2))
+ s=M.new()
+ u=s.fleet[1] u.poison=true u.hp=5
+ check("poison",act(s,"Repair",1) and s.fleet[1].hp==5 and not s.fleet[1].poison)
+ s=M.new()
+ u=s.fleet[1] u.class="Bombard" u.range=3 u.guard=0 u.power=4
+ s.fleet[4].tile=132 s.fleet[5].tile=133
+ check("range",M.options(s,1)[132]=="Fire" and not M.preview(s,1,133))
+ s.navies[1].charts["Chain Shot"]=true
+ local v=M.preview(s,1,132)
+ check("ranged",v.counter==0 and v.splash[5]==math.floor(v.hit*.5+.5))
+ s.navies[1].charts.Salvo=true
+ local stronger=M.preview(s,1,132)
+ check("salvo",stronger.splash[5]>v.splash[5])
+ u.kills=2 u.hp=9
+ check("splash",act(s,"Order",1,132) and s.fleet[5].hp<10)
+ check("promotion",u.veteran and u.max==15 and u.hp==15)
+ s=M.new()
+ s.fleet[4].tile=164
+ s.fleet[1].class="Cutter"
+ check("cutter fire",act(s,"Order",1,164) and not s.fleet[1].spent)
+ check("cutter escape",act(s,"Order",1,196) and s.fleet[1].spent)
+ s=M.new()
+ check("ledger",M.ledger(s,1).raw==180 and M.ledger(s,1).score==216)
+ s.turn=30
+ check("end",M.settle(s,0) and s.result=="Draw" and s.ledgers[1].score==216)
+ check("locked result",not act(s,"Chart","Logbooks") and not M.settle(s,s.rev))
+ s=M.new() s.turn=6 s.practice=false s.streak[1]=2 s.tiles[68].owner=1 s.tiles[136].owner=1
+ check("sprint",M.settle(s,0) and s.result=="Victory")
+ s=M.new("Hard","Coastal Battery")
+ check("difficulty",M.ledger(s,1).score==252 and s.navies[2].stars==9)
+ s.fleet[1].tile=236 s.fleet[4].tile=235
+ local guarded=M.preview(s,4,236)
+ s.navies[1].charts["Coastal Battery"]=nil
+ check("coastal defense",guarded.hit<M.preview(s,4,236).hit)
+ s.ports[237].wall=true
+ check("wall defense",M.preview(s,4,236).hit==guarded.hit)
+ s=M.new()
+ s.turn=2 s.fleet[1].tile=8
+ check("high tide",not M.options(s,1)[7])
+ s.navies[1].charts["Reef Pilots"]=true
+ check("pilots",M.options(s,1)[7]=="Sail")
+ s=M.new()
+ p=s.ports[237]
+ p.level=4 p.progress=3 p.rewards={4}
+ check("growth reward",act(s,"Reward",237,"Supply Growth") and p.level==5 and p.progress==1 and p.rewards[1]==5)
+ check("flagship",act(s,"Reward",237,"Flagship") and s.fleet[7].hp==30 and s.fleet[7].range==2)
+ check("super ship points",M.ledger(s,1).raw==410)
+ p.rewards={6}
+ check("park",act(s,"Reward",237,"Admiralty Park") and M.income(s,1)==8 and M.ledger(s,1).raw==660)
+ s=M.new()
+ s.fleet[4].tile=164 s.fleet[4].class="Bombard" s.fleet[4].guard=0
+ check("no counter",M.preview(s,1,164).counter==0)
+ s=M.new()
+ s.navies[1].stars=100
+ s.ports[237].level=4
+ for _,name in {"Cutter Rig","Reinforced Hull","Frigate","Powder & Shot"} do assert(act(s,"Chart",name)) end
+ check("frigate",act(s,"Train",237,"Frigate") and s.fleet[7].class=="Frigate" and s.fleet[7].max==14)
+ check("bombard",act(s,"Train",237,"Bombard") and s.fleet[8].guard==0 and s.fleet[8].range==3)
+ check("adjacent spawn",s.fleet[8].tile~=237 and s.fleet[8].tile~=221)
+ s=M.new()
+ for turn=1,30 do
+  assert(s.turn==turn and M.settle(s,s.rev))
+ end
+ check("full income cycle",s.rev==30 and s.navies[1].stars==121 and s.result=="Draw")
+ -- Regression scenarios exercise the original coral decision path independently.
+ local function coral(tile)
+  local a=G.new()
+  a.fleet[5].hp=0 a.fleet[6].hp=0
+  a.fleet[4].tile=tile a.fleet[4].start=tile
+  return a
+ end
+ local a=coral(68) G.finish(a)
+ check("AI lights",a.tiles[68].owner==2)
+ a=coral(164) G.finish(a)
+ check("AI fires",a.fleet[1].hp==5)
+ a=coral(52) G.finish(a)
+ check("AI sails",a.fleet[4].tile==68 and a.tiles[68].owner==0)
+ a=coral(52) a.fleet[4].hp=0 G.finish(a)
+ check("AI sunk",a.rev==1)
+ a=coral(68) a.fleet[1].tile=84 G.finish(a)
+ check("AI prioritizes capture",a.tiles[68].owner==2 and a.fleet[1].hp==10)
+ a=coral(52) for _,id in {68,136,189} do a.tiles[id].owner=2 end G.finish(a)
+ check("AI holds",a.fleet[4].tile==52)
+ return count
+end]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="ServerScriptService" referent="RBX848"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX847"><Properties><string name="Name">HarborServer</string><ProtectedString name="Source"><![CDATA[local rs=game:GetService("ReplicatedStorage")
+<Item class="ServerScriptService" referent="RBX854"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX853"><Properties><string name="Name">HarborServer</string><ProtectedString name="Source"><![CDATA[local rs=game:GetService("ReplicatedStorage")
 local players=game:GetService("Players")
 local G=require(rs.Voyage)
 local preview=workspace:FindFirstChild("Tidewatch")
@@ -1275,7 +2105,7 @@ remote.OnServerInvoke=function(player,rev,op,k,id)
 end
 remote.Parent=rs]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="StarterPlayer" referent="RBX851"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX850"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX849"><Properties><string name="Name">Helm</string><ProtectedString name="Source"><![CDATA[local rs=game:GetService("ReplicatedStorage")
+<Item class="StarterPlayer" referent="RBX857"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX856"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX855"><Properties><string name="Name">Helm</string><ProtectedString name="Source"><![CDATA[local rs=game:GetService("ReplicatedStorage")
 local input=game:GetService("UserInputService")
 local player=game.Players.LocalPlayer
 local G=require(rs:WaitForChild("Voyage"))
@@ -1337,6 +2167,9 @@ local action=button("Action","",mint,navy)
 local endTurn=button("EndTurn","END TURN",gold,navy)
 local focus=button("Focus","Zoom in")
 local mode=button("Mode","")
+local motion=board:GetAttribute("Quality")=="high"
+local fx=button("Blur","Zoom FX",panel,muted)
+fx.Visible=motion
 local help=button("Help","How to play",panel,gold)
 audio.BackgroundColor3=panel audio.TextColor3=muted
 for _,b in {mode,help,focus,audio} do outline(b,edge) end
@@ -1378,11 +2211,17 @@ local options,targets={},{}
 local suggested,notice
 local compact,portrait=false,false
 local redraw,choose,order,send
+local cache,revision={},-1
+local function moves(k)
+ if revision~=s.rev then cache={} revision=s.rev end
+ if not cache[k] then cache[k]=G.options(s,k) end
+ return cache[k]
+end
 local function ready(k)
- return next(G.options(s,k))~=nil
+ return next(moves(k))~=nil
 end
 local function nextShip()
- for k=1,3 do if G.options(s,k)[s.fleet[k].tile]=="Light" then return k end end
+ for k=1,3 do if moves(k)[s.fleet[k].tile]=="Light" then return k end end
  for i=1,3 do
   local k=((selected or 0)+i-1)%3+1
   if ready(k) then return k end
@@ -1487,6 +2326,10 @@ local function layout()
  local center=cam:WorldToScreenPoint(target)
  cam.CFrame=base*CFrame.new((center.X-mid)*dist/pixels,((upper+lower)/2-center.Y)*dist/pixels,0)
  cam.Focus=CFrame.new(target)
+ fx.Visible=board:GetAttribute("Quality")=="high" and not portrait
+ rect(fx,right,top+4,bw,32)
+ fx.Text=motion and "Zoom blur   /   On" or "Zoom blur   /   Off"
+ C.focus(board,(cam.CFrame.Position-(selected and C.pos(s.fleet[selected].tile) or target)).Magnitude,motion)
  for i,id in sites do
   local v,on=cam:WorldToScreenPoint(C.pos(id))
   local pin=pins[i]
@@ -1567,7 +2410,7 @@ redraw=function()
   f.fill.Size=UDim2.fromScale(u.hp/u.max,1)
   f.fill.BackgroundColor3=u.hp<=3 and coral or mint
  end
- options=selected and G.options(s,selected) or {}
+ options=selected and moves(selected) or {}
  suggested=pending or recommend()
  local op=options[suggested]
  action.BackgroundColor3=mint
@@ -1594,10 +2437,6 @@ redraw=function()
  end
  if notice and not pending then info.Text=notice end
  C.draw(board,s,selected,options)
- -- Replace non-interactive billboard labels with buttons covering both HP and hull.
- for _,obj in board.Fleet:GetDescendants() do
-  if obj:IsA("BillboardGui") then obj.Enabled=false end
- end
  for _,t in targets do t.b:Destroy() end
  targets={}
  if not s.result then
@@ -1635,7 +2474,7 @@ send=function(op,id)
   notice=damage>0 and ("Coral dealt "..damage.." damage. Choose a ship.") or "Your turn. Choose a ship or light a beacon."
   for i=1,3 do
    local u=s.fleet[i]
-   if G.options(s,i)[u.tile]=="Light" then notice=names[i].." can light "..coord(u.tile)..". Select it to claim the beacon." break end
+   if moves(i)[u.tile]=="Light" then notice=names[i].." can light "..coord(u.tile)..". Select it to claim the beacon." break end
   end
  elseif op=="Order" then
   if s.rev==prior.rev then notice="Order unavailable. Select a new target."
@@ -1720,6 +2559,7 @@ focus.Activated:Connect(function()
  if not selected and zooming and nextShip() then choose(nextShip()) end
  close=zooming layout()
 end)
+fx.Activated:Connect(function() motion=not motion layout() end)
 help.Activated:Connect(function() modal.Visible=true end)
 modal.Activated:Connect(function() modal.Visible=false end)
 local keys={[Enum.KeyCode.One]=1,[Enum.KeyCode.Two]=2,[Enum.KeyCode.Three]=3}

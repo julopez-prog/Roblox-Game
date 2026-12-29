@@ -60,6 +60,9 @@ local action=button("Action","",mint,navy)
 local endTurn=button("EndTurn","END TURN",gold,navy)
 local focus=button("Focus","Zoom in")
 local mode=button("Mode","")
+local motion=board:GetAttribute("Quality")=="high"
+local fx=button("Blur","Zoom FX",panel,muted)
+fx.Visible=motion
 local help=button("Help","How to play",panel,gold)
 audio.BackgroundColor3=panel audio.TextColor3=muted
 for _,b in {mode,help,focus,audio} do outline(b,edge) end
@@ -101,11 +104,17 @@ local options,targets={},{}
 local suggested,notice
 local compact,portrait=false,false
 local redraw,choose,order,send
+local cache,revision={},-1
+local function moves(k)
+ if revision~=s.rev then cache={} revision=s.rev end
+ if not cache[k] then cache[k]=G.options(s,k) end
+ return cache[k]
+end
 local function ready(k)
- return next(G.options(s,k))~=nil
+ return next(moves(k))~=nil
 end
 local function nextShip()
- for k=1,3 do if G.options(s,k)[s.fleet[k].tile]=="Light" then return k end end
+ for k=1,3 do if moves(k)[s.fleet[k].tile]=="Light" then return k end end
  for i=1,3 do
   local k=((selected or 0)+i-1)%3+1
   if ready(k) then return k end
@@ -210,6 +219,10 @@ local function layout()
  local center=cam:WorldToScreenPoint(target)
  cam.CFrame=base*CFrame.new((center.X-mid)*dist/pixels,((upper+lower)/2-center.Y)*dist/pixels,0)
  cam.Focus=CFrame.new(target)
+ fx.Visible=board:GetAttribute("Quality")=="high" and not portrait
+ rect(fx,right,top+4,bw,32)
+ fx.Text=motion and "Zoom blur   /   On" or "Zoom blur   /   Off"
+ C.focus(board,(cam.CFrame.Position-(selected and C.pos(s.fleet[selected].tile) or target)).Magnitude,motion)
  for i,id in sites do
   local v,on=cam:WorldToScreenPoint(C.pos(id))
   local pin=pins[i]
@@ -290,7 +303,7 @@ redraw=function()
   f.fill.Size=UDim2.fromScale(u.hp/u.max,1)
   f.fill.BackgroundColor3=u.hp<=3 and coral or mint
  end
- options=selected and G.options(s,selected) or {}
+ options=selected and moves(selected) or {}
  suggested=pending or recommend()
  local op=options[suggested]
  action.BackgroundColor3=mint
@@ -317,10 +330,6 @@ redraw=function()
  end
  if notice and not pending then info.Text=notice end
  C.draw(board,s,selected,options)
- -- Replace non-interactive billboard labels with buttons covering both HP and hull.
- for _,obj in board.Fleet:GetDescendants() do
-  if obj:IsA("BillboardGui") then obj.Enabled=false end
- end
  for _,t in targets do t.b:Destroy() end
  targets={}
  if not s.result then
@@ -358,7 +367,7 @@ send=function(op,id)
   notice=damage>0 and ("Coral dealt "..damage.." damage. Choose a ship.") or "Your turn. Choose a ship or light a beacon."
   for i=1,3 do
    local u=s.fleet[i]
-   if G.options(s,i)[u.tile]=="Light" then notice=names[i].." can light "..coord(u.tile)..". Select it to claim the beacon." break end
+   if moves(i)[u.tile]=="Light" then notice=names[i].." can light "..coord(u.tile)..". Select it to claim the beacon." break end
   end
  elseif op=="Order" then
   if s.rev==prior.rev then notice="Order unavailable. Select a new target."
@@ -443,6 +452,7 @@ focus.Activated:Connect(function()
  if not selected and zooming and nextShip() then choose(nextShip()) end
  close=zooming layout()
 end)
+fx.Activated:Connect(function() motion=not motion layout() end)
 help.Activated:Connect(function() modal.Visible=true end)
 modal.Activated:Connect(function() modal.Visible=false end)
 local keys={[Enum.KeyCode.One]=1,[Enum.KeyCode.Two]=2,[Enum.KeyCode.Three]=3}

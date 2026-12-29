@@ -1,4 +1,4 @@
-local G=require(script.Parent.Voyage)
+local quality=require(script.Parent.GraphicsQuality)
 local C={}
 local V=Vector3.new
 local function color(c) return Color3.fromHex(c) end
@@ -13,15 +13,7 @@ local function part(m,p,x,y,z,w,h,d,c,name)
  b.TopSurface=Enum.SurfaceType.Smooth b.BottomSurface=Enum.SurfaceType.Smooth
  b.Parent=m return b
 end
-local function label(b,str,c)
- local g=Instance.new("BillboardGui",b)
- g.Adornee=b g.Size=UDim2.fromOffset(42,17) g.StudsOffset=V(0,1.2,0) g.AlwaysOnTop=true
- local t=Instance.new("TextLabel",g)
- t.Size=UDim2.fromScale(1,1) t.Text=str t.BackgroundColor3=color(ink)
- t.TextColor3=color(c) t.Font=Enum.Font.GothamBold t.TextSize=13
- Instance.new("UICorner",t)
-end
-function C.build(s)
+local function fallback(s)
  local m=Instance.new("Model") m.Name="Tidewatch"
  local rng=Random.new(47)
  part(m,V(100,20,0),0,-4.2,0,560,.6,400,"12364A","Sea")
@@ -59,30 +51,118 @@ function C.build(s)
  m.Parent=workspace
  return m
 end
-function C.draw(m,s,selected,options)
- local old=m:FindFirstChild("Fleet")
- if old then old:Destroy() end
- local f=Instance.new("Folder",m) f.Name="Fleet"
- for i,t in s.tiles do
-  local b=m[tostring(i)]
-  local c=options[i]
-  b.Color=c and color(c=="Fire" and "EC6748" or "67F5C8") or t.reef and s.turn%2==0 and color("254E73") or b:GetAttribute("Base")
-  if t.owner then
-   m["Lamp"..i].Color=color(teams[t.owner])
-   if not c then b.Color=color(teams[t.owner]) end
+local models=setmetatable({},{__mode="k"})
+local function ship(m,k,u,q)
+ local f=Instance.new("Model",m) f.Name="Ship"..k
+ local p=Vector3.zero
+ local c=teams[u.team]
+ local hull=part(f,p,0,.18,0,3.2,.48,1.44,ink,"Hull")
+ f.PrimaryPart=hull
+ part(f,p,0,.46,0,3,.19,1.25,"BE783F")
+ part(f,p,0,.56,.65,3,.17,.15,c)
+ part(f,p,-.47,1.45,0,.13,2.32,.13,ink)
+ for j=0,4 do
+  part(f,p,.39-j*.15,.85+j*.34,.22-j*.11,1.82-j*.29,.38,.2,j==1 and c or ivory).CFrame*=CFrame.Angles(-.32,0,0)
+ end
+ local flag=part(f,p,-.9,2.68,0,1,.4,.14,c)
+ if q.shadows then
+  local tween=game:GetService("TweenService")
+  tween:Create(flag,TweenInfo.new(.71+k*.057,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Size=V(.82,.32,.24)}):Play()
+  for _,sign in {-1,1} do
+   local wake=part(f,p,.22,-.105,.83*sign,2.14,.045,.14,"CCFFF9")
+   wake.CastShadow=false wake.Transparency=.33
+   tween:Create(wake,TweenInfo.new(1.25+k*.07,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Transparency=.82,Size=V(2.72,.045,.21)}):Play()
   end
  end
+ return f
+end
+function C.build(s)
+ for _=1,90 do
+  if workspace.CurrentCamera.ViewportSize.Y>100 then break end
+  game:GetService("RunService").RenderStepped:Wait()
+ end
+ local name=quality.choose(workspace.CurrentCamera.ViewportSize)
+ local q=quality[name]
+ local m=Instance.new("Model") m.Name="Tidewatch"
+ local ok,coast=pcall(require(script.Parent.Coast),m,s,q)
+ if not ok then
+  warn("Tidewatch terrain fallback",coast)
+  m:Destroy() m=fallback(s)
+ else
+  local v=V(100,20,0)
+  part(m,v,0,-8.6,0,500,1,420,"093651","Sea")
+  -- Offshore soundings mark the playable perimeter.
+  for i=0,16 do
+   local d=-32+4*i
+   for _,sign in {-1,1} do
+    part(m,v,d,.08,sign*32,.82,.09,.13,"FFE6AD")
+    part(m,v,sign*32,.08,d,.13,.09,.82,"FFE6AD")
+   end
+  end
+  for i,t in s.tiles do
+   local p=C.pos(i)
+   if t.reef then
+    local b=part(m,p,0,.07,0,2.2,.16,.66,"64EDD8","Reef"..i)
+    b.Shape=Enum.PartType.Ball
+    b.CFrame*=CFrame.Angles(0,.55,0)
+    part(m,p,.45,.09,.64,1.31,.13,.31,"CEFFEC").Shape=Enum.PartType.Ball
+   elseif t.owner then
+    local base=coast.getTerrainHeight(p.X,p.Z)-20
+    part(m,p,-.7,base-.12,0,2.5,.45,2.7,"B69260")
+    for j=0,4 do
+     local w=1.66-j*.16
+     local b=part(m,p,-.74,base+.32+j*.53,0,.58,w,w,j%2==0 and ivory or "C84631")
+     b.Shape=Enum.PartType.Cylinder b.CFrame*=CFrame.Angles(0,0,math.pi/2)
+    end
+    part(m,p,-.74,base+2.81,0,1.8,.22,1.8,ink)
+    part(m,p,-.74,base+3.35,0,1.18,1,1.18,gold,"Lamp"..i).Material=Enum.Material.Neon
+    part(m,p,-.74,base+3.92,0,1.66,.2,1.66,ink)
+   end
+  end
+  m.Parent=workspace
+ end
+ local f=Instance.new("Folder",m) f.Name="Fleet"
+ local data={fleet={},tiles={},focus=ok and require(script.Parent.Daylight)(q) or function() end}
+ for k,u in s.fleet do data.fleet[k]=ship(f,k,u,q) end
+ for i=1,25 do
+  local b=part(m,C.pos(1),0,.12,0,3.83,.045,3.83,teams[1],"Order"..i)
+  b.CastShadow=false b.Transparency=1 data.tiles[i]=b
+ end
+ models[m]=data
+ m:SetAttribute("Quality",name)
+ return m
+end
+function C.focus(m,dist,motion)
+ models[m].focus(dist,motion)
+end
+function C.draw(m,s,selected,options)
+ local data=models[m]
+ local used=0
+ for i,op in options do
+  used+=1
+  local b=data.tiles[used]
+  b.Position=C.pos(i)+V(0,.12,0)
+  b.Color=color(op=="Fire" and "FF6544" or "56FFBD")
+  b.Transparency=.42
+ end
+ for i=used+1,#data.tiles do data.tiles[i].Transparency=1 end
+ if data.turn~=s.turn then
+  for i,t in s.tiles do
+   if not t.reef then continue end
+   local reef=m:FindFirstChild("Reef"..i) or m[tostring(i)]
+   reef.Color=color(s.turn%2==0 and "183048" or "70FFE6")
+  end
+ end
+ for _,i in {68,136,189} do m["Lamp"..i].Color=color(teams[s.tiles[i].owner]) end
+ data.turn=s.turn
  for k,u in s.fleet do
-  if u.hp<=0 then continue end
-  local p=C.pos(u.tile)+V(s.tiles[u.tile].owner and 1 or 0,.12,0)
-  local c=teams[u.team]
-  part(f,p,0,.1,0,3.15,.18,2.3,selected==k and gold or c)
-  part(f,p,0,.4,0,2.7,.54,1.24,ink)
-  part(f,p,0,.73,0,2.55,.18,1.18,"DF944B")
-  local mast=part(f,p,-.48,1.75,0,.13,2.55,.13,ink)
-  for j=0,4 do part(f,p,.31-j*.13,1.03+j*.33,0,1.6-j*.25,.34,.18,j==1 and c or ivory) end
-  part(f,p,-.86,2.9,0,.86,.36,.18,c)
-  label(mast,(u.spent and "• " or "")..u.hp.." HP",c)
+  local f=data.fleet[k]
+  if u.hp<=0 then f.Parent=nil continue end
+  f.Parent=m.Fleet
+  local beacon=s.tiles[u.tile].owner
+  local p=C.pos(u.tile)+V(beacon and 1 or 0,beacon and .72 or .38,0)
+  f:PivotTo(CFrame.new(p)*CFrame.Angles(0,beacon and math.pi/2 or .25,0))
+  f.Hull.Color=color(selected==k and gold or teams[u.team])
  end
 end
 return C
