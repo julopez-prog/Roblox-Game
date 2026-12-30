@@ -12,7 +12,8 @@ local function cmd(s,op,deny)
  assert(duplicate,op.." not recognized")
  return n
 end
-local function fresh() return W.campaign(nil,nil,9) end
+-- Isolate pre-field scenarios for legacy saves. Release campaigns use field-tests.luau.
+local function fresh() local t=W.campaign(nil,nil,9) t.battle.field=nil return t end
 local summary={studies=0,islands=0,activeWins=0}
 for i=16,#B.studies do
  local def=B.studies[i]
@@ -32,7 +33,7 @@ for i=1,5 do
  local s=fresh()
  s.era=i s.crowns=i-1 s.battle=Reach.start()
  s.tech.Wind=true s.tech.Mail=true s.tech.Bulwark=true s.tech.Ballista=true
- Reach.setup(s,9)
+ Reach.setup(s,9) s.battle.field=nil
  assert(s.battle.army[2].rank==Reach.eras[i][2] and s.battle.hp==17)
  cmd(s,"Levy:"..(i+1),true)
  s=cmd(s,"Levy:"..i)
@@ -52,7 +53,7 @@ for i=1,5 do
  s=cmd(s,"Act:1:"..s.battle.flag)
  if i==1 then
   local paid=s.gold
-  s=cmd(s,"Restart")
+  s=cmd(s,"Restart") s.battle.field=nil s.worker="Lumberjack"
   s=cmd(s,"Act:1:"..s.battle.flag)
   assert(s.gold==paid)
  end
@@ -64,7 +65,7 @@ for i=1,5 do
  assert(s.battle.result=="Victory" and s.crowns==i)
  if i==1 then s=cmd(s,"Crest:3") end
  summary.activeWins+=1
- if i<5 then s=cmd(s,"Restart") end
+ if i<5 then s=cmd(s,"Restart") s.battle.field=nil s.worker="Lumberjack" end
 end
 s=cmd(s,"Ascend")
 assert(s.ascents==1 and s.crest==3 and s.gold==13 and s.era==1 and s.crowns==0)
@@ -184,7 +185,7 @@ assert(B.harvest(asc)==6 and B.harvest(asc,2)==9)
 assert(B.harvest(fresh())==4)
 summary.regressions="Boss HP, offline discovery, victory seed, vision, yield preview"
 -- Fort and every field building, including old saves without posts.
-for j=1,#Reach.facilities do
+for j=1,8 do
  local s=fresh() local b=s.battle
  assert(Reach.available(b,j))
  local id=Reach.site(b,j)
@@ -215,7 +216,7 @@ ruin.battle.hp=0 ruin.battle.posts={["1"]=-1}
 assert(not W.valid(ruin))
 local hp,_,state=Reach.status(ruin.battle,0)
 assert(hp==0 and state=="Destroyed")
-summary.sites=#Reach.facilities summary.reclaim="Move and order" summary.keep="Destroyed"
+summary.sites=8 summary.reclaim="Move and order" summary.keep="Destroyed"
 local ready=fresh()
 for _,i in {0,1,2,3,4,5} do assert(not W.offer(ready,i),"False alert on spawn") end
 ready.seam=2 ready.gemBin=2 ready.pit=9 ready.worker="Lumberjack" ready.stonekeeper=true

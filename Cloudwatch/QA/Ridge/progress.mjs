@@ -23,20 +23,26 @@ local home=order(W.open(nil,false),"Hire")
 local old=W.open(nil,true,9)
 local m=W.campaign(home,old,4)
 assert(m.gold==8 and m.worker=="Lumberjack" and not home.mini and old.gold==12)
-m=order(m,"Gather") m.lastOrderAt=10
+assert(m.battle.field.crew["3"] and m.tech.Forestry) m.tasks.wood={left=1,qty=4} m.lastOrderAt=10
 assert(not W.caravan(m,3609,.9))
 local a=W.caravan(m,3610,.9)
 assert(a.wood==6 and a.turn==m.turn and a.battle.hp==14 and not W.caravan(a,3610,.9))
 assert(W.campaign(nil,old,33).battle.seed==9)
 for seed=1,10 do
  local s=W.campaign(nil,nil,seed)
- s=order(s,"Hire")
+ s=order(s,"Study:Forestry")
  for era=1,5 do
-  assert(s.era==era and Reach.round(s)==1 and s.worker~="")
+  assert(s.era==era and Reach.round(s)==1 and s.worker=="")
   s=order(s,"Act:1:"..s.battle.flag)
   for turn=1,8 do
-   if turn==1 then s=order(s,"Gather") end
-   if turn==4 and s.wood<=4 then s=order(s,"Gather") end
+   if turn==2 then
+    local id=Reach.lots(s.battle)[7]
+    s=order(s,"Place:3:"..Reach.pads(s,3,id)[1]..":"..id)
+    s=order(s,"HireJob:3")
+    if s.battle.field.crew["3"].i~=id then s=order(s,"Walk:3:"..id) end
+    s=order(s,"Harvest:"..id)
+   end
+   if turn==4 and s.wood<=4 then s=order(s,"Harvest:"..s.battle.field.crew["3"].i) end
    if turn>=6 then s=order(s,"Shield") end
    s=order(s,"End")
   end

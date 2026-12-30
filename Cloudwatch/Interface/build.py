@@ -47,7 +47,7 @@ def medal(name,x,y,d,c):
   values=" ".join(f"{u:.2f},{v:.2f}" for u,v in pt)
   g.append(f'<polygon fill="#{color}" stroke="#{color}" stroke-width=".32" points="{values}"/>')
  g.append('</g>')
-for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Yards','PRODUCTION YARDS',''],['Ownership','CONTROL OF THE GOLD MINE','']]):
+for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Yards','PRODUCTION YARDS',''],['Ownership','CONTROL OF THE GOLD MINE',''],['Wheel','RESEARCH   /   FIELD TRADES',''],['Train','MILITARY BASE   /   TRAIN',''],['Field','FIELD STRUCTURES','']]):
  text=[]
  g=['<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">']
  rect(1,1,918,518,ink,K['line'],18)
@@ -91,9 +91,9 @@ for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Y
   rect(601,158,298,263,K['card'],J['bezel'],6)
   medal('Timber1',648,202,64,gold)
   label('FIELD REPORT',771,187,10,mint);label('Woodcutters · Lv. 1',783,215,18,K['paper'])
-  label('6/6 HP   ·   4 wood per trip',750,257,14,K['faint'])
-  rect(615,283,130,52,J['key'],gold,5);label('Hire worker',680,309,16,ink)
-  rect(755,283,130,52,K['tile'],J['bezel'],5);label('Upgrade',820,309,15,K['paper'])
+  label('6/6 HP   ·   4 wood per cut',750,257,14,K['faint'])
+  rect(615,283,130,52,J['key'],gold,5);label('Hire · 2 gold',680,309,16,ink)
+  rect(755,283,130,52,K['tile'],J['bezel'],5);label('Walls',820,309,15,K['paper'])
   for k,t in enumerate(['Back','End turn']):
    rect(615+k*140,348,130,52,K['tile'],J['bezel'],5);label(t,680+k*140,374,15,K['paper'])
   label('Mira   ·   Tap the woodcutters to hire a worker.',460,486,14,mint)
@@ -115,6 +115,40 @@ for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Y
    label(str(6-j*3)+' / 6 HP',x,373,14,K['paper'])
    label(desc,x,402,14,K['paper'])
   label('Shield the village or move a soldier onto the site.',460,469,16,mint)
+ elif i==6:
+  for r in [78,133,188,208]:
+   g.append(f'<circle cx="460" cy="286" r="{r}" fill="none" stroke="#3D6F81" stroke-width="1.5"/>')
+  for j,(study,model) in enumerate([["Hunting","Yak"],["Riding","Rider"],["Drill","SunwardGuard"],["Wind","Falconer"],["Mail","Warden"],["Ballista","Longbow"],["Geology","Lode"],["Lore","Waylight"],["Bond","Seraph"],["Resonance","Opal"],["Engineering","Barracks"],["Bulwark","Palisade"],["Mining","Alpine"],["Metallurgy","Foundry"],["Power","Arc1"],["Kiln","Bore1"],["Air","Pikeman"],["Masonry","Outpost"],["Prospect","Aurum1"],["Trade","Market"],["Banking","Storehouse"],["Vault","Aurum2"],["Charters","Haven1"],["Dispatch","Aurum3"],["Forestry","Forestbank"],["Tools","Timber1"],["Mechanization","Timber3"],["Coppice","Lodge"],["Granary","Croft"],["Automatic","Timber2"]]):
+   ring=j%6
+   a=math.radians(j//6*72-90+[0,-18,18,-24,0,24][ring])
+   radius=[.155,.305,.305,.45,.45,.45][ring]
+   x=460+math.cos(a)*radius*675
+   y=282+math.sin(a)*radius*438
+   asset={'Yak':'Lodge','Rider':'SunwardGuard','Foundry':'Arc2','Storehouse':'Market'}.get(model,model)
+   c=gold if study=='Forestry' else mint if ring==0 else faint
+   medal(asset,x,y-5,31,c)
+   label(study,x,y+18,10,c)
+  medal('Waylight',460,280,58,gold)
+  label('Select a trade',98,217,16,mint)
+  label('Study for 1 turn',98,243,13,faint)
+  label('Place a worksite',98,264,13,faint)
+  label('Hire a worker',98,285,13,faint)
+  label('Move and work',98,306,13,faint)
+ elif i==7:
+  for j,(kind,model) in enumerate([('Warrior','SunwardGuard'),('Archer','Longbow'),('Pikeman','Pikeman'),('Warden','Warden'),('Falconer','Falconer'),('Seraph','Seraph')]):
+   x,y=172+288*(j%3),174+157*(j//3)
+   c=gold if j<2 else faint
+   rect(x-134,y-65,268,137,'112B3D',c)
+   medal(model,x-68,y,99,c)
+   label(kind,x+51,y-14,17,c)
+   label('4 gold' if j<2 else 'Island '+str(j),x+51,y+16,13,faint)
+  label('1 / 3 spaces    ·    Ready instantly    ·    Spend 1 gem if gold is short',460,462,16,mint)
+ elif i==8:
+  for j,(kind,model,sub) in enumerate([('Hunting lodge','Lodge','Hire a hunter'),('Woodcutters','Timber1','Hire a lumberjack'),('Farm','Croft','Collect food'),('Military base','Barracks','Train troops'),('Army outpost','Outpost','Heal and support'),('Wall','Palisade','Upgrade an edge')]):
+   x,y=172+288*(j%3),175+193*(j//3)
+   medal(model,x,y-13,127,gold)
+   label(kind,x,y+69,17,K['paper'])
+   label(sub,x,y+91,14,mint)
  else:
   medal('Haven1',294,270,208,gold)
   medal('Harrier',626,270,208,gold)
@@ -133,8 +167,8 @@ async function main() {
   const center=figma.viewport.center;
   const sheet=figma.createFrame();
   sheet.name="Cloudmarch / Crown Passage";
-  sheet.resize(2880,1132);
-  sheet.x=center.x-1440; sheet.y=center.y-566;
+  sheet.resize(2880,1680);
+  sheet.x=center.x-1440; sheet.y=center.y-840;
   sheet.fills=[{type:'SOLID',color:{r:.02,g:.045,b:.105}}];
   for(let j=0;j<boards.length;j++) {
     const b=boards[j];

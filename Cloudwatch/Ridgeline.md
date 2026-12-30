@@ -1,3 +1,7 @@
+# Ridgeline · Art direction archive
+
+The notes below describe the initial Ridgeline release. For the current research, worker, defense and farm rules, see the [field trades guide](README.md) and [Studio test record](QA/Ridge/README.md).
+
 # Ridgeline • Island 1 production guide
 
 The player defends a sky keep and grows the village that supplies it. Every confirmed order spends from one campaign. The camera must preserve visible terrain while the player selects land, opens orders or zooms.

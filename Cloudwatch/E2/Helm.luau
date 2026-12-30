@@ -20,6 +20,7 @@ return function(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
   end
  end
  local function first()
+  if ui.page=="Research" then return gui.Observatory:FindFirstChild("Study_"..(ui.studyFocus or "Forestry"),true) or gui.Observatory:FindFirstChild("Close",true) end
   if grid.Visible==false then return gui.World end
   return grid:FindFirstChild(ui.cue or "") or grid:GetChildren()[1] or gui.Card.End
  end

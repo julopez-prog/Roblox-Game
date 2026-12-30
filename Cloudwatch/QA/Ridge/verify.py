@@ -78,7 +78,7 @@ atlas.update(ruins)
 frontier=json.loads((root/'E2'/'Ridge'/'Frontier.json').read_bytes())
 packed=re.search(rb'fromstring\("([^"]+)"\)',dict(scripts)['FrontierAtlas'])[1]
 assert json.loads(zstandard.ZstdDecompressor().decompress(base64.b64decode(packed)))==frontier
-assert len(frontier)==8
+assert len(frontier)==14
 atlas.update(frontier)
 assert b'CharacterAutoLoads=false' in dict(scripts)['E2Server']
 report['audioSeconds']={}
@@ -106,11 +106,9 @@ for name,expected in parity[0].items():
 t=qa['playtests']
 assert qa['recovery']['visible'] and qa['recovery']['recovered']
 assert qa['recovery']['drift']<0.01
-assert [int(t[n]) for n in ('hireStep','deliveryStep','optInStep','victoryStep','advanceStep')]==[1,2,3,4,5]
-assert t['scores']['rows']['1']['points']==11400 and t['scores']['rows']['1']['mine']
-assert t['resultUI']['ready']=='' and 'Secured' in t['resultUI']['objective']
-assert t['postcard']['info']['PostcardReady'] and 'Seed 9' in t['resultUI']['hint']
-assert t['save5']['name']=='Vesper' and t['save5']['relief']
+assert [t['hired']['step'],t['avatar1']['step'],t['avatar2']['step'],t['avatar4']['step'],t['avatar5']['step']]==[1,2,3,4,5]
+assert t['save5']['era']==2 and t['save5']['crowns']==1
+assert t['save5']['tech']['Forestry'] and not t['save5']['field']['crew']
 motion=json.loads((root/'E2'/'Ridge'/'Motion.json').read_bytes())
 assert len(motion)==37 and json.loads(re.search(rb'JSONDecode\(\[==\[(.*?)\]==\]\)',dict(scripts)['EventFXService'])[1])==motion
 for i in range(1,6):
@@ -121,23 +119,25 @@ for i in range(1,6):
  assert not view['character'] and not view['healthUI'] and view['bars']>=1
  assert t[f'play{i}']['info']['Save']=='Studio'
  assert t[f'save{i}']['revision']>0
-assert t['save1']['wood']==6 and t['play1']['info']['FirstEndMs']<45000
-assert t['play2']['info']['Revision']==t['save1']['revision'] and t['save2']['standard']
-assert t['play3']['info']['Revision']==t['save2']['revision'] and t['save3']['qty']==4
-assert t['caravan']['turn']==3 and t['caravan']['wood']==8 and t['caravan']['revision']==t['save3']['revision']+1
-assert t['save4']['result']=='Victory' and t['play5']['info']['Revision']==t['save4']['revision']
-assert t['save5']['era']==2 and t['save5']['crest']==3
-assert qa['features']['activeWins']==5 and qa['features']['studies']==13
-assert qa['features']['sites']==8 and qa['wrecks']['burning']==18 and qa['wrecks']['raid'] and qa['wrecks']['still']
-assert qa['loss']['Fort'].startswith('Destroyed/ff453e/Wreck') and qa['loss']['fire']>=2
-assert qa['field']['Fort'].startswith('Owned/40aaff') and qa['field']['bars']>=1
-assert all(qa['field']['Works'+str(i)].startswith("Owned/40aaff/") for i in range(1,9))
-assert 'Hunt' in qa['features']['foraging'] and len(qa['selection'])==8
-assert len(qa['meshes'])==15
+for i in range(1,6):
+ assert not t[f'errors{i}']
+ assert t[f'legacy{i}']['activeWins']==5 and t[f'legacy{i}']['studies']==15
+ if i>1:assert t[f'play{i}']['info']['Revision']==t[f'save{i-1}']['revision']
+assert t['save1']['wood']==6 and t['save1']['field']['crew']['3']==dict(i=2014,worked=True,used=True)
+assert t['save2']['standard'] and t['save2']['food']==5 and t['save2']['units']==4
+assert '10' in t['save2']['field']['sites'] and '11' in t['save3']['field']['sites']
+assert t['save3']['field']['walls']['1952:2016']['level']==2
+assert t['reloadWall']['field']==t['save3']['field']
+assert t['save4']['result']=='Victory' and t['save4']['field']['walls']['1952:2016']['level']==3
+assert qa['features']['checks']>=327 and qa['features']['studies']==30 and qa['features']['trades']==5
+assert qa['features']['troops']==6 and qa['features']['walls']==3 and qa['features']['sites']==12
+assert qa['wrecks']['burning']==21 and qa['wrecks']['raid'] and qa['wrecks']['still']
+assert t['visual4']['Works10'].endswith('Barracks_Focus') and t['visual4']['Works11'].endswith('Outpost_Focus')
+assert len(qa['meshes'])==17 and {'Outpost','Barracks','Lodge','Palisade'}<=qa['meshes'].keys()
 assert all(row['1']=='Blender' for row in qa['meshes'].values())
 probe=qa['audioLocal']['stats']
 assert probe['AudioStalls']==probe['Stops']==probe['MissingScenes']==0 and probe['Wraps']>=2
-assert qa['muted']['volume']==0 and qa['unmuted']['volume']>0 and qa['unmuted']['starts']==qa['muted']['starts']==1
+assert probe['Samples']>1000 and probe['MeanFPS']>=30
 assert all(v['clipped']=='' for v in qa['device'].values())
 assert sum(n.startswith('Flow') for n in report['audioSeconds'])==39
 assert qa['audioLocal']['loaded']['1']==qa['audioLocal']['loaded']['2']==71

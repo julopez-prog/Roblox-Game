@@ -1,29 +1,42 @@
-# Tribes of Cloudmarch · Ridgeline
+# Tribes of Cloudmarch · Field trades
 
-[Open the place](Cloudwatch.rbxl) · [Studio tests](QA/Ridge/README.md) · [Local Figma kit](Interface/README.md) · [Blender scene](E2/Ridge/Ridge.blend) · [Model gallery](E2/Ridge/Ridge.png)
+[Open Cloudwatch](Cloudwatch.rbxl) · [Studio checks](QA/Ridge/README.md) · [Local Figma kit](Interface/README.md) · [Blender source](E2/Ridge/Frontier.blend)
 
-![Mira directing the player to woodcutters on the battlefield](QA/Ridge/Screens/OneField.jpg)
+![Research and the battlefield](QA/Ridge/Screens/OrdersFinal.jpg)
 
-## First turn
+## First two turns
 
-Open **Cloudwatch.rbxl** and press **F5**. The village sits on the battlefield. Raiders can reach your buildings. Click a model to inspect it and use the highlighted action. **Back** closes a card. Drag to pan and pinch or use +/− to zoom.
+1. Open **Cloudwatch.rbxl** and press **F5**. Select the starting warrior and move to the beacon for 4 gold. Take it by turn 5, or by turn 4 on Ember Steps, to prevent siege fire. Hold through turn 8 or defeat both rivals.
+2. Tap the marked forest, or open **Orders → Research**. Pick **Forestry** on the gold ring, confirm 2 gold and end the turn.
+3. Select the trees again. Choose a mint foundation or use **Next plot**. Spend 2 gold to place the woodcutters. Hire the lumberjack for another 2 gold.
+4. Select a worker and move up to two cardinal steps once per turn. If they already stand on timber, they can cut immediately. Work and movement have separate allowances and refresh at turn end. A worker can collect again next turn on an unspent deposit.
+5. Tap a coin to send a gold cart. Tap the steak bubble on a farm to move its food into stores immediately. The worker and stock indicators show which claims are available. Pan by dragging and zoom with pinch or +/−.
 
-1. Follow Mira’s arrow to **Woodcutters**. Hire a worker for 4 gold.
-2. Tap the log above the hut or the wood counter with the mint dot. Confirm the trip and press **End turn**. Wood rises from 2 to 6. Tap the coin to send a cart.
-3. Select the warrior and move onto the beacon. That stops siege fire and pays 4 gold on the first capture. Secure it by turn 5, or turn 4 on Ember Steps. Hold through turn 8 or defeat both attackers.
-4. Tap the palace for troops, shields and investments. Blue marks your buildings. Red marks a captured site or burning ruins. Drive the attacker away and reclaim the site or march onto it.
+![The single research wheel](QA/Ridge/Screens/TreeFinal.jpg)
 
-![Woodcutters with a context card](QA/Ridge/Screens/Woodcutters.jpg)
+## Field trades
 
-## Work the land
+| Research | Worksite | Specialist | First yield |
+|---|---|---|---|
+| Forestry | Woodcutters | Lumberjack | 4 wood |
+| Mining | Quarry | Stonecutter | 3 stone |
+| Geology | Gem mine | Gem miner | 1 gem |
+| Hunting | Hunting lodge | Hunter | Spend 2 stars for 1 citizen and 5 food |
+| Prospecting | Gold works | Prospector | 4 gold |
 
-- Tap a mountain, a stand of trees or a crystal deposit inside your territory to collect 3 stone, 3 wood or 1 gem. These are one-time harvests. Production sites can run repeat trips.
-- Tap a yak and research **Hunting** for 2 gold. End the turn, then hunt for 2 stars to add one citizen and 5 food. You start with 2 stars and gain 1 per turn up to 8. Check the balance at the palace or on a herd.
-- Tap the same cleared woodland. Study **Forestry** for 2 gold, then spend 2 wood to build a lumber hut. Huts improve adjacent sawmills. Choose a numbered plot to preview other buildings.
-- The starting farm supplies 5 food per turn while held. Each resident consumes 1. Four surplus food adds one resident at settlement. Spend 2 food at the market for 2 gold once per turn, or on a wounded ally for up to 3 HP.
-- **Orders** groups the remaining options into Defense, Resources, Develop, Campaign and Intel. Find the tech tree under Develop and weekly scores under Campaign. Use **Menu** for accessibility and sound. Sharing analytics and joining the leaderboard are optional.
+Raw deposits yield up to three times, subject to storage. A hunt clears a herd in one action. Research Forestry to build a lumber hut on cleared woodland. The starting gold mine and farm keep producing while held. The farm stores up to 15 food. Each citizen uses one food at settlement. Four surplus food adds a citizen. Trade two food for two gold at the market, or spend two food treating a wounded soldier.
 
-See the [Blender field set](E2/Ridge/Frontier.blend), [art and motion notes](Ridgeline.md) and [test record](QA/Ridge/README.md).
+## Defense
+
+**Orders → Defense** opens the army and defenses. A military base costs 3 gold and brings the living troop limit to three. Tap a portrait to review health, range and damage. Train immediately for 4 gold. When gold is short, the confirmation offers 1 gem instead. New island victories unlock more troop types.
+
+Each friendly army outpost adds two spaces. A friendly soldier on the post or on any of its eight neighboring squares gets +3 damage against visible targets with a clear shot. It heals up to 4 HP at turn end. Bonuses do not stack. Take back a lost post to restore the benefit. Select a post for the living roster.
+
+Choose **Walls**, select a tile and select an edge. The adjacent tile shares that edge. The three levels cost 2, 3 and 4 gold and give 4, 8 and 12 HP. Walls block movement and sight. Enemies batter through them. Blue marks friendly structures, red marks captured or wrecked sites. Defeat the raiders and reclaim the site to resume production.
+
+Research carries between islands. Worksites, workers, defenses and wild deposits belong to the current battlefield. Restarting a defense creates a new battlefield. Confirmed investments on the old battlefield are spent. Palace supplies and permanent construction travel with you.
+
+![Training portraits and costs](QA/Ridge/Screens/TrainCards.jpg)
 
 ## Saves and sound
 

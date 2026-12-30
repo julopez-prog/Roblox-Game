@@ -27,7 +27,7 @@ fx.Name="PlayWorldFX" fx.Parent=rs
 local stages={"First hire","First delivery","Beacon","First victory","Next island"}
 local function milestones(p,entry,s,after,op)
  if not entry.preferences or not entry.preferences.analytics then return end
- local achieved={op=="Hire",op=="End" and s.tasks.wood and not after.tasks.wood,
+ local achieved={op=="Hire" or op:match("^HireJob:")~=nil,after.wood>s.wood and op:match("^Harvest:")~=nil or op=="End" and s.tasks.wood and not after.tasks.wood,
   after.battle.standard and not s.battle.standard,after.battle.result=="Victory" and s.battle.result~="Victory",after.era>s.era}
  entry.logged=entry.logged or {}
  for n=1,5 do

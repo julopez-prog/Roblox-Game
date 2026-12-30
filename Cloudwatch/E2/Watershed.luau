@@ -174,6 +174,7 @@ function G.visible(b)
   end
  end
  visit(b.keep,4)
+ if b.field then for _,worker in b.field.crew do visit(worker.i,2) end end
  for _,id in G.district(b) do cells[tostring(id)]=true end
  for _,u in b.army do if u.k==1 and u.hp>0 then visit(u.i,(u.unit=="Falconer" and 4 or 3)+(u.wind and 1 or 0)) end end
  return cells

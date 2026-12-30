@@ -1,38 +1,28 @@
-# Cloudmarch · Battlefield test record
+# Cloudmarch · Research and field orders
 
-[Place](../../Cloudwatch.rbxl) · [Studio observations](studio.json) · [Place inspection](binary.json) · [1,000-map run](sweep.json)
+[Open the place](../../Cloudwatch.rbxl) · [Five Studio runs](studio.json) · [Binary audit](binary.json) · [Map sweep](sweep.json) · [How to play](../../README.md)
 
-## How to play
+## Studio run log
 
-Press F5. The camera stays above one island. Tap buildings to inspect them, tap a floating resource symbol to preview a delivery, or choose a soldier for movement and attacks. A confirmation precedes spending. A gold edge identifies the selected tile. Mira's yellow pointer moves from the worksite to its action and confirmation. Turn off guidance under Menu to play without prompts.
+Each Play session started from Edit in the connected Cloudmarch Studio place. The isolated Cloudmarch_E2_Checks DataStore used a fresh trial prefix and map seed 9. Server reads bypassed the cache. The next launch reloaded each saved revision. No production player key was used. The trial attributes were removed before saving.
 
-[Main battlefield](Screens/OneField.jpg) · [Resource pointer](Screens/DirectGuide.jpg) · [Woodcutters](Screens/Woodcutters.jpg) · [Hunting](Screens/Hunting.jpg) · [Market](Screens/Market.jpg) · [Beacon](Screens/BeaconGuide.jpg) · [Ruined palace](Screens/PalaceRuin.jpg) · [Result](Screens/BattleResult.jpg)
+| Play | Start → end revision | Observed outcome |
+|---|---|---|
+| 1 | 0 → 6 | Opted in on test profile, studied Forestry, placed woodcutters, hired, walked two tiles and cut wood. Stores changed from 2 to 6. |
+| 2 | 6 → 10 | Captured the beacon, collected 5 food, placed a base, opened the archer card and trained for 4 gold. |
+| 3 | 10 → 15 | Placed an outpost. Checked the living roster and 5 spaces. Ordered the gold cart, built a wall and upgraded it to level 2. |
+| 4 | 15 → 26 | Read the saved level 2 edge, upgraded to level 3, used shields and won the first defense. |
+| 5 | 26 → 27 | Reloaded the victory, advanced to island 2, verified crown, retained Forestry and new field state. |
 
-## Connected Studio checks
+[Orders](Screens/OrdersFinal.jpg) · [Wheel](Screens/TreeFinal.jpg) · [Narrow screen](Screens/ResearchCircle.jpg) · [Worker](Screens/CrewField.jpg) · [Army](Screens/TrainCards.jpg) · [Outpost](Screens/OutpostAlive.jpg) · [Upgraded wall](Screens/WallThree.jpg) · [Victory](Screens/FieldVictory.jpg) · [Island two](Screens/IslandTwo.jpg)
 
-A separate key in Cloudmarch_E2_Checks held the test campaign and settings. We used a test leaderboard scope and a fixed map seed of 9. We read the saved record directly with UseCache disabled and restarted Play between stages. Each stage also ran [features.luau](features.luau) on server fixtures with no writes to player records. Studio reports the five onboarding steps locally for this opted-in test.
+## Coverage and limits
 
-| Run | Actions in Studio | Observed result |
-| --- | --- | --- |
-| 1 | Opt in, choose woodcutters, hire, dispatch and end turn | Revision 3. Six wood and eight gold |
-| 2 | Load 3, move a warrior to the beacon and opt into ranking | Revision 4. Twelve gold, beacon held |
-| 3 | Load 4, reinforce, collect gold, end turn, book Drill and four wood | Revision 9. Both orders pending |
-| 4 | Simulate an hour away on the test record by adjusting lastOrderAt, reconnect, hold eight turns with shields, open the victory card | Revision 10 on return. Drill completed once. Storage filled to 8. Victory at 19. Score 11,400 |
-| 5 | Load 19, name the settlement Vesper, choose crest 3, start the next island and call a Pikeman | Revision 23. Second island, one crown, crest 3 and four army entries |
-
-The player model remained absent, automatic spawning stayed off and the default health bar was disabled. The saved victory contained two occupied walls and two destroyed facilities. The next session displayed both captured walls in red and used the burning wreck models for the destroyed sites. Test flags were cleared before saving.
-
-## Other checks
-
-- [1,000 generated maps](worlds.csv) passed the terrain and visibility checks. All signatures were distinct. No fallback maps or passive wins occurred. We checked all 20,000 building slots and 9,000 protected locations, including each palace, and 4,000 hold scenarios. Plot 13 is the reserved palace footprint.
-- The scripted navigation tests exercised 100 guide and investment paths, 100 gestures, ten simulated controller routes and both visible and hidden command grids. The final controller fix prevents hidden buttons from taking focus.
-
-- Clicked all eight field sites and the palace, selected a troop, checked world-space hit testing after zoom, opened the mine upgrade quote, and harvested a yak. Used food at the market, learned Forestry and completed a lumber hut on the hunted lot.
-- The server fixtures cover insufficient stars, harvesting twice, healed HP, trading twice, spending, all eight siege targets, shields, reoccupation, five islands and replayed requests. Visual and avatar checks run separately on the client and server.
-- The local audio probe sampled 6,296 rendered frames over 105 seconds. The music cursor wrapped twice. No stops, sustained playback stalls or missing island models were detected. All 71 AudioPlayers reported ready. A separate mute and restore test kept the same player running. Timing checks measure playback state, not acoustic quality on every device.
-- The recovery probe detached the island and replaced the active camera. The island returned with zero measured camera drift. A separate loss run checked the ruined palace, market, woodcutters and walls. All 18 intact-to-wreck mappings rendered with fire. Reduced motion used steady embers.
-- Studio's phone simulator covered [portrait](Screens/FieldPhone.jpg), [a portrait selection](Screens/TallCard.jpg) and [landscape](Screens/WideCard.jpg). We checked touch-sized targets against recorded input positions after accounting for simulator safe areas. No text clipping appeared on the sampled layouts. No physical handset or controller was used.
-- The local Figma plugin mock created six frames and 80 text layers. It did not change an online team file. Blender generated the market, farm, wall, their ruins and two grass meshes in a separate background process.
+- Each Studio run also ran [field-tests.luau](field-tests.luau) on the server. It checked 327 orders with duplicate receipts, locked and invalid actions, 30 studies, five trades, gold and gem training for six troops, population, worker refresh, attack sight, wall breaches and upgrades, friendly and lost posts, and 12 sites taken, destroyed and recovered. [features.luau](features.luau) isolates the previous economy for compatibility checks. The legacy tests bypass field initialization only in their test fixtures.
+- No character spawned in the five sampled sessions. The health interface stayed off. In a separate local session, the camera recovered after a scene interruption. All 21 damaged model variants passed the fire and reduced motion checks. The local audio probe observed 6,291 frames in 105 seconds, two music loops, zero missing scenes, stops or stalls, and 71 loaded audio players. This measures local playback. Public audio IDs still need a separate release step.
+- [The map runner](check.mjs) verified 1,000 distinct seeds, 20,000 district slots and four defended bridge configurations per map. No fallback maps or passive wins occurred. [The campaign runner](progress.mjs) checked ten five-island campaigns. These are automated rules checks. The five Studio runs exercised the table above, with additional server fixtures for cases such as the gem fallback.
+- The [Blender file](../../E2/Ridge/Frontier.blend) includes new lodges, bases and outposts with damaged variants. The [local Figma kit](../../Interface/README.md) was tested with its offline importer mock. The release uses Roblox controls and the same models in Studio. No online Figma file was changed.
+- The audit compares 20 Studio source fingerprints before and after testing and reads all executable sources directly from the saved place. Earlier evidence is available in commit `33fee04`.
 
 ## Reproduce the automated checks
 

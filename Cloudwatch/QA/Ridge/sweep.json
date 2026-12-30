@@ -4,7 +4,7 @@
   "count": 1000,
   "holds": 4000,
   "buildingLots": 20000,
-  "defendedSites": 9000,
+  "defendedSites": 4000,
   "distinct": 1000,
   "fallback": 0,
   "passiveWins": 0

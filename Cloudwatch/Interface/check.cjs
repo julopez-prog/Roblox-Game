@@ -13,7 +13,7 @@ global.figma={
  createText(){return {get width(){return this.characters.length*this.fontSize*.66},get height(){return this.fontSize*1.3}}},
  closePlugin(message){
   assert.equal(message,'Crown Passage added')
-  assert.deepEqual(sheet.children.map(o=>o.children.length),[8,5,4,31,21,11])
+  assert.deepEqual(sheet.children.map(o=>o.children.length),[8,5,4,31,21,11,36,14,13])
   for(const frame of sheet.children){
    assert(frame.x>=0&&frame.x+920<=sheet.width&&frame.y+520<=sheet.height)
    for(const t of frame.children)assert(t.x>=0&&t.y>=0&&t.x+t.width<=920&&t.y+t.height<=520)
@@ -22,4 +22,4 @@ global.figma={
  }
 }
 require('./code.js')
-setImmediate(()=>{assert(imported);console.log('Local mock passed for 6 panels and 80 text labels')})
+setImmediate(()=>{assert(imported);console.log('Local mock passed for 9 panels and 143 text labels')})

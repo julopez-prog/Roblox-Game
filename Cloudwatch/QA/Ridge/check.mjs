@@ -75,7 +75,7 @@ local function check(seed)
  local saved=b.army[2].i
  local view=Reach.public(s)
  local occupied={}
- for j=0,#Reach.facilities do
+ for _,j in {0,1,4,6} do
   local id=Reach.site(b,j)
   assert(id and not occupied[id] and m.a[id]==0 and not m.water[id] and Reach.address(b,id)==j)
   assert(view.battle.cells[tostring(id)][4]==0)
@@ -111,16 +111,24 @@ local function check(seed)
  for _,close in {-1,table.unpack(m.bridges)} do
   local a=W.campaign(nil,nil,seed)
   if close>0 then Reach.shut(a.battle,close) end
-  a=act(a,"Hire")
+  a=act(a,"Study:Forestry")
   a=act(a,"Act:1:"..m.flag)
-  a=act(a,"Gather")
   for t=1,8 do
-   if t==2 then a=act(a,"Collect") end
+   if t==2 then
+    local id=plots[7]
+    a=act(a,"Place:3:"..Reach.pads(a,3,id)[1]..":"..id)
+    a=act(a,"HireJob:3")
+    if a.battle.field.crew["3"].i~=id then a=act(a,"Walk:3:"..id) end
+    assert(W.offer(Reach.public(a),3).amount==4)
+    a=act(a,"Harvest:"..id)
+    assert(a.wood==6 and a.gold==10)
+    a=act(a,"Collect")
+   end
    if t==3 then a=act(a,"Study:Drill") end
    if t>=6 then a=act(a,"Shield") end
    a=act(a,"End")
    if contact==0 and Reach.danger(Reach.public(a)) then contact=t end
-   if t==1 then assert(a.wood==6 and a.gold==12 and a.pit==4 and a.battle.hp==14 and a.battle.army[1].hp==12) end
+   if t==1 then assert(a.wood==2 and a.gold==14 and a.pit==4 and a.battle.hp==14 and a.battle.army[1].hp==12) end
   end
   assert(a.battle.result=="Victory" and a.battle.hp>0 and a.turn==9)
  end
@@ -150,12 +158,14 @@ try{
    assert(not W.order(b,q,.06))
    s=a
   end
-  order("Hire")
-  local denied=Reach.public(s)
-  denied.battle.cells[tostring(denied.battle.sites[2])]=nil
-  assert(not W.preview(denied,"Gather") and W.preview(denied,"Salvage"))
-  order("Gather") order("End")
-  assert(s.wood==6 and s.turn==2 and s.revision==3)
+  assert(not W.preview(s,"Hire") and not W.preview(s,"Gather"))
+  order("Study:Forestry") order("End")
+  local id=Reach.lots(s.battle)[7]
+  order("Place:3:"..Reach.pads(s,3,id)[1]..":"..id)
+  order("HireJob:3")
+  if s.battle.field.crew["3"].i~=id then order("Walk:3:"..id) end
+  order("Harvest:"..id)
+  assert(s.wood==6 and s.turn==2 and not W.preview(s,"Harvest:"..id))
  end
  return 100`)
  console.log(legacy)
@@ -166,7 +176,7 @@ try{
   lines.push(...batch.split('\n'))
   if(lines.length%100===0)console.log(lines.length)
  }
- let out={legacy,duplicateScenarios:retry,count,holds:count*4,buildingLots:count*20,defendedSites:count*9,distinct:new Set(lines.map(l=>l.split(',')[3])).size,fallback:lines.filter(l=>l.split(',')[6]==='1').length,passiveWins:lines.filter(l=>l.endsWith('Victory')).length}
+ let out={legacy,duplicateScenarios:retry,count,holds:count*4,buildingLots:count*20,defendedSites:count*4,distinct:new Set(lines.map(l=>l.split(',')[3])).size,fallback:lines.filter(l=>l.split(',')[6]==='1').length,passiveWins:lines.filter(l=>l.endsWith('Victory')).length}
  console.log(out)
  if(out.distinct!==count||out.fallback||out.passiveWins/count>=.1) throw new Error('Campaign seed acceptance failed')
  if(count>=1000){

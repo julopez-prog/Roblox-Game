@@ -65,8 +65,9 @@ local function start()
   if not id or not ui.s.battle.sites then return end
   local j=T.address(ui.s.battle,id)
   local _,n=T.at(ui.s.battle,id)
-  local src=j and board.fx:FindFirstChild(j==0 and "Fort" or "Works"..j)
+  local src=ui.page=="Crew" and board.fx:FindFirstChild("Crew"..ui.job) or j and board.fx:FindFirstChild(j==0 and "Fort" or "Works"..j)
   for _,o in board.fx:GetChildren() do
+   if ui.page=="Crew" then break end
    if o:GetAttribute("Wildlife")==id or o:GetAttribute("Deposit")==id or n and o:GetAttribute("ArmyIndex")==n and not ui.pinSite then src=o break end
   end
   if not src or not src:IsA("Model") then return end
@@ -152,7 +153,7 @@ local function start()
   if not q or ui.busy then return end
   ui.quote=q ui:go("Confirm")
  end
- for i=2,5 do
+ for _,i in {2,3,4,5,7} do
   local o=make(top,"TextButton","Claim"..header[i].Name)
   o.Text="" o.AutoButtonColor=false o.ZIndex=4 o.Visible=false
   shortcuts[i]=o
@@ -222,6 +223,9 @@ local function start()
    row=math.clamp(math.floor((ph-headerH-dh-f-10)/math.max(1,rows))-7,44,row)
   end
   if ph<206 then headerH=26 dh=math.max(18,ph-150) end
+  if rows==3 and ph<target and not ui.pref.large and not short then
+   headerH=42 dh=38 face=34 row=math.clamp(math.floor((ph-headerH-dh-f-8)/3)-7,43,54)
+  end
   local px=side and w-pad-pw or (w-pw)/2
   local py=side and boardY+(space-ph)*.5 or h-ph-pad
   if ui.folded then px=w+6 py=h end
@@ -229,7 +233,8 @@ local function start()
   drawer.Text=ui.folded and "Orders" or "Hide"
   panel.Visible=not ui.folded
   local vw=side and px-6 or w local vh=side and h-boardY or py-boardY
-  if primary then vw=w vh=h-boardY end
+  if primary or ui.page=="Research" then vw=w vh=h-boardY end
+  if ui.page=="Research" then panel.Visible=false end
   bounds(view,0,boardY,vw,vh)
   marks.Size=view.Size marks.Position=view.Position
   bounds(quick,pad,boardY,86,48)
@@ -275,8 +280,11 @@ local function start()
    bw-=reserve
    bounds(o,2+x+reserve,2+y,bw,row)
    local no=o.Detail.Text==""
-   bounds(o.Label,4,no and 0 or 1,bw-8,no and row or row*.54)
-   bounds(o.Detail,4,row*.5,bw-8,row*.48)
+   local medal=o:FindFirstChild("Medal")
+   if medal then medal.Visible=bw>=116 medal.Position=off(4,(row-34)/2) end
+   local shift=medal and medal.Visible and 39 or 4
+   bounds(o.Label,shift,no and 0 or 1,bw-shift-4,no and row or row*.54)
+   bounds(o.Detail,shift,row*.5,bw-shift-4,row*.48)
    o.Label.TextSize=(bw<145 and 13 or 15)*large o.Detail.TextSize=(bw<145 and 11 or 12)*large
    fit(o.Label,10) fit(o.Detail,9)
    last=y+row+4
@@ -375,7 +383,8 @@ local function start()
   self.face=(s.mini and (p=="Lesson" or p=="Tactics" or p=="Guide")) or p=="Title"
   allItems=items
   -- The overlays keep the complete list when the tray is paged.
-  if #allItems>6 then
+  if p=="Research" then items={}
+  elseif #allItems>6 then
    self.pages=self.pages or {}
    local count=math.ceil(#allItems/4)
    local page=math.clamp(self.pages[p] or 1,1,count)
@@ -407,7 +416,7 @@ local function start()
   for i,value in values do header[i].Text=tostring(value) end
   self.offers={} self.shortcuts={}
   if ({Inspect=true,Lesson=true,More=true,Village=true,Supplies=true,Labor=true,Mine=true,Seam=true,Works=true,Ledger=true})[p] then
-   for _,siteId in {1,2,3,5} do
+   for _,siteId in {1,2,3,5,6,9,14} do
     local q=W.offer(s,siteId)
     if q then self.offers[siteId]=q self.shortcuts[q.index]=q end
    end
@@ -443,8 +452,9 @@ local function start()
   panel.Edge.Color=hex(self.pref.contrast and white or line)
   desc.TextColor3=hex(self.pref.contrast and white or muted)
   for i,a in items do
-   local bright=cue==a.id or (p=="Confirm" and a.id=="Confirm")
+   local bright=(p=="More" and a.id=="Research") or cue==a.id or (p=="Confirm" and a.id=="Confirm")
    local o=button(grid,a.id,"",a.fn,bright and gold or tile)
+   if a.icon then lens:portrait(o,a.icon,a.locked) end
    text(o,"Label",a.t,15,bright and ink or white)
    text(o,"Detail",a.sub,12,bright and "67421D" or muted,false,true)
   end
@@ -468,11 +478,11 @@ local function start()
    local hint=({Hire="Tap the woodcutters to hire a worker.",Gather="Tap the log symbol to gather wood.",Collect="Tap the gold cart to bring gold home.",Invest="Tap the palace to compare investments.",Salvage="Tap the palace to salvage wood.",Defense=b.standard and "Select the palace to shield your people." or "Select a soldier and take the beacon.",End=d})[cue]
    note.Text=(self.notice and self.notice:find("·") and "" or self.notice and self.notice.."   " or "").."Mira  ·  "..(hint or d)
   end
-  local focus=(p=="Inspect" or p=="Confirm" and self.history[#self.history]=="Inspect") and self.focusId or p=="Tactics" and b.army[self.actor].i or nil
-  board:render(s,world,{focus=focus,offers=self.offers,trade=p=="Trade" and self.trade or nil,simple=self.pref.simple,selected=key,kind=p=="Plot" and self.kind or nil,slot=self.plot,rot=self.rot,actor=p=="Tactics" and self.actor or nil,route=p=="Confirm" and self.quote.op=="Gather"})
+  local focus=p=="Walls" and self.edge or p=="SitePlan" and self.pad or p=="Crew" and b.field.crew[tostring(self.job)].i or (p=="Inspect" or p=="Confirm" and self.history[#self.history]=="Inspect") and self.focusId or p=="Tactics" and b.army[self.actor].i or nil
+  board:render(s,world,{focus=focus,cue=not self.pref.skip and not self.pref.paused and self.mapCue or nil,worker=p=="Crew" and self.job or nil,pads=self.padList,pad=self.pad,plan=self.job,offers=self.offers,trade=p=="Trade" and self.trade or nil,simple=self.pref.simple,selected=key,kind=p=="Plot" and self.kind or nil,slot=self.plot,rot=self.rot,actor=p=="Tactics" and self.actor or nil,route=p=="Confirm" and self.quote.op=="Gather"})
   marks:ClearAllChildren()
-  local guideId
-  if p=="Lesson" and cue and b and b.sites then
+  local guideId=not self.pref.skip and not self.pref.paused and self.mapCue or nil
+  if p=="Lesson" and not guideId and cue and b and b.sites then
    if cue=="Gather" or cue=="Hire" then guideId=b.sites[2]
    elseif cue=="Collect" then guideId=b.sites[4]
    elseif cue=="Invest" or cue=="Salvage" or cue=="Defense" then
@@ -553,6 +563,10 @@ local function start()
   self.pending=nil
   if not gui:GetAttribute("FirstOrderMs") then gui:SetAttribute("FirstOrderMs",math.floor((os.clock()-boot)*1000)-gui:GetAttribute("ControlReady")) end
   local s=self.s
+  if op=="End" and old.study~="" and s.tech[old.study] then
+   self.newTrade=nil
+   for j,v in T.jobs do if v[1]==old.study then self.newTrade=j break end end
+  elseif op:match("^Place:") or op=="Ascend" or op=="Restart" then self.newTrade=nil end
   if op=="Restart" or op=="Ascend" then self.passed=false home() end
   if op=="End" then
    local ms=math.floor((os.clock()-boot)*1000)-gui:GetAttribute("ControlReady")
@@ -568,7 +582,9 @@ local function start()
     elseif old.tasks.wood then event="Reward"
     elseif s.mythos>old.mythos then event="Reveal" end
    elseif op:match("^Act:") then event=a.receipt.msg:find("Advanced") and "Step" or "Impact"
-   elseif op:match("^Build:") then event="Gravel"
+   elseif op:match("^Walk:") then event="Step"
+   elseif op:match("^Train:") then event="Hoof"
+   elseif op:match("^Build:") or op:match("^Place:") or op:match("^Wall:") then event="Gravel"
    elseif op=="Recruit" or op:match("^Levy:") then event="Hoof"
    elseif op=="Shield" then event="Aegis"
    elseif op=="Gather" or op=="Collect" then event="Latch"
@@ -586,14 +602,22 @@ local function start()
   end
   if op=="End" and old.attempts<s.attempts then self.notice="Search "..s.attempts.."   /   "..s.searchResult end
   if op=="End" and s.battle and s.battle.result~="" then self.notice=s.battle.result.."  ·  "..s.village.."  ·  "..s.crowns..(s.crowns==1 and " crown" or " crowns") end
-  self:root(s.mini and "Lesson" or op=="End" and "Report" or "Village")
+  local siteId=tonumber(op:match("^Place:(%d+):"))
+  local jid=tonumber(op:match("^HireJob:(%d+)") or op:match("^Walk:(%d+):"))
+  if siteId then
+   self.history={"Lesson"} self.page="Inspect" self.focusId=T.site(s.battle,siteId) self.pinSite=true self:draw()
+  elseif jid then self.history={"Lesson"} self.job=jid self.page="Crew" self:draw()
+  elseif op:match("^Wall:") then self.history={"Lesson","Defense"} self.page="Walls" self:draw()
+  else self:root(s.mini and "Lesson" or op=="End" and "Report" or "Village") end
   if not a.duplicate then events.accept(old,s,op) end
   if not self.pref.still and not a.duplicate then
    if s.battle and old.battle and op~="Restart" and op~="Ascend" then
     for _,unit in board.fx:GetChildren() do
      local index=unit:GetAttribute("ArmyIndex")
-     if not index then continue end
-     local u=s.battle.army[index] local past=old.battle.army[index]
+     local job=unit:GetAttribute("WorkerId")
+     if not index and not job then continue end
+     local u=job and s.battle.field.crew[tostring(job)] or s.battle.army[index]
+     local past=job and old.battle.field.crew[tostring(job)] or old.battle.army[index]
      if past and past.i and u and u.i and past.i~=u.i and board.full then
       local target=unit:GetPivot()
       local diff=star.point(old.battle,past.i)-star.point(s.battle,u.i)
@@ -642,13 +666,21 @@ local function start()
   self.notice=nil
   local target=board.targets[k]
   if self.page=="Confirm" or self.page=="Postcard" then return end
-  if target and target.offer and onPin then offerOrder(target.offer) return end
+  if target and target.offer and onPin and self.page~="Walls" and self.page~="Crew" and self.page~="SitePlan" then offerOrder(target.offer) return end
   if board.mode=="Battle" then
    local b=self.s.battle
    if b.result~="" then return end
    if not target then return end
    local id=target.facility and T.site(b,target.facility) or k
    if type(id)~="number" then return end
+   if b.field and self.page=="Walls" then self.edge=id self:draw() return end
+   if self.page=="SitePlan" then
+    if table.find(self.padList,id) then self.pad=id else self.notice="Select a mint foundation." end
+    self:draw() return
+   end
+   if self.page=="Crew" and table.find(T.steps(self.s,self.job),id) then
+    self.quote={op="Walk:"..self.job..":"..id,label="Move worker",desc="One move. Work is separate and free."} self:go("Confirm") return
+   end
    if self.page=="Plot" then
     local slot=table.find(T.lots(b),id)
     if slot then self.plot=slot else self.notice="Choose a numbered plot." end
@@ -657,7 +689,18 @@ local function start()
    local u,n=T.at(b,id)
    if self.page~="Tactics" or u and u.k==1 then
     self.history={"Lesson"} self.pages={} self.focusId=id self.pinSite=target.facility~=nil self.landSlot=nil
-    if u and u.k==1 and not u.used and not self.pinSite then
+    local job=b.field and T.job(T.land(self.s,id))
+    local worker=b.field and T.worker(b,id)
+    if worker and not u and T.available(b,worker) then
+     self.job=worker self.deposit=nil self.page="Crew"
+    elseif job and not u then
+     self.job=job self.deposit=id self.pad=nil
+     local tech=T.jobs[job][1]
+     if not self.s.tech[tech] then self.studyFocus=tech self.page="Research"
+     elseif not T.site(b,job) then self.page="SitePlan"
+     elseif b.field.crew[tostring(job)] and T.available(b,job) then self.page="Crew"
+     else self.focusId=T.site(b,job) self.pinSite=true self.page="Inspect" end
+    elseif u and u.k==1 and not u.used and not self.pinSite then
      self.actor=n self.page="Tactics"
     else self.page="Inspect" end
     self:draw()

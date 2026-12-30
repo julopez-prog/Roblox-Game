@@ -10,7 +10,7 @@ B.studies={
  {"Lore","Lore",{gold=5},"","Begins the path to Bond."},
  {"Bond","Bond",{gold=6,diamonds=1},"Lore","Unlocks Deep resonance."},
  {"Resonance","Deep resonance",{diamonds=2,mythos=1},"Bond","A rare discovery. Spend the first Mythos or save it."},
- {"Prospect","Prospecting",{gold=4},"","Allows a scout to find Logiae."},
+ {"Prospect","Prospecting",{gold=4},"","Place gold works, hire a prospector and scout for Logiae."},
  {"Metallurgy","Metallurgy",{gold=6},"Tools","Opens Power grid."},
  {"Power","Power grid",{gold=8,metal=2},"Metallurgy","Powers an industrial workshop."},
  {"Drill","Drill",{gold=6},"","Adds 2 attack in Lantern Reach."},
@@ -29,9 +29,11 @@ B.studies={
  {"Charters","Charters",{gold=5},"Trade","First island conquests earn 3 extra gold."},
  {"Ballista","Ballista",{gold=7},"Drill","Adds 1 damage to every strike."},
  {"Bulwark","Bulwark",{gold=6},"Engineering","New defenses begin with 3 extra keep HP."},
+ {"Mining","Mining",{gold=2},"","Place a quarry. Send a stonecutter to an outcrop."},
+ {"Geology","Geology",{gold=2},"","Place a gem mine. Send a miner to a crystal."},
  {"Hunting","Hunting",{gold=2},"","Hunt a forest herd for 2 stars. Gain 1 citizen and 5 food."},
- {"Forestry","Forestry",{gold=2},"","Raise lumber huts on harvested forest lots."},
- {"Riding","Riding",{gold=5},"","Shortens distant quarry trips by one turn."}
+ {"Forestry","Forestry",{gold=2},"","Build woodcutters, hire a lumberjack and cut trees."},
+ {"Riding","Riding",{gold=5},"","Unlocks Crosswinds for ranged troops."}
 }
 B.buildings={
  {"Store","Storehouse",{gold=4,wood=6},"Wood 24, stone 20, metal 12 and 2 secure Logiae slots."},
@@ -102,6 +104,7 @@ function B.checkPlan(s,kind,n,r)
  local x,y=B.xy(n)
  if n==13 then return "Occupied by the Palace" end
  if n>15 and s.hall==1 then return "Upgrade Palace to open the south yard" end
+ if s.battle and s.battle.field and s.battle.field.reserved[tostring(n)] then return "A field structure occupies this plot" end
  if B.at(s,n) then return "Overlap with "..B.at(s,n).kind end
  for _,j in s.queues do if j.slot==n then return "Site already reserved" end end
  if r~=0 and not (r==1 and x==5 or r==3 and x==1) then return "Door blocked / rotate toward a road" end

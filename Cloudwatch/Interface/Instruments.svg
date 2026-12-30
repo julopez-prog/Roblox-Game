@@ -2700,9 +2700,9 @@
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFF2D6" x="477" y="443.55" text-anchor="middle">Quarry</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="10" fill="#95E6CF" x="771" y="190.5" text-anchor="middle">FIELD REPORT</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#FFF2D6" x="783" y="221.3" text-anchor="middle">Woodcutters · Lv. 1</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14" fill="#CBD6C9" x="750" y="261.9" text-anchor="middle">6/6 HP   ·   4 wood per trip</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#14222C" x="680" y="314.6" text-anchor="middle">Hire worker</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="820" y="314.25" text-anchor="middle">Upgrade</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14" fill="#CBD6C9" x="750" y="261.9" text-anchor="middle">6/6 HP   ·   4 wood per cut</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#14222C" x="680" y="314.6" text-anchor="middle">Hire · 2 gold</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="820" y="314.25" text-anchor="middle">Walls</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="680" y="379.25" text-anchor="middle">Back</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="820" y="379.25" text-anchor="middle">End turn</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14" fill="#95E6CF" x="460" y="490.9" text-anchor="middle">Mira   ·   Tap the woodcutters to hire a worker.</text>

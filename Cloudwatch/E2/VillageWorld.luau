@@ -27,6 +27,9 @@ function W.open(record,mini,seed)
  end
  if record.schema==2 then
   assert(record.mini==mini and W.valid(record),"Unsupported save")
+  if record.era and not record.battle.field then
+   record=copy(record) Reach.init(record,true)
+  end
   return record
  end
  assert(not mini and Old.valid(record),"Unknown legacy save")
@@ -50,8 +53,11 @@ function W.campaign(home,reach,seed)
  else s=fresh(false) end
  s.era=1 s.mini=true s.village="Saffron" s.crowns=0 s.ascents=0 s.crest=1
  if not s.battle or not s.battle.keep or s.battle.result~="" then
+  local hired,quarrier=s.worker,s.stonekeeper
   s.battle=Reach.start() Reach.setup(s,seed)
+  if hired~="" or quarrier then s.worker=hired s.stonekeeper=quarrier Reach.init(s,true) end
  end
+ if not s.battle.field then Reach.init(s,true) end
  return s
 end
 function W.points(s)
@@ -100,6 +106,27 @@ function W.valid(s)
    for k,h in b.posts do
     if (type(k)~="string" or not Reach.facilities[tonumber(k)] or tostring(tonumber(k))~=k) or (h~=0 and h~=3) then return false end
    end
+  end
+  if b.field then
+   local f=b.field
+   if type(f)~="table" or not whole(f.crop) or f.crop>15 then return false end
+   for _,k in {"sites","crew","walls","targets","reserved","uses"} do if type(f[k])~="table" then return false end end
+   local function tile(i) return whole(i) and i>0 and i<=4096 end
+   local occupied={}
+   for k,i in f.sites do
+    local j=type(k)=="string" and tonumber(k)
+    if not j or tostring(j)~=k or not (Reach.jobs[j] or j>=10 and j<=13 and whole(j)) or not tile(i) or occupied[i] then return false end
+    occupied[i]=true
+   end
+   local crew={}
+   for k,w in f.crew do
+    if not f.sites[k] or not Reach.jobs[tonumber(k)] or type(w)~="table" or not tile(w.i) or crew[w.i] or type(w.used)~="boolean" or type(w.worked)~="boolean" then return false end
+    crew[w.i]=true
+   end
+   for key,w in f.walls do
+    if type(w)~="table" or not tile(w.a) or not tile(w.b) or Reach.distance(b,w.a,w.b)~=1 or Reach.border(w.a,w.b)~=key or not whole(w.level) or w.level<1 or w.level>3 or not whole(w.hp) or w.hp<1 or w.hp>w.level*4 then return false end
+   end
+   for _,n in f.uses do if not whole(n) or n>2 then return false end end
   end
   local taken={}
   for _,u in b.army do
@@ -161,7 +188,11 @@ local function settle(s,roll,away)
  if s.seam==2 and Reach.available(s.battle,2) then s.gemBin=math.min(3,s.gemBin+B.tier(s,2)) end
  local food,mill=B.neighborOutput(s)
  if s.battle and s.battle.sites then
-  if Reach.available(s.battle,6) then food+=5 end
+  if Reach.available(s.battle,6) then
+   if s.battle.field then
+    local f=s.battle.field f.crop=math.min(15,f.crop+5+food) food=0
+   else food+=5 end
+  end
   s.stars=math.min(8,(s.stars or 2)+1)
  end
  if s.era==3 then food+=1 end
@@ -181,7 +212,7 @@ local function settle(s,roll,away)
     local n=deliver(s,k,t.qty)
     s.tasks[k]=nil log("Delivered "..n.." "..k,k=="wood" and "Grove" or "District")
    end
-  elseif s.auto and not ((s.cargo[k] or 0)>0) then
+  elseif s.auto and (not s.era or k=="metal") and not ((s.cargo[k] or 0)>0) then
    if k=="wood" and B.count(s,"Mill")>0 and s.wood<B.limit(s,k) then deliver(s,k,3)
    elseif k=="stone" and s.stonekeeper and s.stone<B.limit(s,k) then deliver(s,k,2)
    elseif k=="metal" and B.count(s,"Forge")>0 and s.ore>=2 and s.metal<B.limit(s,k) then s.ore-=2 deliver(s,k,2) end
@@ -268,7 +299,7 @@ end
 local function apply(s,op,roll)
  local fields=op:split(":")
  local k,a,x,y=table.unpack(fields)
- local arity=({Harvest=2,Ration=2,Reclaim=2,Raise=2,Name=2,Levy=2,Crest=2,Build=4,Study=2,Act=3,Cancel=2})[k] or 1
+ local arity=({Place=4,HireJob=2,Train=3,Wall=3,Walk=3,Harvest=2,Ration=2,Reclaim=2,Raise=2,Name=2,Levy=2,Crest=2,Build=4,Study=2,Act=3,Cancel=2})[k] or 1
  if #fields~=arity or op:find("::") or op:sub(-1)==":" then return nil,"Malformed order" end
  local price=B.prices[k] or {}
  local function paid()
@@ -300,6 +331,7 @@ local function apply(s,op,roll)
   if s.battle.result=="Victory" and s.era<5 then s.beaconPaid=false end
   if s.battle.result=="Victory" then s.era=math.min(5,s.era+1) end
   s.battle=Reach.start()
+  s.harvests=nil
   Reach.setup(s,s.week and (s.week+(s.era-1)*97) or 1+math.floor(roll*1000000))
   return Reach.eras[s.era][1].." · "..s.village.." supplies retained"
  end
@@ -312,16 +344,40 @@ local function apply(s,op,roll)
   return "Lantern Reach restarted"
  end
  if s.mini and s.battle.result~="" then return nil,"Campaign finished" end
+ local f=s.battle and s.battle.field
+ if k=="Place" or k=="Train" or k=="HireJob" or k=="Walk" or k=="Wall" or k=="Reap" then
+  if not f then return nil,"Enter a campaign first" end
+  return Reach.fieldOrder(s,k,a,x,y)
+ end
+ if f then
+  if ({Hire=true,Mason=true,Gather=true,Quarry=true,Distant=true,Saw=true,Salvage=true})[k] then return nil,"Research, build and send a worker to the deposit" end
+  if k=="Build" and a=="Ore" and (not f.crew["5"] or not Reach.available(s.battle,5)) then return nil,"Research Mining and staff a quarry" end
+  if (k=="Excavate" or k=="Survey" or k=="Gems") and (not f.crew["2"] or not Reach.available(s.battle,2)) then return nil,"Staff your gem mine" end
+ end
  if k=="Harvest" then
   local id=tonumber(a)
   if not id or tostring(id)~=a then return nil,"Select a deposit" end
   local kind,slot=Reach.land(s,id)
-  local gains={Rock={"stone",3},Timber={"wood",3},Crystal={"diamonds",1},Herd={"food",5}}
+  local gains={Vein={"gold",4},Rock={"stone",3},Timber={"wood",3},Crystal={"diamonds",1},Herd={"food",5}}
   local reward=gains[kind]
   if not reward then return nil,"No resource in your territory" end
   local u=Reach.at(s.battle,id)
   if u and u.k~=1 then return nil,"Drive the invaders off first" end
   local key,n=table.unpack(reward)
+  local uses=1
+  if f then
+   local j=Reach.job(kind) local job=Reach.jobs[j]
+   if not job or not s.tech[job[1]] then return nil,"Research "..(job and job[1] or "the trade").." first" end
+   if not Reach.available(s.battle,j) then return nil,"Build or reclaim "..Reach.facilities[j] end
+   local w=f.crew[tostring(j)]
+   if not w or w.i~=id then return nil,"Send a "..job[3].." to this tile" end
+   if w.worked then return nil,"Work again next turn" end
+   if j==3 then n=B.load(s) elseif j==5 then n=2+B.tier(s,5)+(s.tech.Masonry and 1 or 0) elseif j==2 then n=B.tier(s,2) end
+   if kind~="Herd" then uses=3 end
+   w.worked=true
+   n=math.min(n,B.limit(s,key)-s[key])
+   if n<=0 then return nil,"Make room in your stores" end
+  end
   if kind=="Herd" then
    if not s.tech.Hunting then return nil,"Research Hunting first" end
    if (s.stars or 2)<2 then return nil,"Need 2 stars. Earn 1 each turn." end
@@ -329,6 +385,11 @@ local function apply(s,op,roll)
   end
   if s[key]+n>B.limit(s,key) then return nil,"Make room for "..n.." "..key end
   s[key]+=n
+  if f then
+   local count=(f.uses[a] or 0)+1
+   if count<uses then f.uses[a]=count return "+"..n.." "..key.." · "..(uses-count).." harvests left" end
+   f.uses[a]=nil
+  end
   local owner=slot and s or s.battle
   local field=slot and "harvests" or "cuts"
   owner[field]=owner[field] or {} owner[field][tostring(slot or id)]=true
@@ -497,6 +558,21 @@ local dispatch={
  [5]={"Quarry","Stone","Quarry stone",4},
 }
 function W.offer(s,site)
+ local f=s.battle and s.battle.field
+ if f and s.battle.result=="" then
+  if site==6 and f.crop>0 and Reach.available(s.battle,6) then return {op="Reap",label="Collect food",amount=f.crop,kind="Food",index=7,turns=0,desc="+"..f.crop.." food now"} end
+  local job=Reach.jobs[site]
+  local w=f.crew[tostring(site)]
+  if job and w and Reach.land(s,w.i)==job[2] then
+   local trial=copy(s) local op="Harvest:"..w.i
+   local msg=apply(trial,op,1)
+   if msg then
+    local key=site==2 and "diamonds" or job[5]:lower()
+    return {op=op,label="Gather "..job[5]:lower(),kind=job[5],index=job[6],amount=trial[key]-s[key],turns=0,desc=msg}
+   end
+  end
+  if site~=1 and site~=2 then return end
+ end
  local d=dispatch[site]
  if not d or (s.battle and s.battle.result~="") then return end
  local trial=copy(s)
@@ -536,6 +612,7 @@ function W.order(old,q,roll)
    note(s,msg,"Grove")
   end
   for _,j in old.queues do if j.kind=="Collect" then s.progress.cart=true msg="Cart delivered · +"..math.min(old.tech.Dispatch and 8 or 4,old.pit).." gold" end end
+ elseif q.op:match("^Harvest:") and s.wood>old.wood then s.progress.delivery=true
  elseif q.op=="Gather" then msg="Gathering queued · +"..s.tasks.wood.qty.." at turn end"
  elseif q.op=="Collect" then msg="Cart booked · +"..math.min(s.tech.Dispatch and 8 or 4,s.pit).." gold at turn end"
  elseif q.op=="Study:Drill" or q.op=="Mine2" or q.op:find("^Build:Store:") then s.progress.invested=true end

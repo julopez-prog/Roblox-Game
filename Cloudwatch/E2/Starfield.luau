@@ -80,7 +80,7 @@ function S.render(self,s,opts,tag)
  local lots=T.lots(b)
  for k,cell in b.cells do
   local i=tonumber(k)
-  local token=(b.cuts and b.cuts[k] and 8192 or 0)+cell[1]+cell[2]*64+cell[3]*256+cell[5]*1024+(cell[4]>0 and 10 or 0)
+  local token=(T.address(b,i) and 32768 or 0)+(b.cuts and b.cuts[k] and 8192 or 0)+cell[1]+cell[2]*64+cell[3]*256+cell[5]*1024+(cell[4]>0 and 10 or 0)
   for _,o in {1,-1,64,-64} do token=token*2+(b.cells[tostring(i+o)] and 1 or 0) end
   local old=self.cache[i]
   local x,y=coord(i)
@@ -132,13 +132,14 @@ function S.render(self,s,opts,tag)
  local B=require(rs.VillageBook)
  for j,name in T.facilities do
   local id=T.site(b,j)
-  local key=({[4]="Market",[6]="Croft",[7]="Palisade",[8]="Palisade"})[j] or B.works[j]..B.tier(s,j)
+  if not id then continue end
+  local key=j>=9 and T.tools[j] or ({[4]="Market",[6]="Croft",[7]="Palisade",[8]="Palisade"})[j] or B.works[j]..B.tier(s,j)
   self:structure(b,j,key,point(id)+v(0,.13,0),j>=7 and .98 or j==1 and .9 or .74,opts.focus==id)
-  if j>=7 and b.rot%2==0 then
+  if (j==7 or j==8) and b.rot%2==0 then
    local wall=fx["Works"..j]
    wall:PivotTo(wall:GetPivot()*ang(0,math.pi*.5,0))
   end
-  if j==3 and T.status(b,3)>0 then put(fx,"Forestbank",point(id)+v(.08,.15,-1.29),.57) end
+  if j==3 and not b.field and T.status(b,3)>0 then put(fx,"Forestbank",point(id)+v(.08,.15,-1.29),.57) end
   if not chosen then
    tag(T.at(b,id) and "Site"..j or id,point(id)+v(0,1.77,.28),name,nil,1.43,nil,j)
   end
@@ -154,6 +155,10 @@ function S.render(self,s,opts,tag)
    put(fx,"Forestbank",pos+v(-.88,0,-.82),.46)
    put(fx,"Yak",pos+v(.34,0,.43),.91,.3):SetAttribute("Wildlife",id)
   elseif kind=="Timber" then put(fx,"Forestbank",pos,.82,id):SetAttribute("Deposit",id)
+  elseif kind=="Vein" then
+   local vein=put(fx,"Lode",pos,.85)
+   for _,piece in vein:GetDescendants() do if piece:IsA("BasePart") and piece.Color.B>piece.Color.R then piece.Color=Color3.fromHex("FFB82E") end end
+   vein:SetAttribute("Deposit",id)
   elseif kind=="Crystal" then put(fx,"Lode",pos,.92):SetAttribute("Deposit",id)
   elseif kind=="Rock" then put(fx,"Alpine",pos,.77,id):SetAttribute("Deposit",id) end
   if opts.kind then
@@ -199,7 +204,51 @@ function S.render(self,s,opts,tag)
    end
   end
  end
- if s.worker~="" and b.sites[2] then
+ if b.field then
+  for key,w in b.field.crew do
+   local j=tonumber(key)
+   local p=point(w.i)
+   local model=put(fx,"Mira",p+v(.96,.45,1.15),.485)
+   model.Name="Crew"..key model:SetAttribute("WorkerId",j)
+   shadow(fx,p+v(.85,.23,.9),1.17,"FFCC69")
+   if not chosen and not T.at(b,w.i) then
+    tag(w.i,p+v(.72,2,.94),T.jobs[j][3],T.available(b,j) and "friend" or "lost",1.7)
+   end
+  end
+  for k,w in b.field.walls do
+   local along=math.abs(w.a-w.b)==1
+   local mid=(point(w.a)+point(w.b))*.5
+   local wall=put(fx,"Palisade",mid+v(0,.08,0),1,0)
+   wall.Name="Edge"..k wall:SetAttribute("HP",w.hp) wall:SetAttribute("Level",w.level)
+   local sz=wall:GetExtentsSize()
+   local turn=(sz.X>sz.Z)==along
+   wall:ScaleTo(3.94/math.max(sz.X,sz.Z))
+   wall:PivotTo(wall:GetPivot()*ang(0,turn and math.pi*.5 or 0,0))
+   local y=wall:GetExtentsSize().Y
+   for n=2,w.level do
+    box(wall,mid+v(0,y+(n-2)*.24,0),along and .62 or 3.93,.24,along and 3.93 or .62,n==2 and "40799D" or "FFD36F")
+   end
+  end
+  if opts.worker then
+   for _,i in T.steps(s,opts.worker) do
+    local p=point(i)
+    shadow(fx,p+v(0,.44,0),1.17,"184255")
+    shadow(fx,p+v(0,.49,0),.81,"95FFDC")
+    local raw=T.land(s,i)==T.jobs[opts.worker][2]
+    tag(i,p+v(0,raw and 1.55 or .52,0),raw and "Work" or "",raw and "gold" or "move",1.69)
+   end
+  elseif opts.pads then
+   for i,id in opts.pads do
+    local p=point(id)
+    shadow(fx,p+v(0,.45,0),1.26,opts.pad==id and "FFBD49" or "92FFDB")
+    if opts.pad==id then put(fx,T.tools[opts.plan],p+v(0,.46,0),.64) end
+    tag(id,p+v(0,opts.pad==id and 1.83 or .55,0),opts.pad==id and "Build" or "",opts.pad==id and "gold" or "move",1.68)
+   end
+  end
+  if opts.cue and self.targets[opts.cue] and self.targets[opts.cue].raw then
+   tag(opts.cue,point(opts.cue)+v(0,1.75,0),T.land(s,opts.cue) or "Forest","gold",1.72)
+  end
+ elseif s.worker~="" and b.sites[2] then
   local porter=put(fx,"Mira",point(b.keep):Lerp(point(b.sites[2]),s.tasks.wood and .766 or .37)+v(0,.08,.48),.66)
   porter.Name="Builder"
  end
@@ -211,7 +260,7 @@ function S.render(self,s,opts,tag)
  for n,u in b.army do
   if u.hp<=0 then continue end
   local p=point(u.i) local own=u.k==1
-  local hit=not own and chosen and T.distance(b,chosen.i,u.i)<=T.range(chosen)
+  local hit=not own and chosen and T.canHit(b,chosen,u.i)
   local band=own and (u.used and "93ABA9" or ({"FFD076","7AF2DF","DBABFF"})[s.crest or 1]) or T.colors[u.k]
   shadow(fx,p+v(0,.214,0),2.67,band) shadow(fx,p+v(0,.255,0),2.34,"244365")
   local kind=own and (u.unit=="Warrior" and "SunwardGuard" or u.unit=="Archer" and "Longbow" or u.unit) or n==2 and T.bosses[s.era or 1] or u.unit
@@ -223,7 +272,7 @@ function S.render(self,s,opts,tag)
   end
   local tier=table.find(T.allies,u.unit)
   local maximum=u.maxHp or (own and (tier and (T.health[tier]+(s.tech.Mail and 3 or 0)) or 12) or n==2 and 4+(s.era or 1) or 6)
-  tag(u.i,p+v(0,3.32,0),(own and u.unit or u.rank or T.names[u.k]).." · "..u.hp.." HP"..(u.used and " · Acted" or ""),hit and "red" or own and "friend" or u.k==2 and "iris" or "rose",1.72,maximum)
+  tag(u.i,p+v(0,3.32,0),(own and u.unit or u.rank or T.names[u.k]).." · "..u.hp.." HP"..(T.support(b,u) and " · +3" or u.used and " · Acted" or ""),hit and "red" or own and "friend" or u.k==2 and "iris" or "rose",1.72,maximum)
  end
 end
 function S.drift(board,t)

@@ -94,38 +94,86 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
   local r,sz=m:GetBoundingBox()
   cam.CFrame=CFrame.lookAt(r.Position+Vector3.new(.48,.59,1).Unit*math.max(sz.X,sz.Y,sz.Z)*2.48,r.Position)
  end
+ function self:portrait(o,key,locked)
+  medallion(o,key,21,26,34,locked and "708095" or gold,locked)
+ end
  local function showWheel(host,w,h,items)
-  local D=math.min(w-30,h-18,500)
-  if D<242 then return end
+  local s=ui.s
+  local branches={
+   {"Hunting","Riding","Drill","Wind","Mail","Ballista"},
+   {"Geology","Lore","Bond","Resonance","Engineering","Bulwark"},
+   {"Mining","Metallurgy","Power","Kiln","Air","Masonry"},
+   {"Prospect","Trade","Banking","Vault","Charters","Dispatch"},
+   {"Forestry","Tools","Mechanization","Coppice","Granary","Automatic"},
+  }
+  local symbols={
+   {"Yak","Rider","SunwardGuard","Falconer","Warden","Longbow"},
+   {"Lode","Waylight","Seraph","Opal","Barracks","Palisade"},
+   {"Alpine","Foundry","Arc1","Bore1","Pikeman","Outpost"},
+   {"Aurum1","Market","Storehouse","Aurum2","Haven1","Aurum3"},
+   {"Forestbank","Timber1","Timber3","Lodge","Croft","Timber2"},
+  }
+  local D=math.clamp(math.min(w-42,h-72),634,820)
+  local scale=math.clamp(math.min(w/(D+48),(h-44)/(D+36)),.745,1)
   local r=D/2
-  local circle=plate(host,"TechWheel",(w-D)*.5,(h-D)*.5,D,D,"10334B",999,"D6AA6B")
-  circle.BackgroundTransparency=.06
-  for _,f in {.96,.6} do
-   local ring=plate(circle,"Ring",r*(1-f),r*(1-f),D*f,D*f,nil,999,"5191A0")
-   ring.Edge.Transparency=.32
+  local pane=make(host,"ScrollingFrame","Sky","091C32")
+  pane.BackgroundTransparency=.21 pane.ScrollBarThickness=5 pane.Active=true
+  bounds(pane,0,44,w,h-44)
+  local W,H=math.max(w,(D+48)*scale),math.max(h-44,(D+36)*scale)
+  pane.CanvasSize=off(W,H)
+  local circle=plate(pane,"TechWheel",(W-D*scale)*.5,(H-D*scale)*.5,D,D,"10334B",999,"D6AA6B")
+  local fit=Instance.new("UIScale",circle) fit.Scale=scale
+  circle.BackgroundTransparency=.085
+  gradient(circle,"82DDD9","554F87")
+  for _,f in {.98,.89,.61,.31,.16} do
+   local ring=plate(circle,"Ring",r*(1-f),r*(1-f),D*f,D*f,nil,999,"58B9C7")
+   ring.Edge.Transparency=.53
   end
-  local branches={"Tools","Lore","Drill","Riding","Prospect"}
-  for i,name in branches do
-   local a=(i-1)*math.pi*.4-math.pi*.5
-   local x,y=math.cos(a),math.sin(a)
-   local d=r*.65
-   local rod=plate(circle,"Spoke",r+x*d/2-d/2,r+y*d/2,d,2,"C09A59")
-   rod.Rotation=math.deg(a)
-   local def=B.tech[name]
-   local id="Study_"..name
-   for _,it in items do if it.id==id then
-    local width=math.clamp(D*.22,66,109)
-    local o=button(circle,id,name.."\n"..(ui.s.tech[name] and "Known" or def[3].gold.." gold"),it.fn,ui.s.tech[name] and "246866" or mid)
-    bounds(o,r+x*d-width/2,r+y*d-25,width,50)
-    o.TextSize=D<330 and 12 or 15 o.Edge.Color=hex(ui.s.tech[name] and sky or gold)
-    if D>=354 then
-     gradient(o,"FFFFFF","A4BADC")
-     medallion(circle,({"Foundry","Waylight","SunwardGuard","Rider","Opal"})[i],r+x*d,r+y*d+(y<-.6 and 52 or -52),54,gold)
-    end
-   end end
+  local nodes,actions={},{}
+  for _,it in items do actions[it.id]=it end
+  for i,group in branches do
+   for k,key in group do
+    local radius=k==1 and .155 or k<=3 and .305 or .45
+    local a=math.rad((i-1)*72-90+({0,-18,18,-24,0,24})[k])
+    local x,y=r+math.cos(a)*D*radius,r+math.sin(a)*D*radius
+    nodes[key]={x,y,symbols[i][k]}
+   end
   end
-  local center=plate(circle,"Seal",r-28,r-28,56,56,"126955",30,gold)
-  title(center,tostring(ui.s.gold).." G",0,0,56,56,15)
+  for key,v in nodes do
+   local req=B.tech[key][4] local root=nodes[req] or {r,r}
+   local dx,dy=v[1]-root[1],v[2]-root[2]
+   local d=math.sqrt(dx*dx+dy*dy)
+   local active=ui.studyFocus==key
+   local rod=plate(circle,"Path",(v[1]+root[1]-d)/2,(v[2]+root[2])/2,d,active and 4 or 2,active and gold or s.tech[req] and "76F8CE" or "508295")
+   rod.Rotation=math.deg(math.atan2(dy,dx))
+  end
+  local center=plate(circle,"Seal",r-32,r-32,64,64,"126955",32,gold)
+  title(center,s.gold.." G",0,0,64,64,16)
+  local fx,fy=W/2,H/2
+  for key,v in nodes do
+   local it=actions["Study_"..key] local def=B.tech[key]
+   local selected=key==ui.studyFocus
+   local locked=def[4]~="" and not s.tech[def[4]]
+   local x,y=v[1],v[2]
+   local c=s.tech[key] and "80FFD8" or selected and gold or locked and "859AB5" or sky
+   local o=button(circle,it.id,"",function() ui.studyFocus=key it.fn() end,"132438")
+   bounds(o,x-46,y-36,92,72)
+   o.BackgroundTransparency=1 o.Edge.Enabled=false
+   medallion(o,v[3],46,21,41,c,false)
+   o.Medal.Edge.Thickness=selected and 4 or 2
+   local cap=plate(o,"Caption",0,42,92,30,selected and "815220" or "122539",6,c)
+   local label=title(cap,({Mechanization="Machinery",Resonance="Resonance",Automatic="Auto mill"})[key] or it.t,0,0,92,15,12,pale)
+   label.TextWrapped=false
+   local price=def[3].gold and def[3].gold.." G"..(def[3].metal and " + metal" or def[3].diamonds and " + gem" or "") or "Gems + ruby"
+   title(cap,s.tech[key] and "Known" or s.study==key and "Studying" or locked and "Locked" or price,0,14,92,15,11,c)
+   if selected then fx,fy=(W-D*scale)/2+x*scale,(H-D*scale)/2+y*scale end
+  end
+  pane.CanvasPosition=Vector2.new(math.clamp(fx-w/2,0,W-w),math.clamp(fy-(h-44)/2,0,H-h+44))
+  local strip=plate(host,"Ribbon",0,0,w,43,ink,5,"528999")
+  local back=button(strip,"Close","‹ Back",function() ui:back() end,mid)
+  bounds(back,5,3,78,36)
+  local line=ui.studyFocus and B.tech[ui.studyFocus]
+  title(strip,line and "RESEARCH   /   "..line[2] or "RESEARCH   /   30 studies",84,0,w-88,43,w<470 and 13 or 17,gold)
  end
  local function cards(host,w,h,items,p)
   if h<186 or w<286 then return end
