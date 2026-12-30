@@ -1,13 +1,40 @@
-# Tribes of Cloudmarch · R4
+# Tribes of Cloudmarch · E1
+
+[Open Cloudwatch.rbxl](Cloudwatch.rbxl) · [E1 playtest record](QA/E1/README.md) · [Control sheet](E1/Saffron.svg) · [Blender source](E1/Saffron.blend) · [Terrain](E1/Saffron-Highlands.blend)
+
+![Sunward village at the start of turn four in Studio](QA/E1/E1-03.jpg)
+
+## First settlement
+
+Select **Play (F5)**. The Edit preview preserves the original cloud ring and Phoenix. In Play, Saffron opens on a river valley. Tap buildings or labels, drag to pan and use the wheel, pinch or zoom buttons. **Home** centers the view. **Menu → Classic R4** opens the earlier game for this play session. Restart Play to return to E1.
+
+1. Tap **Palace → Hire → Hire for 4**. Select the **Grove**, confirm **Gather** and end turn one.
+2. Select **Crew → Collect** and end turn two. Keep the lumberjack idle.
+3. Choose **Build → Storehouse → Confirm**, then **Worker → Grove → Gather** and end turn three. The other project upgrades the mine. **East gate** previews stand and retreat. These forecasts do not start combat.
+4. Reopen the connected Cloudmarch experience and choose **Resume**. The storehouse has room for 24 wood. **History** reopens receipts without applying them again.
+
+### Saves and sound
+
+The cloud-connected Studio place uses a separate Studio DataStore. The local file has no universe ID and displays **Session only**. Each confirmed order persists before the server acknowledges it. Save failures prompt a reload. A player record retains 64 recent receipts, 36 history entries and a monotonic revision. Older retries fail the revision check.
+
+Local audio uses the bundled original Ogg files through CloudAudio. If Studio updates, run [SetupCloudwatch.ps1](SetupCloudwatch.ps1) with the new Studio version open to restore the local audio folder. Menu → Sound toggles music, ambience and effects. Public game audio needs authorized Roblox asset IDs. This build is a Studio save.
+
+### Sources
+
+[Settlement](E1/Settlement.luau) owns gold, wood, crew, carryover and construction. [E1Server](E1/E1Server.server.luau) validates each request again inside UpdateAsync. [E1Client](E1/E1Client.luau) and [SaffronView](E1/SaffronView.luau) bind Figma controls and Blender models to these receipts. See [the build notes](E1/README.md).
+
+## Classic R4 reference
+
+
 
 [Open the Studio place](Cloudwatch.rbxl) · [Studio test record](QA/R4-Verification.md) · [Figma prototype](https://www.figma.com/design/6uIkczmwCungiuv9m00y8s/Roblox-Game?node-id=21-2204) · [Blender project](R4/Cloudmarch-R4.blend)
 
 ![Sunward at Saffron, captured in Studio](R4/DesktopR4Title.jpg)
 
-## Play in Studio
+### Playing the Classic R4 option
 
 1. Open **Cloudwatch.rbxl** from this folder. Saffron, the Phoenix and an electric Rider stand above the clouds in Edit mode. Press **F5** to start a player session. Studio's **Run** command skips the player.
-2. Choose **New Game**. The name below the diorama cycles through four previews. You always command Sunward against Rainvale, Nightfin and Rosethorn.
+2. Select **Menu → Classic R4** and choose **New Game**. The name below the diorama cycles through four previews. You always command Sunward against Rainvale, Nightfin and Rosethorn.
 3. Select the Warrior to the right of Saffron. Pick the blue destination one tile east. Five newly discovered tiles raise your score from 545 to 570. Drag empty space to pan. Use **Map** to change scale.
 4. Open **Tech Tree** and research Riding for five stars. Use **Next Turn** to let your rivals act. Tap Saffron to train a Rider when you can afford it and the city tile is free. Tap an enemy in range to check the forecast before choosing whether to attack.
 5. **Menu → Settings** controls motion, music, ambience and effects independently. **Resume Game** returns to the current server's match. Stopping Studio resets it.

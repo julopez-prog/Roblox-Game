@@ -1,0 +1,394 @@
+{
+  "baseline": "9d67d0dac7cbdd7a8102ee13f2f77159329300da",
+  "cloudVersion": 7,
+  "localSha256": "c24f08812f094e683520098487a4c9e13fd9c357976401ef7a3888fc72180db3",
+  "checksums": {
+    "method": "UTF-8, LF, trim trailing whitespace. Length then rolling base-31 checksum mod 2^32.",
+    "local": {
+      "SaffronView": "7394.3579745469",
+      "E1Client": "20515.3526486715",
+      "CloudClient": "35976.1531963591",
+      "Settlement": "5358.3303942610",
+      "E1Server": "2768.3835780978",
+      "CloudAudio": "3524.4130016735",
+      "E1Atlas": "78750.2920402655"
+    },
+    "cloud": {
+      "SaffronView": "7394.3579745469",
+      "E1Client": "20515.3526486715",
+      "CloudClient": "35976.1531963591",
+      "Settlement": "5358.3303942610",
+      "E1Server": "2768.3835780978",
+      "CloudAudio": "3524.4130016735",
+      "E1Atlas": "78750.2920402655"
+    }
+  },
+  "checks": [
+    {
+      "what": "1 · Palace mesh, hire preview and cancel",
+      "record": {
+        "rev": 0,
+        "save": "Studio cloud",
+        "mode": "Palace",
+        "actions": "Hire Crew Build End",
+        "detail": "The Palace crew can haul supplies while your lumberjack works."
+      }
+    },
+    {
+      "what": "1 · paid hire in uncached cloud record",
+      "record": {
+        "wood": 2,
+        "last": "Hire",
+        "rev": 1,
+        "pit": 0,
+        "id": "bc75e3a9-bb86-4311-989b-840fa2d8f0f2",
+        "mine": 1,
+        "turn": 1,
+        "worker": "Lumberjack",
+        "receipt": "Hired lumberjack   12 - 4 = 8 gold",
+        "tracks": false,
+        "gold": 8,
+        "stone": 2,
+        "job": "",
+        "store": false,
+        "crew": ""
+      }
+    },
+    {
+      "what": "1 · Delivered four wood, first pit payout",
+      "record": {
+        "wood": 6,
+        "last": "End",
+        "rev": 3,
+        "pit": 4,
+        "id": "8f03328c-5f58-4588-997b-979460df17e1",
+        "mine": 1,
+        "turn": 2,
+        "worker": "Lumberjack",
+        "receipt": "Pit produced 4 gold  /  Delivered 4 wood",
+        "tracks": false,
+        "gold": 8,
+        "stone": 2,
+        "job": "",
+        "store": false,
+        "crew": ""
+      }
+    },
+    {
+      "what": "1 · output",
+      "record": "initialized\ninitialized"
+    },
+    {
+      "what": "2 · reopen turn 2",
+      "record": {
+        "rev": 3,
+        "save": "Studio cloud",
+        "mode": "Resume",
+        "actions": "Resume History Guide Sound",
+        "detail": "8 gold home, 4 at pit. 6/8 wood.  Crew   Idle     /     Worker idle"
+      }
+    },
+    {
+      "what": "2 · same hire after reconnect, changed payload and stale order",
+      "record": {
+        "revision": 3,
+        "stale": "Village changed. Review your order.",
+        "gold": 8,
+        "changed": "Request ID already used",
+        "duplicate": true,
+        "receipt": "Hired lumberjack   12 - 4 = 8 gold"
+      }
+    },
+    {
+      "what": "2 · collection before new output",
+      "record": {
+        "wood": 6,
+        "last": "End",
+        "rev": 5,
+        "pit": 4,
+        "id": "6ad7a8c9-7aa9-4829-9a71-f4f6e655fcee",
+        "mine": 1,
+        "turn": 3,
+        "worker": "Lumberjack",
+        "receipt": "Delivered 4 gold  /  Pit produced 4 gold",
+        "tracks": false,
+        "gold": 12,
+        "stone": 2,
+        "job": "",
+        "store": false,
+        "crew": ""
+      }
+    },
+    {
+      "what": "2 · construction reserved",
+      "record": {
+        "wood": 0,
+        "last": "Store",
+        "rev": 6,
+        "pit": 4,
+        "id": "c641d5db-99b7-4b02-b948-3b01ce7f6e6e",
+        "mine": 1,
+        "turn": 3,
+        "worker": "Lumberjack",
+        "receipt": "Storehouse   -4 gold, -6 wood",
+        "tracks": false,
+        "gold": 8,
+        "stone": 2,
+        "job": "",
+        "store": false,
+        "crew": "Store"
+      }
+    },
+    {
+      "what": "2 · output",
+      "record": "initialized\ninitialized"
+    },
+    {
+      "what": "3 · resume pending construction",
+      "record": {
+        "rev": 6,
+        "save": "Studio cloud",
+        "mode": "Resume",
+        "actions": "Resume History Guide Sound",
+        "detail": "8 gold home, 4 at pit. 0/8 wood.  Crew   Store     /     Worker idle"
+      }
+    },
+    {
+      "what": "3 · replay purchase and reject a second payload",
+      "record": {
+        "revision": 6,
+        "stale": "Village changed. Review your order.",
+        "gold": 8,
+        "changed": "Request ID already used",
+        "duplicate": true,
+        "receipt": "Storehouse   -4 gold, -6 wood"
+      }
+    },
+    {
+      "what": "3 · end turn three",
+      "record": {
+        "wood": 4,
+        "last": "End",
+        "rev": 8,
+        "pit": 8,
+        "id": "17ea3622-2f19-4a08-8d35-499873556130",
+        "mine": 1,
+        "turn": 4,
+        "worker": "Lumberjack",
+        "receipt": "Pit produced 4 gold  /  Storehouse ready  /  Delivered 4 wood  /  Tracks at the eastern pass",
+        "tracks": true,
+        "gold": 8,
+        "stone": 2,
+        "job": "",
+        "store": true,
+        "crew": ""
+      }
+    },
+    {
+      "what": "3 · output",
+      "record": "initialized\ninitialized"
+    },
+    {
+      "what": "4 · fresh saved settlement",
+      "record": {
+        "rev": 8,
+        "save": "Studio cloud",
+        "mode": "Resume",
+        "actions": "Resume History Guide Sound",
+        "detail": "8 gold home, 8 at pit. 4/24 wood.  Storehouse ready."
+      }
+    },
+    {
+      "what": "4 · verified Blender meshes, cloud layer, music and ambience",
+      "record": {
+        "players": 17,
+        "geometry": "Blender",
+        "playhead": 2.795,
+        "music": 0.5199999809265137,
+        "ambience": 0.4399999976158142,
+        "clouds": 32
+      }
+    },
+    {
+      "what": "4 · receipt history after resuming",
+      "record": {
+        "rev": 8,
+        "save": "Studio cloud",
+        "mode": "History",
+        "actions": "Location Older Newer Palace",
+        "detail": "Delivered 4 wood"
+      }
+    },
+    {
+      "what": "4 · actual muted buses",
+      "record": {
+        "music": 0,
+        "ambience": 0.4399999976158142,
+        "sfx": 0
+      }
+    },
+    {
+      "what": "4 · restored score, cue and forecast stem",
+      "record": {
+        "cue": 0.55,
+        "music": 0.5199999809265137,
+        "sfx": 0.8399999737739563,
+        "tension": 0.27000001072883606
+      }
+    },
+    {
+      "what": "4 · portrait touch stand then retreat",
+      "record": {
+        "rev": 8,
+        "save": "Studio cloud",
+        "mode": "Retreat",
+        "actions": "Forecast Back History Palace",
+        "detail": "Defender 10/10 HP. No return fire. The pass is exposed. No bed used."
+      }
+    },
+    {
+      "what": "4 · uncached save after previews and history",
+      "record": {
+        "wood": 4,
+        "last": "End",
+        "rev": 8,
+        "pit": 8,
+        "id": "17ea3622-2f19-4a08-8d35-499873556130",
+        "mine": 1,
+        "turn": 4,
+        "worker": "Lumberjack",
+        "receipt": "Pit produced 4 gold  /  Storehouse ready  /  Delivered 4 wood  /  Tracks at the eastern pass",
+        "tracks": true,
+        "gold": 8,
+        "stone": 2,
+        "job": "",
+        "store": true,
+        "crew": ""
+      }
+    },
+    {
+      "what": "4 · output",
+      "record": "initialized\ninitialized\nui-test: switching\nui-test: switching\nui-test: switching\nui-test: switching"
+    },
+    {
+      "what": "5 · separate empty test world",
+      "record": {
+        "rev": 0,
+        "save": "Studio cloud",
+        "mode": "Home",
+        "actions": "Palace History Guide Sound",
+        "detail": "First settlement   /   Tap the amber Palace to hire a lumberjack. Drag to pan. Pinch or scroll to zoom."
+      }
+    },
+    {
+      "what": "5 · alternate opening through same player remote",
+      "record": {
+        "1": {
+          "wood": 2,
+          "op": "Hire",
+          "rev": 1,
+          "pit": 0,
+          "mine": 1,
+          "gold": 8
+        },
+        "2": {
+          "wood": 2,
+          "op": "Gather",
+          "rev": 2,
+          "pit": 0,
+          "mine": 1,
+          "gold": 8
+        },
+        "3": {
+          "wood": 6,
+          "op": "End",
+          "rev": 3,
+          "pit": 4,
+          "mine": 1,
+          "gold": 8
+        },
+        "4": {
+          "wood": 6,
+          "op": "Collect",
+          "rev": 4,
+          "pit": 4,
+          "mine": 1,
+          "gold": 8
+        },
+        "5": {
+          "wood": 6,
+          "op": "End",
+          "rev": 5,
+          "pit": 4,
+          "mine": 1,
+          "gold": 12
+        }
+      }
+    },
+    {
+      "what": "5 · upgrade turn still pays four",
+      "record": {
+        "wood": 2,
+        "last": "End",
+        "rev": 7,
+        "pit": 8,
+        "id": "ba4c0d77-5912-4918-8d99-7343fa8251cc",
+        "mine": 2,
+        "turn": 4,
+        "worker": "Lumberjack",
+        "receipt": "Pit produced 4 gold  /  Mine level 2 ready  /  Tracks at the eastern pass",
+        "tracks": true,
+        "gold": 4,
+        "stone": 2,
+        "job": "",
+        "store": false,
+        "crew": ""
+      }
+    },
+    {
+      "what": "5 · first level two payout",
+      "record": {
+        "wood": 2,
+        "last": "End",
+        "rev": 8,
+        "pit": 14,
+        "id": "cfa036ae-bee5-43d6-96f3-f38ad733fe5d",
+        "mine": 2,
+        "turn": 5,
+        "worker": "Lumberjack",
+        "receipt": "Pit produced 6 gold",
+        "tracks": true,
+        "gold": 4,
+        "stone": 2,
+        "job": "",
+        "store": false,
+        "crew": ""
+      }
+    },
+    {
+      "what": "5 · Classic R4 handoff",
+      "record": {
+        "classic": true,
+        "settlement": false
+      }
+    },
+    {
+      "what": "5 · output",
+      "record": "initialized\ninitialized"
+    },
+    {
+      "what": "6 · local Cloudwatch.rbxl smoke test",
+      "record": {
+        "rev": 0,
+        "save": "Session only",
+        "mode": "Home",
+        "actions": "Palace History Guide Sound",
+        "detail": "First settlement   /   Tap the amber Palace to hire a lumberjack. Drag to pan. Pinch or scroll to zoom."
+      }
+    },
+    {
+      "what": "6 · local output",
+      "record": "initialized\ninitialized"
+    }
+  ]
+}

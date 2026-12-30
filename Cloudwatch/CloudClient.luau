@@ -1,4 +1,5 @@
 local rs=game:GetService("ReplicatedStorage")
+require(rs:WaitForChild("E1Client"))()
 local remote=rs:WaitForChild("CloudOrders")
 local R=require(rs:WaitForChild("Realm"))
 local V=require(rs:WaitForChild("Highlands"))
