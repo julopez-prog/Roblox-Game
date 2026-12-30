@@ -3,6 +3,8 @@ local Village=require(rs.SaffronView)
 local V=require(rs.Highlands)
 local atlas=require(rs.Atlas)
 for k,v in require(rs.LanternAtlas) do atlas[k]=v end
+for k,v in require(rs.AsterAtlas) do atlas[k]=v end
+local Star=require(rs.Starfield)
 local B=require(rs.VillageBook)
 local T=require(rs.Reach)
 local M={}
@@ -51,6 +53,10 @@ function M.new(view)
  local self=setmetatable({view=view,zoom=1,center=Vector2.zero,targets={}}, {__index=M})
  self.home=Village.new(view)
  self.homeModel=view.Sunward
+ for _,m in self.homeModel:GetChildren() do
+  if m.Name=="City" then local p=m:GetPivot().Position m:Destroy() put(self.homeModel,"Aureole",p,1.08) end
+ end
+ for i=-2,2 do put(self.homeModel,"Opal",v(i*3.73,-.48,-5.88),1.19+i*.073,1,i) end
  self.board=Instance.new("Model")
  self.board.Name="Lantern Reach"
  self.yard=Instance.new("Model")
@@ -116,7 +122,9 @@ function M:render(s,mode,opts)
  if self.mode~=mode then self.zoom=1 self.center=Vector2.zero end
  self.mode=mode
  self.homeModel.Parent=home and vport or nil self.home.changes.Parent=home and vport or nil
- self.board.Parent=tactical and vport or nil self.yard.Parent=mode=="Yard" and vport or nil
+ self.full=tactical and s.battle.keep~=nil
+ if self.land then self.land.Parent=nil end
+ self.board.Parent=tactical and not self.full and vport or nil self.yard.Parent=mode=="Yard" and vport or nil
  vport.CurrentCamera=home and self.home.cam or self.cam
  self.fx:ClearAllChildren() self.targets={}
  local function tag(name,point,text,style,rad)
@@ -140,6 +148,7 @@ function M:render(s,mode,opts)
   if s.seam==2 then
    for j=1,3 do block(self.fx,7+j*.35,.37,-.744,.241,.56,.31,"6ADDE7").CFrame*=CFrame.Angles(.3,.35,.58) end
   end
+ elseif self.full then Star.render(self,s,opts,tag)
  elseif tactical then
   local b=s.battle
   for i=1,35 do
@@ -152,7 +161,7 @@ function M:render(s,mode,opts)
     local legal=not own and chosen and chosen.hp>0 and not chosen.used and T.dist(chosen.i,i)<=T.range(chosen)
     patch(self.fx,p.X,.202,p.Z,1.75,n==opts.actor and "FFD357" or T.colors[u.k])
     put(self.fx,u.unit,p+v(0,.245,.12),u.unit=="Rider" and .72 or .87,u.k,own and -2.83 or .26)
-    tag(i,p+v(0,2.11,0),(own and (u.used and "Done" or u.unit) or T.names[u.k]).." "..u.hp,legal and "red" or own and "gold" or u.k==2 and "iris" or "rose",1.66)
+    tag(i,p+v(0,2.11,0),(own and (u.used and u.unit.." · Acted" or u.unit) or T.names[u.k]).." "..u.hp.." HP",legal and "red" or own and "friend" or u.k==2 and "iris" or "rose",1.66)
    elseif i==T.keep then tag(i,p+v(0,.17,.91),"Keep "..b.hp,"gold")
    elseif move then
     patch(self.fx,p.X,.223,p.Z,.868,"214B63") patch(self.fx,p.X,.25,p.Z,.591,"7DE9CD")
@@ -189,9 +198,9 @@ function M:layout()
   self.home.zoom=self.zoom self.home.center=self.center self.home:layout()
   self.unit=self.home.unit
  else
-  local d=math.max(38,(self.mode=="Battle" and 47 or 41)*sz.Y/math.max(sz.X,1))/self.zoom
-  local t=v(self.center.X,.42,self.center.Y)
-  cam.CFrame=CFrame.lookAt(t+v(.18,1.35,1).Unit*d,t)
+  local d=self.full and math.max(84,95*sz.Y/math.max(sz.X,1))/self.zoom or math.max(38,(self.mode=="Battle" and 47 or 41)*sz.Y/math.max(sz.X,1))/self.zoom
+  local t=v(self.center.X,self.full and -1.12 or .42,self.center.Y)
+  cam.CFrame=CFrame.lookAt(t+(self.full and v(.52,1.42,1) or v(.18,1.35,1)).Unit*d,t)
   self.unit=sz.Y/(2*d*math.tan(math.rad(14.5)))
  end
 end
@@ -202,6 +211,6 @@ function M:screen(point)
  return sz*.5+Vector2.new(q.X,-q.Y)*sz.Y/(-2*q.Z*math.tan(math.rad(cam.FieldOfView*.5)))
 end
 function M:destroy()
- self.board:Destroy() self.yard:Destroy() self.homeModel:Destroy() self.home.changes:Destroy()
+ if self.land then self.land:Destroy() end self.board:Destroy() self.yard:Destroy() self.homeModel:Destroy() self.home.changes:Destroy()
 end
 return M

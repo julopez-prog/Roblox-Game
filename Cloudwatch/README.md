@@ -1,17 +1,23 @@
-# Tribes of Cloudmarch · E2
+# Tribes of Cloudmarch · Lantern Reach
 
-[Open Cloudwatch.rbxl](Cloudwatch.rbxl) · [Playtest report](QA/E2/README.md) · [E2 systems](E2/README.md) · [Blender source](E2/Lantern.blend)
+[Play Cloudwatch.rbxl](Cloudwatch.rbxl) · [Redesign and Studio evidence](QA/Redesign/README.md) · [Blender scene](E2/Aster.blend) · [Model gallery](E2/Aster.png)
 
-![Captain Mira at Lantern Reach](QA/E2/E2-01.jpg)
+![Lantern Reach in Studio with two rival tribes, an archer and wood queued for delivery](QA/Redesign/Final.jpg)
 
-## First play
+## First turn
 
-Open **Cloudwatch.rbxl** in Roblox Studio and press **F5**. The Edit view is a miniature display. Play opens the menu with a choice of worlds.
+Open **Cloudwatch.rbxl** in Roblox Studio and press **F5**. Edit mode shows a display island. A fresh player starts with Captain Mira. A returning player resumes their saved world.
 
-- **Guided island** starts or resumes Lantern Reach. Captain Mira reacts to your orders. Hire the lumberjack, gather, and end the turn. Select your gold warrior and tap the central banner for 4 gold. Collect the pit payout, learn Drill and defend the keep. Pick a dot to move or a rival in range to strike. Confirm the action. End each turn to see the counterattack.
-- **Village** inside the tutorial opens its own economy. **Battle** takes you back without spending a turn. Beat Rainvale and Rosethorn or survive eight turns. **Field manual → Restart** resets practice only.
-- **Start village** or **Resume** opens Saffron. Visit **Workers**, **Mines**, **Construction**, **Research** and **Stores**. Scroll a panel for more choices. Tap a plot, rotate its doorway and review the price. A blocked plan costs nothing. Cancel reservations from **Work queue**.
-- **Menu → Main menu** switches worlds. Drag the map, pinch or use the zoom buttons. **Home** recenters it. **Classic R4** starts the earlier campaign until you stop Play.
+1. Select **Hire a lumberjack**, then **Hire for 4 gold**. Select **Gather wood** and **Confirm gathering**. You have 2 spendable wood and 4 due at turn end.
+2. Optionally select the gold warrior, pick the **+4 gold** beacon and confirm. Each unit can move or attack once per turn. Use **Defense** to select a unit from a list.
+3. Press **End turn**. Check the wood counter for 6 and the pit for 4 gold. **Collect pit gold** orders the cart. The payout reaches your treasury at the end of that turn.
+4. Compare a storehouse, a mine upgrade and Drill, or wait. Hold your keep through turn 8 or defeat both rivals. **Defense** lets you call archers or spend 2 wood to protect the keep for a turn.
+
+**More → Tech tree** opens research. **More → Compare plans** shows the cards. **Defense → First contact** reports forces in sight. Use the command list on smaller displays. Drag to pan, pinch or use +/− to zoom and choose **Center** to return. **E** focuses End and **Enter** activates the focused control.
+
+**Menu → Settings** changes hints, motion, contrast, type size and quiet mode. **Menu → Field manual → New defense** replaces only the current practice run after confirmation. Use it to start on a generated map if you have an older practice save.
+
+**Village** opens the practice economy. **Battle** returns to the defense. **Menu → Main menu** gives access to the separate Saffron slot, the guided island and Classic R4. Orders in Lantern Reach cannot spend Saffron supplies.
 
 ## Saves and sound
 
@@ -63,14 +69,14 @@ Local audio uses the bundled original Ogg files through CloudAudio. If Studio up
 ### Playing the Classic R4 option
 
 1. Open **Cloudwatch.rbxl** from this folder. Saffron, the Phoenix and an electric Rider stand above the clouds in Edit mode. Press **F5** to start a player session. Studio's **Run** command skips the player.
-2. Select **Menu → Classic R4** and choose **New Game**. The name below the diorama cycles through four previews. You always command Sunward against Rainvale, Nightfin and Rosethorn.
+2. Select **Menu → Main menu → Classic R4** and choose **New Game**. The name below the diorama cycles through four previews. You always command Sunward against Rainvale, Nightfin and Rosethorn.
 3. Select the Warrior to the right of Saffron. Pick the blue destination one tile east. Five newly discovered tiles raise your score from 545 to 570. Drag empty space to pan. Use **Map** to change scale.
 4. Open **Tech Tree** and research Riding for five stars. Use **Next Turn** to let your rivals act. Tap Saffron to train a Rider when you can afford it and the city tile is free. Tap an enemy in range to check the forecast before choosing whether to attack.
 5. **Menu → Settings** controls motion, music, ambience and effects independently. **Resume Game** returns to the current server's match. Stopping Studio resets it.
 
 ## Local audio
 
-The authoring installation already has the sounds. On another Windows machine, extract the complete kit, open the place and run `.\SetupCloudwatch.ps1` in PowerShell from this folder with Studio open. Start a fresh Play session. Run the installer again after Studio updates if needed. It checks the 18 Ogg copies under the running Studio version's content/sounds/CloudmarchR4 and refuses to overwrite any different file.
+The authoring installation already has the sounds. On another Windows machine, extract the complete kit, open the place and run `.\SetupCloudwatch.ps1` in PowerShell from this folder with Studio open. Start a fresh Play session. Run the installer again after Studio updates if needed. It checks the 19 Ogg copies under the running Studio version's content/sounds/CloudmarchR4 and refuses to overwrite any different file.
 
 Music, district loops and effects use local Studio paths. Public playback needs authorized Roblox audio asset IDs, updated routing and a test in the intended experience. No publish or audio upload is included.
 

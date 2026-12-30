@@ -1,0 +1,494 @@
+{
+  "teamCreateVersion": 16,
+  "localPlaceSHA256": "b53b656c2e17084fc7ecd0d7321dbfc9cb9700595c705eaa08208156e8167da9",
+  "observations": [
+    {
+      "test": "Source parity cloud",
+      "data": {
+        "VillageWorld": "16051.3740497716",
+        "Labels": "1693.2698148777",
+        "Reach": "5379.2704714321",
+        "Gestures": "3329.2682490398",
+        "Helm": "4672.1290724587",
+        "Orders": "21220.4171291498",
+        "Astrolabe": "8103.1336467406",
+        "CloudClient": "35978.598233373",
+        "Starfield": "6612.2932959212",
+        "AsterAtlas": "24668.1791007170",
+        "Expedition": "22172.3205388450",
+        "E2Server": "5651.2667481867",
+        "CloudAudio": "4078.958792197",
+        "Islands": "9595.1236190216",
+        "Watershed": "6130.2812116160"
+      }
+    },
+    {
+      "test": "01 • Ack loss / Fir Gate",
+      "data": {
+        "wood": "Wood 2/8",
+        "readyMs": 4885,
+        "header": "Hold the keep",
+        "slot": "Reach",
+        "revision": 0,
+        "save": "Studio",
+        "page": "Lesson",
+        "gold": "12 gold"
+      }
+    },
+    {
+      "test": "01 Hire committed",
+      "data": {
+        "wood": 2,
+        "last": "Hire",
+        "rev": 1,
+        "pit": 0,
+        "tech": [],
+        "slot": "Reach",
+        "turn": 1,
+        "kills": 0,
+        "uncached": true,
+        "keep": 14,
+        "gold": 8,
+        "mythos": 0,
+        "queue": 0,
+        "result": "",
+        "attempts": 0
+      }
+    },
+    {
+      "test": "01 visible units and sound readiness",
+      "data": {
+        "live": {
+          "1": "Quay",
+          "2": "Select",
+          "3": "March"
+        },
+        "meshes": 76,
+        "tags": {
+          "Pin1888": "Warrior · 12 HP",
+          "Pin1887": "",
+          "Pin1889": "",
+          "Pin1824": "Beacon +4"
+        },
+        "ready": 18
+      }
+    },
+    {
+      "test": "01 Missing confirmation",
+      "data": {
+        "revision": 2,
+        "title": "Check this order",
+        "slot": "Reach",
+        "notice": "Hold through turn 8",
+        "page": "Reconcile",
+        "actions": "RetryOrder Reload"
+      }
+    },
+    {
+      "test": "01 Single pending job before check",
+      "data": {
+        "wood": 2,
+        "last": "Gather",
+        "rev": 3,
+        "pit": 0,
+        "tech": [],
+        "slot": "Reach",
+        "turn": 1,
+        "kills": 0,
+        "uncached": true,
+        "keep": 14,
+        "gold": 12,
+        "mythos": 0,
+        "queue": 0,
+        "result": "",
+        "attempts": 0
+      }
+    },
+    {
+      "test": "01 Same ID recovered",
+      "data": {
+        "revision": 3,
+        "title": "Gathering queued",
+        "slot": "Reach",
+        "notice": "Gathering queued · +4 at turn end",
+        "page": "Lesson",
+        "actions": "Defense More"
+      }
+    },
+    {
+      "test": "02 • Cold reconnect / queued",
+      "data": {
+        "wood": "Wood 2/8\n+4 due",
+        "readyMs": 2702,
+        "header": "Gathering queued",
+        "slot": "Reach",
+        "revision": 3,
+        "save": "Studio",
+        "page": "Lesson",
+        "gold": "12 gold"
+      }
+    },
+    {
+      "test": "02 Six wood and one payout",
+      "data": {
+        "wood": 6,
+        "last": "End",
+        "rev": 4,
+        "pit": 4,
+        "tech": [],
+        "slot": "Reach",
+        "turn": 2,
+        "kills": 0,
+        "uncached": true,
+        "keep": 14,
+        "gold": 12,
+        "mythos": 0,
+        "queue": 0,
+        "result": "",
+        "attempts": 0
+      }
+    },
+    {
+      "test": "02 Retry settled End and reject edited ID",
+      "data": {
+        "changed": "Request ID already used",
+        "turn": 2,
+        "duplicate": true
+      }
+    },
+    {
+      "test": "02 Crossing, cart and Drill",
+      "data": {
+        "wood": 6,
+        "last": "End",
+        "rev": 9,
+        "pit": 8,
+        "tech": {
+          "Drill": true
+        },
+        "slot": "Reach",
+        "turn": 4,
+        "kills": 0,
+        "uncached": true,
+        "keep": 14,
+        "gold": 10,
+        "mythos": 0,
+        "queue": 0,
+        "result": "",
+        "attempts": 0
+      }
+    },
+    {
+      "test": "03 • Accessibility / Ember Steps",
+      "data": {
+        "wood": "Wood 2/8",
+        "readyMs": 4035,
+        "header": "Hold the keep",
+        "slot": "Reach",
+        "revision": 0,
+        "save": "Studio",
+        "page": "Lesson",
+        "gold": "12 gold"
+      }
+    },
+    {
+      "test": "03 Preferences and safe layout",
+      "data": {
+        "panel": "389, 331",
+        "list": {
+          "simple": "Off",
+          "still": "On",
+          "contrast": "Off",
+          "Replay": "Current step",
+          "large": "On",
+          "captionsOff": "Off",
+          "paused": "Off",
+          "quiet": "Off",
+          "skip": "On"
+        },
+        "pos": "16, 657",
+        "origin": "0, -58",
+        "gui": "401, 778"
+      }
+    },
+    {
+      "test": "03 Unguided portrait delivery",
+      "data": {
+        "wood": 6,
+        "last": "End",
+        "rev": 3,
+        "pit": 4,
+        "tech": [],
+        "slot": "Reach",
+        "turn": 2,
+        "kills": 0,
+        "uncached": true,
+        "keep": 14,
+        "gold": 8,
+        "mythos": 0,
+        "queue": 0,
+        "result": "",
+        "attempts": 0
+      }
+    },
+    {
+      "test": "03 Saved display settings",
+      "data": {
+        "skip": true,
+        "still": true,
+        "slot": "Reach",
+        "quiet": true,
+        "large": true
+      }
+    },
+    {
+      "test": "04 • Accessibility rejoin and Home",
+      "data": {
+        "wood": "Wood 6/8",
+        "readyMs": 2843,
+        "header": "Lantern Reach",
+        "slot": "Reach",
+        "revision": 3,
+        "save": "Studio",
+        "page": "Lesson",
+        "gold": "8 gold"
+      }
+    },
+    {
+      "test": "04 select world",
+      "data": {
+        "revision": 3,
+        "title": "Lantern Reach",
+        "slot": "Reach",
+        "notice": "Ember Steps  ·  Hold through turn 8",
+        "page": "Lesson",
+        "actions": "Collect Defense More"
+      }
+    },
+    {
+      "test": "04 Inspect independent home",
+      "data": {
+        "1": false,
+        "2": "Saffron",
+        "3": 0
+      }
+    },
+    {
+      "test": "04 Home saved",
+      "data": {
+        "wood": 2,
+        "last": "Hire",
+        "rev": 1,
+        "slot": "Home",
+        "tech": [],
+        "turn": 1,
+        "uncached": true,
+        "gold": 8,
+        "mythos": 0,
+        "pit": 0,
+        "queue": 0,
+        "attempts": 0
+      }
+    },
+    {
+      "test": "04 Reach unchanged",
+      "data": {
+        "wood": 6,
+        "last": "End",
+        "rev": 3,
+        "pit": 4,
+        "tech": [],
+        "slot": "Reach",
+        "turn": 2,
+        "kills": 0,
+        "uncached": true,
+        "keep": 14,
+        "gold": 8,
+        "mythos": 0,
+        "queue": 0,
+        "result": "",
+        "attempts": 0
+      }
+    },
+    {
+      "test": "04 Storehouse paid, built and saved",
+      "data": {
+        "wood": 0,
+        "last": "End",
+        "rev": 5,
+        "slot": "Home",
+        "tech": [],
+        "turn": 3,
+        "uncached": true,
+        "gold": 4,
+        "mythos": 0,
+        "pit": 8,
+        "queue": 0,
+        "attempts": 0
+      }
+    },
+    {
+      "test": "05 • Home rejoin / full defense",
+      "data": {
+        "wood": "Wood 0/24",
+        "readyMs": 2483,
+        "header": "Saffron",
+        "slot": "Home",
+        "revision": 5,
+        "save": "Studio",
+        "page": "Village",
+        "gold": "4 gold"
+      }
+    },
+    {
+      "test": "05 E only focuses End",
+      "data": {
+        "slot": "Reach",
+        "guide": false,
+        "revision": 3,
+        "focus": "End"
+      }
+    },
+    {
+      "test": "05 keyboard completion",
+      "data": {
+        "revision": 4,
+        "title": "Lantern Reach",
+        "slot": "Reach",
+        "notice": "Turn 2 complete   ·   Pit 8   ·   Rival near",
+        "page": "Lesson",
+        "actions": "Collect Defense More"
+      }
+    },
+    {
+      "test": "05 Threat approaching",
+      "data": {
+        "wood": 6,
+        "last": "End",
+        "rev": 6,
+        "pit": 12,
+        "tech": [],
+        "slot": "Reach",
+        "turn": 5,
+        "kills": 0,
+        "uncached": true,
+        "keep": 14,
+        "gold": 8,
+        "mythos": 0,
+        "queue": 0,
+        "result": "",
+        "attempts": 0
+      }
+    },
+    {
+      "test": "05 Shield applied",
+      "data": {
+        "wood": 4,
+        "last": "End",
+        "rev": 9,
+        "pit": 12,
+        "tech": [],
+        "slot": "Reach",
+        "turn": 7,
+        "kills": 0,
+        "uncached": true,
+        "keep": 14,
+        "gold": 8,
+        "mythos": 0,
+        "queue": 0,
+        "result": "",
+        "attempts": 0
+      }
+    },
+    {
+      "test": "05 Completed without guide",
+      "data": {
+        "wood": 0,
+        "last": "End",
+        "rev": 13,
+        "pit": 12,
+        "tech": [],
+        "slot": "Reach",
+        "turn": 9,
+        "kills": 0,
+        "uncached": true,
+        "keep": 14,
+        "gold": 8,
+        "mythos": 0,
+        "queue": 0,
+        "result": "Victory",
+        "attempts": 0
+      }
+    },
+    {
+      "test": "05 completion audio",
+      "data": {
+        "loaded": true,
+        "last": "Bloom",
+        "muted": false,
+        "scorePlaying": true
+      }
+    },
+    {
+      "test": "Source parity cloud",
+      "data": {
+        "VillageWorld": "16051.3740497716",
+        "Labels": "1693.2698148777",
+        "Reach": "5379.2704714321",
+        "Gestures": "3329.2682490398",
+        "Helm": "4672.1290724587",
+        "Orders": "21220.4171291498",
+        "Astrolabe": "8103.1336467406",
+        "CloudClient": "35978.598233373",
+        "Starfield": "6612.2932959212",
+        "AsterAtlas": "24668.1791007170",
+        "Expedition": "22172.3205388450",
+        "E2Server": "5651.2667481867",
+        "CloudAudio": "4078.958792197",
+        "Islands": "9595.1236190216",
+        "Watershed": "6130.2812116160"
+      }
+    },
+    {
+      "test": "06 Local visual inspection",
+      "data": {
+        "revision": 6,
+        "title": "Guard a crossing",
+        "slot": "Reach",
+        "notice": "Rivals approaching",
+        "page": "Confirm",
+        "actions": "Confirm"
+      }
+    },
+    {
+      "test": "06 Local play timings and meshes",
+      "data": {
+        "details": {
+          "Warrior": "Blender",
+          "Opal": "Blender",
+          "Mira": "Blender",
+          "Aureole": "Blender",
+          "Mine": "Blender",
+          "Starbridge": "Blender",
+          "Reeds": "Blender",
+          "Mist": "Blender",
+          "Ember": "Blender",
+          "SunwardGuard": "Blender",
+          "Rider": "Blender",
+          "Crownwood": "Blender"
+        },
+        "meshes": 87,
+        "attributes": {
+          "FirstChoiceMs": 4828,
+          "Revision": 6,
+          "Slot": "Reach",
+          "Mode": "Tactics",
+          "Save": "Session",
+          "ControlReady": 2589,
+          "FirstOrderMs": 5694
+        },
+        "elapsed": 54.958336199168116
+      }
+    }
+  ]
+}

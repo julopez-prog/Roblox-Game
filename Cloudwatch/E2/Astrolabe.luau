@@ -1,0 +1,183 @@
+-- Aster design tokens and live overlays. Components never hold game state.
+local M={}
+local V=require(script.Parent.Highlands)
+local B=require(script.Parent.VillageBook)
+local hex,off=Color3.fromHex,UDim2.fromOffset
+local gold,sky,pale,mid,ink="FFD477","87EFFF","FFF6DC","193651","102137"
+function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
+ local self={}
+ local layer=make(gui,"Frame","Observatory") layer.Visible=false
+ local arrow=make(gui,"Frame","MiraPointer") arrow.ZIndex=12 arrow.Active=false
+ local function edge(p,color,width)
+  outline(p,color) p.Edge.Thickness=width or 1
+ end
+ for i,col in {"FFF7CB","102137","FFD447"} do
+  local d=({4,3,0})[i]
+  for j=0,12 do
+   local seg=make(arrow,"Frame","Wing",col)
+   seg.ZIndex=i
+   bounds(seg,j*2-d,math.abs(j-6)*.12+j*1.12-d,3+2*d,29-2*j*1.12+2*d)
+   if i==3 and j<4 then
+    local cut=make(arrow,"Frame","Notch","102137")
+    cut.ZIndex=4 bounds(cut,j*2,8+j*1.6,2,14-j*3.2)
+   end
+  end
+ end
+ arrow.Size=off(28,30) arrow.Visible=false
+ local scale=make(arrow,"UIScale","Device")
+ local gs=game:GetService("GuiService")
+ local input=game:GetService("UserInputService")
+ local key,elapsed,idle=nil,0,0
+ function self:aim(o)
+  self.owner=o
+  local name=o and (o.Name..ui.page..ui.s.revision)
+  if key~=name then key=name elapsed=0 idle=0 self.reminded=false end
+  arrow.Visible=false
+ end
+ function self:tick(dt,blocked)
+  local o=self.owner
+  if blocked or ui.busy or not o or not o.Parent or not o.Visible or ui.pref.paused or ui.pref.skip or layer.Visible then arrow.Visible=false return end
+  local p=o.AbsolutePosition-gui.AbsolutePosition
+  local size=o.AbsoluteSize
+  if o.Parent:IsA("ScrollingFrame") and (p.Y<o.Parent.AbsolutePosition.Y-gui.AbsolutePosition.Y-1 or p.Y+size.Y>o.Parent.AbsolutePosition.Y-gui.AbsolutePosition.Y+o.Parent.AbsoluteSize.Y+1) then arrow.Visible=false return end
+  elapsed+=dt idle+=dt
+  local amp=not ui.pref.still and elapsed<1.8 and 2*(1-math.cos(elapsed*math.pi/.45)) or 0
+  local z=input.PreferredInput==Enum.PreferredInput.Gamepad and 1.3 or input.TouchEnabled and 1.13 or 1
+  scale.Scale=z
+  local left=p.X>=52
+  arrow.Rotation=left and 0 or 90
+  local x=left and (p.X-10-31*z+amp) or (p.X+size.X*.5-14*z)
+  local y=left and (p.Y+size.Y*.5-15*z) or (p.Y-11-30*z+amp)
+  arrow.Position=off(x,y) arrow.Visible=true
+  if idle>=10 and o:FindFirstChild("Edge") then o.Edge.Thickness=2 end
+  if idle>=15 and not self.reminded and ui.page=="Lesson" then
+   self.reminded=true gui.Explain.Visible=true gui.Receipt.Visible=false
+  end
+ end
+ local function plate(parent,id,x,y,w,h,c,r,border)
+  local p=make(parent,"Frame",id,c,r) bounds(p,x,y,w,h)
+  if border then edge(p,border,1.5) end return p
+ end
+ local function title(parent,str,x,y,w,h,size,color)
+  local t=text(parent,"Text",str,size,color or pale)
+  bounds(t,x,y,w,h) return t
+ end
+ local function starfield()
+  local skybox=gui.Sky
+  local rand=Random.new(335)
+  for i=1,126 do
+   local n=i%11==0 and 4 or i%5==0 and 2 or 1
+   local a=make(skybox,"Frame","Star",i%7==0 and "C1A3FD" or "A5D6FA")
+   a.Size=off(n,n) a.Rotation=45 a.Position=UDim2.fromScale(rand:NextNumber(),rand:NextNumber())
+   a.BackgroundTransparency=rand:NextNumber(.07,.62)
+  end
+  for i=1,4 do
+   local a=make(skybox,"Frame","Orbit",nil,1000)
+   a.Size=UDim2.fromScale(.49,.19) a.Rotation=i%2==0 and 34 or -27
+   a.Position=UDim2.fromScale(i<=2 and -.2 or .72,i%2==0 and .22 or .68)
+   edge(a,i%2==0 and "9B66CC" or "69DCE8") a.Edge.Transparency=.67
+  end
+ end
+ starfield()
+ local function medallion(host,key,x,y,d,tint)
+  local rim=plate(host,"Medal",x-d/2,y-d/2,d,d,"12253D",999,tint)
+  gradient(rim,"E4FFFF","5F749E")
+  local a=make(rim,"ViewportFrame","Miniature") a.Size=UDim2.fromScale(1,1)
+  local cam=Instance.new("Camera",a) cam.FieldOfView=33 a.CurrentCamera=cam
+  a.Ambient=hex("B7C6DD") a.LightColor=hex("FFF8DE") a.LightDirection=Vector3.new(-.54,-.88,-.51)
+  local m=V.place(a,key,Vector3.zero,"FF813A",.04,"Focus")
+  local r,sz=m:GetBoundingBox()
+  cam.CFrame=CFrame.lookAt(r.Position+Vector3.new(.48,.59,1).Unit*math.max(sz.X,sz.Y,sz.Z)*2.48,r.Position)
+ end
+ local function showWheel(host,w,h,items)
+  local D=math.min(w-30,h-18,500)
+  if D<242 then return end
+  local r=D/2
+  local circle=plate(host,"TechWheel",(w-D)*.5,(h-D)*.5,D,D,"10334B",999,"D6AA6B")
+  circle.BackgroundTransparency=.06
+  for _,f in {.96,.6} do
+   local ring=plate(circle,"Ring",r*(1-f),r*(1-f),D*f,D*f,nil,999,"5191A0")
+   ring.Edge.Transparency=.32
+  end
+  local branches={"Tools","Lore","Drill","Riding","Prospect"}
+  for i,name in branches do
+   local a=(i-1)*math.pi*.4-math.pi*.5
+   local x,y=math.cos(a),math.sin(a)
+   local d=r*.65
+   local rod=plate(circle,"Spoke",r+x*d/2-d/2,r+y*d/2,d,2,"C09A59")
+   rod.Rotation=math.deg(a)
+   local def=B.tech[name]
+   local id="Study_"..name
+   for _,it in items do if it.id==id then
+    local width=math.clamp(D*.22,66,109)
+    local o=button(circle,id,name.."\n"..(ui.s.tech[name] and "Known" or def[3].gold.." gold"),it.fn,ui.s.tech[name] and "246866" or mid)
+    bounds(o,r+x*d-width/2,r+y*d-25,width,50)
+    o.TextSize=D<330 and 12 or 15 o.Edge.Color=hex(ui.s.tech[name] and sky or gold)
+    if D>=354 then
+     gradient(o,"FFFFFF","A4BADC")
+     medallion(circle,({"Foundry","Waylight","SunwardGuard","Rider","Opal"})[i],r+x*d,r+y*d+(y<-.6 and 52 or -52),54,gold)
+    end
+   end end
+  end
+  local center=plate(circle,"Seal",r-28,r-28,56,56,"126955",30,gold)
+  title(center,tostring(ui.s.gold).." G",0,0,56,56,15)
+ end
+ local function cards(host,w,h,items,p)
+  if h<186 or w<286 then return end
+  local width=math.min(w-24,636) local height=math.min(h-16,298)
+  local pane=plate(host,p,(w-width)/2,(h-height)/2,width,height,"102137",14,"D6AC70")
+  title(pane,p=="Stats" and "FIRST CONTACT" or "CHOOSE AN INVESTMENT",0,7,width,33,16,gold)
+  local span=p=="Stats" and (height-62)/3 or (width-38)/3
+  for i=1,3 do
+   local it=items[i] if not it then break end
+   local is=p=="Stats" local x=is and 12 or 12+(i-1)*(span+7) local y=is and 43+(i-1)*(span+5) or 45
+   local ww=is and width-24 or span local hh=is and span or height-57
+   local color=({gold,"99F4AF",sky})[i]
+   local o=button(pane,"Plan"..i,"",it.fn,({"493565","205346","244367"})[i])
+   bounds(o,x,y,ww,hh) o.Edge.Color=hex(color) o.Edge.Thickness=1.6
+   if is then
+    title(o,it.t,0,0,ww*.5,hh,ww<340 and 13 or 17,color)
+    title(o,it.sub,ww*.5,0,ww*.49,hh,ww<340 and 12 or 15)
+   else
+    local r=math.min(hh*.206,ww*.29)
+    medallion(o,({"Storehouse","Mine","SunwardGuard"})[i],ww/2,hh*.28,2*r,color)
+    gradient(o,"FFFFFF","ADBEE1")
+    title(o,it.t,1,hh*.49,ww-2,hh*.21,ww<125 and 12 or 18,color)
+    title(o,it.sub,3,hh*.695,ww-6,hh*.28,ww<125 and 11 or 14)
+   end
+  end
+ end
+ function self:overlay(view,items)
+  local p=ui.page
+  layer:ClearAllChildren()
+  layer.Position=view.Position layer.Size=view.Size
+  layer.Visible=p=="Research" or p=="Stats" or p=="Invest" or p=="Overview"
+  layer.Active=layer.Visible
+  if not layer.Visible then return end
+  local w,h=view.AbsoluteSize.X,view.AbsoluteSize.Y
+  if p=="Research" then showWheel(layer,w,h,items)
+  elseif p=="Overview" then
+   local b=ui.s.battle
+   local z=math.min(w-10,h-10)/64
+   local region=button(layer,"Chart","",function() end,"152B47")
+   bounds(region,(w-z*64)/2,(h-z*64)/2,z*64,z*64) edge(region,sky)
+   for j=1,7 do
+    plate(region,"Lat",0,j*z*8,z*64,1,"22415F")
+    plate(region,"Long",j*z*8,0,1,z*64,"22415F")
+   end
+   for k,c in b.cells do
+    local i=tonumber(k)
+    local col=i==b.keep and gold or c[4]>0 and "61748A" or c[1]==2 and pale or c[5]==1 and sky or c[1]==1 and "B59BFF" or ({"72B867","DC8940","43AB8A"})[c[3]+1]
+    plate(region,k,(i-1)%64*z,math.floor((i-1)/64)*z,z,z,col)
+   end
+   region.Activated:Connect(function(inputObject)
+    if not inputObject or not b.keep then return end
+    local pos=Vector2.new(inputObject.Position.X,inputObject.Position.Y)-region.AbsolutePosition
+    local i=1+math.floor(pos.X/z)+64*math.floor(pos.Y/z)
+    if b.cells[tostring(i)] then ui:focusCell(i) end
+   end)
+  else cards(layer,w,h,items,p) end
+ end
+ return self
+end
+return M

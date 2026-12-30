@@ -1,5 +1,7 @@
 # E2 · Village economy and Lantern Reach
 
+The [turn redesign](../QA/Redesign/README.md) updates the opening, new practice maps, controls, art and verification results. The sections below describe the original E2 economy and historical asset pass. See [current controls](../README.md) for the playable version.
+
 The 150-page expansion guide defines the E2 acceptance tests on page 143. Pages 17–34 describe local production, storage, siting and research. Lantern Reach adds a guided practice campaign to the same economy. The older 100-page guide in the repository covers the original game.
 
 ## The two save slots

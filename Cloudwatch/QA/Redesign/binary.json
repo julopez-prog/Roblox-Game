@@ -1,0 +1,99 @@
+{
+  "unchangedFromE1": 41,
+  "place": "b53b656c2e17084fc7ecd0d7321dbfc9cb9700595c705eaa08208156e8167da9",
+  "count": 58,
+  "matches": {
+    "CloudClient": "6397bcf5798692a84263f66d88e7c95d558a7fe8ff99cb1959aa3e3a21ad49d1",
+    "TideRules": "8027fbf70f1e6dec19f609f904883ae9baf7ddc3f49025cf4fb8f6efe547cd52",
+    "Voyage": "db076707ed2395933ae77ecbb7190f9e0ec85c2f6aa56387a8af1ff198735850",
+    "HarborMedia": "2fae9526cc3dbf36a808615370583d0c42f25ca8e0a300a75d929ae14effeb14",
+    "GraphicsQuality": "fd3453c19ea6726c13ef022bcc145bed9e80ff882b8d689acb5184b96de799c5",
+    "Charts": "ccb83a16454f0b69b22e43d600d12ede7e042e8b87974be7428cf896861bdda0",
+    "Admiralty": "54856a308d245d9c48a12dbeac53108bc1a776f192e603b9f55999f100f32b23",
+    "Realm": "7d268ff0ce71194f9cb6f88c707ea693ea96bd3fa60b7dcf3da8816731029737",
+    "CloudKit": "b0271ad05a83dbdd660eab22978eef9f3922b2dc80fc97c7968306c8e7a3d14f",
+    "Vista": "472c4c222edaaf7debbd514adefcdf5b19ee449d33207e8c1530b76f6d3f3f26",
+    "CloudAudio": "c92dd5a8cfa4d91f20690b07e351e66dcc924b0387ea2f9bcb63b98cc8760da1",
+    "Atlas": "1c2bcbbe21f105a96bcab3e1bebcec86f77169872e00464b434f384cda32a8b6",
+    "Highlands": "c39e22397e1a80cbfc762878cbb37f480223b9b767f321e55c438044deeee9aa",
+    "Tokens": "e0862163af1de0467ac530618122b8a59d4ae268d4b8e585d9dc91f19dbb2e19",
+    "Settlement": "13f7cf933d7acc97b025b49ec5e8e69d181c4f6f02ea804b5d54d687bbc0674c",
+    "E1Atlas": "32e4b4e39c3e6e8a9ab4ae93ba98e246b2c9247a6584f4634464529b8b1cde53",
+    "SaffronView": "bd2220127277043040b34d85b1e77b9e26ed81ffbf7b55a61443afa7908ed379",
+    "E1Client": "b9cb3e2978a6478a7a2e1001f849e6da41a7e8904fabda12b312b1145f8fd18d",
+    "LanternAtlas": "66c3817991932aae5ce8fe348fe3876e9caca5cc8befba08082ef53596c076d3",
+    "Reach": "3dfc23196fd08ce24d22900b54e4fa3e2596d9fcbea8da28e209fd22d34b8c3a",
+    "VillageBook": "a71cd68a1b0e8ccca06fb78ef7cabc27e9057d8d7f0aef199d7eac7361028a58",
+    "VillageWorld": "9fb1845467ddd52d0140795f5c8d9018d6a2855fdd254aaec31f819de505b82a",
+    "Islands": "762653a11185466df0938b3b67c5e05e73ce91020142243e7fd7207b802e5960",
+    "Orders": "d7f81db902433f2d4ee445a229ea8414f44e418c3d8576817080ba92e6dea092",
+    "Expedition": "09412d9026897bb3c4f9e411ccb3ba9795281e973b2b8f300dc605b7ee282fc7",
+    "Watershed": "0e4d28db92c0f1819f2c971fef29ae1aa36853f5c393c85cc0b0fc5f6b391e56",
+    "AsterAtlas": "578ada2a0143e0a8b47561d8b8d0c7556289c89729a4c5298516489fd072f386",
+    "Starfield": "d8b3609af5b161f262f1bab1472710ea6e8d95eba5c67cc3390f0bd399dd264c",
+    "Astrolabe": "d183180fbf3e2a08b98a0226d82feaff81658d6936689b41a00beb860d0d9a9a",
+    "Helm": "58b8918abe95450e3778468b475cc13478fd12b22d0b08864b718327016c7788",
+    "Labels": "9828c7f55350a1846af7c57e0c030cd0c2910d51770e6628723f33b21ba977b7",
+    "Gestures": "7027e79bac3fc1eb108697ab6e63d0ce323967635009be72ede14a99c78d3c53",
+    "TideTests": "254349f0a00a64ef86c1bac9e0bdf6d6b282c8b6c91939494aa414f31057679d",
+    "M2Tests": "702d01094f37a5ac2ac9e63580f4029eed44ba3d7c94b87dcd92781eba5185be",
+    "RealmTests": "374cfa6f4d3965d1b4fbd8e2a0ec24cddda12aefbe8db5f6e8cbfb6963c35576",
+    "HarborServer": "d1bc05ae8011a60b108a3ac7b8afdebc14a2cdc2891c03b0b72f7f825767c063",
+    "CloudServer": "8d2e4b31d2110087e2e6fa5b01118d4218a1bf3352c6442f23eeae6dd3a4c4cb",
+    "E1Server": "250edc069a2a96f86506e3485e191c6895748bb4fb3c86435a00b4c70d72810d",
+    "E2Server": "abe27cafddf18fbdde36f555f7c895193aaf2abb4279767b55c28c31bd3dae59"
+  },
+  "captures": {
+    "Final.jpg": [
+      1268,
+      812
+    ],
+    "invA.jpg": [
+      1268,
+      812
+    ],
+    "OpenA.jpg": [
+      1268,
+      812
+    ],
+    "Quote.jpg": [
+      1268,
+      812
+    ],
+    "wheelA.jpg": [
+      1268,
+      812
+    ]
+  },
+  "audioSeconds": {
+    "Bloom": 3.0,
+    "Cistern": 8.0,
+    "Court": 8.0,
+    "Drive": 1.274,
+    "Glass": 8.0,
+    "Gravel": 0.744,
+    "Hoof": 1.192,
+    "Impact": 0.48,
+    "Latch": 1.2,
+    "March": 48.0,
+    "Quay": 8.0,
+    "Rain": 12.0,
+    "Reveal": 1.76,
+    "Reward": 1.44,
+    "Select": 0.55,
+    "Sky": 48.0,
+    "Splash": 0.989,
+    "Step": 0.93,
+    "Tension": 48.0
+  },
+  "triangles": {
+    "Aureole_Focus": 1136,
+    "Starbridge_Focus": 372,
+    "Opal_Focus": 220,
+    "Ember_Focus": 224,
+    "Reeds_Focus": 284,
+    "Crownwood_Focus": 228,
+    "SunwardGuard_Focus": 354,
+    "Waylight_Focus": 196
+  }
+}

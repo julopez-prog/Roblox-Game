@@ -2,7 +2,9 @@
 local Audio={}
 local players={}
 local groups={Music=true,Ambience=true,SFX=true}
-local base={March=.52,Tension=.27,Bloom=.29,Court=.44,Cistern=.4,Glass=.46,Quay=.38,Rain=.29,
+local quiet=false
+function Audio.quiet(v) quiet=v end
+local base={Latch=.62,March=.52,Tension=.27,Bloom=.29,Court=.44,Cistern=.4,Glass=.46,Quay=.38,Rain=.29,
  Select=.84,Step=.76,Reveal=.52,Reward=.84,Hoof=.67,Gravel=.64,Splash=.67,Drive=.64,Impact=.78}
 local zones={"Court","Cistern","Quay","Glass"}
 local root=Instance.new("Folder")
@@ -39,9 +41,9 @@ local link=run.Heartbeat:Connect(function(dt)
  for n,p in pairs(players) do
   if not p.Looping then continue end
   local active=groups[bus(n)] and (n=="March" or onBoard and (n==zone or (n=="Tension" and threat)))
-  local gain=active and base[n] or 0
+  local gain=active and base[n]*(quiet and .27 or 1) or 0
   if bus(n)=="Music" and os.clock()<duck then gain*=.56 end
-  local speed=bus(n)=="Music" and 5 or .667
+  local speed=bus(n)=="Music" and 3.33 or .667
   p.Volume+=math.clamp(gain-p.Volume,-dt*speed*base[n],dt*speed*base[n])
  end
 end)
@@ -52,11 +54,20 @@ function Audio.toggle(k)
   for n,p in pairs(players) do if bus(n)==k then p.Volume=0 if not p.Looping then p:Stop() end end end
  end
 end
+local lastHit=-1
 function Audio.cue(n)
  local p=players[n]
  if not p or not groups[bus(n)] or not p.IsReady then return end
- if n=="Reward" or n=="Impact" then duck=os.clock()+.61 end
- p.Volume=base[n] p.TimePosition=0 p:Play()
+ if n=="Impact" then if os.clock()-lastHit<.22 then return end lastHit=os.clock() end
+ local count=0
+ for _,other in players do if not other.Looping and other.IsPlaying then count+=1 end end
+ if count>=3 then
+  if n=="Select" then return end
+  if players.Select.IsPlaying then players.Select:Stop() else for _,o in players do if not o.Looping and o.IsPlaying then o:Stop() break end end end
+ end
+ if n=="Reward" or n=="Impact" then duck=os.clock()+.45 end
+ root:SetAttribute("LastCue",n)
+ p.Volume=base[n]*(quiet and .37 or 1) p.TimePosition=0 p:Play()
 end
 function Audio.accept(op,b,a,i,j)
  if op=="New" then return end

@@ -19,8 +19,12 @@ local function fresh(mini)
  if mini then s.battle=Reach.start() s.village="Lantern Reach" s.seed=3883 end
  return s
 end
-function W.open(record,mini)
- if not record then return fresh(mini) end
+function W.open(record,mini,seed)
+ if not record then
+  local s=fresh(mini)
+  if mini and seed then Reach.setup(s,seed) end
+  return s
+ end
  if record.schema==2 then
   assert(record.mini==mini and W.valid(record),"Unsupported save")
   return record
@@ -52,6 +56,15 @@ function W.valid(s)
  for _,t in s.tasks do if not whole(t.left) or t.left==0 or not whole(t.qty) then return false end end
  for _,b in s.plots do if not B.plan[b.kind] or not whole(b.slot) or b.slot<1 or b.slot>20 or not whole(b.rot) or b.rot>3 then return false end end
  if s.mini and (type(s.battle)~="table" or type(s.battle.army)~="table" or not whole(s.battle.hp) or not whole(s.battle.kills) or #s.battle.army<3 or type(s.battle.result)~="string") then return false end
+ if s.battle and s.battle.profile then
+  local b=s.battle
+  if b.profile~=2 or type(b.memory)~="table" or not whole(b.seed) or not whole(b.keep) then return false end
+  local taken={}
+  for _,u in b.army do
+   if not whole(u.i) or u.i<1 or u.i>4096 or not whole(u.hp) then return false end
+   if u.hp>0 then if taken[u.i] then return false end taken[u.i]=true end
+  end
+ end
  if s.turn<1 or s.mine<1 or s.mine>4 or s.pit>B.output[s.mine]*3 or s.hall<1 or s.hall>4 or #s.queues>(s.hall>1 and 2 or 1) or s.gemBin>3 then return false end
  for _,j in s.queues do
   if not whole(j.left) or j.left==0 or type(j.cost)~="table" then return false end
@@ -170,7 +183,9 @@ local function apply(s,op,roll)
  end
  if k=="Restart" and s.mini then
   local keep=s.revision local receipts=s.receipts
-  for name,v in fresh(true) do s[name]=v end
+  local seed=1+math.floor(roll*1000000)
+  table.clear(s)
+  for name,v in W.open(nil,true,seed) do s[name]=v end
   s.revision=keep s.receipts=receipts
   return "Lantern Reach restarted"
  end
@@ -201,6 +216,14 @@ local function apply(s,op,roll)
   local t={left=1,qty=4}
   if resource=="wood" then
    if s.worker=="" then return nil,"Hire a lumberjack" end
+   if k=="Gather" and s.battle and s.battle.keep then
+    local b=s.battle
+    local id=b.sites and b.sites[2]
+    local cell=id and b.cells and b.cells[tostring(id)]
+    if not id or Reach.distance(b,b.keep,id)~=2 or (b.cells and (not cell or cell[1]~=0 or cell[4]~=0)) then
+     return nil,"Grove unavailable. Salvage at the Palace."
+    end
+   end
    if k=="Saw" and B.count(s,"Mill")==0 then return nil,"Build a sawmill first" end
    if k=="Saw" then t.qty=mill end
   elseif resource=="stone" then
@@ -303,6 +326,19 @@ function W.order(old,q,roll)
  local msg,err=apply(s,q.op,roll)
  if not msg then return nil,err end
  s.revision+=1
+ Reach.update(s)
+ s.progress=s.progress or {}
+ if q.op=="End" then
+  local t=old.tasks.wood
+  if t and t.left==1 then
+   s.progress.delivery=true
+   msg="Wood "..old.wood.." → "..s.wood.." · "..(s.cargo.wood or 0).." carried"
+   note(s,msg,"Grove")
+  end
+  for _,j in old.queues do if j.kind=="Collect" then s.progress.cart=true msg="Cart delivered · +"..(s.gold-old.gold).." gold" end end
+ elseif q.op=="Gather" then msg="Gathering queued · +4 at turn end"
+ elseif q.op=="Collect" then msg="Cart booked · +"..math.min(s.tech.Dispatch and 8 or 4,s.pit).." gold at turn end"
+ elseif q.op=="Study:Drill" or q.op=="Mine2" or q.op:find("^Build:Store:") then s.progress.invested=true end
  if q.op~="End" then note(s,msg,q.op:split(":")[1]) end
  local r={id=q.id,op=q.op,msg=msg,rev=q.rev}
  table.insert(s.receipts,1,r)
