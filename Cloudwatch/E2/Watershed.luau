@@ -51,6 +51,23 @@ function G.validate(m)
  end
  return true
 end
+-- Keep all twenty persistent building slots in the invasion grid. The
+-- coordinates rotate with the map, including the mirrored resource pair.
+function G.district(b)
+ local lots={[13]=b.keep}
+ local side,back=(b.sites[2]-b.keep)/2,(b.keep-b.flag)/2
+ local n=1
+ for z=2,4 do
+  for x=-3,3 do
+   local id=b.keep+side*x+back*z
+   if id~=b.sites[4] and id~=b.sites[7] then
+    if n==13 then n+=1 end
+    lots[n]=id n+=1
+   end
+  end
+ end
+ return lots
+end
 local function build(seed,attempt)
  local base=1300002+seed+attempt*100003
  local geo,wet,layout,sites=stream(base+151),stream(base+809),stream(base+1201),stream(base+3701)
@@ -119,6 +136,11 @@ local function build(seed,attempt)
    for x=3,19 do a[P(side*x,-17)]=0 end
   end
  end
+ for _,row in stores do
+  for _,id in G.district({keep=row[1],sites=row,flag=row[1]+P(0,-2)-P(0,0)}) do
+   a[id]=0 h[id]=1 water[id]=nil
+  end
+ end
  local signature=1
  local function mark(j) signature=(signature*131+j)%2147483647 end
  for i=1,4096 do mark(a[i]+4*h[i]+16*biome[i]) end
@@ -152,7 +174,8 @@ function G.visible(b)
   end
  end
  visit(b.keep,4)
- for _,u in b.army do if u.k==1 and u.hp>0 then visit(u.i,3) end end
+ for _,id in G.district(b) do cells[tostring(id)]=true end
+ for _,u in b.army do if u.k==1 and u.hp>0 then visit(u.i,(u.unit=="Falconer" and 4 or 3)+(u.wind and 1 or 0)) end end
  return cells
 end
 function G.remember(b,turn)
@@ -164,7 +187,9 @@ function G.public(b)
  local seen=G.visible(b)
  a.memory=nil a.seed=nil a.signature=nil a.closed=nil a.deferred=nil
  a.cells={} a.army={}
- for k,t in b.memory do
+ local memory=table.clone(b.memory)
+ for k in seen do memory[k]=0 end
+ for k,t in memory do
   local i=tonumber(k) local terrain=m.a[i]
   if b.closed and b.closed[k] and seen[k] then terrain=3 end
   a.cells[k]={terrain,m.h[i],m.biome[i],seen[k] and 0 or t,m.water[i] and 1 or 0}

@@ -29,6 +29,8 @@ B.studies={
  {"Charters","Charters",{gold=5},"Trade","First island conquests earn 3 extra gold."},
  {"Ballista","Ballista",{gold=7},"Drill","Adds 1 damage to every strike."},
  {"Bulwark","Bulwark",{gold=6},"Engineering","New defenses begin with 3 extra keep HP."},
+ {"Hunting","Hunting",{gold=2},"","Hunt a forest herd for 2 stars. Gain 1 citizen and 5 food."},
+ {"Forestry","Forestry",{gold=2},"","Raise lumber huts on harvested forest lots."},
  {"Riding","Riding",{gold=5},"","Shortens distant quarry trips by one turn."}
 }
 B.buildings={
@@ -104,6 +106,14 @@ function B.checkPlan(s,kind,n,r)
  for _,j in s.queues do if j.slot==n then return "Site already reserved" end end
  if r~=0 and not (r==1 and x==5 or r==3 and x==1) then return "Door blocked / rotate toward a road" end
  if kind=="Farm" and not B.fertile(n) then return "Poor soil / choose a green plot" end
+ if s.battle and s.battle.sites then
+  if (n==6 or n==10) and not (s.harvests and s.harvests[tostring(n)]) then return "Hunt the herd before building" end
+  if kind=="Hut" then
+   if not s.tech.Forestry then return "Study Forestry first" end
+   if n~=6 and n~=7 and n~=10 and n~=12 then return "Select a woodland plot" end
+   if not (s.harvests and s.harvests[tostring(n)]) then return "Harvest this forest first" end
+  end
+ end
  local cap=({Farm=4,Hut=3,Ore=2})[kind] or 1
  local count=B.count(s,kind)
  for _,j in s.queues do if j.kind==kind then count+=1 end end
@@ -117,5 +127,49 @@ end
 function B.neighborOutput(s)
  local farms=B.count(s,"Farm")
  return farms*(s.tech.Granary and 3 or 2)+math.min(2,B.near(s,"Windmill","Farm")),2+math.min(3,B.near(s,"Mill","Hut")),B.near(s,"Forge","Ore")>=2 and 4 or 2
+end
+B.works={"Aurum","Facet","Timber","Arc","Bore"}
+B.trade={"Gold mine","Diamond mine","Woodcutter","Welder","Quarry"}
+B.islands={"Saffron","Larkspur","Vesper","Highwater","Sunfell","Cloudbreak"}
+B.sky={"Clear wind · stock timber","Embers · empty the pit before turn 5","Rain · +1 food each turn","Frost · stone trips take 1 extra turn","Aurora · shield also restores 1 HP"}
+B.yields={"More gold each turn","Extract +1 gem per shift","Deliver +1 wood per trip","Smelt one extra pair of ore","Deliver +1 stone per trip"}
+function B.tier(s,i)
+ if i==1 then return math.min(3,s.mine) end
+ return (s.works and s.works[B.works[i]]) or 1
+end
+function B.price(s,i)
+ return B.tier(s,i)==1 and {gold=5,wood=2} or {gold=9,stone=3}
+end
+function B.load(s)
+ return 3+B.tier(s,3)+(s.tech.Coppice and 1 or 0)
+end
+function B.smelting(s)
+ local _,_,q=B.neighborOutput(s)
+ return q+(B.tier(s,4)-1)*2
+end
+function B.harvest(s,level)
+ local base=B.output[level or s.mine]+(s.tech.Vault and 1 or 0)
+ return math.floor(base*(10+math.min(5,s.ascents or 0))/10+.5)
+end
+function B.industry(s)
+ local k=0
+ for i=1,5 do k+=B.tier(s,i)-1 end
+ return k
+end
+function B.wind(s) return s.era==4 and 1 or 0 end
+-- One record for both the field emblem and the cabinet. Do not consult unseen units.
+function B.discoveries(s)
+ local b=s.book or {}
+ local seen={}
+ for i=1,5 do
+  local held=(s.crowns or 0)>=i or b["Island"..i]==true
+  seen[i]=held
+  seen[i+5]=held or b["Boss"..i]==true
+ end
+ for i,k in {"Store","Workshop","Forge","Skyglass"} do seen[i+10]=B.count(s,k)>0 or b[k]==true end
+ seen[15]=s.found or b.Mythos==true
+ seen[16]=s.rail or b.Rail==true
+ local n=0 for j=1,16 do if seen[j] then n+=1 end end
+ return n,seen
 end
 return B

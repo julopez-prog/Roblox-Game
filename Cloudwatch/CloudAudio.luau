@@ -4,10 +4,13 @@ local run=game:GetService("RunService")
 local groups={Music=true,Ambience=true,SFX=true}
 local gain={March=.43,Tension=.23,Sky=.31,Bloom=.39,Quay=.29,Glass=.32,Court=.3,Cistern=.31,Rain=.2,
  Select=.43,Latch=.51,Reward=.74,Aegis=.35,Gravel=.44,Drive=.35,Hoof=.54,Impact=.72,Step=.55,Splash=.53,Reveal=.54}
+gain.Gust=.28 gain.Heartbeat=.2 gain.Stream=.18 gain.Ruin=.41
+local works={"Aurum","Facet","Timber","Arc","Bore"}
+for _,name in works do for i=1,3 do gain[name..i]=.31 end end
 local zones={"Court","Cistern","Quay","Glass"}
 local function bus(n)
  if n=="March" or n=="Tension" or n=="Sky" or n=="Bloom" then return "Music" end
- if n=="Rain" or table.find(zones,n) then return "Ambience" end
+ if n=="Gust" or n=="Stream" or n=="Rain" or table.find(zones,n) then return "Ambience" end
  return "SFX"
 end
 local root=Instance.new("Folder") root.Name="CloudmarchAudio" root.Parent=game.SoundService
@@ -18,9 +21,9 @@ local count=0
 for n in gain do
  local id=script:GetAttribute(n)
  if not id and not run:IsStudio() then continue end
- local repeating=bus(n)~="SFX" and n~="Bloom"
+ local repeating=bus(n)~="SFX" and n~="Bloom" and n~="Stream" and n~="Gust"
  if not repeating then voices[n]={} end
- for i=1,(repeating and 1 or (n=="Select" or n=="Step") and 4 or 3) do
+ for i=1,((repeating or n:find("%d") or n=="Heartbeat") and 1 or (n=="Select" or n=="Step") and 4 or 3) do
   local p=Instance.new("AudioPlayer")
   p.Name=i==1 and n or n..i p.Volume=0 p.Looping=repeating
   p.Asset=id and "rbxassetid://"..id or "rbxasset://sounds/CloudmarchR4/Flow"..n..".ogg"
@@ -34,6 +37,19 @@ local desired,zone,since,duck,epoch=nil,nil,0,0,0
 local ceremony=false
 local danger=0
 local scoreStart
+local yard,stage,zoom,industrial,lastYard,pulse,weather=0,1,1,0,0,0,0
+function Audio.industry(site,level,depth,scale)
+ yard=site or 0 stage=level or 1 industrial=math.min(1,depth/10) zoom=math.clamp(scale,.4,1.3)
+end
+function Audio.distance(studs)
+ zoom=math.clamp(46/math.max(1,studs),.25,1.3)
+end
+function Audio.assetNames() return gain end
+task.spawn(function()
+ local all={}
+ for _,p in root:GetChildren() do if p:IsA("AudioPlayer") then table.insert(all,p) end end
+ pcall(function() game:GetService("ContentProvider"):PreloadAsync(all) end)
+end)
 function Audio.quiet(v) quiet=v end
 function Audio.focus(k)
  local n=zones[k] or "Rain"
@@ -48,6 +64,11 @@ end
 local link=run.Heartbeat:Connect(function(dt)
  if not started then return end
  local now=os.clock()
+ if active and Audio.cue then
+  if threat and now>pulse then Audio.cue("Heartbeat",.64) pulse=now+1.36 end
+  if yard>0 and now>lastYard then Audio.cue(works[yard]..stage,zoom*.72) lastYard=now+4.45 end
+  if now>weather then Audio.cue((math.floor(now/8)%2==1 and "Stream" or "Gust"),.37) weather=now+8 end
+ end
  if now-since>.38 and zone~=desired then zone=desired root:SetAttribute("District",zone) end
  if not scoreStart and loops.March and loops.March.IsReady then scoreStart=now end
  danger+=( (threat and 1 or 0)-danger )*(1-math.exp(-dt*2))
@@ -62,7 +83,7 @@ local link=run.Heartbeat:Connect(function(dt)
   if music then
    if n=="March" then level=ceremony and .48 or 1
    elseif n=="Sky" then level=ceremony and 1 or 0
-   else level=danger end
+   else level=math.max(danger,industrial*.36) end
    if now<duck then level*=.82 end
   elseif active then
    level=n==zone and 1 or n=="Rain" and danger*.87 or 0
@@ -79,7 +100,7 @@ function Audio.toggle(k)
   for n,list in voices do if bus(n)==k then for _,p in list do p.Volume=0 end end end
  end
 end
-function Audio.cue(n)
+function Audio.cue(n,attenuation)
  if not voices[n] or not groups[bus(n)] then return end
  local now=os.clock()
  if now-(last[n] or -1)<(n=="Select" and .06 or .095) then return end
@@ -88,7 +109,7 @@ function Audio.cue(n)
   if n=="Reward" or n=="Impact" then duck=now+.35 end
   last[n]=now count+=1
   p.PlaybackSpeed=bus(n)=="SFX" and ({1.0,1.045,.965,1.018})[count%4+1] or 1
-  p.Volume=gain[n]*(quiet and .37 or 1)
+  p.Volume=gain[n]*(attenuation or 1)*(quiet and .37 or 1)
   p.TimePosition=0 p:Play()
   root:SetAttribute("LastCue",n) root:SetAttribute("Accepted",count)
   return
@@ -104,7 +125,7 @@ function Audio.accept(op,b,a,i,j)
   for q,v in ipairs(a.teams[1].seen) do
    if v and not b.teams[1].seen[q] then
     local id=epoch
-    task.delay(.27,function() if onBoard and id==epoch then Audio.cue("Reveal") end end)
+    task.delay(.27,function() if active and id==epoch then Audio.cue("Reveal") end end)
     break
    end
   end

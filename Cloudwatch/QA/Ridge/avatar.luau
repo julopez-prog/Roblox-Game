@@ -1,0 +1,1 @@
+local players=game.Players local p=assert(players:GetPlayers()[1]) return {auto=players.CharacterAutoLoads,absent=p.Character==nil,model=workspace:FindFirstChild(p.Name)~=nil,uptime=math.floor(workspace.DistributedGameTime),step=game.ServerScriptService.E2Server:GetAttribute("TestMilestone")}

@@ -7,7 +7,7 @@ return function(ui,gui,view,board,zoom,refresh,bind,controls,audioStart)
  local function inside(z)
   local q=z-view.AbsolutePosition local size=view.AbsoluteSize
   if q.X<0 or q.Y<0 or q.X>size.X or q.Y>size.Y then return false end
-  if ui.page=="Eras" or ui.page=="Crests" or ui.page=="Record" or ui.page=="Reconcile" or ui.page=="Stats" or ui.page=="Research" or ui.page=="Invest" or ui.page=="Overview" then return false end
+  if ui.page=="Codex" or ui.page=="Confirm" or ui.page=="Menu" or ui.page=="Access" or ui.page=="Sound" or ui.page=="Eras" or ui.page=="Crests" or ui.page=="Record" or ui.page=="Reconcile" or ui.page=="Stats" or ui.page=="Research" or ui.page=="Invest" or ui.page=="Overview" then return false end
   for _,a in controls do
    local d=z-a.AbsolutePosition
    if a.Visible and d.X>=0 and d.Y>=0 and d.X<=a.AbsoluteSize.X and d.Y<=a.AbsoluteSize.Y then return false end
@@ -53,16 +53,16 @@ return function(ui,gui,view,board,zoom,refresh,bind,controls,audioStart)
   if moved then ui:settings() end
   if ui.busy or moved or (point(o)-origin).Magnitude>8 or not inside(point(o)) then return end
   local tap=point(o)-view.AbsolutePosition
-  local best,bestD=nil,math.huge
+  local best,bestD,onPin=nil,math.huge,false
   for k,t in board.targets do
-   if t.pick and math.abs(tap.X-t.pick.X)<=t.width/2 and math.abs(tap.Y-t.pick.Y)<=12 then best=k break end
+   if t.pick and math.abs(tap.X-t.pick.X)<=t.width/2 and math.abs(tap.Y-t.pick.Y)<=(t.offer and 19 or 12) then best=k onPin=true break end
    local px=board:screen(t.point)
    local d=(tap-px).Magnitude
    if board.mode=="Village" then d=math.min(d,(tap-board:screen(Vector3.new(t.point.X,1,t.point.Z))).Magnitude) end
    if board.mode=="Battle" and t.point.Y>1 then d=math.min(d,(tap-board:screen(t.point-Vector3.new(0,1.53,0))).Magnitude) end
    if d<=math.max(25,t.rad*board.unit) and d<bestD then best=k bestD=d end
   end
-  if best then audioStart() Audio.cue("Select") ui:select(best) end
+  if best then audioStart() Audio.cue("Select") ui:select(best,onPin) end
  end)
  return function() return pointer~=nil or scale~=nil end
 end

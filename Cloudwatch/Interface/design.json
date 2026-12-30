@@ -1,14 +1,14 @@
 {
   "name": "Crown Passage",
   "palette": {
-    "ink": "09182F",
-    "card": "102541",
-    "tile": "224665",
-    "gold": "FFD076",
-    "mint": "7AF2DF",
-    "paper": "FAF5E6",
-    "line": "AE8557",
-    "faint": "A8C4E3"
+    "ink": "14222C",
+    "card": "223741",
+    "tile": "344C53",
+    "gold": "FFD487",
+    "mint": "95E6CF",
+    "paper": "FFF2D6",
+    "line": "B99259",
+    "faint": "CBD6C9"
   },
   "waypoints": [
     [
@@ -72,5 +72,28 @@
       "THE CAMPAIGN",
       "Saffron"
     ]
-  ]
+  ],
+  "instruments": {
+    "bezel": "E3BD7C",
+    "shade": "644934",
+    "glass": "162731",
+    "key": "F6BF65",
+    "gauges": [
+      "TURN",
+      "GOLD",
+      "WOOD",
+      "STONE",
+      "GEMS",
+      "MYTHOS",
+      "FOOD"
+    ],
+    "ready": [
+      "FFCF55",
+      "E9A36B",
+      "BCCFE3",
+      "56EBED",
+      "BD246E",
+      "E17456"
+    ]
+  }
 }

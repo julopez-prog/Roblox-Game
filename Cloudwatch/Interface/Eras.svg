@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">
-<rect x="1" y="1" width="918" height="518" rx="18" fill="#09182F" stroke="#AE8557" stroke-width="1.8"/>
-<line x1="115.92" y1="317.2" x2="286.12" y2="203.84" stroke="#AE8557" stroke-width="2"/>
-<line x1="286.12" y1="203.84" x2="460.0" y2="317.2" stroke="#AE8557" stroke-width="2"/>
-<line x1="460.0" y1="317.2" x2="633.88" y2="203.84" stroke="#AE8557" stroke-width="2"/>
-<line x1="633.88" y1="203.84" x2="804.08" y2="317.2" stroke="#AE8557" stroke-width="2"/>
-<g id="Haven1"><circle cx="115.92" cy="317.2" r="68.0" fill="#112842" stroke="#FFD076" stroke-width="2"/>
+<rect x="1" y="1" width="918" height="518" rx="18" fill="#14222C" stroke="#B99259" stroke-width="1.8"/>
+<line x1="115.92" y1="317.2" x2="286.12" y2="203.84" stroke="#B99259" stroke-width="2"/>
+<line x1="286.12" y1="203.84" x2="460.0" y2="317.2" stroke="#B99259" stroke-width="2"/>
+<line x1="460.0" y1="317.2" x2="633.88" y2="203.84" stroke="#B99259" stroke-width="2"/>
+<line x1="633.88" y1="203.84" x2="804.08" y2="317.2" stroke="#B99259" stroke-width="2"/>
+<g id="Haven1"><circle cx="115.92" cy="317.2" r="68.0" fill="#112842" stroke="#FFD487" stroke-width="2"/>
 <circle cx="115.92" cy="317.2" r="62.0" fill="#12253D" stroke="#254562"/>
 <polygon fill="#42376d" stroke="#42376d" stroke-width=".32" points="138.21,313.94 93.55,313.96 65.73,330.37"/>
 <polygon fill="#ffb936" stroke="#ffb936" stroke-width=".32" points="139.31,308.31 92.46,308.35 63.26,325.57"/>
@@ -270,7 +270,7 @@
 <polygon fill="#4ae3ba" stroke="#4ae3ba" stroke-width=".32" points="140.84,318.36 140.90,318.34 140.85,318.31"/>
 <polygon fill="#41c8a4" stroke="#41c8a4" stroke-width=".32" points="140.85,318.31 140.77,318.31 140.84,318.36"/>
 </g>
-<g id="Haven2"><circle cx="286.12" cy="203.84" r="68.0" fill="#112842" stroke="#A8C4E3" stroke-width="2"/>
+<g id="Haven2"><circle cx="286.12" cy="203.84" r="68.0" fill="#112842" stroke="#CBD6C9" stroke-width="2"/>
 <circle cx="286.12" cy="203.84" r="62.0" fill="#12253D" stroke="#254562"/>
 <polygon fill="#42376d" stroke="#42376d" stroke-width=".32" points="308.41,200.58 263.75,200.60 235.93,217.01"/>
 <polygon fill="#ffb936" stroke="#ffb936" stroke-width=".32" points="309.51,194.95 262.66,194.99 233.46,212.21"/>
@@ -535,7 +535,7 @@
 <polygon fill="#f3934b" stroke="#f3934b" stroke-width=".32" points="311.66,201.65 311.73,201.62 311.68,201.56"/>
 <polygon fill="#ed8f49" stroke="#ed8f49" stroke-width=".32" points="311.68,201.56 311.59,201.60 311.66,201.65"/>
 </g>
-<g id="Haven3"><circle cx="460.0" cy="317.2" r="68.0" fill="#112842" stroke="#A8C4E3" stroke-width="2"/>
+<g id="Haven3"><circle cx="460.0" cy="317.2" r="68.0" fill="#112842" stroke="#CBD6C9" stroke-width="2"/>
 <circle cx="460.0" cy="317.2" r="62.0" fill="#12253D" stroke="#254562"/>
 <polygon fill="#42376d" stroke="#42376d" stroke-width=".32" points="482.29,313.94 437.63,313.96 409.81,330.37"/>
 <polygon fill="#ffb936" stroke="#ffb936" stroke-width=".32" points="483.39,308.31 436.54,308.35 407.34,325.57"/>
@@ -801,7 +801,7 @@
 <polygon fill="#58e4ff" stroke="#58e4ff" stroke-width=".32" points="486.20,311.63 486.27,311.60 486.21,311.57"/>
 <polygon fill="#58e4ff" stroke="#58e4ff" stroke-width=".32" points="486.21,311.57 486.13,311.61 486.20,311.63"/>
 </g>
-<g id="Haven4"><circle cx="633.88" cy="203.84" r="68.0" fill="#112842" stroke="#A8C4E3" stroke-width="2"/>
+<g id="Haven4"><circle cx="633.88" cy="203.84" r="68.0" fill="#112842" stroke="#CBD6C9" stroke-width="2"/>
 <circle cx="633.88" cy="203.84" r="62.0" fill="#12253D" stroke="#254562"/>
 <polygon fill="#42376d" stroke="#42376d" stroke-width=".32" points="656.17,200.58 611.51,200.60 583.69,217.01"/>
 <polygon fill="#ffb936" stroke="#ffb936" stroke-width=".32" points="657.27,194.95 610.42,194.99 581.22,212.21"/>
@@ -1066,7 +1066,7 @@
 <polygon fill="#c6d9ff" stroke="#c6d9ff" stroke-width=".32" points="660.74,194.92 660.77,194.89 660.75,194.86"/>
 <polygon fill="#aebfe6" stroke="#aebfe6" stroke-width=".32" points="660.75,194.86 660.67,194.87 660.74,194.92"/>
 </g>
-<g id="Haven5"><circle cx="804.08" cy="317.2" r="68.0" fill="#112842" stroke="#A8C4E3" stroke-width="2"/>
+<g id="Haven5"><circle cx="804.08" cy="317.2" r="68.0" fill="#112842" stroke="#CBD6C9" stroke-width="2"/>
 <circle cx="804.08" cy="317.2" r="62.0" fill="#12253D" stroke="#254562"/>
 <polygon fill="#42376d" stroke="#42376d" stroke-width=".32" points="826.37,313.94 781.71,313.96 753.89,330.37"/>
 <polygon fill="#ffb936" stroke="#ffb936" stroke-width=".32" points="827.47,308.31 780.62,308.35 751.42,325.57"/>
@@ -1331,12 +1331,12 @@
 <polygon fill="#e4a4f9" stroke="#e4a4f9" stroke-width=".32" points="831.56,304.93 831.63,304.90 831.58,304.84"/>
 <polygon fill="#dea0f3" stroke="#dea0f3" stroke-width=".32" points="831.58,304.84 831.49,304.88 831.56,304.93"/>
 </g>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" fill="#FFD076" x="460" y="58.4" text-anchor="middle">THE SKY ROUTE</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#7AF2DF" x="460" y="97.25" text-anchor="middle">0 of 5 islands secured</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFD076" x="115.92" y="412.45" text-anchor="middle">Fir Gate</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#A8C4E3" x="286.12" y="299.09000000000003" text-anchor="middle">Ember Steps</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#A8C4E3" x="460.0" y="412.45" text-anchor="middle">Reed Mirror</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#A8C4E3" x="633.88" y="299.09000000000003" text-anchor="middle">Glacier Run</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#A8C4E3" x="804.08" y="412.45" text-anchor="middle">Crownfall</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#FFD076" x="460" y="478.6" text-anchor="middle">Watch captain   /   Fir Gate</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" fill="#FFD487" x="460" y="58.4" text-anchor="middle">THE SKY ROUTE</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#95E6CF" x="460" y="97.25" text-anchor="middle">0 of 5 islands secured</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFD487" x="115.92" y="412.45" text-anchor="middle">Fir Gate</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#CBD6C9" x="286.12" y="299.09000000000003" text-anchor="middle">Ember Steps</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#CBD6C9" x="460.0" y="412.45" text-anchor="middle">Reed Mirror</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#CBD6C9" x="633.88" y="299.09000000000003" text-anchor="middle">Glacier Run</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#CBD6C9" x="804.08" y="412.45" text-anchor="middle">Crownfall</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#FFD487" x="460" y="478.6" text-anchor="middle">Watch captain   /   Fir Gate</text>
 </svg>

@@ -1,3 +1,5 @@
+-- The campaign uses a scriptable camera. Never start the avatar respawn loop.
+game:GetService("Players").CharacterAutoLoads=false
 local rs=game.ReplicatedStorage
 local Reach=require(rs:WaitForChild("Reach"))
 local G=require(rs:WaitForChild("Watershed"))
@@ -20,6 +22,23 @@ local function standings(week)
  return game:GetService("DataStoreService"):GetOrderedDataStore(trial and "KeepScoresQA" or studio and "KeepScoresStudio" or "KeepScores", (trial or "Week").."_"..week)
 end
 local sessions={}
+local fx=Instance.new("RemoteEvent")
+fx.Name="PlayWorldFX" fx.Parent=rs
+local stages={"First hire","First delivery","Beacon","First victory","Next island"}
+local function milestones(p,entry,s,after,op)
+ if not entry.preferences or not entry.preferences.analytics then return end
+ local achieved={op=="Hire",op=="End" and s.tasks.wood and not after.tasks.wood,
+  after.battle.standard and not s.battle.standard,after.battle.result=="Victory" and s.battle.result~="Victory",after.era>s.era}
+ entry.logged=entry.logged or {}
+ for n=1,5 do
+  if not achieved[n] or entry.logged[n] then continue end
+  entry.logged[n]=true
+  if studio then script:SetAttribute("TestMilestone",n)
+  else task.defer(function()
+   pcall(function() game:GetService("AnalyticsService"):LogOnboardingFunnelStepEvent(p,n,stages[n]) end)
+  end) end
+ end
+end
 local rand=Random.new()
 local function result(s,receipt,why,again)
  local state
@@ -111,6 +130,8 @@ local function process(p,entry,slot,q)
   entry[slot.."Saved"]=true nextState=saved
  end
  entry[slot]=nextState
+ milestones(p,entry,s,nextState,q.op)
+ fx:FireClient(p,nextState.revision,q.op:match("^%w+"))
  if q.op=="End" and nextState.battle.result=="Victory" and nextState.week==week and entry.preferences and entry.preferences.ranked then
   local score=W.points(nextState)
   entry.best=math.max(entry.best or 0,score)
@@ -134,13 +155,14 @@ ladder.OnServerInvoke=function(p)
  if not t or not t.Reach then return {} end
  if t.fetched and os.clock()-t.fetched<6 then return t.ranks or {} end
  t.fetched=os.clock()
- local data={week=cycle(),rows={},pending=t.scorePending}
+ local data={week=cycle(),rows={},pending=t.scorePending,total=0}
  if ds then
   local ok,rows=pcall(function() return standings(data.week):GetSortedAsync(false,5):GetCurrentPage() end)
   if ok then
    for _,row in rows do table.insert(data.rows,{points=row.value,mine=row.key=="User_"..p.UserId}) end
   else data.offline=true end
  elseif t.best then data.rows={{points=t.best,mine=true}} end
+ for _,row in data.rows do data.total+=row.points end
  t.ranks=data
  return data
 end
@@ -177,7 +199,7 @@ prefs.OnServerEvent:Connect(function(p,q)
  local t=sessions[p]
  if not t or type(q)~="table" or (q.slot~="Reach" and q.slot~="Home") or not t[q.slot] then return end
  local v={slot=q.slot}
- for _,name in {"ranked","metrics","quiet","large","still","paused","skip","contrast","musicOff","sfxOff","ambientOff","captionsOff","simple"} do v[name]=q[name]==true end
+ for _,name in {"ranked","metrics","analytics","quiet","large","still","paused","skip","contrast","musicOff","sfxOff","ambientOff","captionsOff","simple"} do v[name]=q[name]==true end
  for _,key in {"x","z","zoom","last","actor"} do
   local n=q[key]
   if type(n)=="number" and n==n then v[key]=math.clamp(n,-4096,4096) end

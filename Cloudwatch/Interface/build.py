@@ -11,6 +11,9 @@ assert json.loads(re.search(r'JSONDecode\(\[==\[(.*?)\]==\]\)',(src/'Astrolabe.l
 models=read(src/'Aster.json') | read(src/'Crown'/'Crown.json')
 K=D['palette']
 ink,gold,mint,faint=map(K.get,['ink','gold','mint','faint'])
+models.update(read(src/'Ridge'/'Ridge.json'))
+models.update(read(src/'Ridge'/'Frontier.json'))
+models.update(read(src/'Ridge'/'Wrecks.json'))
 boards=[]
 def unit(v):
  return np.asarray(v)/np.linalg.norm(v)
@@ -44,12 +47,12 @@ def medal(name,x,y,d,c):
   values=" ".join(f"{u:.2f},{v:.2f}" for u,v in pt)
   g.append(f'<polygon fill="#{color}" stroke="#{color}" stroke-width=".32" points="{values}"/>')
  g.append('</g>')
-for i,(key,title,_) in enumerate(D['panels']):
+for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Yards','PRODUCTION YARDS',''],['Ownership','CONTROL OF THE GOLD MINE','']]):
  text=[]
  g=['<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">']
  rect(1,1,918,518,ink,K['line'],18)
- label(title,460,50,24,gold)
- label(['0 of 5 islands secured','Sun gold','Saffron   /   0 ascents'][i],460,92,15,mint)
+ if i!=3:label(title,460,50,24,gold)
+ if i<3:label(['0 of 5 islands secured','Sun gold','Saffron   /   0 ascents'][i],460,92,15,mint)
  if i==0:
   spots=[(u*920,v*520) for u,v in D['waypoints']]
   for (u,v),(a,b) in zip(spots,spots[1:]):
@@ -66,6 +69,52 @@ for i,(key,title,_) in enumerate(D['panels']):
    medal(name,x,255,211,c)
    rect(x-129,380,258,48,K['tile'],c)
    label(D['standards'][j],x,404,16,K['paper'])
+ elif i==3:
+  J=D['instruments']
+  rect(19,20,882,62,J['glass'],J['bezel'],5)
+  for k,tag in enumerate(J['gauges']):
+   x=78+k*113
+   label(tag,x,38,10,J['bezel'])
+   label(['1 / 8','12','2 / 8','2 / 8','0','0','5'][k],x,59,16,K['paper'])
+   g.append(f'<polygon points="{x-42},41 {x-34},49 {x-42},57 {x-50},49" fill="#{J["bezel"]}"/>')
+   rect(x+52,32,1,36,J['shade'],J['shade'],0)
+  rect(819,26,77,50,K['tile'],K['line'],4);label('Menu',858,51,14,K['paper'])
+  rect(19,98,96,48,K['tile'],K['line'],4);label('Orders',67,122,15,K['paper'])
+  rect(158,98,404,45,J['glass'],J['bezel'],4)
+  label('Island 1  ·  Beacon by 5 or −5 HP/turn',360,115,14,gold)
+  for k in range(8):rect(172+k*47,133,41,2,gold if k==0 else J['shade'],J['shade'],0)
+  for k,(asset,tag) in enumerate([('Timber1','Woodcutters'),('Aureole','Palace'),('Market','Market'),('Palisade','Wall'),('Croft','Farm'),('Bore1','Quarry')]):
+   x=109+(k%3)*184
+   y=222+(k//3)*148
+   medal(asset,x,y,114,gold if k==0 else K['line'])
+   label(tag,x,y+69,13,K['paper'])
+  rect(601,158,298,263,K['card'],J['bezel'],6)
+  medal('Timber1',648,202,64,gold)
+  label('FIELD REPORT',771,187,10,mint);label('Woodcutters · Lv. 1',783,215,18,K['paper'])
+  label('6/6 HP   ·   4 wood per trip',750,257,14,K['faint'])
+  rect(615,283,130,52,J['key'],gold,5);label('Hire worker',680,309,16,ink)
+  rect(755,283,130,52,K['tile'],J['bezel'],5);label('Upgrade',820,309,15,K['paper'])
+  for k,t in enumerate(['Back','End turn']):
+   rect(615+k*140,348,130,52,K['tile'],J['bezel'],5);label(t,680+k*140,374,15,K['paper'])
+  label('Mira   ·   Tap the woodcutters to hire a worker.',460,486,14,mint)
+ elif i==4:
+  for j,trade in enumerate(['Aurum','Facet','Timber','Arc','Bore']):
+   x=100+180*j
+   label(['Gold mine','Diamond mine','Woodcutter','Welder','Quarry'][j],x,91,16,K['paper'])
+   for t in [1,2,3]:
+    medal(trade+str(t),x,33+134*t,104,[K['faint'],mint,gold][t-1])
+    label('LEVEL '+str(t),x,97+134*t,10,[K['faint'],mint,gold][t-1])
+ elif i==5:
+  for j,(keyname,c,title2,desc) in enumerate([('Aurum2','40AAFF','Owned','Produces gold'),('Aurum2','FF453E','Captured','Production paused'),('WreckAurum2','FF453E','Destroyed','Clear rivals to rebuild')]):
+   x=168+292*j
+   rect(x-132,95,264,335,'0E243C',c,14)
+   label(title2,x,131,20,c)
+   medal(keyname,x,244,160,c)
+   rect(x-93,344,186,9,'081931','68C5FF',2)
+   if j<2:rect(x-92,345,92*(2-j),7,'2D9CFF','2D9CFF',1)
+   label(str(6-j*3)+' / 6 HP',x,373,14,K['paper'])
+   label(desc,x,402,14,K['paper'])
+  label('Shield the village or move a soldier onto the site.',460,469,16,mint)
  else:
   medal('Haven1',294,270,208,gold)
   medal('Harrier',626,270,208,gold)
@@ -84,14 +133,14 @@ async function main() {
   const center=figma.viewport.center;
   const sheet=figma.createFrame();
   sheet.name="Cloudmarch / Crown Passage";
-  sheet.resize(2880,584);
-  sheet.x=center.x-1440; sheet.y=center.y-292;
+  sheet.resize(2880,1132);
+  sheet.x=center.x-1440; sheet.y=center.y-566;
   sheet.fills=[{type:'SOLID',color:{r:.02,g:.045,b:.105}}];
   for(let j=0;j<boards.length;j++) {
     const b=boards[j];
     const frame=figma.createNodeFromSvg(b.art);
     sheet.appendChild(frame);
-    frame.name=b.title; frame.x=32+948*j; frame.y=32;
+    frame.name=b.title; frame.x=32+948*(j%3); frame.y=32+548*Math.floor(j/3);
     for(const item of b.text) {
       const t=figma.createText();
       frame.appendChild(t);

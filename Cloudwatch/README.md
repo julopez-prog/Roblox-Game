@@ -1,25 +1,29 @@
-# Tribes of Cloudmarch · Crown Passage
+# Tribes of Cloudmarch · Ridgeline
 
-[Open the place](Cloudwatch.rbxl) · [Studio tests](QA/Campaign/README.md) · [Local Figma kit](Interface/README.md) · [Blender scene](E2/Crown/Crown.blend) · [Model gallery](E2/Crown/Crown.png)
+[Open the place](Cloudwatch.rbxl) · [Studio tests](QA/Ridge/README.md) · [Local Figma kit](Interface/README.md) · [Blender scene](E2/Ridge/Ridge.blend) · [Model gallery](E2/Ridge/Ridge.png)
 
-![Ember Steps with the newly recruited Pikeman](QA/Campaign/Screens/Ember.jpg)
+![Mira directing the player to woodcutters on the battlefield](QA/Ridge/Screens/OneField.jpg)
 
 ## First turn
 
-Open **Cloudwatch.rbxl** in Roblox Studio and press **F5**. Edit mode shows a display island. A fresh player starts with Captain Mira. A returning player resumes their saved world.
+Open **Cloudwatch.rbxl** and press **F5**. The village sits on the battlefield. Raiders can reach your buildings. Click a model to inspect it and use the highlighted action. **Back** closes a card. Drag to pan and pinch or use +/− to zoom.
 
-1. Select **Hire a lumberjack**, then **Hire for 4 gold**. Select **Gather wood** and **Confirm gathering**. You have 2 spendable wood and 4 due at turn end.
-2. Optionally select the gold warrior, pick the **+4 gold** beacon and confirm. Each unit can move or attack once per turn. Use **Defense** to select a unit from a list.
-3. Press **End turn**. Check the wood counter for 6 and the pit for 4 gold. **Collect pit gold** orders the cart. The payout reaches your treasury at the end of that turn.
-4. Compare a storehouse, a mine upgrade and Drill, or wait. Hold your keep through turn 8 or defeat both rivals. **Defense** lets you call archers or spend 2 wood to protect the keep for a turn.
+1. Follow Mira’s arrow to **Woodcutters**. Hire a worker for 4 gold.
+2. Tap the log above the hut or the wood counter with the mint dot. Confirm the trip and press **End turn**. Wood rises from 2 to 6. Tap the coin to send a cart.
+3. Select the warrior and move onto the beacon. That stops siege fire and pays 4 gold on the first capture. Secure it by turn 5, or turn 4 on Ember Steps. Hold through turn 8 or defeat both attackers.
+4. Tap the palace for troops, shields and investments. Blue marks your buildings. Red marks a captured site or burning ruins. Drive the attacker away and reclaim the site or march onto it.
 
-**More → Tech tree** opens research. **More → Compare plans** shows the cards. **Defense → First contact** reports forces in sight. Use the command list on smaller displays. Drag to pan, pinch or use +/− to zoom and choose **Center** to return. **E** focuses End and **Enter** activates the focused control.
+![Woodcutters with a context card](QA/Ridge/Screens/Woodcutters.jpg)
 
-**Menu → Settings** adjusts motion, contrast, guide and type size. **Hide** collapses orders. Use **Orders** to restore them. Capture the beacon by the end of round 5 or by round 4 on Ember Steps. Without it, siege fire drains five keep HP per round, even through a shield.
+## Work the land
 
-**Village** and **Battle** now spend the same supplies. **More → Campaign record** opens standards, weekly scores and the Codex. Ranked play is opt-in. **Island route** previews the five keeps. Advance from the victory card and call the new unit under **Defense**. At Crownfall, Ascend resets the village and preserves the standard with a starting bonus of up to five gold. Legacy Classic R4 is available from the main menu.
+- Tap a mountain, a stand of trees or a crystal deposit inside your territory to collect 3 stone, 3 wood or 1 gem. These are one-time harvests. Production sites can run repeat trips.
+- Tap a yak and research **Hunting** for 2 gold. End the turn, then hunt for 2 stars to add one citizen and 5 food. You start with 2 stars and gain 1 per turn up to 8. Check the balance at the palace or on a herd.
+- Tap the same cleared woodland. Study **Forestry** for 2 gold, then spend 2 wood to build a lumber hut. Huts improve adjacent sawmills. Choose a numbered plot to preview other buildings.
+- The starting farm supplies 5 food per turn while held. Each resident consumes 1. Four surplus food adds one resident at settlement. Spend 2 food at the market for 2 gold once per turn, or on a wounded ally for up to 3 HP.
+- **Orders** groups the remaining options into Defense, Resources, Develop, Campaign and Intel. Find the tech tree under Develop and weekly scores under Campaign. Use **Menu** for accessibility and sound. Sharing analytics and joining the leaderboard are optional.
 
-![The Sky Route in Studio](QA/Campaign/Screens/SkyRoute.jpg)
+See the [Blender field set](E2/Ridge/Frontier.blend), [art and motion notes](Ridgeline.md) and [test record](QA/Ridge/README.md).
 
 ## Saves and sound
 
@@ -27,7 +31,7 @@ The standalone file displays **Session**. Its progress lasts until Stop. Use the
 
 The original music, effects and ambience are bundled in [Audio](Audio). If a Studio update removes them, run [SetupCloudwatch.ps1](SetupCloudwatch.ps1) on Windows while Studio is open. **Menu → Sound** switches the three groups independently. Public Roblox playback still needs authorized audio asset IDs.
 
-![The finished forge and observatory in Saffron](QA/E2/E2-Finished.jpg)
+![New buildings, ruins and grass from Blender](E2/Ridge/Frontier.png)
 
 ---
 

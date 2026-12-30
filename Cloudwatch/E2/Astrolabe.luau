@@ -1,6 +1,6 @@
 -- Aster design tokens and live overlays. Components never hold game state.
 local M={}
-M.design=game:GetService("HttpService"):JSONDecode([==[{"name":"Crown Passage","palette":{"ink":"09182F","card":"102541","tile":"224665","gold":"FFD076","mint":"7AF2DF","paper":"FAF5E6","line":"AE8557","faint":"A8C4E3"},"waypoints":[[0.126,0.61],[0.311,0.392],[0.5,0.61],[0.689,0.392],[0.874,0.61]],"names":["Fir Gate","Ember Steps","Reed Mirror","Glacier Run","Crownfall"],"bosses":["Watch captain","Firebrand","Marsh archer","Iron ram","Storm lord"],"trim":["FFD076","7AF2DF","DBABFF"],"standards":["Sun gold","Seaglass","Orchid"],"panels":[["Eras","THE SKY ROUTE","Secure five keeps"],["Crests","HOUSE STANDARDS","Choose your colours"],["Record","THE CAMPAIGN","Saffron"]]}]==])
+M.design=game:GetService("HttpService"):JSONDecode([==[{"name":"Crown Passage","palette":{"ink":"14222C","card":"223741","tile":"344C53","gold":"FFD487","mint":"95E6CF","paper":"FFF2D6","line":"B99259","faint":"CBD6C9"},"waypoints":[[0.126,0.61],[0.311,0.392],[0.5,0.61],[0.689,0.392],[0.874,0.61]],"names":["Fir Gate","Ember Steps","Reed Mirror","Glacier Run","Crownfall"],"bosses":["Watch captain","Firebrand","Marsh archer","Iron ram","Storm lord"],"trim":["FFD076","7AF2DF","DBABFF"],"standards":["Sun gold","Seaglass","Orchid"],"panels":[["Eras","THE SKY ROUTE","Secure five keeps"],["Crests","HOUSE STANDARDS","Choose your colours"],["Record","THE CAMPAIGN","Saffron"]],"instruments":{"bezel":"E3BD7C","shade":"644934","glass":"162731","key":"F6BF65","gauges":["TURN","GOLD","WOOD","STONE","GEMS","MYTHOS","FOOD"],"ready":["FFCF55","E9A36B","BCCFE3","56EBED","BD246E","E17456"]}}]==])
 local V=require(script.Parent.Highlands)
 local B=require(script.Parent.VillageBook)
 local hex,off=Color3.fromHex,UDim2.fromOffset
@@ -52,7 +52,7 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
   arrow.Position=off(x,y) arrow.Visible=true
   if idle>=10 and o:FindFirstChild("Edge") then o.Edge.Thickness=2 end
   if idle>=15 and not self.reminded and ui.page=="Lesson" then
-   self.reminded=true gui.Explain.Visible=true gui.Receipt.Visible=false
+   self.reminded=true gui.Explain.Visible=true gui.Explain.Position=gui.World.Position+UDim2.fromOffset(0,54)
   end
  end
  local function plate(parent,id,x,y,w,h,c,r,border)
@@ -80,13 +80,17 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
   end
  end
  starfield()
- local function medallion(host,key,x,y,d,tint)
+ local function medallion(host,key,x,y,d,tint,hidden)
   local rim=plate(host,"Medal",x-d/2,y-d/2,d,d,"12253D",999,tint)
   gradient(rim,"E4FFFF","5F749E")
   local a=make(rim,"ViewportFrame","Miniature") a.Size=UDim2.fromScale(1,1)
   local cam=Instance.new("Camera",a) cam.FieldOfView=33 a.CurrentCamera=cam
   a.Ambient=hex("B7C6DD") a.LightColor=hex("FFF8DE") a.LightDirection=Vector3.new(-.54,-.88,-.51)
   local m=V.place(a,key,Vector3.zero,"FF813A",.04,"Focus")
+  if hidden then
+   a.Ambient=hex("14222C") a.LightColor=hex("0C1821")
+   for _,o in m:GetDescendants() do if o:IsA("BasePart") then o.Color=hex("788695") o.Material=Enum.Material.Slate end end
+  end
   local r,sz=m:GetBoundingBox()
   cam.CFrame=CFrame.lookAt(r.Position+Vector3.new(.48,.59,1).Unit*math.max(sz.X,sz.Y,sz.Z)*2.48,r.Position)
  end
@@ -161,7 +165,7 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
   gradient(panel,"FFFFFF","8092C6")
   local compact=cw<625
   local caption=({Eras="THE SKY ROUTE",Crests="HOUSE STANDARDS",Record="THE CAMPAIGN"})[p]
-  local sub=p=="Eras" and s.crowns.." of 5 islands secured" or p=="Crests" and K.standards[s.crest or 1] or "Saffron   /   "..(s.ascents or 0).." ascents"
+  local sub=p=="Eras" and s.crowns.." of 5 islands secured" or p=="Crests" and K.standards[s.crest or 1] or s.village.."   /   "..(s.ascents or 0).." ascents"
   title(panel,caption,0,ch*.05,cw,ch*.09,compact and 16 or 24,gold)
   title(panel,sub,0,ch*.145,cw,ch*.065,compact and 11 or 15,sky)
   local function path(a,b)
@@ -200,16 +204,49 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
    title(panel,(s.battle.result~="" and s.battle.result or "In progress").."    ·    "..s.battle.hp.." HP    ·    Week "..(s.week or "—"),0,ch*.858,cw,ch*.065,compact and 11 or 14,sky)
   end
  end
+ local function cabinet(host,w,h,items)
+  if w<250 or h<170 then return end
+  local found,seen=B.discoveries(ui.s)
+  local ww=math.min(w-14,735) local hh=math.min(h-12,476)
+  local panel=plate(host,"Codex",(w-ww)/2,(h-hh)/2,ww,hh,"152832",10,"C5A465")
+  gradient(panel,"FFFFFF","91AFBD")
+  local narrow=ww<460
+  title(panel,"SKY CODEX    /    "..found.." of 16",0,3,ww,26,15,gold)
+  for i=1,16 do
+   plate(panel,"Index",12+(i-1)*(ww-24)/16,31,(ww-24)/16-2,4,seen[i] and gold or "52656D")
+  end
+  local R=require(script.Parent.Reach)
+  local keys={"Storehouse","Foundry","Arc2","Skyglass","Lode","Starbridge"}
+  local names={"Islands","Rivals","Works","Relics"}
+  local line=(hh-45)/4
+  for row=1,4 do
+   local first=({1,6,11,15})[row]
+   local cols=({5,5,4,2})[row]
+   local y=39+(row-1)*line
+   local lw=narrow and 52 or 90
+   local pitch=(ww-lw-9)/5
+   title(panel,names[row],0,y,lw,line,narrow and 11 or 14,"FFE3A5")
+   for j=1,cols do
+    local i=first+j-1 local x=lw+pitch*(j-.5)
+    local key=row==1 and "Haven"..i or row==2 and R.bosses[j] or keys[i-10]
+    local d=math.min(line-4,pitch-4,80)
+    if d>=29 and not ui.pref.simple then medallion(panel,key,x,y+line/2,d,seen[i] and gold or "71818B",not seen[i]) end
+    local bt=button(panel,"Find"..i,seen[i] and (d>=29 and not ui.pref.simple and "" or tostring(i)) or "?",items[i].fn)
+    bounds(bt,x-pitch/2+1,y+1,pitch-2,line-2)
+    bt.BackgroundTransparency=.99 bt.Edge.Transparency=1
+   end
+  end
+ end
  function self:overlay(view,items)
   local p=ui.page
   layer:ClearAllChildren()
   layer.Position=view.Position layer.Size=view.Size
   local travel=p=="Eras" or p=="Crests" or p=="Record"
-  layer.Visible=travel or p=="Research" or p=="Stats" or p=="Invest" or p=="Overview"
+  layer.Visible=travel or p=="Codex" or p=="Research" or p=="Stats" or p=="Invest" or p=="Overview"
   layer.Active=layer.Visible
   if not layer.Visible then return end
   local w,h=view.AbsoluteSize.X,view.AbsoluteSize.Y
-  if travel then campaign(layer,w,h,items,p)
+  if p=="Codex" then cabinet(layer,w,h,items) elseif travel then campaign(layer,w,h,items,p)
   elseif p=="Research" then showWheel(layer,w,h,items)
   elseif p=="Overview" then
    local b=ui.s.battle

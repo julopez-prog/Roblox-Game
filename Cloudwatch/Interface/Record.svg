@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">
-<rect x="1" y="1" width="918" height="518" rx="18" fill="#09182F" stroke="#AE8557" stroke-width="1.8"/>
-<g id="Haven1"><circle cx="294" cy="270" r="104.0" fill="#112842" stroke="#FFD076" stroke-width="2"/>
+<rect x="1" y="1" width="918" height="518" rx="18" fill="#14222C" stroke="#B99259" stroke-width="1.8"/>
+<g id="Haven1"><circle cx="294" cy="270" r="104.0" fill="#112842" stroke="#FFD487" stroke-width="2"/>
 <circle cx="294" cy="270" r="98.0" fill="#12253D" stroke="#254562"/>
 <polygon fill="#42376d" stroke="#42376d" stroke-width=".32" points="328.09,265.01 259.78,265.04 217.24,290.14"/>
 <polygon fill="#ffb936" stroke="#ffb936" stroke-width=".32" points="329.77,256.41 258.12,256.46 213.47,282.80"/>
@@ -266,7 +266,7 @@
 <polygon fill="#4ae3ba" stroke="#4ae3ba" stroke-width=".32" points="332.11,271.78 332.21,271.74 332.13,271.69"/>
 <polygon fill="#41c8a4" stroke="#41c8a4" stroke-width=".32" points="332.13,271.69 332.00,271.70 332.11,271.78"/>
 </g>
-<g id="Harrier"><circle cx="626" cy="270" r="104.0" fill="#112842" stroke="#FFD076" stroke-width="2"/>
+<g id="Harrier"><circle cx="626" cy="270" r="104.0" fill="#112842" stroke="#FFD487" stroke-width="2"/>
 <circle cx="626" cy="270" r="98.0" fill="#12253D" stroke="#254562"/>
 <polygon fill="#f58c61" stroke="#f58c61" stroke-width=".32" points="657.15,298.38 629.43,297.04 609.80,304.49"/>
 <polygon fill="#792f58" stroke="#792f58" stroke-width=".32" points="633.99,314.63 628.55,242.11 617.24,307.28"/>
@@ -689,8 +689,8 @@
 <polygon fill="#ff91a5" stroke="#ff91a5" stroke-width=".32" points="677.86,209.82 677.89,209.79 677.86,209.75"/>
 <polygon fill="#ff91a5" stroke="#ff91a5" stroke-width=".32" points="677.86,209.75 677.75,209.79 677.86,209.82"/>
 </g>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" fill="#FFD076" x="460" y="58.4" text-anchor="middle">THE CAMPAIGN</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#7AF2DF" x="460" y="97.25" text-anchor="middle">Saffron   /   0 ascents</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="20" fill="#FFD076" x="460" y="423.0" text-anchor="middle">Fir Gate    /    Watch captain</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14" fill="#7AF2DF" x="460" y="467.9" text-anchor="middle">In progress    ·    14 HP    ·    Week 2974</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" fill="#FFD487" x="460" y="58.4" text-anchor="middle">THE CAMPAIGN</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#95E6CF" x="460" y="97.25" text-anchor="middle">Saffron   /   0 ascents</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="20" fill="#FFD487" x="460" y="423.0" text-anchor="middle">Fir Gate    /    Watch captain</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14" fill="#95E6CF" x="460" y="467.9" text-anchor="middle">In progress    ·    14 HP    ·    Week 2974</text>
 </svg>

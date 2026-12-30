@@ -20,6 +20,7 @@ return function(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
   end
  end
  local function first()
+  if grid.Visible==false then return gui.World end
   return grid:FindFirstChild(ui.cue or "") or grid:GetChildren()[1] or gui.Card.End
  end
  local function focus()
@@ -63,7 +64,7 @@ return function(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
   else
    local o=gs.SelectedObject
    if not o then pick(first()) return end
-   if o:IsDescendantOf(gui) and o.Visible and ui.handlers[o] then ui.handlers[o]() end
+   if o:IsDescendantOf(gui) and (o.Parent~=grid or grid.Visible) and o.Visible and ui.handlers[o] then ui.handlers[o]() end
   end
  end
  bind(input.InputBegan,function(o,processed)
@@ -74,7 +75,7 @@ return function(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
   if ui.page=="Error" or ui.page=="Reconcile" then return end
   if k=="E" or k=="ButtonY" then pick(gui.Card.End)
   elseif k=="Tab" then
-   local list=grid:GetChildren()
+   local list=grid.Visible and grid:GetChildren() or {}
    for _,btn in {gui.Card.Back,gui.Card.End,gui.World,gui.Journal,gui.Treasury.Menu} do if btn.Visible then table.insert(list,btn) end end
    if #list>0 then pick(list[(table.find(list,gs.SelectedObject) or 0)%#list+1]) end
   elseif k=="Return" or k=="ButtonA" then activate()
@@ -87,6 +88,7 @@ return function(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
   elseif k=="Home" then home()
   elseif k=="DPadRight" and not tile then pick(gui.Card.End)
   elseif k=="DPadLeft" and not tile then pick(first())
+  elseif k=="DPadDown" and not tile and not grid.Visible then pick(gui.World)
   elseif k=="DPadDown" and not tile then pick(gs.SelectedObject==grid:FindFirstChild("Defense") and grid:FindFirstChild("More") or grid:FindFirstChild("Defense"))
   elseif k=="Left" or k=="DPadLeft" then cursor(-1,0)
   elseif k=="Right" or k=="DPadRight" then cursor(1,0)

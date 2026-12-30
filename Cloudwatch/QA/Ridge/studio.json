@@ -1,0 +1,720 @@
+{
+  "localPlaceSHA256": "252eaf04c4cec398b5116a7bfe3548ad0c22155e7ac8538ba255ce3e51a00dbe",
+  "localSources": {
+    "VillageWorld": "25790.1124368167",
+    "RangeStage": "3119.2869281574",
+    "Reach": "10887.1250991592",
+    "CloudAudio": "6132.2749183394",
+    "Orders": "33937.216058941",
+    "Astrolabe": "13463.1204483913",
+    "Starfield": "10344.4088692341",
+    "Instruments": "6893.717207666",
+    "EventFXService": "11882.931323728",
+    "Gestures": "3541.3982911816",
+    "Helm": "4861.2845046189",
+    "Watershed": "6907.3333876648",
+    "WreckAtlas": "125836.290536349",
+    "Islands": "14278.2375154724",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "35608.3790959774",
+    "E2Server": "8925.4216497447",
+    "FrontierAtlas": "29888.905799453",
+    "VillageBook": "8498.1828269552",
+    "Labels": "2710.1405388211"
+  },
+  "connectedSources": {
+    "VillageWorld": "25790.1124368167",
+    "RangeStage": "3119.2869281574",
+    "Reach": "10887.1250991592",
+    "CloudAudio": "6132.2749183394",
+    "Orders": "33937.216058941",
+    "Astrolabe": "13463.1204483913",
+    "Starfield": "10344.4088692341",
+    "Instruments": "6893.717207666",
+    "EventFXService": "11882.931323728",
+    "Gestures": "3541.3982911816",
+    "Helm": "4861.2845046189",
+    "Watershed": "6907.3333876648",
+    "WreckAtlas": "125836.290536349",
+    "Islands": "14278.2375154724",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "35608.3790959774",
+    "E2Server": "8925.4216497447",
+    "FrontierAtlas": "29888.905799453",
+    "VillageBook": "8498.1828269552",
+    "Labels": "2710.1405388211"
+  },
+  "afterTesting": {
+    "VillageWorld": "25790.1124368167",
+    "RangeStage": "3119.2869281574",
+    "Reach": "10887.1250991592",
+    "CloudAudio": "6132.2749183394",
+    "Orders": "33937.216058941",
+    "Astrolabe": "13463.1204483913",
+    "Starfield": "10344.4088692341",
+    "Instruments": "6893.717207666",
+    "EventFXService": "11882.931323728",
+    "Gestures": "3541.3982911816",
+    "Helm": "4861.2845046189",
+    "Watershed": "6907.3333876648",
+    "WreckAtlas": "125836.290536349",
+    "Islands": "14278.2375154724",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "35608.3790959774",
+    "E2Server": "8925.4216497447",
+    "FrontierAtlas": "29888.905799453",
+    "VillageBook": "8498.1828269552",
+    "Labels": "2710.1405388211"
+  },
+  "playtests": {
+    "play1": {
+      "notice": "Mira  ·  Tap the gold cart to bring gold home.",
+      "title": "Bring gold home",
+      "info": {
+        "FirstChoiceMs": 7680,
+        "Revision": 3,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "IntroSettled": true,
+        "ControlReady": 5004,
+        "LastWorldFX": 3,
+        "Mode": "Lesson",
+        "FirstEndMs": 23244,
+        "FirstOrderMs": 18161
+      }
+    },
+    "suite1": {
+      "ready": "Gold, wood, stone, gems. Queue, stock, siege, frost and end state.",
+      "cabinet": "16 entries, ascent multiplier + leaderboard",
+      "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+      "activeWins": 5,
+      "ascend": "standard kept, +1 starting gold",
+      "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+      "effects": "Production, travel, first conquest, siege timers and damage",
+      "caravan": "queued work only, no siege, no duplicate",
+      "islands": 5,
+      "keep": "Destroyed",
+      "reclaim": "Move and order",
+      "sites": 8,
+      "collection": "pity on third search, name validation",
+      "weather": "Frost, rain, embers, aurora",
+      "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+      "studies": 13
+    },
+    "visual1": {
+      "Works7": "Owned/40aaff/Palisade_Focus",
+      "Works8": "Owned/40aaff/Palisade_Focus",
+      "Works4": "Owned/40aaff/Market_Focus",
+      "Works3": "Owned/40aaff/Timber1_Focus",
+      "Palace": 1,
+      "Works5": "Owned/40aaff/Bore1_Focus",
+      "fire": 0,
+      "Woodcutters": 1,
+      "character": false,
+      "Works2": "Owned/40aaff/Facet1_Focus",
+      "Works1": "Owned/40aaff/Aurum1_Focus",
+      "healthUI": false,
+      "bars": 2,
+      "Works6": "Owned/40aaff/Croft_Focus",
+      "Fort": "Owned/40aaff/Aureole_Focus"
+    },
+    "hireStep": 1,
+    "avatar1": {
+      "auto": false,
+      "absent": true,
+      "uptime": 27,
+      "step": 2,
+      "model": false
+    },
+    "deliveryStep": 2,
+    "save1": {
+      "wood": 6,
+      "relief": false,
+      "hp": 14,
+      "turn": 2,
+      "analytics": true,
+      "gold": 8,
+      "era": 1,
+      "result": "",
+      "revision": 3,
+      "ranked": false,
+      "food": 0,
+      "standard": false,
+      "worker": "Lumberjack",
+      "population": 5,
+      "name": "Saffron",
+      "stars": 3,
+      "crowns": 0,
+      "units": 3,
+      "crest": 1
+    },
+    "play2": {
+      "notice": "Mira  ·  Tap the gold cart to bring gold home.",
+      "title": "Bring gold home",
+      "info": {
+        "Revision": 3,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 2882
+      }
+    },
+    "suite2": {
+      "ready": "Gold, wood, stone, gems. Queue, stock, siege, frost and end state.",
+      "cabinet": "16 entries, ascent multiplier + leaderboard",
+      "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+      "activeWins": 5,
+      "ascend": "standard kept, +1 starting gold",
+      "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+      "effects": "Production, travel, first conquest, siege timers and damage",
+      "caravan": "queued work only, no siege, no duplicate",
+      "islands": 5,
+      "keep": "Destroyed",
+      "reclaim": "Move and order",
+      "sites": 8,
+      "collection": "pity on third search, name validation",
+      "weather": "Frost, rain, embers, aurora",
+      "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+      "studies": 13
+    },
+    "visual2": {
+      "": 1,
+      "Works8": "Owned/40aaff/Palisade_Focus",
+      "Works4": "Owned/40aaff/Market_Focus",
+      "Works3": "Owned/40aaff/Timber1_Focus",
+      "Palace": 1,
+      "Works7": "Owned/40aaff/Palisade_Focus",
+      "fire": 0,
+      "Works6": "Owned/40aaff/Croft_Focus",
+      "character": false,
+      "Works2": "Owned/40aaff/Facet1_Focus",
+      "Works1": "Owned/40aaff/Aurum1_Focus",
+      "healthUI": false,
+      "bars": 3,
+      "Works5": "Owned/40aaff/Bore1_Focus",
+      "Fort": "Owned/40aaff/Aureole_Focus"
+    },
+    "avatar2": {
+      "auto": false,
+      "absent": true,
+      "uptime": 20,
+      "step": 3,
+      "model": false
+    },
+    "optInStep": 3,
+    "save2": {
+      "wood": 6,
+      "relief": false,
+      "hp": 14,
+      "turn": 2,
+      "analytics": true,
+      "gold": 12,
+      "era": 1,
+      "result": "",
+      "revision": 4,
+      "ranked": true,
+      "food": 0,
+      "standard": true,
+      "worker": "Lumberjack",
+      "population": 5,
+      "name": "Saffron",
+      "stars": 3,
+      "crowns": 0,
+      "units": 3,
+      "crest": 1
+    },
+    "play3": {
+      "notice": "Mira  ·  Tap the gold cart to bring gold home.",
+      "title": "Bring gold home",
+      "info": {
+        "Revision": 4,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 2908
+      }
+    },
+    "suite3": {
+      "ready": "Gold, wood, stone, gems. Queue, stock, siege, frost and end state.",
+      "cabinet": "16 entries, ascent multiplier + leaderboard",
+      "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+      "activeWins": 5,
+      "ascend": "standard kept, +1 starting gold",
+      "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+      "effects": "Production, travel, first conquest, siege timers and damage",
+      "caravan": "queued work only, no siege, no duplicate",
+      "islands": 5,
+      "keep": "Destroyed",
+      "reclaim": "Move and order",
+      "sites": 8,
+      "collection": "pity on third search, name validation",
+      "weather": "Frost, rain, embers, aurora",
+      "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+      "studies": 13
+    },
+    "visual3": {
+      "": 1,
+      "Works8": "Owned/40aaff/Palisade_Focus",
+      "Works4": "Owned/40aaff/Market_Focus",
+      "Works3": "Owned/40aaff/Timber1_Focus",
+      "Palace": 1,
+      "Works7": "Owned/40aaff/Palisade_Focus",
+      "fire": 0,
+      "Works6": "Owned/40aaff/Croft_Focus",
+      "character": false,
+      "Works2": "Owned/40aaff/Facet1_Focus",
+      "Works1": "Owned/40aaff/Aurum1_Focus",
+      "healthUI": false,
+      "bars": 3,
+      "Works5": "Owned/40aaff/Bore1_Focus",
+      "Fort": "Owned/40aaff/Aureole_Focus"
+    },
+    "avatar3": {
+      "absent": true,
+      "auto": false,
+      "uptime": 70,
+      "model": false
+    },
+    "save3": {
+      "wood": 6,
+      "relief": true,
+      "hp": 14,
+      "turn": 3,
+      "analytics": true,
+      "gold": 6,
+      "qty": 4,
+      "result": "",
+      "revision": 9,
+      "ranked": true,
+      "food": 0,
+      "standard": true,
+      "worker": "Lumberjack",
+      "population": 5,
+      "name": "Saffron",
+      "stars": 4,
+      "crowns": 0,
+      "units": 4,
+      "era": 1,
+      "crest": 1
+    },
+    "play4": {
+      "notice": "Mira  ·  Hold for 8 turns or defeat both rivals.",
+      "title": "Hold the keep",
+      "info": {
+        "Revision": 10,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3738
+      }
+    },
+    "suite4": {
+      "ready": "Gold, wood, stone, gems. Queue, stock, siege, frost and end state.",
+      "cabinet": "16 entries, ascent multiplier + leaderboard",
+      "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+      "activeWins": 5,
+      "ascend": "standard kept, +1 starting gold",
+      "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+      "effects": "Production, travel, first conquest, siege timers and damage",
+      "caravan": "queued work only, no siege, no duplicate",
+      "islands": 5,
+      "keep": "Destroyed",
+      "reclaim": "Move and order",
+      "sites": 8,
+      "collection": "pity on third search, name validation",
+      "weather": "Frost, rain, embers, aurora",
+      "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+      "studies": 13
+    },
+    "visual4": {
+      "": 1,
+      "Works8": "Owned/40aaff/Palisade_Focus",
+      "Works4": "Owned/40aaff/Market_Focus",
+      "Works3": "Owned/40aaff/Timber1_Focus",
+      "Palace": 1,
+      "Works7": "Owned/40aaff/Palisade_Focus",
+      "fire": 0,
+      "Works6": "Owned/40aaff/Croft_Focus",
+      "character": false,
+      "Works2": "Owned/40aaff/Facet1_Focus",
+      "Works1": "Owned/40aaff/Aurum1_Focus",
+      "healthUI": false,
+      "bars": 2,
+      "Works5": "Owned/40aaff/Bore1_Focus",
+      "Fort": "Owned/40aaff/Aureole_Focus"
+    },
+    "caravan": {
+      "wood": 8,
+      "relief": true,
+      "hp": 14,
+      "turn": 3,
+      "stars": 5,
+      "gold": 6,
+      "era": 1,
+      "result": "",
+      "drill": true,
+      "ranked": true,
+      "food": 0,
+      "standard": true,
+      "worker": "Lumberjack",
+      "population": 5,
+      "analytics": true,
+      "name": "Saffron",
+      "crowns": 0,
+      "units": 4,
+      "caravan": "Caravan · 1 shift · Drill · +2 wood",
+      "revision": 10,
+      "crest": 1
+    },
+    "avatar4": {
+      "auto": false,
+      "absent": true,
+      "uptime": 42,
+      "step": 4,
+      "model": false
+    },
+    "victoryStep": 4,
+    "save4": {
+      "wood": 4,
+      "relief": true,
+      "hp": 14,
+      "turn": 9,
+      "stars": 8,
+      "gold": 12,
+      "era": 1,
+      "result": "Victory",
+      "drill": true,
+      "ranked": true,
+      "food": 0,
+      "standard": true,
+      "worker": "Lumberjack",
+      "population": 5,
+      "analytics": true,
+      "name": "Saffron",
+      "crowns": 1,
+      "revision": 19,
+      "posts": {
+        "2": 0,
+        "3": 0,
+        "7": 3,
+        "8": 3
+      },
+      "units": 4,
+      "crest": 1
+    },
+    "postcard": {
+      "notice": "Preview ready · gallery prompts run on supported Roblox devices.",
+      "title": "Saffron   /   Fir Gate",
+      "info": {
+        "FirstChoiceMs": 8415,
+        "Revision": 19,
+        "LastWorldFX": 19,
+        "FirstWinMs": 40163,
+        "Save": "Studio",
+        "PostcardReady": true,
+        "ControlReady": 3738,
+        "Slot": "Reach",
+        "Mode": "Postcard",
+        "FirstEndMs": 9248,
+        "FirstOrderMs": 9248
+      }
+    },
+    "resultUI": {
+      "ready": "",
+      "objective": "Island 1 · Secured",
+      "hint": "Seed 9 · 11400 pts · 14 HP · 8 rounds"
+    },
+    "scores": {
+      "week": 2974,
+      "pending": false,
+      "total": 11400,
+      "rows": {
+        "1": {
+          "mine": true,
+          "points": 11400
+        }
+      }
+    },
+    "play5": {
+      "notice": "Island secured",
+      "title": "Victory",
+      "info": {
+        "Revision": 19,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 2771
+      }
+    },
+    "suite5": {
+      "ready": "Gold, wood, stone, gems. Queue, stock, siege, frost and end state.",
+      "cabinet": "16 entries, ascent multiplier + leaderboard",
+      "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+      "activeWins": 5,
+      "ascend": "standard kept, +1 starting gold",
+      "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+      "effects": "Production, travel, first conquest, siege timers and damage",
+      "caravan": "queued work only, no siege, no duplicate",
+      "islands": 5,
+      "keep": "Destroyed",
+      "reclaim": "Move and order",
+      "sites": 8,
+      "collection": "pity on third search, name validation",
+      "weather": "Frost, rain, embers, aurora",
+      "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+      "studies": 13
+    },
+    "visual5": {
+      "Works4": "Owned/40aaff/Market_Focus",
+      "Works5": "Owned/40aaff/Bore1_Focus",
+      "character": false,
+      "healthUI": false,
+      "Woodcutters · Ruins 0 HP": 0,
+      "Works7": "Captured/ff453e/Palisade_Focus",
+      "Works8": "Captured/ff453e/Palisade_Focus",
+      "Fort": "Owned/40aaff/Aureole_Focus",
+      "West wall · Taken 3 HP": 0.5,
+      "Works6": "Owned/40aaff/Croft_Focus",
+      "bars": 4,
+      "Works2": "Destroyed/ff453e/WreckFacet1_Focus",
+      "Works1": "Owned/40aaff/Aurum1_Focus",
+      "East wall · Taken 3 HP": 0.5,
+      "fire": 4,
+      "Gem mine · Ruins 0 HP": 0,
+      "Works3": "Destroyed/ff453e/WreckTimber1_Focus"
+    },
+    "avatar5": {
+      "auto": false,
+      "absent": true,
+      "uptime": 29,
+      "step": 5,
+      "model": false
+    },
+    "advanceStep": 5,
+    "save5": {
+      "wood": 4,
+      "relief": true,
+      "hp": 14,
+      "turn": 9,
+      "analytics": true,
+      "gold": 8,
+      "era": 2,
+      "result": "",
+      "drill": true,
+      "ranked": true,
+      "food": 0,
+      "standard": false,
+      "worker": "Lumberjack",
+      "population": 5,
+      "name": "Vesper",
+      "stars": 8,
+      "crowns": 1,
+      "units": 4,
+      "revision": 23,
+      "crest": 3
+    }
+  },
+  "features": {
+    "ready": "Gold, wood, stone, gems. Queue, stock, siege, frost and end state.",
+    "cabinet": "16 entries, ascent multiplier + leaderboard",
+    "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+    "activeWins": 5,
+    "ascend": "standard kept, +1 starting gold",
+    "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+    "effects": "Production, travel, first conquest, siege timers and damage",
+    "caravan": "queued work only, no siege, no duplicate",
+    "islands": 5,
+    "keep": "Destroyed",
+    "reclaim": "Move and order",
+    "sites": 8,
+    "collection": "pity on third search, name validation",
+    "weather": "Frost, rain, embers, aurora",
+    "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+    "studies": 13
+  },
+  "meshes": {
+    "Aurum3": {
+      "1": "Blender",
+      "2": 376
+    },
+    "Bore3": {
+      "1": "Blender",
+      "2": 376
+    },
+    "Bore1": {
+      "1": "Blender",
+      "2": 208
+    },
+    "Facet1": {
+      "1": "Blender",
+      "2": 209
+    },
+    "Aurum1": {
+      "1": "Blender",
+      "2": 211
+    },
+    "Arc2": {
+      "1": "Blender",
+      "2": 277
+    },
+    "Timber2": {
+      "1": "Blender",
+      "2": 277
+    },
+    "Timber1": {
+      "1": "Blender",
+      "2": 193
+    },
+    "Arc1": {
+      "1": "Blender",
+      "2": 180
+    },
+    "Aurum2": {
+      "1": "Blender",
+      "2": 293
+    },
+    "Facet2": {
+      "1": "Blender",
+      "2": 294
+    },
+    "Facet3": {
+      "1": "Blender",
+      "2": 375
+    },
+    "Bore2": {
+      "1": "Blender",
+      "2": 292
+    },
+    "Timber3": {
+      "1": "Blender",
+      "2": 360
+    },
+    "Arc3": {
+      "1": "Blender",
+      "2": 360
+    }
+  },
+  "audioLocal": {
+    "loaded": {
+      "1": 71,
+      "2": 71
+    },
+    "stats": {
+      "FirstChoiceMs": 28153,
+      "Stops": 0,
+      "Save": "Session",
+      "IntroSettled": true,
+      "ControlReady": 2942,
+      "Mode": "Lesson",
+      "MissingScenes": 0,
+      "Repeated": 1795,
+      "Catchup": 0,
+      "Slot": "Reach",
+      "Overlap": 3,
+      "Samples": 6296,
+      "LastWorldFX": 11,
+      "AudioStalls": 0,
+      "WorstFrameMs": 58,
+      "Wraps": 2,
+      "P95ms": 18.1,
+      "WorstReadMs": 57,
+      "MeanFPS": 60,
+      "Revision": 11,
+      "FirstEndMs": 40651,
+      "FirstOrderMs": 29102
+    }
+  },
+  "recovery": {
+    "drift": 0,
+    "keeps": true,
+    "camera": "Enum.CameraType.Scriptable",
+    "recovered": true,
+    "visible": true
+  },
+  "muted": {
+    "volume": 0,
+    "time": 13.515,
+    "starts": 1,
+    "playing": true
+  },
+  "unmuted": {
+    "volume": 0.4223300814628601,
+    "time": 15.371,
+    "starts": 1,
+    "playing": true
+  },
+  "device": {
+    "portrait": {
+      "clipped": "",
+      "mode": "Lesson",
+      "size": "401, 778"
+    },
+    "landscape": {
+      "clipped": "",
+      "mode": "Inspect",
+      "size": "750, 381"
+    },
+    "card": {
+      "clipped": "",
+      "mode": "Inspect",
+      "size": "401, 778"
+    },
+    "quote": {
+      "clipped": "",
+      "mode": "Confirm",
+      "size": "401, 778"
+    }
+  },
+  "loss": {
+    "Works4": "Destroyed/ff453e/WreckMarket_Focus",
+    "Works5": "Owned/40aaff/Bore1_Focus",
+    "Market · Ruins 0 HP": 0,
+    "West wall · Ruins 0 HP": 0,
+    "character": false,
+    "healthUI": false,
+    "Keep · Ruins 0 HP": 0,
+    "Works7": "Destroyed/ff453e/WreckPalisade_Focus",
+    "Works8": "Destroyed/ff453e/WreckPalisade_Focus",
+    "Works6": "Owned/40aaff/Croft_Focus",
+    "Fort": "Destroyed/ff453e/WreckAureole_Focus",
+    "Works2": "Owned/40aaff/Facet1_Focus",
+    "Works1": "Owned/40aaff/Aurum1_Focus",
+    "Woodcutters · Ruins 0 HP": 0,
+    "bars": 4,
+    "fire": 10,
+    "Works3": "Destroyed/ff453e/WreckTimber1_Focus"
+  },
+  "field": {
+    "": 1,
+    "Works8": "Owned/40aaff/Palisade_Focus",
+    "Works4": "Owned/40aaff/Market_Focus",
+    "Works3": "Owned/40aaff/Timber1_Focus",
+    "Palace": 1,
+    "Works7": "Owned/40aaff/Palisade_Focus",
+    "fire": 0,
+    "Works6": "Owned/40aaff/Croft_Focus",
+    "character": false,
+    "Works2": "Owned/40aaff/Facet1_Focus",
+    "Works1": "Owned/40aaff/Aurum1_Focus",
+    "healthUI": false,
+    "bars": 2,
+    "Works5": "Owned/40aaff/Bore1_Focus",
+    "Fort": "Owned/40aaff/Aureole_Focus"
+  },
+  "wrecks": {
+    "raid": true,
+    "still": true,
+    "burning": 18
+  },
+  "selection": {
+    "1": "Gold mine · Lv. 1",
+    "2": "Gem mine · Lv. 1",
+    "3": "Woodcutters · Lv. 1",
+    "4": "Market",
+    "5": "Quarry · Lv. 1",
+    "6": "Farm",
+    "7": "West wall",
+    "8": "East wall"
+  },
+  "version": 35
+}

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">
-<rect x="1" y="1" width="918" height="518" rx="18" fill="#09182F" stroke="#AE8557" stroke-width="1.8"/>
+<rect x="1" y="1" width="918" height="518" rx="18" fill="#14222C" stroke="#B99259" stroke-width="1.8"/>
 <g id="SunwardGuard"><circle cx="153.33333333333334" cy="255" r="105.5" fill="#112842" stroke="#FFD076" stroke-width="2"/>
 <circle cx="153.33333333333334" cy="255" r="99.5" fill="#12253D" stroke="#254562"/>
 <polygon fill="#4a2f32" stroke="#4a2f32" stroke-width=".32" points="170.66,300.50 148.22,295.44 131.73,311.57"/>
@@ -180,7 +180,7 @@
 <polygon fill="#4a2f32" stroke="#4a2f32" stroke-width=".32" points="219.72,201.62 211.81,203.01 217.08,204.20"/>
 <polygon fill="#53d5d3" stroke="#53d5d3" stroke-width=".32" points="220.91,213.12 215.77,190.61 212.80,213.07"/>
 </g>
-<rect x="24.333333333333343" y="380" width="258" height="48" rx="10" fill="#224665" stroke="#FFD076" stroke-width="1.8"/>
+<rect x="24.333333333333343" y="380" width="258" height="48" rx="10" fill="#344C53" stroke="#FFD076" stroke-width="1.8"/>
 <g id="Longbow"><circle cx="460.0" cy="255" r="105.5" fill="#112842" stroke="#7AF2DF" stroke-width="2"/>
 <circle cx="460.0" cy="255" r="99.5" fill="#12253D" stroke="#254562"/>
 <polygon fill="#ffdf87" stroke="#ffdf87" stroke-width=".32" points="475.06,280.71 444.68,279.25 423.15,287.41"/>
@@ -519,7 +519,7 @@
 <polygon fill="#ecca7a" stroke="#ecca7a" stroke-width=".32" points="515.36,235.04 510.09,231.19 505.56,235.62"/>
 <polygon fill="#ecca7a" stroke="#ecca7a" stroke-width=".32" points="515.36,235.04 505.56,235.62 510.82,239.48"/>
 </g>
-<rect x="331.0" y="380" width="258" height="48" rx="10" fill="#224665" stroke="#7AF2DF" stroke-width="1.8"/>
+<rect x="331.0" y="380" width="258" height="48" rx="10" fill="#344C53" stroke="#7AF2DF" stroke-width="1.8"/>
 <g id="Seraph"><circle cx="766.6666666666666" cy="255" r="105.5" fill="#112842" stroke="#DBABFF" stroke-width="2"/>
 <circle cx="766.6666666666666" cy="255" r="99.5" fill="#12253D" stroke="#254562"/>
 <polygon fill="#ffdf87" stroke="#ffdf87" stroke-width=".32" points="769.30,280.52 743.28,279.26 724.84,286.25"/>
@@ -924,10 +924,10 @@
 <polygon fill="#fee4ff" stroke="#fee4ff" stroke-width=".32" points="788.75,197.36 788.78,197.34 788.75,197.30"/>
 <polygon fill="#fee4ff" stroke="#fee4ff" stroke-width=".32" points="788.75,197.30 788.65,197.34 788.75,197.36"/>
 </g>
-<rect x="637.6666666666666" y="380" width="258" height="48" rx="10" fill="#224665" stroke="#DBABFF" stroke-width="1.8"/>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" fill="#FFD076" x="460" y="58.4" text-anchor="middle">HOUSE STANDARDS</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#7AF2DF" x="460" y="97.25" text-anchor="middle">Sun gold</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#FAF5E6" x="153.33333333333334" y="409.6" text-anchor="middle">Sun gold</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#FAF5E6" x="460.0" y="409.6" text-anchor="middle">Seaglass</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#FAF5E6" x="766.6666666666666" y="409.6" text-anchor="middle">Orchid</text>
+<rect x="637.6666666666666" y="380" width="258" height="48" rx="10" fill="#344C53" stroke="#DBABFF" stroke-width="1.8"/>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" fill="#FFD487" x="460" y="58.4" text-anchor="middle">HOUSE STANDARDS</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#95E6CF" x="460" y="97.25" text-anchor="middle">Sun gold</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#FFF2D6" x="153.33333333333334" y="409.6" text-anchor="middle">Sun gold</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#FFF2D6" x="460.0" y="409.6" text-anchor="middle">Seaglass</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#FFF2D6" x="766.6666666666666" y="409.6" text-anchor="middle">Orchid</text>
 </svg>

@@ -124,7 +124,7 @@ end
 assert(saves==100)
 for i=1,10 do
  local ui={page="Lesson",s=Reach.public(W.open(nil,true,i)),history={},handlers={}}
- local grid={CanvasPosition=xy(0,0),AbsoluteSize=xy(240,200)}
+ local grid={Visible=false,CanvasPosition=xy(0,0),AbsoluteSize=xy(240,200)}
  local function button(name) return {Name=name,Visible=true,IsDescendantOf=function() return true end} end
  local a=button("Warrior")
  function grid:GetChildren() return {a} end
@@ -133,12 +133,14 @@ for i=1,10 do
  local ended,swaps=0,0
  ui.handlers[gui.Card.End]=function() ended+=1 end
  ui.handlers[gui.World]=function() swaps+=1 end
- function ui:go(p) self.page=p self.history={"Lesson"} end
- function ui:back() self.page=table.remove(self.history) end
+ function ui:go(p) self.page=p grid.Visible=p~="Lesson" self.history={"Lesson"} end
+ function ui:back() self.page=table.remove(self.history) grid.Visible=self.page~="Lesson" end
  helm(ui,gui,grid,bind,{},noop,noop,noop,noop)
  local function press(key,processed) signals[1]({KeyCode={Name=key}},processed) end
+ press("DPadDown") assert(gs.SelectedObject==gui.World)
  press("ButtonR1") assert(ui.page=='Tactics' and gs.SelectedObject==a)
  press("ButtonB") assert(ui.page=='Lesson')
+ press("DPadLeft") assert(gs.SelectedObject==gui.World)
  press("ButtonX") assert(swaps==1)
  press("ButtonY") assert(ended==0 and gs.SelectedObject==gui.Card.End)
  press("ButtonA",true) assert(ended==0)

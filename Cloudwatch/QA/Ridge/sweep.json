@@ -1,0 +1,11 @@
+{
+  "legacy": "fresh 8g 6w, beacon 12g 6w, shield 12g 4w, salvage 4w, duplicates and stale inputs checked",
+  "duplicateScenarios": 100,
+  "count": 1000,
+  "holds": 4000,
+  "buildingLots": 20000,
+  "defendedSites": 9000,
+  "distinct": 1000,
+  "fallback": 0,
+  "passiveWins": 0
+}

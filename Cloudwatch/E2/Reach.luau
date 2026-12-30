@@ -32,6 +32,7 @@ function T.setup(s,seed)
  b.maxHp=b.hp
  b.army[2].hp+=era-1
  b.army[2].rank=T.eras[era][2]
+ for _,u in b.army do u.maxHp=u.hp end
  G.remember(b,s.turn)
 end
 function T.shut(b,i)
@@ -43,9 +44,9 @@ local function pass(b,i)
  if not b.keep then return i<=35 and not T.blocked[i] end
  if b.cells then
   local cell=b.cells[tostring(i)]
-  return cell and cell[4]==0 and cell[1]~=1 and cell[1]~=3
+  return cell and cell[4]==0 and (cell[1]~=1 or b.cuts and b.cuts[tostring(i)]) and cell[1]~=3
  end
- return i<=4096 and G.get(b.seed).a[i]~=1 and not b.closed[tostring(i)]
+ return i<=4096 and (G.get(b.seed).a[i]~=1 or b.cuts and b.cuts[tostring(i)]) and not b.closed[tostring(i)]
 end
 function T.update(s)
  local b=s.battle
@@ -56,7 +57,10 @@ function T.update(s)
 end
 function T.public(s)
  local r=table.clone(s) r.receipts=nil r.seed=nil
- if s.battle and s.battle.keep then r.battle=G.public(s.battle) end
+ if s.battle and s.battle.keep then
+  r.battle=G.public(s.battle)
+  if s.battle.result=="Victory" then r.battle.victorySeed=s.battle.seed end
+ end
  return r
 end
 T.blocked={[10]=true,[12]=true,[24]=true,[26]=true}
@@ -77,6 +81,83 @@ end
 function T.at(b,i)
  for n,u in b.army do if u.hp>0 and u.i==i then return u,n end end
 end
+-- State is sparse so an older campaign has intact, friendly sites on load.
+T.lots=G.district
+T.facilities={"Gold mine","Gem mine","Woodcutters","Market","Quarry","Farm","West wall","East wall"}
+function T.site(b,j)
+ if not b.sites then return end
+ if j==0 then return b.keep end
+ if j==7 or j==8 then
+  return b.keep+(j==7 and -1 or 1)*(b.sites[2]-b.keep)/2
+ end
+ return b.sites[({4,3,2,6,5,7})[j]]
+end
+function T.address(b,id)
+ for j=0,#T.facilities do if T.site(b,j)==id then return j end end
+end
+-- Resolve resources from authoritative geometry. A spent deposit survives
+-- save/load. Developed land follows the player, wild outcrops belong to one map.
+local crops={[6]="Herd",[7]="Timber",[8]="Crystal",[9]="Rock",[10]="Herd",[12]="Timber",[15]="Rock",[17]="Crystal"}
+function T.land(s,id)
+ local b=s.battle
+ if not b or not b.sites or not id or id<1 or id>4096 or id%1~=0 or T.address(b,id) or id==b.flag then return end
+ local slot=table.find(G.district(b),id)
+ if slot then
+  for _,p in s.plots do if p.slot==slot then return "Building",slot,p end end
+  for _,q in s.queues do if q.slot==slot then return "Work",slot,q end end
+  if s.harvests and s.harvests[tostring(slot)] then return "Land",slot end
+  return crops[slot] or "Land",slot
+ end
+ if T.distance(b,id,b.keep)>4 then return end
+ local terrain,wet
+ if b.cells then
+  local c=b.cells[tostring(id)]
+  if not c or c[4]>0 then return end
+  terrain,wet=c[1],c[5]==1
+ else
+  local m=G.get(b.seed)
+  terrain,wet=m.a[id],m.water[id]
+ end
+ if wet then return "River" end
+ if b.cuts and b.cuts[tostring(id)] then return "Cleared" end
+ if terrain==1 then return "Rock" end
+ local key=(id*73+math.floor(id/64)*5)%17
+ if key%3==1 or key%4==0 then return "Timber" end
+ return "Field"
+end
+function T.status(b,j)
+ if j==0 then
+  local hp=b and b.hp or 14
+  return hp,b and b.maxHp or 14,hp<=0 and "Destroyed" or "Owned"
+ end
+ local hp=b and b.posts and b.posts[tostring(j)] or 6
+ return hp,6,hp==0 and "Destroyed" or hp<6 and "Captured" or "Owned"
+end
+function T.available(b,j)
+ local _,_,state=T.status(b,j)
+ return state=="Owned"
+end
+local function besieged(b,j)
+ local id=T.site(b,j)
+ if not id then return false end
+ local occupant=T.at(b,id)
+ if occupant then return occupant.k~=1 end
+ for _,u in b.army do
+  if u.k~=1 and u.hp>0 and T.distance(b,u.i,id)==1 then return true end
+ end
+ return false
+end
+local function siege(b,log)
+ if not b.sites or b.shield then return end
+ for j,name in T.facilities do
+  local hp=T.status(b,j)
+  if hp>0 and besieged(b,j) then
+   b.posts=b.posts or {}
+   b.posts[tostring(j)]=hp-3
+   log(name..(hp==6 and " captured · 3/6 HP" or " destroyed · 0/6 HP"),"Battle")
+  end
+ end
+end
 function T.moves(b,i)
  local list={}
  local w=b.keep and 64 or 7
@@ -92,24 +173,40 @@ function T.range(u) return (T.ranges[u.unit] or 2)+(u.wind and 1 or 0) end
 function T.action(s,op,a,c)
  local b=s.battle
  if not b then return nil,"Join Lantern Reach to train" end
+ if op=="Reclaim" then
+  local j=tonumber(a)
+  if not j or tostring(j)~=a or not T.facilities[j] or not b.sites or T.available(b,j) then return nil,"Choose a lost structure" end
+  if besieged(b,j) then return nil,"Clear nearby rivals or occupy the site" end
+  b.posts[a]=nil
+  if not next(b.posts) then b.posts=nil end
+  return T.facilities[j].." restored · 6/6 HP"
+ end
  if op=="Recruit" or op=="Levy" then
   local tier=op=="Recruit" and 1 or tonumber(a)
   if not tier or tier%1~=0 or tier<1 or tier>(s.era or 1) then return nil,"Reach this island first" end
   local kind=T.allies[tier]
   if b.relief then return nil,"Relief already called" end
-  if s.gold<4 then return nil,"Collect 4 gold for archers" end
+  if s.gold<4 then return nil,"Collect 4 gold for reinforcements" end
   local cell=T.moves(b,T.home(b))[1]
   if not cell then return nil,"Free an adjacent tile" end
   s.gold-=4 b.relief=true
-  table.insert(b.army,{i=cell,hp=T.health[tier]+(s.tech.Mail and 3 or 0),k=1,unit=kind,wind=s.tech.Wind and (tier==1 or tier==4),used=false})
+  local hp=T.health[tier]+(s.tech.Mail and 3 or 0)
+  table.insert(b.army,{i=cell,hp=hp,maxHp=hp,k=1,unit=kind,wind=s.tech.Wind and (tier==1 or tier==4),used=false})
   return kind.." arrived"
  elseif op=="Shield" then
   if b.shield or s.wood<2 then return nil,"Needs 2 wood and no active shield" end
+  if s.era==5 then b.hp=math.min(b.maxHp,b.hp+1) end
   b.shield=true s.wood-=2 return "Keep protected for this turn"
  end
  local u=b.army[tonumber(a)]
  local to=tonumber(c)
  if not u or u.hp<=0 or u.k~=1 or u.used or not to or to%1~=0 or to<1 or to>(b.keep and 4096 or 35) then return nil,"Select a ready Sunward unit" end
+ if b.keep then
+  local cell=b.cells and b.cells[tostring(to)]
+  if b.cells and (not cell or cell[4]~=0) or not b.cells and not G.visible(b)[tostring(to)] then
+   return nil,"Scout that tile before issuing orders"
+  end
+ end
  local enemy=T.at(b,to)
  local msg
  if enemy and enemy.k~=1 and T.distance(b,u.i,to)<=T.range(u) then
@@ -118,6 +215,15 @@ function T.action(s,op,a,c)
   else msg=T.names[enemy.k].." hit for "..T.hit(s,u) end
  elseif table.find(T.moves(b,u.i),to) then
   u.i=to msg="Advanced one tile"
+  if b.posts then
+   for j,name in T.facilities do
+    if T.site(b,j)==to and not T.available(b,j) then
+     b.posts[tostring(j)]=nil
+     if not next(b.posts) then b.posts=nil end
+     msg=name.." restored · 6/6 HP"
+    end
+   end
+  end
   if to==T.beacon(b) and not b.standard then b.standard=true local prize=not s.beaconPaid and 4 or 0
    s.gold+=prize s.beaconPaid=true msg="Beacon captured  /  +"..prize.." gold" end
  else return nil,"Move one tile or attack in range" end
@@ -148,6 +254,9 @@ function T.advance(s,log)
    end
   end
   if T.distance(b,u.i,T.home(b))==1 then
+   for j=7,8 do
+    if T.site(b,j)==u.i and T.available(b,j) then log(T.facilities[j].." blocked the assault","Battle") return true end
+   end
    local damage=b.shield and 0 or ((s.era or 1)>=4 and 6 or 4)
    b.hp=math.max(0,b.hp-damage)
    log(T.names[u.k]..(damage>0 and " struck the keep for "..damage or " stopped by the shield"),"Battle")
@@ -166,10 +275,11 @@ function T.advance(s,log)
    if not attack(u) and (not b.keep or G.visible(b)[tostring(u.i)]) then log(T.names[u.k].." advanced","Battle") end
   end
  end
+ siege(b,log)
  b.shield=false
  if b.hp<=0 then b.result="Defeat"
  elseif b.kills>=2 or T.round(s)>=8 then b.result="Victory" end
- if b.result~="" then log(b.result.." at Lantern Reach","Battle") end
+ if b.result~="" then log(b.result.." at "..T.eras[s.era or 1][1],"Battle") end
 end
 function T.danger(s)
  if not s.battle or s.battle.result~="" then return false end
