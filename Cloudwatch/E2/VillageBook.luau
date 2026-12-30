@@ -1,0 +1,111 @@
+-- E2 price book. The server and every preview use the same quotes.
+local B={}
+B.resources={"gold","wood","stone","ore","metal","diamonds","mythos","logiae"}
+B.output={4,6,9,13}
+B.caps={wood={8,24},stone={8,20},metal={4,12},logiae={0,2},ore={12,30}}
+B.studies={
+ {"Tools","Tools",{gold=6},"","Unlocks Trade and Mechanization."},
+ {"Trade","Trade",{gold=8},"Tools","Opens the Banking study."},
+ {"Banking","Banking",{gold=12,diamonds=2},"Trade","Enables Dispatch research."},
+ {"Lore","Lore",{gold=5},"","Begins the path to Bond."},
+ {"Bond","Bond",{gold=6,diamonds=1},"Lore","Unlocks Deep resonance."},
+ {"Resonance","Deep resonance",{diamonds=2,mythos=1},"Bond","A rare discovery. Spend the first Mythos or save it."},
+ {"Prospect","Prospecting",{gold=4},"","Allows a scout to find Logiae."},
+ {"Metallurgy","Metallurgy",{gold=6},"Tools","Opens Power grid."},
+ {"Power","Power grid",{gold=8,metal=2},"Metallurgy","Powers an industrial workshop."},
+ {"Drill","Drill",{gold=6},"","Adds 2 attack in Lantern Reach."},
+ {"Engineering","Engineering",{gold=8},"Drill","Unlocks the Air defense study."},
+ {"Air","Air defense",{gold=12,metal=2},"Engineering","Completes the defensive branch."},
+ {"Mechanization","Mechanization",{gold=10,metal=2},"Tools","Requires a forge. Unlocks automation."},
+ {"Automatic","Automatic mill",{gold=10},"Mechanization","Powered mills produce 3 wood."},
+ {"Dispatch","Dispatch",{gold=8},"Banking","Also requires Mechanization. Larger 8-gold carts."},
+ {"Riding","Riding",{gold=5},"","Shortens distant quarry trips by one turn."}
+}
+B.buildings={
+ {"Store","Storehouse",{gold=4,wood=6},"Wood 24, stone 20, metal 12 and 2 secure Logiae slots."},
+ {"Forge","Forge",{wood=4,stone=3},"Hire a smith to convert ore into metal."},
+ {"Ore","Ore mine",{wood=3,stone=2},"Mines 3 ore per turn. Build up to two."},
+ {"Farm","Farm",{wood=2},"Fertile plots yield 2 food each."},
+ {"Windmill","Windmill",{wood=4,stone=2},"Adds 1 food per adjacent farm, up to two."},
+ {"Mill","Sawmill",{wood=4,stone=2},"Staff it for 2 wood plus adjacent huts."},
+ {"Hut","Lumber hut",{wood=2},"Adds 1 wood to a neighboring sawmill."},
+ {"Workshop","Workshop",{wood=8,stone=4},"Two stages. Partial work can be resumed."},
+ {"Skyglass","Observatory",{diamonds=3,stone=4},"See an era warning one turn sooner."}
+}
+B.prices={
+ Mine2={gold=8,wood=4},Mine3={gold=18,stone=4},Mine4={gold=32,metal=4},
+ Hall2={wood=12,stone=6},Hall3={stone=12,metal=6},Hall4={gold=20,metal=12,diamonds=3},
+ Hire={gold=4},Mason={gold=4},Smith={gold=6},Search={gold=2},Excavate={stone=6},
+ Stabilize={stone=6,metal=2},Rail={logiae=2,metal=8},Recruit={gold=4},Shield={wood=2}
+}
+B.tech={} B.plan={}
+for _,r in B.studies do B.tech[r[1]]=r end
+for _,r in B.buildings do B.plan[r[1]]=r end
+function B.limit(s,k)
+ return B.caps[k] and B.caps[k][s.store and 2 or 1] or math.huge
+end
+function B.words(price)
+ local out={}
+ for _,k in B.resources do if (price[k] or 0)>0 then table.insert(out,price[k].." "..k) end end
+ return #out==0 and "Free" or table.concat(out,", ")
+end
+function B.short(s,price)
+ local t={}
+ for _,k in B.resources do
+  if (price[k] or 0)>s[k] then table.insert(t,((price[k] or 0)-s[k]).." "..k) end
+ end
+ if #t>0 then return "Short "..table.concat(t,", ") end
+end
+function B.change(s,price,f)
+ for k,v in price do s[k]+=v*f end
+end
+function B.xy(n) return (n-1)%5+1,math.ceil(n/5) end
+function B.fertile(n) return n==1 or n==3 or n==6 or n==8 or n==16 or n==18 end
+function B.count(s,key)
+ local n=0
+ for _,b in s.plots do if b.kind==key and not b.frame then n+=1 end end
+ return n
+end
+function B.near(s,key,neighbor)
+ local total=0
+ for _,b in s.plots do
+  if b.kind==key and not b.frame then
+   local x,y=B.xy(b.slot)
+   for _,c in s.plots do
+    local u,v=B.xy(c.slot)
+    if c.kind==neighbor and math.abs(u-x)+math.abs(v-y)==1 then total+=1 end
+   end
+  end
+ end
+ return total
+end
+function B.at(s,n)
+ for _,b in s.plots do if b.slot==n then return b end end
+end
+-- Twenty pads on four parallel service lanes. A central Palace court occupies lot 13.
+-- Every south entrance reaches the road. The perimeter also has a west/east bypass.
+function B.checkPlan(s,kind,n,r)
+ local def=B.plan[kind]
+ if not def or not n or not r or n%1~=0 or n<1 or n>20 or r%1~=0 or r<0 or r>3 then return "Invalid plot" end
+ local x,y=B.xy(n)
+ if n==13 then return "Occupied by the Palace" end
+ if n>15 and s.hall==1 then return "Upgrade Palace to open the south yard" end
+ if B.at(s,n) then return "Overlap with "..B.at(s,n).kind end
+ for _,j in s.queues do if j.slot==n then return "Site already reserved" end end
+ if r~=0 and not (r==1 and x==5 or r==3 and x==1) then return "Door blocked / rotate toward a road" end
+ if kind=="Farm" and not B.fertile(n) then return "Poor soil / choose a green plot" end
+ local cap=({Farm=4,Hut=3,Ore=2})[kind] or 1
+ local count=B.count(s,kind)
+ for _,j in s.queues do if j.kind==kind then count+=1 end end
+ if count>=cap then return "Site limit reached" end
+ if kind=="Workshop" and s.frame>0 then return "Resume the existing workshop frame" end
+end
+function B.free(s,kind)
+ for n=1,20 do if not B.checkPlan(s,kind,n,0) then return n end end
+ return 1
+end
+function B.neighborOutput(s)
+ local farms=B.count(s,"Farm")
+ return farms*2+math.min(2,B.near(s,"Windmill","Farm")),2+math.min(3,B.near(s,"Mill","Hut")),B.near(s,"Forge","Ore")>=2 and 4 or 2
+end
+return B

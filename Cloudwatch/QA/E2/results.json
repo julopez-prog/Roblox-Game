@@ -1,0 +1,574 @@
+{
+  "connectedSaveVersion": 13,
+  "connectedChecks": "Cloudmarch_E2_Checks",
+  "rollOverride": "QA sessions 1–5 only, 0.90",
+  "runs": [
+    {
+      "label": "Rules",
+      "result": {
+        "ending": "Victory",
+        "rejected": 14,
+        "result": "PASS",
+        "accepted": 146
+      }
+    },
+    {
+      "label": "1: title",
+      "result": {
+        "revision": 0,
+        "title": "Tribes of Cloudmarch",
+        "slot": "Home",
+        "notice": "",
+        "page": "Title",
+        "actions": "Training Main Sound Classic"
+      }
+    },
+    {
+      "label": "1: guided actions",
+      "result": {
+        "revision": 4,
+        "title": "Collect the first payout",
+        "slot": "Reach",
+        "notice": "Beacon captured  /  +4 gold",
+        "page": "Lesson",
+        "actions": "Collect Recruit Shield Village Log Guide"
+      }
+    },
+    {
+      "label": "1: assets",
+      "result": {
+        "playing": {
+          "Glass": 0,
+          "Quay": 0.3799999952316284,
+          "Tension": 0,
+          "Cistern": 0,
+          "March": 0.5199999809265137,
+          "Court": 0,
+          "Rain": 0
+        },
+        "Mira": "Blender",
+        "pieces": 1,
+        "cloudIsland": 433,
+        "ready": 17
+      }
+    },
+    {
+      "label": "1: checkpoint",
+      "result": {
+        "wood": 6,
+        "last": "Act:1:18",
+        "rev": 4,
+        "pit": 4,
+        "tech": [],
+        "slot": "Reach",
+        "turn": 2,
+        "kills": 0,
+        "uncached": true,
+        "keep": 14,
+        "gold": 12,
+        "mythos": 0,
+        "queue": 0,
+        "result": "",
+        "attempts": 0
+      }
+    },
+    {
+      "label": "2: rejoin",
+      "result": {
+        "revision": 4,
+        "title": "Collect the first payout",
+        "slot": "Reach",
+        "notice": "",
+        "page": "Lesson",
+        "actions": "Collect Recruit Shield Village Log Guide"
+      }
+    },
+    {
+      "label": "2: threat cue",
+      "result": {
+        "playing": {
+          "Glass": 0,
+          "Quay": 0.3799999952316284,
+          "Tension": 0.27000001072883606,
+          "Cistern": 0,
+          "March": 0.5199999809265137,
+          "Court": 0,
+          "Rain": 0
+        },
+        "Mira": "Blender",
+        "pieces": 1,
+        "cloudIsland": 433,
+        "ready": 17
+      }
+    },
+    {
+      "label": "2: both tribes attack",
+      "result": {
+        "wood": 6,
+        "last": "End",
+        "rev": 12,
+        "pit": 12,
+        "tech": {
+          "Drill": true
+        },
+        "slot": "Reach",
+        "turn": 7,
+        "kills": 0,
+        "uncached": true,
+        "keep": 6,
+        "gold": 10,
+        "mythos": 0,
+        "queue": 0,
+        "result": "",
+        "attempts": 0
+      }
+    },
+    {
+      "label": "2: victory",
+      "result": {
+        "wood": 6,
+        "last": "End",
+        "rev": 18,
+        "pit": 12,
+        "tech": {
+          "Drill": true
+        },
+        "slot": "Reach",
+        "turn": 9,
+        "kills": 2,
+        "uncached": true,
+        "keep": 2,
+        "gold": 10,
+        "mythos": 0,
+        "queue": 0,
+        "result": "Victory",
+        "attempts": 0
+      }
+    },
+    {
+      "label": "3: independent Home",
+      "result": {
+        "revision": 0,
+        "title": "Saffron",
+        "slot": "Home",
+        "notice": "",
+        "page": "Village",
+        "actions": "Labor Mine Build Research Ledger Queue Log Gate"
+      }
+    },
+    {
+      "label": "3: two missed searches",
+      "result": {
+        "wood": 2,
+        "last": "End",
+        "rev": 6,
+        "slot": "Home",
+        "tech": {
+          "Tools": true
+        },
+        "turn": 4,
+        "uncached": true,
+        "gold": 2,
+        "mythos": 0,
+        "pit": 12,
+        "queue": 0,
+        "attempts": 2
+      }
+    },
+    {
+      "label": "3: tutorial unchanged",
+      "result": {
+        "wood": 6,
+        "last": "End",
+        "rev": 18,
+        "pit": 12,
+        "tech": {
+          "Drill": true
+        },
+        "slot": "Reach",
+        "turn": 9,
+        "kills": 2,
+        "uncached": true,
+        "keep": 2,
+        "gold": 10,
+        "mythos": 0,
+        "queue": 0,
+        "result": "Victory",
+        "attempts": 0
+      }
+    },
+    {
+      "label": "4: third search after reload",
+      "result": {
+        "wood": 2,
+        "last": "End",
+        "rev": 8,
+        "slot": "Home",
+        "tech": {
+          "Tools": true
+        },
+        "turn": 5,
+        "uncached": true,
+        "gold": 0,
+        "mythos": 1,
+        "pit": 12,
+        "queue": 0,
+        "attempts": 3
+      }
+    },
+    {
+      "label": "4: stock for storehouse",
+      "result": {
+        "wood": 6,
+        "revision": 14,
+        "gold": 4,
+        "mythos": 1,
+        "turn": 8,
+        "tech": {
+          "Tools": true
+        },
+        "attempts": 3
+      }
+    },
+    {
+      "label": "4: orientation",
+      "result": {
+        "problem": "East door. Door blocked / rotate toward a road  4 gold, 6 wood.",
+        "button": "Why blocked?"
+      }
+    },
+    {
+      "label": "4: pending construction",
+      "result": {
+        "wood": 0,
+        "last": "Build:Store:1:0",
+        "rev": 15,
+        "slot": "Home",
+        "tech": {
+          "Tools": true
+        },
+        "turn": 8,
+        "uncached": true,
+        "gold": 0,
+        "mythos": 1,
+        "pit": 12,
+        "queue": 1,
+        "attempts": 3
+      }
+    },
+    {
+      "label": "5: refund preview after rejoin",
+      "result": {
+        "revision": 15,
+        "title": "Cancel Store",
+        "slot": "Home",
+        "notice": "",
+        "page": "Confirm",
+        "actions": "Confirm Cancel"
+      }
+    },
+    {
+      "label": "5: refund",
+      "result": {
+        "wood": 6,
+        "last": "Cancel:1",
+        "rev": 16,
+        "slot": "Home",
+        "tech": {
+          "Tools": true
+        },
+        "turn": 8,
+        "uncached": true,
+        "gold": 4,
+        "mythos": 1,
+        "pit": 12,
+        "queue": 0,
+        "attempts": 3
+      }
+    },
+    {
+      "label": "5: cancel replay and stale requests",
+      "result": {
+        "wood": 6,
+        "stale": "Village changed. Review the latest price.",
+        "replay": true,
+        "gold": 4,
+        "conflict": "Request ID already used"
+      }
+    },
+    {
+      "label": "5: persisted totals after replay",
+      "result": {
+        "wood": 6,
+        "last": "Cancel:1",
+        "rev": 16,
+        "slot": "Home",
+        "tech": {
+          "Tools": true
+        },
+        "turn": 8,
+        "uncached": true,
+        "gold": 4,
+        "mythos": 1,
+        "pit": 12,
+        "queue": 0,
+        "attempts": 3
+      }
+    },
+    {
+      "label": "Local A: model and preview",
+      "result": {
+        "building": "Blender",
+        "mode": "Session",
+        "screen": "Storehouse   /   1",
+        "plots": 146
+      }
+    },
+    {
+      "label": "Local A: cancelled storehouse",
+      "result": {
+        "revision": 5,
+        "title": "Saffron",
+        "slot": "Home",
+        "notice": "Cancelled Store / 4 gold, 6 wood returned",
+        "page": "Village",
+        "actions": "Labor Mine Build Research Ledger Queue Log Gate"
+      }
+    },
+    {
+      "label": "Local B: undefended tutorial",
+      "result": {
+        "wood": 2,
+        "revision": 7,
+        "tech": [],
+        "turn": 8,
+        "keep": 0,
+        "gold": 12,
+        "mythos": 0,
+        "rivals": {
+          "1": 31,
+          "2": 33
+        },
+        "result": "Defeat",
+        "attempts": 0
+      }
+    },
+    {
+      "label": "Local B: new rehearsal",
+      "result": {
+        "revision": 8,
+        "title": "Hire your first worker",
+        "slot": "Reach",
+        "notice": "Lantern Reach restarted",
+        "page": "Lesson",
+        "actions": "Hire Unit1 Recruit Shield Village Log Guide"
+      }
+    },
+    {
+      "label": "Local C: construction chain",
+      "result": {
+        "wood": 9,
+        "revision": 27,
+        "gold": 6,
+        "mythos": 0,
+        "turn": 10,
+        "tech": [],
+        "attempts": 0
+      }
+    },
+    {
+      "label": "Local C: visible production models",
+      "result": {
+        "Storehouse": "Blender",
+        "Mine": "Blender",
+        "Foundry": "Blender"
+      }
+    },
+    {
+      "label": "Local C: seam through observatory",
+      "result": {
+        "wood": 9,
+        "revision": 40,
+        "gold": 6,
+        "mythos": 0,
+        "turn": 17,
+        "tech": [],
+        "attempts": 0
+      }
+    },
+    {
+      "label": "Local C: finished village",
+      "result": {
+        "Mira": "Blender",
+        "revision": 40,
+        "Observatory": "Blender",
+        "Forge": "Blender"
+      }
+    },
+    {
+      "label": "Local D: shields and holdout",
+      "result": {
+        "wood": 2,
+        "revision": 14,
+        "tech": {
+          "Drill": true
+        },
+        "turn": 9,
+        "keep": 6,
+        "gold": 6,
+        "mythos": 0,
+        "rivals": {
+          "1": 31,
+          "2": 33
+        },
+        "result": "Victory",
+        "attempts": 0
+      }
+    },
+    {
+      "label": "Local E: mute",
+      "result": {
+        "status": "Invalid probe",
+        "message": "sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:285: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:80: AssistantCommand:1: assertion failed!",
+        "reason": "The verification command created another audio module instance. See clean run F."
+      }
+    },
+    {
+      "label": "Local F: mute on live players",
+      "result": {
+        "Court": 0.4399999976158142,
+        "March": 0,
+        "Select": 0,
+        "Music": "Off",
+        "Ambience": "Playing",
+        "SFX": "Off"
+      }
+    },
+    {
+      "label": "Local F: restored",
+      "result": {
+        "Court": 0.4399999976158142,
+        "March": 0.5199999809265137,
+        "Select": 0,
+        "Music": "Playing",
+        "Ambience": "Playing",
+        "SFX": "Playing"
+      }
+    },
+    {
+      "label": "Local F: actual SFX gain",
+      "result": {
+        "reward": 0.8399999737739563,
+        "selection": 0.8399999737739563
+      }
+    },
+    {
+      "label": "Source parity local before whitespace cleanup",
+      "result": {
+        "VillageWorld": "14501.2337682949",
+        "Reach": "3845.1764291521",
+        "LanternAtlas": "14372.2944419425",
+        "Orders": "17014.3057006081",
+        "Islands": "8929.4099459467",
+        "CloudClient": "35978.598233373",
+        "Expedition": "17459.464967259",
+        "E2Server": "3208.989032883",
+        "VillageBook": "5358.3810018681"
+      }
+    },
+    {
+      "label": "Source parity cloud before whitespace cleanup",
+      "result": {
+        "VillageWorld": "14501.2337682949",
+        "Reach": "3845.1764291521",
+        "LanternAtlas": "14372.2944419425",
+        "Orders": "17014.3057006081",
+        "Islands": "8929.4099459467",
+        "CloudClient": "35978.598233373",
+        "Expedition": "17459.464967259",
+        "E2Server": "3208.989032883",
+        "VillageBook": "5358.3810018681"
+      }
+    },
+    {
+      "label": "Connected release: title",
+      "result": {
+        "revision": 0,
+        "title": "Tribes of Cloudmarch",
+        "slot": "Home",
+        "notice": "",
+        "page": "Title",
+        "actions": "Training Main Sound Classic"
+      }
+    },
+    {
+      "label": "Connected release: unforced save mode",
+      "result": {
+        "loaded": "Studio",
+        "page": "Title",
+        "schema": 2
+      }
+    },
+    {
+      "label": "Connected release: API readback",
+      "result": {
+        "uncached": true,
+        "testFlags": false,
+        "reach": 18,
+        "village": 16,
+        "hold": "Victory",
+        "search": 1
+      }
+    },
+    {
+      "label": "Saved local file: title",
+      "result": {
+        "revision": 0,
+        "title": "Tribes of Cloudmarch",
+        "slot": "Home",
+        "notice": "",
+        "page": "Title",
+        "actions": "Training Main Sound Classic"
+      }
+    },
+    {
+      "label": "Source parity local",
+      "result": {
+        "VillageWorld": "14501.2337682949",
+        "Reach": "3845.1764291521",
+        "LanternAtlas": "14372.2944419425",
+        "Orders": "17014.3057006081",
+        "Islands": "8928.3159534917",
+        "CloudClient": "35978.598233373",
+        "Expedition": "17459.464967259",
+        "E2Server": "3208.989032883",
+        "VillageBook": "5358.3810018681"
+      }
+    },
+    {
+      "label": "Source parity cloud",
+      "result": {
+        "VillageWorld": "14501.2337682949",
+        "Reach": "3845.1764291521",
+        "LanternAtlas": "14372.2944419425",
+        "Orders": "17014.3057006081",
+        "Islands": "8928.3159534917",
+        "CloudClient": "35978.598233373",
+        "Expedition": "17459.464967259",
+        "E2Server": "3208.989032883",
+        "VillageBook": "5358.3810018681"
+      }
+    },
+    {
+      "label": "Final local release: tutorial ready",
+      "result": {
+        "revision": 0,
+        "title": "Hire your first worker",
+        "slot": "Reach",
+        "notice": "",
+        "page": "Lesson",
+        "actions": "Hire Unit1 Recruit Shield Village Log Guide"
+      }
+    }
+  ]
+}

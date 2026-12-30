@@ -1,4 +1,33 @@
-# Tribes of Cloudmarch · E1
+# Tribes of Cloudmarch · E2
+
+[Open Cloudwatch.rbxl](Cloudwatch.rbxl) · [Playtest report](QA/E2/README.md) · [E2 systems](E2/README.md) · [Blender source](E2/Lantern.blend)
+
+![Captain Mira at Lantern Reach](QA/E2/E2-01.jpg)
+
+## First play
+
+Open **Cloudwatch.rbxl** in Roblox Studio and press **F5**. The Edit view is a miniature display. Play opens the menu with a choice of worlds.
+
+- **Guided island** starts or resumes Lantern Reach. Captain Mira reacts to your orders. Hire the lumberjack, gather, and end the turn. Select your gold warrior and tap the central banner for 4 gold. Collect the pit payout, learn Drill and defend the keep. Pick a dot to move or a rival in range to strike. Confirm the action. End each turn to see the counterattack.
+- **Village** inside the tutorial opens its own economy. **Battle** takes you back without spending a turn. Beat Rainvale and Rosethorn or survive eight turns. **Field manual → Restart** resets practice only.
+- **Start village** or **Resume** opens Saffron. Visit **Workers**, **Mines**, **Construction**, **Research** and **Stores**. Scroll a panel for more choices. Tap a plot, rotate its doorway and review the price. A blocked plan costs nothing. Cancel reservations from **Work queue**.
+- **Menu → Main menu** switches worlds. Drag the map, pinch or use the zoom buttons. **Home** recenters it. **Classic R4** starts the earlier campaign until you stop Play.
+
+## Saves and sound
+
+The standalone file displays **Session**. Its progress lasts until Stop. Use the cloud-connected Cloudmarch place in Studio with DataStore access for cross-session saves. Each player has separate Saffron and Lantern Reach records. E2 can read an E1 village without modifying the old record.
+
+The original music, effects and ambience are bundled in [Audio](Audio). If a Studio update removes them, run [SetupCloudwatch.ps1](SetupCloudwatch.ps1) on Windows while Studio is open. **Menu → Sound** switches the three groups independently. Public Roblox playback still needs authorized audio asset IDs.
+
+![The finished forge and observatory in Saffron](QA/E2/E2-Finished.jpg)
+
+---
+
+## Earlier milestones
+
+The following notes describe the controls and builds at their original milestones.
+
+## Tribes of Cloudmarch · E1
 
 [Open Cloudwatch.rbxl](Cloudwatch.rbxl) · [E1 playtest record](QA/E1/README.md) · [Control sheet](E1/Saffron.svg) · [Blender source](E1/Saffron.blend) · [Terrain](E1/Saffron-Highlands.blend)
 

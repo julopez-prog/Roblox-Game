@@ -1,0 +1,106 @@
+{
+  "unchangedFromE1": 42,
+  "place": "12bd869113aabf92f9e4842a1e091324b1c7ff142c274b1ca8104e0863ceae43",
+  "count": 51,
+  "matches": {
+    "CloudClient": "6397bcf5798692a84263f66d88e7c95d558a7fe8ff99cb1959aa3e3a21ad49d1",
+    "TideRules": "8027fbf70f1e6dec19f609f904883ae9baf7ddc3f49025cf4fb8f6efe547cd52",
+    "Voyage": "db076707ed2395933ae77ecbb7190f9e0ec85c2f6aa56387a8af1ff198735850",
+    "HarborMedia": "2fae9526cc3dbf36a808615370583d0c42f25ca8e0a300a75d929ae14effeb14",
+    "GraphicsQuality": "fd3453c19ea6726c13ef022bcc145bed9e80ff882b8d689acb5184b96de799c5",
+    "Charts": "ccb83a16454f0b69b22e43d600d12ede7e042e8b87974be7428cf896861bdda0",
+    "Admiralty": "54856a308d245d9c48a12dbeac53108bc1a776f192e603b9f55999f100f32b23",
+    "Realm": "7d268ff0ce71194f9cb6f88c707ea693ea96bd3fa60b7dcf3da8816731029737",
+    "CloudKit": "b0271ad05a83dbdd660eab22978eef9f3922b2dc80fc97c7968306c8e7a3d14f",
+    "Vista": "472c4c222edaaf7debbd514adefcdf5b19ee449d33207e8c1530b76f6d3f3f26",
+    "CloudAudio": "92201cddb1b806e0c9abd23b8f36e4d589e4a02bcf85e902e1e95fc6bc379769",
+    "Atlas": "1c2bcbbe21f105a96bcab3e1bebcec86f77169872e00464b434f384cda32a8b6",
+    "Highlands": "c39e22397e1a80cbfc762878cbb37f480223b9b767f321e55c438044deeee9aa",
+    "Tokens": "e0862163af1de0467ac530618122b8a59d4ae268d4b8e585d9dc91f19dbb2e19",
+    "Settlement": "13f7cf933d7acc97b025b49ec5e8e69d181c4f6f02ea804b5d54d687bbc0674c",
+    "E1Atlas": "32e4b4e39c3e6e8a9ab4ae93ba98e246b2c9247a6584f4634464529b8b1cde53",
+    "SaffronView": "bd2220127277043040b34d85b1e77b9e26ed81ffbf7b55a61443afa7908ed379",
+    "E1Client": "b9cb3e2978a6478a7a2e1001f849e6da41a7e8904fabda12b312b1145f8fd18d",
+    "LanternAtlas": "66c3817991932aae5ce8fe348fe3876e9caca5cc8befba08082ef53596c076d3",
+    "Reach": "3b8688b8d755b250bfae0f0f12237805779f8a557adee5668f1d19c1dbffd9e3",
+    "VillageBook": "a71cd68a1b0e8ccca06fb78ef7cabc27e9057d8d7f0aef199d7eac7361028a58",
+    "VillageWorld": "e3fbc82e1087017d891faab0c171126f0aef91fea8b8eaedaa2ca8e9e46aa425",
+    "Islands": "7469775e4c0da9530e4253b9255df9c056e59ca2b3cef42ef393f11ea55fdfcf",
+    "Orders": "00a40b2967202a72bc8f14bf223678bcf7a765f29cf8765acd9e94ccaaa5d53c",
+    "Expedition": "cb6caaae7bd727644f0978a395fbb99b3c3c0dfa194fe4e1e7f9315fc2fcc342",
+    "TideTests": "254349f0a00a64ef86c1bac9e0bdf6d6b282c8b6c91939494aa414f31057679d",
+    "M2Tests": "702d01094f37a5ac2ac9e63580f4029eed44ba3d7c94b87dcd92781eba5185be",
+    "RealmTests": "374cfa6f4d3965d1b4fbd8e2a0ec24cddda12aefbe8db5f6e8cbfb6963c35576",
+    "HarborServer": "d1bc05ae8011a60b108a3ac7b8afdebc14a2cdc2891c03b0b72f7f825767c063",
+    "CloudServer": "8d2e4b31d2110087e2e6fa5b01118d4218a1bf3352c6442f23eeae6dd3a4c4cb",
+    "E1Server": "250edc069a2a96f86506e3485e191c6895748bb4fb3c86435a00b4c70d72810d",
+    "E2Server": "012b8de12d88d8fd66de703c3bbe4ad8ad50bc2f0f8754f0adb00d1bcf360444"
+  },
+  "captures": {
+    "E2-01.jpg": [
+      1523,
+      812
+    ],
+    "E2-02.jpg": [
+      1523,
+      812
+    ],
+    "E2-03.jpg": [
+      1523,
+      812
+    ],
+    "E2-04.jpg": [
+      1523,
+      812
+    ],
+    "E2-05.jpg": [
+      1268,
+      812
+    ],
+    "E2-Defeat.jpg": [
+      1268,
+      812
+    ],
+    "E2-Finished.jpg": [
+      1268,
+      812
+    ],
+    "E2-Industry.jpg": [
+      1268,
+      812
+    ],
+    "E2-Landscape.jpg": [
+      627,
+      288
+    ],
+    "E2-MobileDefense.jpg": [
+      627,
+      288
+    ],
+    "E2-MobileTrain.jpg": [
+      288,
+      627
+    ],
+    "E2-Phone.jpg": [
+      288,
+      627
+    ],
+    "E2-Plot.jpg": [
+      1268,
+      812
+    ],
+    "E2-Title.jpg": [
+      1268,
+      812
+    ],
+    "E2-Win.jpg": [
+      1523,
+      812
+    ]
+  },
+  "triangles": {
+    "Mira_Focus": 956,
+    "Foundry_Focus": 336,
+    "Skyglass_Focus": 472
+  }
+}
