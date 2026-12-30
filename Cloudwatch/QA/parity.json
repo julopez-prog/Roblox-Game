@@ -1,0 +1,13 @@
+{
+  "binary_sha256": "67c9cfc7111fa2cb92ea9e71361129f31e462fe3832f677e56a3c98ffa2da5f0",
+  "scripts": 35,
+  "matches": {
+    "Realm": "7d268ff0ce71194f9cb6f88c707ea693ea96bd3fa60b7dcf3da8816731029737",
+    "CloudKit": "b0271ad05a83dbdd660eab22978eef9f3922b2dc80fc97c7968306c8e7a3d14f",
+    "Vista": "472c4c222edaaf7debbd514adefcdf5b19ee449d33207e8c1530b76f6d3f3f26",
+    "CloudClient": "d45fb9a48f5a006ea0d0efe19bcf622713c55a9078a8a635ea66ff710479cb57",
+    "CloudServer": "8d2e4b31d2110087e2e6fa5b01118d4218a1bf3352c6442f23eeae6dd3a4c4cb",
+    "RealmTests": "374cfa6f4d3965d1b4fbd8e2a0ec24cddda12aefbe8db5f6e8cbfb6963c35576",
+    "CloudAudio": "9ea1aa99fae0c60792430e7bc9236d2e3ad0d82e960f7034f9523fa6b7a2cd24"
+  }
+}

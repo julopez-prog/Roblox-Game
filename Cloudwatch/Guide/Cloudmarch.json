@@ -1,0 +1,86 @@
+{
+  "schema": 2,
+  "project_meta": {
+    "title": "Tribes of Cloudmarch",
+    "genre": "turn-based 4X",
+    "camera": "angled 3D",
+    "platforms": [
+      "desktop",
+      "touch"
+    ],
+    "session_minutes_target": 20
+  },
+  "baseline": {
+    "seed": 1429,
+    "size": [
+      14,
+      14
+    ],
+    "turns": 30,
+    "opening": [
+      545,
+      7,
+      3,
+      49
+    ],
+    "homes": [
+      46,
+      151,
+      144,
+      53
+    ]
+  },
+  "pillars": [
+    "readability",
+    "working fantasy",
+    "local identity",
+    "earned power"
+  ],
+  "core_verbs": [
+    "explore",
+    "research",
+    "build",
+    "train",
+    "fight",
+    "summon"
+  ],
+  "resources": [
+    "stars",
+    "food",
+    "population",
+    "capacity",
+    "score"
+  ],
+  "entity_archetypes": [
+    "troop",
+    "capital",
+    "guardian",
+    "ally"
+  ],
+  "combat_formulas": {
+    "hit": "round(4.5 * atk * A / (A+D))",
+    "return_if_legal": "round(4.5 * def * D / (A+D))"
+  },
+  "proposal": {
+    "required": [
+      "research",
+      "capital",
+      "quest"
+    ],
+    "lore": 5,
+    "bond": 6,
+    "level": 4,
+    "summon": 10,
+    "max_per_tribe": 1,
+    "allies": [
+      "Emberwing",
+      "Storm Drake",
+      "Reef Warden",
+      "Thornhart"
+    ]
+  },
+  "technical_budgets": {
+    "desktop_fps_target": 60,
+    "mobile_fps_target": 30
+  }
+}
