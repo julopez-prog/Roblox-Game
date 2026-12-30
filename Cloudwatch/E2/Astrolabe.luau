@@ -1,5 +1,6 @@
 -- Aster design tokens and live overlays. Components never hold game state.
 local M={}
+M.design=game:GetService("HttpService"):JSONDecode([==[{"name":"Crown Passage","palette":{"ink":"09182F","card":"102541","tile":"224665","gold":"FFD076","mint":"7AF2DF","paper":"FAF5E6","line":"AE8557","faint":"A8C4E3"},"waypoints":[[0.126,0.61],[0.311,0.392],[0.5,0.61],[0.689,0.392],[0.874,0.61]],"names":["Fir Gate","Ember Steps","Reed Mirror","Glacier Run","Crownfall"],"bosses":["Watch captain","Firebrand","Marsh archer","Iron ram","Storm lord"],"trim":["FFD076","7AF2DF","DBABFF"],"standards":["Sun gold","Seaglass","Orchid"],"panels":[["Eras","THE SKY ROUTE","Secure five keeps"],["Crests","HOUSE STANDARDS","Choose your colours"],["Record","THE CAMPAIGN","Saffron"]]}]==])
 local V=require(script.Parent.Highlands)
 local B=require(script.Parent.VillageBook)
 local hex,off=Color3.fromHex,UDim2.fromOffset
@@ -147,15 +148,69 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
    end
   end
  end
+ local function campaign(host,w,h,items,p)
+  local s=ui.s
+  local K=M.design
+  local colors=K.palette
+  local cw=math.min(w-20,920) local ch=math.min(h-16,cw*.62,520)
+  if cw<330 or ch<200 then
+   if h>92 and w>100 then medallion(host,"Haven"..s.era,w*.5,h*.5,math.min(h-20,145),gold) end
+   return
+  end
+  local panel=plate(host,"Campaign",(w-cw)*.5,(h-ch)*.5,cw,ch,colors.ink,18,colors.line)
+  gradient(panel,"FFFFFF","8092C6")
+  local compact=cw<625
+  local caption=({Eras="THE SKY ROUTE",Crests="HOUSE STANDARDS",Record="THE CAMPAIGN"})[p]
+  local sub=p=="Eras" and s.crowns.." of 5 islands secured" or p=="Crests" and K.standards[s.crest or 1] or "Saffron   /   "..(s.ascents or 0).." ascents"
+  title(panel,caption,0,ch*.05,cw,ch*.09,compact and 16 or 24,gold)
+  title(panel,sub,0,ch*.145,cw,ch*.065,compact and 11 or 15,sky)
+  local function path(a,b)
+   local x,y=(a[1]+b[1])*cw*.5,(a[2]+b[2])*ch*.5
+   local dx,dy=(b[1]-a[1])*cw,(b[2]-a[2])*ch
+   local d=math.sqrt(dx*dx+dy*dy)
+   local rod=plate(panel,"Route",x-d/2,y,d,2,colors.line) rod.Rotation=math.deg(math.atan2(dy,dx))
+  end
+  if p=="Eras" then
+   for i=2,5 do path(K.waypoints[i-1],K.waypoints[i]) end
+   for i,a in K.waypoints do
+    local x,y=a[1]*cw,a[2]*ch
+    local d=math.min(cw*.148,ch*.29)
+    local col=i==s.era and gold or i<=s.crowns and sky or colors.faint
+    medallion(panel,"Haven"..i,x,y,d,col)
+    local o=button(panel,"Route"..i,"",items[i].fn)
+    o.BackgroundTransparency=1 o.Edge.Transparency=1
+    bounds(o,x-d/2,y-d/2,d,d)
+    title(panel,K.names[i],x-cw*.09,y+d*.52,cw*.18,ch*.075,compact and 10 or 15,col)
+   end
+   title(panel,K.bosses[s.era].."   /   "..K.names[s.era],0,ch*.87,cw,ch*.08,compact and 11 or 16,gold)
+  elseif p=="Crests" then
+   for i,name in K.standards do
+    local x=cw*(i-.5)/3
+    local d=math.min(cw*.23,ch*.43)
+    medallion(panel,({"SunwardGuard","Longbow","Seraph"})[i],x,ch*.49,d,K.trim[i])
+    local o=button(panel,"Banner"..i,name,items[i].fn)
+    bounds(o,x-cw*.14,ch*.73,cw*.28,48)
+    o.Edge.Color=hex(K.trim[i]) o.TextSize=compact and 11 or 16
+   end
+  else
+   local d=math.min(cw*.23,ch*.4)
+   medallion(panel,"Haven"..s.era,cw*.32,ch*.52,d,K.trim[s.crest or 1])
+   medallion(panel,require(script.Parent.Reach).bosses[s.era],cw*.68,ch*.52,d,gold)
+   title(panel,K.names[s.era].."    /    "..K.bosses[s.era],0,ch*.753,cw,ch*.093,compact and 13 or 20,gold)
+   title(panel,(s.battle.result~="" and s.battle.result or "In progress").."    ·    "..s.battle.hp.." HP    ·    Week "..(s.week or "—"),0,ch*.858,cw,ch*.065,compact and 11 or 14,sky)
+  end
+ end
  function self:overlay(view,items)
   local p=ui.page
   layer:ClearAllChildren()
   layer.Position=view.Position layer.Size=view.Size
-  layer.Visible=p=="Research" or p=="Stats" or p=="Invest" or p=="Overview"
+  local travel=p=="Eras" or p=="Crests" or p=="Record"
+  layer.Visible=travel or p=="Research" or p=="Stats" or p=="Invest" or p=="Overview"
   layer.Active=layer.Visible
   if not layer.Visible then return end
   local w,h=view.AbsoluteSize.X,view.AbsoluteSize.Y
-  if p=="Research" then showWheel(layer,w,h,items)
+  if travel then campaign(layer,w,h,items,p)
+  elseif p=="Research" then showWheel(layer,w,h,items)
   elseif p=="Overview" then
    local b=ui.s.battle
    local z=math.min(w-10,h-10)/64

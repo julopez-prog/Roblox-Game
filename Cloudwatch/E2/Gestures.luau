@@ -7,7 +7,7 @@ return function(ui,gui,view,board,zoom,refresh,bind,controls,audioStart)
  local function inside(z)
   local q=z-view.AbsolutePosition local size=view.AbsoluteSize
   if q.X<0 or q.Y<0 or q.X>size.X or q.Y>size.Y then return false end
-  if ui.page=="Reconcile" or ui.page=="Stats" or ui.page=="Research" or ui.page=="Invest" or ui.page=="Overview" then return false end
+  if ui.page=="Eras" or ui.page=="Crests" or ui.page=="Record" or ui.page=="Reconcile" or ui.page=="Stats" or ui.page=="Research" or ui.page=="Invest" or ui.page=="Overview" then return false end
   for _,a in controls do
    local d=z-a.AbsolutePosition
    if a.Visible and d.X>=0 and d.Y>=0 and d.X<=a.AbsoluteSize.X and d.Y<=a.AbsoluteSize.Y then return false end

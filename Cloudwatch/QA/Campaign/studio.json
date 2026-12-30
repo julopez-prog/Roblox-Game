@@ -1,0 +1,473 @@
+{
+  "localPlaceSHA256": "c71112f1415d9b8890a6e6ffcf997cddea594006b7af9125e963fbe023f274db",
+  "localSources": {
+    "VillageWorld": "19002.1600365492",
+    "Gestures": "3390.3428113412",
+    "Reach": "6939.3903628130",
+    "Helm": "4672.1290724587",
+    "CloudAudio": "4946.4261716320",
+    "Orders": "24443.268306319",
+    "Islands": "9595.1236190216",
+    "Watershed": "6130.2812116160",
+    "Starfield": "7788.3196411394",
+    "AsterAtlas": "42724.3428040657",
+    "Expedition": "26028.3758032260",
+    "E2Server": "7799.947503776",
+    "Astrolabe": "11481.1572065107",
+    "VillageBook": "6189.3005468507",
+    "Labels": "1768.4043578035"
+  },
+  "connectedSources": {
+    "VillageWorld": "19002.1600365492",
+    "Gestures": "3390.3428113412",
+    "Reach": "6939.3903628130",
+    "Helm": "4672.1290724587",
+    "CloudAudio": "4946.4261716320",
+    "Orders": "24443.268306319",
+    "Islands": "9595.1236190216",
+    "Watershed": "6130.2812116160",
+    "Starfield": "7788.3196411394",
+    "AsterAtlas": "42724.3428040657",
+    "Expedition": "26028.3758032260",
+    "E2Server": "7799.947503776",
+    "Astrolabe": "11481.1572065107",
+    "VillageBook": "6189.3005468507",
+    "Labels": "1768.4043578035"
+  },
+  "afterTesting": {
+    "VillageWorld": "19002.1600365492",
+    "Gestures": "3390.3428113412",
+    "Reach": "6939.3903628130",
+    "Helm": "4672.1290724587",
+    "CloudAudio": "4946.4261716320",
+    "Orders": "24443.268306319",
+    "Islands": "9595.1236190216",
+    "Watershed": "6130.2812116160",
+    "Starfield": "7788.3196411394",
+    "AsterAtlas": "42724.3428040657",
+    "Expedition": "26028.3758032260",
+    "E2Server": "7799.947503776",
+    "Astrolabe": "11481.1572065107",
+    "VillageBook": "6189.3005468507",
+    "Labels": "1768.4043578035"
+  },
+  "audioLocal": {
+    "probe": {
+      "LastCue": "Select",
+      "maxDrift": 0.02200000000000557,
+      "stopped": 0,
+      "Accepted": 35,
+      "wraps": 2,
+      "District": "Quay",
+      "minMarch": 0.20640000700950623,
+      "stalls": 0,
+      "samples": 1525,
+      "elapsed": 102.05532630000016,
+      "overlap": 2
+    },
+    "starts": 1,
+    "gui": {
+      "FirstChoiceMs": 16446,
+      "Revision": 11,
+      "Slot": "Reach",
+      "ControlReady": 4694,
+      "Mode": "Record",
+      "Save": "Session",
+      "FirstEndMs": 19376,
+      "FirstOrderMs": 17122
+    }
+  },
+  "playtests": {
+    "play1": {
+      "notice": "Delivery · 2 → 6 wood  ·  4 at pit",
+      "title": "Bring gold home",
+      "info": {
+        "FirstChoiceMs": 7730,
+        "Revision": 3,
+        "Slot": "Reach",
+        "ControlReady": 5097,
+        "Mode": "Lesson",
+        "Save": "Studio",
+        "FirstEndMs": 12711,
+        "FirstOrderMs": 9529
+      }
+    },
+    "play1Saved": {
+      "wood": 6,
+      "revision": 3,
+      "ranked": false,
+      "standard": false,
+      "hp": 14,
+      "units": 3,
+      "worker": "Lumberjack",
+      "relief": false,
+      "crowns": 0,
+      "gold": 8,
+      "turn": 2,
+      "era": 1,
+      "result": "",
+      "crest": 1
+    },
+    "play2": {
+      "notice": "Fir Gate  ·  Hold through turn 8",
+      "title": "Bring gold home",
+      "info": {
+        "Revision": 3,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3456
+      }
+    },
+    "play2Saved": {
+      "wood": 6,
+      "revision": 4,
+      "ranked": true,
+      "standard": true,
+      "hp": 14,
+      "units": 3,
+      "worker": "Lumberjack",
+      "relief": false,
+      "crowns": 0,
+      "gold": 12,
+      "turn": 2,
+      "era": 1,
+      "result": "",
+      "crest": 1
+    },
+    "play3": {
+      "notice": "Fir Gate  ·  Hold through turn 8",
+      "title": "Bring gold home",
+      "info": {
+        "Revision": 4,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3382
+      }
+    },
+    "play3Cart": {
+      "wood": 6,
+      "revision": 7,
+      "ranked": true,
+      "standard": true,
+      "hp": 14,
+      "units": 4,
+      "worker": "Lumberjack",
+      "relief": true,
+      "crowns": 0,
+      "gold": 12,
+      "turn": 3,
+      "era": 1,
+      "result": "",
+      "crest": 1
+    },
+    "play3Queued": {
+      "wood": 6,
+      "revision": 9,
+      "ranked": true,
+      "standard": true,
+      "worker": "Lumberjack",
+      "hp": 14,
+      "units": 4,
+      "relief": true,
+      "era": 1,
+      "crowns": 0,
+      "gold": 6,
+      "turn": 3,
+      "qty": 4,
+      "result": "",
+      "crest": 1
+    },
+    "moduleTests": {
+      "activeWins": 5,
+      "ascend": "standard kept, +1 starting gold",
+      "islands": 5,
+      "caravan": "queued work only, no siege, no duplicate",
+      "studies": 11
+    },
+    "play4": {
+      "notice": "Caravan · 1 shifts · +2 wood · +0 gold · check Journal",
+      "title": "Hold the keep",
+      "info": {
+        "Revision": 10,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3930
+      }
+    },
+    "play4Caravan": {
+      "wood": 8,
+      "revision": 10,
+      "ranked": true,
+      "standard": true,
+      "worker": "Lumberjack",
+      "hp": 14,
+      "units": 4,
+      "relief": true,
+      "turn": 3,
+      "crowns": 0,
+      "gold": 6,
+      "caravan": "Caravan · 1 shifts · +2 wood · +0 gold · check Journal",
+      "era": 1,
+      "result": "",
+      "crest": 1
+    },
+    "play4Research": {
+      "drill": true,
+      "hp": 14,
+      "turn": 3
+    },
+    "play4Round6": {
+      "wood": 8,
+      "revision": 13,
+      "ranked": true,
+      "standard": true,
+      "hp": 14,
+      "units": 4,
+      "worker": "Lumberjack",
+      "relief": true,
+      "crowns": 0,
+      "gold": 6,
+      "turn": 6,
+      "era": 1,
+      "result": "",
+      "crest": 1
+    },
+    "play4Result": {
+      "notice": "Turn 8 complete   ·   Pit 12",
+      "title": "Victory",
+      "info": {
+        "FirstChoiceMs": 18609,
+        "Revision": 19,
+        "Slot": "Reach",
+        "FirstWinMs": 48391,
+        "Save": "Studio",
+        "ControlReady": 3930,
+        "Mode": "Lesson",
+        "FirstEndMs": 19408,
+        "FirstOrderMs": 19407
+      }
+    },
+    "play4Finished": {
+      "wood": 4,
+      "revision": 19,
+      "ranked": true,
+      "standard": true,
+      "hp": 14,
+      "units": 4,
+      "worker": "Lumberjack",
+      "relief": true,
+      "crowns": 1,
+      "gold": 12,
+      "turn": 9,
+      "era": 1,
+      "result": "Victory",
+      "crest": 1
+    },
+    "play4Scores": {
+      "week": 2974,
+      "rows": {
+        "1": {
+          "mine": true,
+          "points": 11400
+        }
+      },
+      "pending": false
+    },
+    "play5": {
+      "notice": "Hold through turn 8",
+      "title": "Victory",
+      "info": {
+        "Revision": 19,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3778
+      }
+    },
+    "play5Crest": {
+      "wood": 4,
+      "revision": 20,
+      "ranked": true,
+      "standard": true,
+      "hp": 14,
+      "units": 4,
+      "worker": "Lumberjack",
+      "relief": true,
+      "crowns": 1,
+      "gold": 12,
+      "turn": 9,
+      "era": 1,
+      "result": "Victory",
+      "crest": 3
+    },
+    "play5Next": {
+      "notice": "Pikeman arrived",
+      "title": "Hold the keep",
+      "info": {
+        "FirstChoiceMs": 7541,
+        "Revision": 22,
+        "Slot": "Reach",
+        "Mode": "Lesson",
+        "Save": "Studio",
+        "ControlReady": 3778,
+        "FirstOrderMs": 11436
+      }
+    },
+    "play5Saved": {
+      "wood": 4,
+      "revision": 22,
+      "ranked": true,
+      "standard": false,
+      "hp": 14,
+      "units": 4,
+      "worker": "Lumberjack",
+      "relief": true,
+      "crowns": 1,
+      "gold": 8,
+      "turn": 9,
+      "era": 2,
+      "result": "",
+      "crest": 3
+    },
+    "play5Scene": {
+      "players": 46,
+      "starts": 1,
+      "meshParts": 80,
+      "loaded": 46,
+      "district": "Quay",
+      "transport": true
+    },
+    "muted": {
+      "playing": true,
+      "starts": 1,
+      "cursor": 19.363,
+      "volume": 0
+    },
+    "unmuted": {
+      "playing": true,
+      "starts": 1,
+      "cursor": 23.907,
+      "volume": 0.4300000071525574
+    },
+    "secondIsland": {
+      "wood": 8,
+      "revision": 25,
+      "ranked": true,
+      "standard": true,
+      "hp": 14,
+      "units": 4,
+      "worker": "Lumberjack",
+      "relief": true,
+      "crowns": 1,
+      "gold": 12,
+      "turn": 10,
+      "era": 2,
+      "result": "",
+      "crest": 3
+    },
+    "emberResult": {
+      "wood": 2,
+      "revision": 35,
+      "ranked": true,
+      "standard": true,
+      "hp": 14,
+      "units": 4,
+      "worker": "Lumberjack",
+      "relief": true,
+      "crowns": 2,
+      "gold": 18,
+      "turn": 17,
+      "era": 2,
+      "result": "Victory",
+      "crest": 3
+    },
+    "emberScene": {
+      "notice": "Turn 16 complete   ·   Pit 12",
+      "title": "Victory",
+      "info": {
+        "FirstChoiceMs": 7541,
+        "Revision": 35,
+        "Slot": "Reach",
+        "FirstWinMs": 169202,
+        "Save": "Studio",
+        "ControlReady": 3778,
+        "Mode": "Lesson",
+        "FirstEndMs": 131502,
+        "FirstOrderMs": 11436
+      }
+    },
+    "expandedModuleTests": {
+      "islands": 5,
+      "activeWins": 5,
+      "ascend": "standard kept, +1 starting gold",
+      "caravan": "queued work only, no siege, no duplicate",
+      "effects": "Production, travel, first conquest, siege timers and damage",
+      "studies": 11
+    }
+  },
+  "device": {
+    "portrait": {
+      "mode": "Lesson",
+      "revision": 0,
+      "clipped": "",
+      "size": "401, 778"
+    },
+    "landscape": {
+      "mode": "Confirm",
+      "revision": 0,
+      "clipped": "",
+      "size": "750, 381"
+    },
+    "Gather": {
+      "mode": "Confirm",
+      "revision": 1,
+      "clipped": "",
+      "size": "750, 381"
+    },
+    "Confirm": {
+      "mode": "Lesson",
+      "revision": 2,
+      "clipped": "",
+      "size": "750, 381"
+    },
+    "End": {
+      "mode": "Lesson",
+      "revision": 3,
+      "clipped": "",
+      "size": "750, 381"
+    },
+    "More": {
+      "mode": "More",
+      "revision": 3,
+      "clipped": "",
+      "size": "750, 381"
+    },
+    "Eras": {
+      "mode": "Eras",
+      "revision": 3,
+      "clipped": "",
+      "size": "750, 381"
+    },
+    "portraitAfter": {
+      "mode": "Eras",
+      "revision": 3,
+      "clipped": "",
+      "size": "401, 778"
+    },
+    "portraitQueuedInput": {
+      "mode": "Lesson",
+      "revision": 0,
+      "clipped": "",
+      "size": "401, 778"
+    },
+    "portraitConfirm": {
+      "mode": "Confirm",
+      "revision": 0,
+      "clipped": "",
+      "size": "401, 778"
+    }
+  }
+}

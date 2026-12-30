@@ -61,7 +61,7 @@ local function ground(p,b,i,cell,lite)
   if cell[1]==2 then put(p,"Starbridge",pos+v(0,.22,0),1,b.rot%2*math.pi*.5)
   elseif cell[1]==3 then box(p,pos+v(0,.31,0),2.8,.38,.38,"F44565")
   else
-   for j=1,3 do box(p,pos+v(math.sin(i*j),.028,j-2),.793,.053,.09,"A7FFFF") end
+   for j=1,3 do box(p,pos+v(math.sin(i*j),.028,j-2),.793,.053,.09,"A7FFFF").Name="Ripple" end
   end
   return
  end
@@ -87,10 +87,10 @@ end
 function S.render(self,s,opts,tag)
  local b=s.battle
  local root=self.land
- if not root or self.mapID~=b.keep*4096+b.flag or self.lite~=opts.simple then
+ if not root or self.mapID~=(b.keep*4096+b.flag)*4+b.theme or self.lite~=opts.simple then
   if root then root:Destroy() end
   root=Instance.new("Model") root.Name="Crystal watershed"
-  self.land=root self.mapID=b.keep*4096+b.flag self.lite=opts.simple self.cache={}
+  self.land=root self.mapID=(b.keep*4096+b.flag)*4+b.theme self.lite=opts.simple self.cache={}
   for j=1,32 do
    local a=j*math.pi/16
    local p=v(math.sin(a)*17.25,-4.42+.5*math.sin(j*1.88),math.cos(a)*17.25)
@@ -104,7 +104,7 @@ function S.render(self,s,opts,tag)
  local live={}
  for k,cell in b.cells do
   local i=tonumber(k)
-  local token=cell[1]+(cell[4]>0 and 10 or 0)
+  local token=cell[1]+cell[2]*64+cell[3]*256+cell[5]*1024+(cell[4]>0 and 10 or 0)
   for _,o in {1,-1,64,-64} do token=token*2+(b.cells[tostring(i+o)] and 1 or 0) end
   local old=self.cache[i]
   local x,y=coord(i)
@@ -120,6 +120,17 @@ function S.render(self,s,opts,tag)
   end
  end
  for i,r in self.cache do if not live[i] then r.model:Destroy() self.cache[i]=nil end end
+ self.breeze={}
+ if not opts.simple then
+  for _,m in root:GetChildren() do
+   if m.Name=="Mist" then self.breeze[m]=m:GetAttribute("Origin") or m:GetPivot() m:SetAttribute("Origin",self.breeze[m]) end
+  end
+  for _,data in self.cache do
+   for _,o in data.model:GetChildren() do
+    if o.Name=="Ripple" then self.breeze[o]=o:GetAttribute("Origin") or o.CFrame o:SetAttribute("Origin",self.breeze[o]) end
+   end
+  end
+ end
  local fx=self.fx
  local chosen=b.army[opts.actor or 0]
  local moves=chosen and T.moves(b,chosen.i) or {}
@@ -127,7 +138,7 @@ function S.render(self,s,opts,tag)
  local flag=point(b.flag)
  if not b.standard then
   put(fx,"Waylight",flag,.76)
-  tag(b.flag,flag+v(0,2.17,0),"+4 gold")
+  tag(b.flag,flag+v(0,2.17,0),s.beaconPaid and "Beacon" or "+4 gold")
  end
  if not chosen then
   tag(b.keep,point(b.keep)+v(0,.25,1.41),b.shield and "Shielded" or "Keep  "..b.hp.." HP",nil,1.9)
@@ -151,16 +162,30 @@ function S.render(self,s,opts,tag)
  for _,i in moves do
   local p=point(i)
   shadow(fx,p+v(0,.47,0),1.17,"184255") shadow(fx,p+v(0,.514,0),.79,"95FFDC")
-  tag(i,p+v(0,.52,0),i==b.flag and not b.standard and "Beacon +4" or "",i==b.flag and not b.standard and "friend" or "move",1.69)
+  tag(i,p+v(0,.52,0),i==b.flag and not b.standard and (s.beaconPaid and "Secure" or "Beacon +4") or "",i==b.flag and not b.standard and "friend" or "move",1.69)
  end
  for n,u in b.army do
   if u.hp<=0 then continue end
   local p=point(u.i) local own=u.k==1
   local hit=not own and chosen and T.distance(b,chosen.i,u.i)<=T.range(chosen)
-  local band=own and (u.used and "93ABA9" or "FFE176") or T.colors[u.k]
+  local band=own and (u.used and "93ABA9" or ({"FFD076","7AF2DF","DBABFF"})[s.crest or 1]) or T.colors[u.k]
   shadow(fx,p+v(0,.214,0),2.67,band) shadow(fx,p+v(0,.255,0),2.34,"244365")
-  put(fx,own and u.unit=="Warrior" and "SunwardGuard" or u.unit,p+v(0,.30,0),u.used and .85 or .97,own and .18 or -.55,u.k)
-  tag(u.i,p+v(0,3.32,0),(own and u.unit or T.names[u.k]).." · "..u.hp.." HP"..(u.used and " · Acted" or ""),hit and "red" or own and "friend" or u.k==2 and "iris" or "rose",1.72)
+  local kind=own and (u.unit=="Warrior" and "SunwardGuard" or u.unit=="Archer" and "Longbow" or u.unit) or n==2 and T.bosses[s.era or 1] or u.unit
+  local unit=put(fx,kind,p+v(0,.30,0),u.used and .85 or own and .97 or 1.04,own and .18 or -.36,u.k)
+  unit:SetAttribute("ArmyIndex",n)
+  if own and n==1 then
+   box(unit,p+v(-.73,1.54,.1),.068,2.72,.07,"B9824F")
+   box(unit,p+v(-1.06,2.62,.1),.68,.48,.069,band)
+  end
+  tag(u.i,p+v(0,3.32,0),(own and u.unit or u.rank or T.names[u.k]).." · "..u.hp.." HP"..(u.used and " · Acted" or ""),hit and "red" or own and "friend" or u.k==2 and "iris" or "rose",1.72)
+ end
+end
+function S.drift(board,t)
+ for o,base in board.breeze or {} do
+  if not o.Parent then continue end
+  local x=base.Position.X
+  if o.Name=="Ripple" then o.CFrame=base+v(.26*math.sin(t*1.75+x),0,0)
+  else o:PivotTo(base+v(.22*math.cos(t*.41+x),.21*math.sin(t*.53+x),0)) end
  end
 end
 return S

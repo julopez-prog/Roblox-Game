@@ -16,6 +16,7 @@ function M.show(ui)
  ui.cue=nil
  local s,p=ui.s,ui.page
  local b=s.battle
+ local wood=s.tech.Coppice and 5 or 4
  local items={}
  local head,line="Saffron",""
  local function add(id,t,sub,fn)
@@ -38,9 +39,13 @@ function M.show(ui)
  local function lesson()
   local d=nextThreat(s)
   if b.result~="" then
-   advice(b.result,b.result=="Victory" and "We held the pass! Your real village and supplies are untouched." or "Our keep fell. Call archers early and shield the gate before rivals arrive.")
-   cmd("Restart","Play again","Fresh island","Replace only this practice run?")
-   add("HomeSlot","Saffron","Main village",function() ui:load("Home") end)
+   local win=b.result=="Victory"
+   advice(win and (s.crowns==5 and "Crownfall secured" or "Victory") or "Keep lost",win and "The village keeps your supplies. See your campaign record." or "Retake the beacon early. Your village is safe.")
+   cmd("Restart",win and s.era<5 and "Next island" or "Try again","Keep Saffron","Reset troops and keep. Carry all village supplies forward.")
+   nav("Eras","Island route") nav("Record","Campaign record")
+   if win and s.crowns==5 then
+    cmd("Ascend","Ascend","Reset village","Resets supplies, plots, studies and troops. Keep your crest. Gain 1 starting gold per ascent, up to 5.")
+   end
    nav("Log","Battle journal")
    return
   end
@@ -50,18 +55,18 @@ function M.show(ui)
    advice("Gathering queued","+"..queued.qty.." wood at turn end. Stored now  "..s.wood.."/"..B.limit(s,"wood")..".")
    ui.cue="End"
   elseif s.worker=="" and W.preview(s,"Hire") then
-   advice("Hold the keep","I’m Mira. Stock the keep before the two tribes arrive.")
+   advice("Hold the keep","I’m Mira. Hire a worker to supply Saffron.")
    cmd("Hire","Hire a lumberjack","4 gold","Leaves "..(s.gold-4).." gold. Your crew stays free.")
    ui.cue="Hire"
   elseif not progress.delivery and W.preview(s,"Gather") then
-   advice("Supply the keep","Your lumberjack can bring 4 wood from the grove.")
-   cmd("Gather","Gather wood","+4 at turn end","Two legs in one turn. "..(B.limit(s,"wood")-s.wood).." free slots. Excess stays with the worker.")
+   advice("Supply the keep","Gather "..wood.." wood from the grove.")
+   cmd("Gather","Gather wood","+"..wood.." at turn end","Two legs in one turn. "..(B.limit(s,"wood")-s.wood).." free slots. Excess stays with the worker.")
    ui.cue="Gather"
   elseif not progress.cart and W.preview(s,"Collect") then
    advice("Bring gold home","The pit holds "..s.pit.." gold. Send the crew before the next payout.")
    cmd("Collect","Collect pit gold","Free cart","+"..math.min(s.pit,s.tech.Dispatch and 8 or 4).." gold at turn end. Uses one crew.")
    ui.cue="Collect"
-  elseif progress.cart and not progress.invested and not ui.passed and s.turn<=4 then
+  elseif progress.cart and not progress.invested and not ui.passed and T.round(s)<=4 then
    advice("Choose an investment","Compare benefits or keep your supplies.")
    nav("Invest","Compare plans","Storage, mine or Drill") ui.cue="Invest"
   elseif #s.queues>0 then
@@ -72,16 +77,59 @@ function M.show(ui)
    cmd("Salvage","Salvage wood","+2 at turn end") ui.cue="Salvage"
   else
    advice("Hold the keep",d<=4 and "Rivals in sight. Strike within range or shield the keep." or "Hold for 8 turns or defeat both rivals.")
-   if W.preview(s,"Gather") then cmd("Gather","Gather wood","+4 at turn end","Two legs in one turn. Excess stays with your worker.") end
+   if W.preview(s,"Gather") then cmd("Gather","Gather wood","+"..wood.." at turn end","Two legs in one turn. Excess stays with your worker.") end
   end
-  if progress.invested or ui.passed then ui.cue=nil end
+  if s.era and not b.standard and T.round(s)>=3 then
+   advice("Secure the beacon","Move onto +4 before round "..(s.era==2 and 5 or 6)..". Siege fire costs 5 HP each round.")
+   ui.cue="Defense"
+  end
+  if (progress.invested or ui.passed) and ui.cue~="Defense" then ui.cue=nil end
   if d<=2 and not b.shield and W.preview(s,"Shield") then
    line="Rival near the keep. Shield for 2 wood or strike in range." ui.cue="Defense"
   end
   nav("Defense","Defense",b.shield and "Shielded" or b.hp.." HP")
   nav("More","More","Orders")
  end
- if p=="Overview" then
+ if p=="Record" then
+  advice("Saffron  /  "..(s.ascents or 0).." ascents",s.crowns.." crowns · week "..(s.week or "—").." · "..(b.result=="Victory" and W.points(s).." points" or "Win to record a score"))
+  add("Scores","Weekly scores","Top five",function() ui:scores() end)
+  nav("Crests","Standards","Choose trim") nav("Eras","Island route") nav("Codex","Sky Codex")
+ elseif p=="Scores" then
+  local q=ui.rankings or {}
+  advice("Week "..(q.week or "—"),(q.offline or q.pending) and "Score service unavailable." or "Rank by island, keep HP, then speed. Turn on ranked play before victory.")
+  add("Ranked","Ranked play",ui.pref.ranked and "On" or "Off",function() ui.pref.ranked=not ui.pref.ranked ui:settings() ui:draw() end)
+  for i,row in q.rows or {} do
+   add("Rank"..i,"#"..i..(row.mine and "   You" or "   Keeper"),row.points.." pts",function() go("Record") end)
+  end
+  if not q.rows or #q.rows==0 then nav("Record","No scores yet","Your record") end
+ elseif p=="Crests" then
+  advice("Raise a standard","Choose a trim for your banner and units. Keep it through ascension.")
+  for i,name in {"Sun gold","Seaglass","Orchid"} do
+   cmd("Crest:"..i,name,i==s.crest and "Equipped" or i==3 and s.crowns<1 and (s.ascents or 0)==0 and "Win Fir Gate" or "Free","Raise "..name.." in Saffron.")
+  end
+ elseif p=="Codex" then
+  local found=0
+  for i,v in T.eras do
+   local known=i<=s.crowns
+   if known then found+=1 end
+   add("Crown"..i,known and v[1] or "Unknown island",known and v[2] or "Win island "..i,function() go("Eras") end)
+  end
+  for _,name in {"Store","Workshop","Forge","Skyglass"} do
+   local known=B.count(s,name)>0
+   if known then found+=1 end
+   add(name,known and B.plan[name][2] or "Undiscovered",known and "Built" or "Open plans",function() go("Build") end)
+  end
+  if s.found then found+=1 end
+  nav("Mine","Mythos",s.found and "Discovered" or math.min(3,s.attempts).."/3 searches")
+  advice("Sky Codex · "..found.."/10","Secure islands, complete buildings and search for Mythos.")
+ elseif p=="Eras" then
+  advice("Sky route · "..s.crowns.."/5",T.eras[s.era][3])
+  for i,v in T.eras do
+   add("Island"..i,i.." · "..v[1],i<=s.crowns and "Secured" or i==s.era and "Here" or "Locked",function()
+    ui.detail=v[2].." · "..v[3].."  Unlocks "..T.allies[i].."." ui.destination="Lesson" go("Receipt")
+   end)
+  end
+ elseif p=="Overview" then
   advice("World chart","64 × 64 · Choose known ground. Clouded cells remain hidden.")
   add("Return","Return to keep","Center",function() ui:focusCell(b.keep) end)
   for _,k in b.bridges do
@@ -89,12 +137,18 @@ function M.show(ui)
    if c then add("Bridge"..k,"Bridge "..k,c[4]==0 and "Visible" or "Last seen on "..c[4],function() ui:focusCell(k) end) end
   end
  elseif p=="Defense" then
-  advice("Guard a crossing","Move once or strike. Adjacent enemies hit troops for 2 or the keep for 4.")
+  advice("Guard a crossing","Capture the beacon to stop siege fire. Move or strike once.")
   for i,u in b.army do
    if u.k==1 and u.hp>0 and not u.used then ui.cue=ui.cue or "Unit"..i add("Unit"..i,u.unit,u.hp.." HP · Ready",function() ui.actor=i go("Tactics") end) end
   end
-  if not b.relief then cmd("Recruit","Call archers","4 gold","Ready immediately. Strike up to three tiles away.") end
-  if not b.shield then cmd("Shield","Shield keep","2 wood","Block all keep damage this turn.") end
+  if not b.relief then
+   cmd("Recruit","Call archers","4 gold","Ready now. Range "..(s.tech.Wind and 4 or 3)..".")
+   for i=2,s.era or 1 do
+    local unit=T.allies[i]
+    cmd("Levy:"..i,unit,"4 gold",(T.health[i]+(s.tech.Mail and 3 or 0)).." HP · range "..(T.ranges[unit]+(s.tech.Wind and i==4 and 1 or 0))..". One reinforcement per defense.")
+   end
+  end
+  if not b.shield then cmd("Shield","Shield keep","2 wood","Stops direct hits this turn. Beacon fire bypasses shields.") end
   nav("Stats","First contact","Rival reports")
   nav("Guide","Field manual","Rules and hints")
  elseif p=="Invest" then
@@ -105,7 +159,7 @@ function M.show(ui)
   add("Pass","Wait","Keep supplies",function() ui.passed=true ui:root("Lesson") end)
  elseif p=="More" then
   advice("Orders","Choose a site or inspect your work.")
-  nav("Labor","Workers") nav("Mine","Pit",s.pit.." gold") nav("Build","Construction") nav("Research","Tech tree")
+  nav("Labor","Workers") nav("Eras","Island route") nav("Record","Campaign record") nav("Codex","Sky Codex") nav("Mine","Pit",s.pit.." gold") nav("Build","Construction") nav("Research","Tech tree")
   nav("Ledger","Stores") nav("Queue","Work queue") nav("Log","Journal") nav("Guide","Mira’s guide")
   nav("Invest","Compare plans") nav("Stats","First contact")
  elseif p=="Stats" then
@@ -114,13 +168,13 @@ function M.show(ui)
   if b then
    for i=2,3 do
     local u=b.army[i]
-    add("Tribe"..i,u.hidden and "Unknown tribe" or T.names[u.k],u.hidden and "Beyond sight" or u.unit.." · "..u.hp.." HP",function() go("Log") end)
+    add("Tribe"..i,u.hidden and "Unknown tribe" or T.names[u.k],u.hidden and "Beyond sight" or (u.rank or u.unit).." · "..u.hp.." HP",function() go("Log") end)
    end
   end
   nav("Ledger","Your stores") nav("Log","Journal")
  elseif p=="Access" then
-  advice("Play settings","Changes apply immediately. Hints can be resumed without resetting the island.")
-  for _,pair in {{"skip","Skip guide"},{"paused","Pause hints"},{"still","Reduce motion"},{"large","150% type"},{"contrast","High contrast"},{"simple","Fewer details"},{"quiet","Quiet mode"},{"captionsOff","Hide sound labels"}} do
+  advice("Play settings",ui.pref.metrics and ui:timings() or "Local timings stay on this device. Hints can resume at any step.")
+  for _,pair in {{"skip","Skip guide"},{"paused","Pause hints"},{"still","Reduce motion"},{"large","150% type"},{"contrast","High contrast"},{"simple","Fewer details"},{"quiet","Quiet mode"},{"captionsOff","Hide sound labels"},{"metrics","Local timings"}} do
    local k=pair[1]
    add(k,pair[2],ui.pref[k] and "On" or "Off",function() ui.pref[k]=not ui.pref[k] ui:settings() ui:draw() end)
   end
@@ -130,34 +184,33 @@ function M.show(ui)
   add("RetryOrder","Check order","Same request",function() ui:send(ui.pending.op,true) end)
   add("Reload","Reload","Last save",function() ui:load(ui.slot) end)
  elseif p=="Title" then
-  advice("Tribes of Cloudmarch",s.revision>0 and ("Saffron  /  Turn "..s.turn.."    "..(#s.queues>0 and s.queues[1].kind.." in progress" or summary(s))) or "Learn with Captain Mira in a separate island campaign, or build your own settlement.")
-  add("Training","Guided island","Captain Mira",function() ui:load("Reach") end)
-  add("Main",s.revision>0 and "Resume" or "Start village","Saffron",function() ui:root("Village") ui:settings() end)
+  advice("Tribes of Cloudmarch","Defend your sky keep. Grow the village that arms it.")
+  nav("Lesson","Continue defense") nav("Village","Saffron") nav("Eras","Island route")
   nav("Sound","Sound","Music and effects")
-  add("Classic","Classic R4","Original campaign",function() ui.exit:Fire() end)
+  add("Classic","Legacy · Classic R4","Original campaign",function() ui.exit:Fire() end)
  elseif p=="Error" then
   advice("Save unavailable","No progress was replaced. Check your connection and reload the latest confirmed turn.")
   add("Retry","Retry","Reload",function() ui:load(ui.slot) end)
-  add("Classic","Classic R4","Session play",function() ui.exit:Fire() end)
+  add("Classic","Legacy · Classic R4","Session play",function() ui.exit:Fire() end)
  elseif p=="Lesson" then lesson()
  elseif p=="Tactics" then
   local u=b.army[ui.actor]
-  advice(u.unit.."   /   "..u.hp.." HP","Tap a mint dot to move or a red target to strike. Range "..T.range(u)..", damage "..T.hit(s)..". One action per turn.")
+  advice(u.unit.."   /   "..u.hp.." HP","Tap a mint dot to move or a red target to strike. Range "..T.range(u)..", damage "..T.hit(s,u)..". One action per turn.")
   for _,e in b.army do
    if e.k~=1 and e.hp>0 and T.distance(b,u.i,e.i)<=T.range(u) then
-    cmd("Act:"..ui.actor..":"..e.i,"Hit "..T.names[e.k],e.hp.." → "..math.max(0,e.hp-T.hit(s)).." HP","Strike before the rival can counter on its turn.")
+    cmd("Act:"..ui.actor..":"..e.i,"Hit "..T.names[e.k],e.hp.." → "..math.max(0,e.hp-T.hit(s,u)).." HP","Strike before the rival can counter on its turn.")
    end
   end
   for _,i in T.moves(b,u.i) do
    local dir=({[64]="South",[-64]="North",[7]="South",[-7]="North",[1]="East",[-1]="West"})[i-u.i]
    if b.bridges and table.find(b.bridges,i) and not ui.cue then ui.cue="Act_"..ui.actor.."_"..i dir="Guard a crossing" end
    if i==T.beacon(b) and not b.standard then ui.cue="Act_"..ui.actor.."_"..i dir="Move to beacon" end
-   cmd("Act:"..ui.actor..":"..i,dir,i==T.beacon(b) and not b.standard and "Beacon +4" or "Move",dir=="Move to beacon" and "Earn 4 gold once. This uses the warrior’s action." or dir=="Guard a crossing" and "Move onto the deck. Enemies must go around you." or "Move one tile toward the "..dir:lower()..".")
+   cmd("Act:"..ui.actor..":"..i,dir,i==T.beacon(b) and not b.standard and (s.beaconPaid and "Secure" or "Beacon +4") or "Move",dir=="Move to beacon" and "Stop siege fire. First capture pays 4 gold per island." or dir=="Guard a crossing" and "Move onto the deck. Enemies must go around you." or "Move one tile toward the "..dir:lower()..".")
   end
  elseif p=="Guide" then
-  advice(intro,"Move one tile or attack once per unit. Rivals strike adjacent soldiers for 2 or the keep for 4. Hold 8 turns or eliminate both.")
-  nav("Lesson","Battlefield","Keep "..b.hp.."/14") menu() nav("Log","Journal")
-  nav("Access","Guide settings") cmd("Restart","New defense","Practice only","Replace this practice island? Saffron stays safe.")
+  advice(intro,"Take the +4 beacon before siege fire starts. Hold 8 rounds or defeat both rivals.")
+  nav("Lesson","Battlefield","Keep "..b.hp.."/"..(b.maxHp or 14)) menu() nav("Log","Journal")
+  nav("Access","Guide settings") cmd("Restart","New defense","Keep supplies","Restart this defense with your current supplies?")
  elseif p=="Village" then
   local active=s.study~="" and ("Study in progress  /  "..s.study) or #s.queues>0 and ("Working  /  "..s.queues[1].kind) or "Choose a site or issue an order."
   advice(s.village,summary(s).." "..active)
@@ -168,13 +221,13 @@ function M.show(ui)
   nav("Ledger","Stores","Stock and cargo")
   nav("Queue","Work queue",#s.queues.." booked")
   nav("Log","Journal","Receipts")
-  if b then nav("Lesson","Battlefield","Keep "..b.hp.."/14") else nav("Gate","East gate","Forecast") end
+  if b then nav("Lesson","Battlefield","Keep "..b.hp.."/"..(b.maxHp or 14)) else nav("Gate","East gate","Forecast") end
  elseif p=="Labor" then
   local _,mill,smelt=B.neighborOutput(s)
   advice("Palace workers","Each trade works independently. A crew can salvage 2 wood for free.")
   if s.worker=="" then cmd("Hire",nil,"4 gold","A local trip brings 4 wood.")
-  else cmd("Gather",nil,"+4 wood","One turn from the grove.") end
-  if s.stonekeeper then cmd("Quarry",nil,"+3 stone","One turn to the quarry.")
+  else cmd("Gather",nil,"+"..wood.." wood","One turn from the grove.") end
+  if s.stonekeeper then cmd("Quarry",nil,s.tech.Masonry and "+4 stone" or "+3 stone","One turn to the quarry.")
   else cmd("Mason",nil,"4 gold","Hire a quarry specialist. Local trips bring 3 stone.") end
   if s.smith then cmd("Smelt",nil,"Up to "..smelt.." metal","Convert ore in pairs, one metal per ore.")
   else cmd("Smith",nil,"6 gold","Needs a forge and 2 ore. Ore mines run at turn end.") end
@@ -185,14 +238,14 @@ function M.show(ui)
   nav("Queue","Work queue")
  elseif p=="Mine" then
   local rate=B.output[s.mine]
-  advice("East mine   /   Lv. "..s.mine,s.pit.."/"..(rate*3).." at pit. +"..rate.." each turn. "..(rate>(s.tech.Dispatch and 8 or 4) and "Payout exceeds cart capacity." or "Collect to spend."))
+  advice("East mine   /   Lv. "..s.mine,s.pit.."/"..(rate*3).." at pit. +"..(rate+(s.tech.Vault and 1 or 0)).." each turn. "..(rate>(s.tech.Dispatch and 8 or 4) and "Payout exceeds cart capacity." or "Collect to spend."))
   cmd("Collect",nil,"Up to "..(s.tech.Dispatch and 8 or 4),"Haul existing gold before the next payout.")
   cmd("Search",nil,"2 gold",not s.found and s.attempts>=2 and "Two misses recorded. Complete this search for your first Mythos." or "One turn. 15% chance. "..(s.found and "First find claimed." or "First find by search 3.").." Completed "..s.attempts..".")
   nav("Seam","Diamond seam",s.gemBin.."/3 gems")
   nav("Ridge","Logiae ridge",s.ridge==0 and "Unsurveyed" or s.remaining.." left")
   if s.mine<4 then
    local k="Mine"..(s.mine+1)
-   cmd(k,"Mine Lv. "..s.mine+1,B.words(B.prices[k]),"Produces "..B.output[s.mine+1].." gold from the turn after completion.")
+   cmd(k,"Mine Lv. "..s.mine+1,B.words(B.prices[k]),"Produces "..(B.output[s.mine+1]+(s.tech.Vault and 1 or 0)).." gold from the turn after completion.")
   end
   nav("Queue","Work queue")
  elseif p=="Seam" then
@@ -296,9 +349,9 @@ function M.show(ui)
   local q=ui.quote
   local _,why=W.preview(s,q.op)
   local cost=q.cost and B.words(q.cost) or ""
-  if q.op=="Gather" then q.desc="Two legs · 1 turn · 4 wood · "..(B.limit(s,"wood")-s.wood).." free slots." end
+  if q.op=="Gather" then q.desc="Two legs · 1 turn · "..wood.." wood · "..(B.limit(s,"wood")-s.wood).." free slots." end
   advice(q.label,(cost~="" and cost.."  /  " or "")..(why or q.desc))
-  if not why then ui.cue="Confirm" add("Confirm",({Hire="Hire for 4 gold",Gather="Confirm gathering",Collect="Send the cart",Mine2="Upgrade mine",["Study:Drill"]="Study Drill",Restart="New defense"})[q.op] or q.label,cost,function() send(q.op) end)
+  if not why then ui.cue="Confirm" add("Confirm",({Hire="Hire for 4 gold",Gather="Confirm gathering",Collect="Send the cart",Mine2="Upgrade mine",["Study:Drill"]="Study Drill",Restart=q.label})[q.op] or q.label,cost,function() send(q.op) end)
   else
    nav(why:find("Crew") and "Queue" or why:find("Requires") and "Research" or "Ledger","Check needs","Review")
   end
@@ -307,7 +360,7 @@ function M.show(ui)
   advice("Cloudmarch","Save mode   /   "..ui.save.."    •    Revision "..s.revision)
   if b then nav("Lesson","Mira","Battlefield") nav("Guide","Field manual","How to play") else nav("Village","Village") end
   nav("Access","Settings","Guide and display") nav("Sound","Sound") nav("Log","Journal")
-  add("Title","Main menu","Switch worlds",function() ui:load("Home",true) end)
+  nav("Record","Campaign record") nav("Eras","Island route") nav("Codex","Sky Codex") nav("Title","Main menu","Legacy and campaign")
   add("Reload","Reload","Last save",function() ui:load(ui.slot) end)
  elseif p=="Sound" then
   advice("Sound and music","Set your preferred mix.")

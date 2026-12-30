@@ -8,7 +8,8 @@ local Actions=require(rs.Orders)
 local Audio=require(rs.CloudAudio)
 local input=game:GetService("UserInputService")
 local hex,off,xy=Color3.fromHex,UDim2.fromOffset,Vector2.new
-local ink,card,tile,line,gold,white,mint,muted="102137","102137","24476A","B28D59","FFD477","FFF6DC","87EFFF","C5DAE8"
+local palette=require(rs.Astrolabe).design.palette
+local ink,card,tile,line,gold,white,mint,muted=palette.ink,palette.card,palette.tile,palette.line,palette.gold,palette.paper,palette.mint,"C5DAE8"
 local function bounds(o,x,y,w,h)
  o.Position=off(math.round(x),math.round(y)) o.Size=off(math.round(w),math.round(h))
 end
@@ -77,6 +78,7 @@ local function start()
    ui.notice=nil
    if not gui:GetAttribute("FirstChoiceMs") and gui:GetAttribute("ControlReady") then gui:SetAttribute("FirstChoiceMs",math.floor((os.clock()-boot)*1000)-gui:GetAttribute("ControlReady")) end
    audioStart()
+   if id~="Drawer" then ui.folded=false end
    if id~="Confirm" and id~="End" then Audio.cue("Select") end
    f()
   end
@@ -109,7 +111,13 @@ local function start()
  local status=text(gui,"Status","",13,mint)
  local items={}
  local gs=game:GetService("GuiService")
- local function layout()
+ local layout
+ local drawer=button(gui,"Drawer","Hide",function()
+  ui.folded=not ui.folded ui:draw()
+ end)
+ drawer.ZIndex=7
+ local function travel(p) return p=="Eras" or p=="Crests" or p=="Record" end
+ layout=function()
   local w,h=bg.AbsoluteSize.X,bg.AbsoluteSize.Y
   if w<100 or h<100 then return end
   local short=h<515 and w>=545
@@ -147,6 +155,10 @@ local function start()
   if ph<206 then headerH=26 dh=math.max(18,ph-150) end
   local px=side and w-pad-pw or (w-pw)/2
   local py=side and boardY+(space-ph)*.5 or h-ph-pad
+  if ui.folded then px=w+6 py=h end
+  drawer.Visible=ui.page=="Lesson" and not ui.busy or ui.folded
+  drawer.Text=ui.folded and "Orders" or "Hide"
+  panel.Visible=not ui.folded
   local vw=side and px-6 or w local vh=side and h-boardY or py-boardY
   bounds(view,0,boardY,vw,vh)
   marks.Size=view.Size marks.Position=view.Position
@@ -161,6 +173,8 @@ local function start()
   objective.Visible=vw>547
   bounds(journal,pad,boardY+vh-53,76,48)
   bounds(status,vw-pad-84,boardY+vh-53,84,48)
+  bounds(drawer,vw-pad-80,boardY+vh-53,80,48)
+  drawer.Visible=ui.page=="Lesson" and ui.s.battle.result==""
   bounds(note,pad+81,boardY+vh-53,math.max(100,vw-pad*2-169),48)
   note.TextSize=math.min(17,(vw<480 and 11 or 14)*large)
   bounds(panel,px,py,pw,ph)
@@ -198,10 +212,10 @@ local function start()
   if not side and ui.cue=="End" and not back.Visible then bounds(endTurn,62,ph-f+5,pw-72,48) end
   refresh()
   lens:overlay(view,items)
-  if ui.page=="Research" or ui.page=="Invest" or ui.page=="Stats" or ui.page=="Overview" then
+  if travel(ui.page) or ui.page=="Research" or ui.page=="Invest" or ui.page=="Stats" or ui.page=="Overview" then
    for _,o in {marks,reset,plus,minus,overview,quick,status,journal,objective,note} do o.Visible=false end
   else
-   marks.Visible=true reset.Visible=true plus.Visible=true minus.Visible=true status.Visible=true
+   marks.Visible=true reset.Visible=true plus.Visible=true minus.Visible=true status.Visible=not drawer.Visible
   end
  end
  local prefs=rs:WaitForChild("SkyPreferences")
@@ -219,16 +233,29 @@ local function start()
   local pos=star.point(self.s.battle,i)
   self:back() board.center=xy(pos.X,pos.Z) refresh()
  end
+ function ui:timings()
+  local function stamp(n) local v=gui:GetAttribute(n) return v and string.format("%.1fs",v/1000) or "—" end
+  return "Ready "..stamp("ControlReady").." · Order "..stamp("FirstOrderMs").." · End "..stamp("FirstEndMs").." · Win "..stamp("FirstWinMs")
+ end
+ function ui:scores()
+  if self.busy then return end
+  self.busy=true
+  local ok,q=pcall(function() return rs:WaitForChild("SkyScores",5):InvokeServer() end)
+  self.busy=false self.rankings=ok and q or {offline=true}
+  self:go("Scores")
+ end
  local function scenes()
   local page=ui.page
   if page=="Confirm" then page=ui.history[#ui.history] end
   if page=="Plot" or page=="Build" then return "Yard" end
-  if ui.s.mini and (page=="Lesson" or page=="Tactics" or page=="Guide" or page=="Defense" or page=="More" or page=="Overview" or page=="Invest" or page=="Stats" or page=="Reconcile" or page=="Research" or page=="Menu" or page=="Access" or page=="Sound" or page=="Log") then return "Battle" end
+  if ui.s.mini and (travel(page) or page=="Scores" or page=="Codex" or page=="Lesson" or page=="Tactics" or page=="Guide" or page=="Defense" or page=="More" or page=="Overview" or page=="Invest" or page=="Stats" or page=="Reconcile" or page=="Research" or page=="Menu" or page=="Access" or page=="Sound" or page=="Log") then return "Battle" end
   return "Village"
  end
  function ui:draw()
   help.Visible=false
   local s,p=self.s,self.page
+  if p~="Lesson" or (s.battle and s.battle.result~="") then self.folded=false end
+  Audio.ceremony(travel(p) or p=="Research" or (s.battle and s.battle.result=="Victory"))
   gui:SetAttribute("Mode",p) gui:SetAttribute("Slot",self.slot) gui:SetAttribute("Revision",s.revision) gui:SetAttribute("Save",self.save)
   grid:ClearAllChildren() grid.CanvasPosition=Vector2.zero
   local h,d
@@ -240,7 +267,7 @@ local function start()
   local world=scenes()
   local b=s.battle
   if b and b.keep then
-   local biome=({"Fir Gate","Ember Steps","Reed Mirror"})[b.theme+1]
+   local biome=T.eras[s.era or 1][1]
    if p=="Lesson" and not self.notice and b.result=="" then self.notice=biome.."  ·  "..(s.worker=="" and "Stock the keep" or "Hold through turn 8") end
   end
   local alert=T.danger(s)
@@ -248,11 +275,11 @@ local function start()
   eyebrow.Text=label
   eyebrow.TextColor3=hex(alert and "FFA595" or mint)
   local values={"T. "..s.turn,s.gold.." gold","Wood "..s.wood.."/"..B.limit(s,"wood")..(s.tasks.wood and "\n+"..s.tasks.wood.qty.." due" or ""),s.stone.." stone",s.diamonds.." gems",s.mythos.." Mythos"}
-  if s.mini then values[4]="Keep "..s.battle.hp.." HP" values[1]="T. "..math.min(8,s.turn).."/8" end
+  if s.mini then values[4]="Keep "..s.battle.hp.." HP" values[1]="T. "..math.min(8,T.round(s)).."/8" end
   for i,v in values do header[i].Text=v end
   local done=s.mini and s.battle.result~=""
   back.Visible=not titlePage and #self.history>0 and p~="Reconcile"
-  endTurn.Visible=not titlePage and not done and p~="Reconcile" and p~="Overview" and p~="Access" and p~="Stats" and p~="Invest" and p~="Research" and p~="Confirm" and p~="Sound" and p~="Menu" and p~="Plot" and p~="Guide"
+  endTurn.Visible=not titlePage and not done and p~="Reconcile" and not travel(p) and p~="Scores" and p~="Codex" and p~="Overview" and p~="Access" and p~="Stats" and p~="Invest" and p~="Research" and p~="Confirm" and p~="Sound" and p~="Menu" and p~="Plot" and p~="Guide"
   back.Text=#self.history>0 and "Back" or "Main menu"
   menu.Visible=not titlePage
   quick.Visible=s.mini and not done and p~="Confirm" and p~="Error"
@@ -260,11 +287,11 @@ local function start()
   overview.Visible=world=="Battle" and s.battle.keep~=nil and p~="Confirm" and p~="Reconcile"
   journal.Visible=not titlePage and p~="Confirm" and p~="Reconcile"
   menu.Visible=menu.Visible and p~="Reconcile" quick.Visible=quick.Visible and p~="Reconcile"
-  objective.Text=s.mini and (alert and "Rivals approaching" or "Hold through turn 8") or "Grow Saffron"
+  objective.Text=s.era and ("Island "..s.era.." · "..(b.standard and "Hold through 8" or "Beacon by "..(s.era==2 and 4 or 5).." or −5 HP/turn")) or "Grow Saffron"
   local ready=0
   if s.mini then for _,u in s.battle.army do if u.k==1 and u.hp>0 and not u.used then ready+=1 end end end
   status.Text=s.mini and ("Ready  "..ready) or ""
-  local cue=not self.pref.paused and not self.pref.skip and self.cue
+  local cue=not self.folded and not self.pref.paused and not self.pref.skip and self.cue
   endTurn.BackgroundColor3=hex(cue=="End" and gold or tile)
   endTurn.TextColor3=hex(cue=="End" and ink or white)
   panel.Edge.Color=hex(self.pref.contrast and white or line)
@@ -301,7 +328,7 @@ local function start()
   self.page=p self:draw()
  end
  function ui:back()
-  if #self.history==0 then self:load("Home",true) return end
+  if #self.history==0 then self:load("Reach",true) return end
   self.page=table.remove(self.history) self:draw()
  end
  function ui:call(q)
@@ -319,6 +346,7 @@ local function start()
   self.slot=slot self.notice=nil self.pending=nil self.passed=false
   local a=self:call("Load")
   if not a then return end
+  self.notice=self.s.caravan
   self.slot=self.s.mini and "Reach" or "Home"
   if a.preferences then self.pref=a.preferences end
   self.actor=1
@@ -334,6 +362,7 @@ local function start()
   end
   self.busy=false
   if not opening then self:settings() end
+  audioStart() Audio.danger(T.danger(self.s))
   if not gui:GetAttribute("ControlReady") then gui:SetAttribute("ControlReady",math.floor((os.clock()-boot)*1000)) end
  end
  function ui:send(op,retry)
@@ -345,7 +374,12 @@ local function start()
   self.pending=nil
   if not gui:GetAttribute("FirstOrderMs") then gui:SetAttribute("FirstOrderMs",math.floor((os.clock()-boot)*1000)-gui:GetAttribute("ControlReady")) end
   local s=self.s
-  if op=="Restart" then self.passed=false home() end
+  if op=="Restart" or op=="Ascend" then self.passed=false home() end
+  if op=="End" then
+   local ms=math.floor((os.clock()-boot)*1000)-gui:GetAttribute("ControlReady")
+   if not gui:GetAttribute("FirstEndMs") then gui:SetAttribute("FirstEndMs",ms) end
+   if s.battle.result=="Victory" and not gui:GetAttribute("FirstWinMs") then gui:SetAttribute("FirstWinMs",ms) end
+  end
   if not a.duplicate then
    local event="Reward"
    if op=="End" then
@@ -356,7 +390,8 @@ local function start()
     elseif s.mythos>old.mythos then event="Reveal" end
    elseif op:match("^Act:") then event=a.receipt.msg:find("Advanced") and "Step" or "Impact"
    elseif op:match("^Build:") then event="Gravel"
-   elseif op=="Recruit" then event="Hoof"
+   elseif op=="Recruit" or op:match("^Levy:") then event="Hoof"
+   elseif op=="Shield" then event="Aegis"
    elseif op=="Gather" or op=="Collect" then event="Latch"
    elseif op=="Hire" then event="Select" end
    Audio.cue(event)
@@ -368,10 +403,59 @@ local function start()
    if not self.pref.captionsOff and T.danger(s) then self.notice..="   ·   Rival near" end
    if s.battle.hp<old.battle.hp then self.notice="Keep hit for "..(old.battle.hp-s.battle.hp).."  /  "..s.battle.hp.." HP" end
   end
+  if op=="End" and old.tasks.wood and old.tasks.wood.left==1 then
+   self.notice="Delivery · "..old.wood.." → "..s.wood.." wood  ·  "..s.pit.." at pit"
+  end
   self:root(s.mini and "Lesson" or op=="End" and "Report" or "Village")
+  if not self.pref.still and not a.duplicate then
+   if s.battle and old.battle and op~="Restart" and op~="Ascend" then
+    for _,unit in board.fx:GetChildren() do
+     local index=unit:GetAttribute("ArmyIndex")
+     if not index then continue end
+     local u=s.battle.army[index] local past=old.battle.army[index]
+     if past and past.i and u and u.i and past.i~=u.i and board.full then
+      local target=unit:GetPivot()
+      local diff=star.point(old.battle,past.i)-star.point(s.battle,u.i)
+      task.spawn(function()
+       for j=0,10 do
+        if not unit.Parent then return end
+        unit:PivotTo(target+diff*(1-j/10)+Vector3.new(0,math.sin(j*math.pi*.1)*.34,0))
+        task.wait(.025)
+       end
+      end)
+     end
+    end
+   end
+   for i,k in {[2]="gold",[3]="wood"} do
+    if old[k]~=s[k] then
+     local node=header[i] local final=node.Text
+     local delta=s[k]-old[k]
+     local tag=text(top,"Change",string.format("%+d",delta),17,delta>0 and mint or "FFAA98")
+     tag.BackgroundColor3=hex(ink) tag.BackgroundTransparency=.08 tag.ZIndex=5
+     local x=node.Position.X.Offset+node.AbsoluteSize.X/2-23
+     bounds(tag,x,32,46,25)
+     task.spawn(function()
+      for j=1,14 do
+       if not tag.Parent then return end
+       tag.Position=off(x,32-j*2) task.wait(.035)
+      end
+      tag:Destroy()
+     end)
+     task.spawn(function()
+      for a=1,7 do
+       if self.s~=s or not node.Parent then return end
+       node.Text=math.round(old[k]+(s[k]-old[k])*a/7).." "..k
+       task.wait(.04)
+      end
+      if self.s==s and node.Parent then node.Text=final end
+     end)
+    end
+   end
+  end
   self.busy=false self:settings()
  end
  function ui:select(k)
+  self.folded=false
   if self.page=="Title" or self.page=="Reconcile" or self.page=="Error" or self.page=="Load" then return end
   self.notice=nil
   if board.mode=="Battle" then
@@ -388,7 +472,7 @@ local function start()
     if u.used then self.notice="This unit has already acted." self:draw() return end
     self.actor=n self:go("Tactics")
    elseif self.page=="Tactics" then
-    self.quote={op="Act:"..self.actor..":"..k,label=u and ("Strike "..T.names[u.k]) or k==T.beacon(b) and not b.standard and "Move to beacon" or "Advance",desc=u and ("Deal "..T.hit(self.s).." damage. Rivals respond at turn end.") or k==T.beacon(b) and not b.standard and "Move one step. Earn 4 gold once." or "Use this turn’s action to move."}
+    self.quote={op="Act:"..self.actor..":"..k,label=u and ("Strike "..T.names[u.k]) or k==T.beacon(b) and not b.standard and "Move to beacon" or "Advance",desc=u and ("Deal "..T.hit(self.s,b.army[self.actor]).." damage. Rivals respond at turn end.") or k==T.beacon(b) and not b.standard and "First capture pays 4 gold per island." or "Use this turn’s action to move."}
     self:go("Confirm")
    else
     self.notice="Select a ready gold unit first." self:draw()
@@ -400,14 +484,15 @@ local function start()
    end
   else self:go(({Palace="Labor",Grove="Labor",Worker="Labor",Yard="Build",Gate="Research",Mine="Mine"})[k] or "Village") end
  end
- local pointer=require(rs.Gestures)(ui,gui,view,board,zoom,refresh,bind,{reset,plus,minus,quick,overview,journal,help},audioStart)
+ local pointer=require(rs.Gestures)(ui,gui,view,board,zoom,refresh,bind,{reset,plus,minus,quick,overview,journal,help,drawer},audioStart)
  local elapsed,t=0,0
  bind(game:GetService("RunService").Heartbeat,function(dt)
   elapsed+=dt
-  lens:tick(dt,pointer())
+  lens:tick(dt,pointer() or ui.folded)
   if ui.pref.still or not ui.started or elapsed<.062 then return end
   t+=elapsed elapsed=0
   if board.mode=="Village" then board.home:drift(t) end
+  if board.full and not ui.pref.simple then star.drift(board,t) end
   if portrait.Visible then mira:PivotTo(CFrame.new(0,.021*math.sin(t*2),0)*CFrame.Angles(0,.12+.105*math.sin(t),0)) end
  end)
  bind(bg:GetPropertyChangedSignal("AbsoluteSize"),layout)

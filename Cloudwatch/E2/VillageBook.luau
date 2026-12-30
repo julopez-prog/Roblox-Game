@@ -19,6 +19,16 @@ B.studies={
  {"Mechanization","Mechanization",{gold=10,metal=2},"Tools","Requires a forge. Unlocks automation."},
  {"Automatic","Automatic mill",{gold=10},"Mechanization","Powered mills produce 3 wood."},
  {"Dispatch","Dispatch",{gold=8},"Banking","Also requires Mechanization. Larger 8-gold carts."},
+ {"Coppice","Coppicing",{gold=4},"Tools","Adds 1 wood to each gathering trip."},
+ {"Masonry","Masonry",{gold=4},"Tools","Adds 1 stone to local quarry trips."},
+ {"Wind","Crosswinds",{gold=5},"Riding","New archers and falconers gain 1 range."},
+ {"Mail","Scale mail",{gold=6},"Drill","New reinforcements arrive with 3 extra HP."},
+ {"Granary","Granary",{gold=4},"","Grow one extra food per farm."},
+ {"Kiln","Hot blast",{gold=5},"Metallurgy","Each ore mine produces one more ore."},
+ {"Vault","Gilt vault",{gold=6},"Trade","Adds 1 pit gold per turn."},
+ {"Charters","Charters",{gold=5},"Trade","First island conquests earn 3 extra gold."},
+ {"Ballista","Ballista",{gold=7},"Drill","Adds 1 damage to every strike."},
+ {"Bulwark","Bulwark",{gold=6},"Engineering","New defenses begin with 3 extra keep HP."},
  {"Riding","Riding",{gold=5},"","Shortens distant quarry trips by one turn."}
 }
 B.buildings={
@@ -106,6 +116,6 @@ function B.free(s,kind)
 end
 function B.neighborOutput(s)
  local farms=B.count(s,"Farm")
- return farms*2+math.min(2,B.near(s,"Windmill","Farm")),2+math.min(3,B.near(s,"Mill","Hut")),B.near(s,"Forge","Ore")>=2 and 4 or 2
+ return farms*(s.tech.Granary and 3 or 2)+math.min(2,B.near(s,"Windmill","Farm")),2+math.min(3,B.near(s,"Mill","Hut")),B.near(s,"Forge","Ore")>=2 and 4 or 2
 end
 return B

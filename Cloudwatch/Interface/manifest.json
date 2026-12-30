@@ -1,0 +1,14 @@
+{
+  "name": "Cloudmarch • Crown Passage",
+  "id": "1573024018334586156",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}

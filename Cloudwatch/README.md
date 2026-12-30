@@ -1,8 +1,8 @@
-# Tribes of Cloudmarch · Lantern Reach
+# Tribes of Cloudmarch · Crown Passage
 
-[Play Cloudwatch.rbxl](Cloudwatch.rbxl) · [Redesign and Studio evidence](QA/Redesign/README.md) · [Blender scene](E2/Aster.blend) · [Model gallery](E2/Aster.png)
+[Open the place](Cloudwatch.rbxl) · [Studio tests](QA/Campaign/README.md) · [Local Figma kit](Interface/README.md) · [Blender scene](E2/Crown/Crown.blend) · [Model gallery](E2/Crown/Crown.png)
 
-![Lantern Reach in Studio with two rival tribes, an archer and wood queued for delivery](QA/Redesign/Final.jpg)
+![Ember Steps with the newly recruited Pikeman](QA/Campaign/Screens/Ember.jpg)
 
 ## First turn
 
@@ -15,13 +15,15 @@ Open **Cloudwatch.rbxl** in Roblox Studio and press **F5**. Edit mode shows a di
 
 **More → Tech tree** opens research. **More → Compare plans** shows the cards. **Defense → First contact** reports forces in sight. Use the command list on smaller displays. Drag to pan, pinch or use +/− to zoom and choose **Center** to return. **E** focuses End and **Enter** activates the focused control.
 
-**Menu → Settings** changes hints, motion, contrast, type size and quiet mode. **Menu → Field manual → New defense** replaces only the current practice run after confirmation. Use it to start on a generated map if you have an older practice save.
+**Menu → Settings** adjusts motion, contrast, guide and type size. **Hide** collapses orders. Use **Orders** to restore them. Capture the beacon by the end of round 5 or by round 4 on Ember Steps. Without it, siege fire drains five keep HP per round, even through a shield.
 
-**Village** opens the practice economy. **Battle** returns to the defense. **Menu → Main menu** gives access to the separate Saffron slot, the guided island and Classic R4. Orders in Lantern Reach cannot spend Saffron supplies.
+**Village** and **Battle** now spend the same supplies. **More → Campaign record** opens standards, weekly scores and the Codex. Ranked play is opt-in. **Island route** previews the five keeps. Advance from the victory card and call the new unit under **Defense**. At Crownfall, Ascend resets the village and preserves the standard with a starting bonus of up to five gold. Legacy Classic R4 is available from the main menu.
+
+![The Sky Route in Studio](QA/Campaign/Screens/SkyRoute.jpg)
 
 ## Saves and sound
 
-The standalone file displays **Session**. Its progress lasts until Stop. Use the cloud-connected Cloudmarch place in Studio with DataStore access for cross-session saves. Each player has separate Saffron and Lantern Reach records. E2 can read an E1 village without modifying the old record.
+The standalone file displays **Session**. Its progress lasts until Stop. Use the cloud-connected Cloudmarch place in Studio with DataStore access for cross-session saves. One campaign key replaces split saves. An existing Saffron village takes priority over the old Reach save. Legacy data stays intact. Queued work can settle for up to eight hourly shifts away. No offline enemy turns.
 
 The original music, effects and ambience are bundled in [Audio](Audio). If a Studio update removes them, run [SetupCloudwatch.ps1](SetupCloudwatch.ps1) on Windows while Studio is open. **Menu → Sound** switches the three groups independently. Public Roblox playback still needs authorized audio asset IDs.
 
@@ -76,7 +78,7 @@ Local audio uses the bundled original Ogg files through CloudAudio. If Studio up
 
 ## Local audio
 
-The authoring installation already has the sounds. On another Windows machine, extract the complete kit, open the place and run `.\SetupCloudwatch.ps1` in PowerShell from this folder with Studio open. Start a fresh Play session. Run the installer again after Studio updates if needed. It checks the 19 Ogg copies under the running Studio version's content/sounds/CloudmarchR4 and refuses to overwrite any different file.
+The authoring installation already has the sounds. On another Windows machine, extract the complete kit, open the place and run `.\SetupCloudwatch.ps1` in PowerShell from this folder with Studio open. Start a fresh Play session. Run the installer again after Studio updates if needed. It checks the Ogg copies under the running Studio version's content/sounds/CloudmarchR4 and refuses to overwrite any different file.
 
 Music, district loops and effects use local Studio paths. Public playback needs authorized Roblox audio asset IDs, updated routing and a test in the intended experience. No publish or audio upload is included.
 

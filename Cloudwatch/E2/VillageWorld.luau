@@ -42,6 +42,21 @@ function W.open(record,mini,seed)
  s.job="" s.crew="" s.carried=0
  return s
 end
+-- Fork a campaign from one verified record. Neither source key is overwritten.
+function W.campaign(home,reach,seed)
+ local s
+ if home then s=copy(W.open(home,false))
+ elseif reach then s=copy(W.open(reach,true))
+ else s=fresh(false) end
+ s.era=1 s.mini=true s.village="Saffron" s.crowns=0 s.ascents=0 s.crest=1
+ if not s.battle or not s.battle.keep or s.battle.result~="" then
+  s.battle=Reach.start() Reach.setup(s,seed)
+ end
+ return s
+end
+function W.points(s)
+ return s.era*10000+math.min(99,s.battle.hp)*100+math.max(0,9-Reach.round(s))
+end
 function W.valid(s)
  if type(s)~="table" or s.schema~=2 or type(s.mini)~="boolean" or s.tribe~="Sunward" then return false end
  for _,name in {"queues","tasks","log","tech","receipts","plots","cargo"} do if type(s[name])~="table" then return false end end
@@ -55,6 +70,7 @@ function W.valid(s)
  if type(s.village)~="string" or type(s.searchResult)~="string" or not whole(s.shortage) then return false end
  for _,t in s.tasks do if not whole(t.left) or t.left==0 or not whole(t.qty) then return false end end
  for _,b in s.plots do if not B.plan[b.kind] or not whole(b.slot) or b.slot<1 or b.slot>20 or not whole(b.rot) or b.rot>3 then return false end end
+ if s.era and (not whole(s.era) or s.era<1 or s.era>5 or not whole(s.crowns) or s.crowns>s.era) then return false end
  if s.mini and (type(s.battle)~="table" or type(s.battle.army)~="table" or not whole(s.battle.hp) or not whole(s.battle.kills) or #s.battle.army<3 or type(s.battle.result)~="string") then return false end
  if s.battle and s.battle.profile then
   local b=s.battle
@@ -88,10 +104,10 @@ local function note(s,msg,site)
  table.insert(s.log,1,{turn=s.turn,text=msg,site=site or "Palace"})
  if #s.log>60 then table.remove(s.log) end
 end
-local function settle(s,roll)
+local function settle(s,roll,away)
  local function log(msg,site) note(s,msg,site) end
  local before=s.turn
- local harvest=B.output[s.mine]
+ local harvest=B.output[s.mine]+(s.tech.Vault and 1 or 0)
  -- Consume this stage before unloading. Only unspent stages still need refund space.
  for _,j in s.queues do
   if j.left==1 then j.cost={} elseif j.kind=="Workshop" then j.cost={wood=4,stone=2} end
@@ -115,13 +131,13 @@ local function settle(s,roll)
    log("Search "..s.attempts.." / "..s.searchResult,"Mine")
   end
  end
- s.pit=math.min(harvest*3,s.pit+harvest)
+ s.pit=math.min(B.output[s.mine]*3,s.pit+harvest)
  if s.seam==2 then s.gemBin=math.min(3,s.gemBin+1) end
  local food,mill=B.neighborOutput(s)
  s.shortage=math.max(0,s.population-s.food-food)
  s.food=math.max(0,s.food+food-s.population)
  if s.food>=4 then s.food-=4 s.population+=1 log("Population grew to "..s.population,"District") end
- local ore=B.count(s,"Ore")*3
+ local ore=B.count(s,"Ore")*(s.tech.Kiln and 4 or 3)
  if ore>0 then s.ore+=math.min(ore,B.limit(s,"ore")-s.ore) end
  for _,k in {"wood","stone","metal"} do
   local t=s.tasks[k]
@@ -164,9 +180,34 @@ local function settle(s,roll)
  s.queues=keep
  if s.study~="" then s.tech[s.study]=true log(B.tech[s.study][2].." researched","Study") s.study="" end
  if not s.mini and before==3 then s.tracks=true log("Tracks at the eastern pass","Gate") end
- if s.mini then Reach.advance(s,log) end
+ if away then return end
+ if s.mini then
+  Reach.advance(s,log)
+  if s.era and s.battle.result=="Victory" and s.crowns<s.era then
+   s.crowns=s.era local prize=s.tech.Charters and 9 or 6 s.gold+=prize
+   log("Island secured · +"..prize.." gold for Saffron","Battle")
+  end
+ end
  s.turn+=1
  return "Turn "..before.." complete"
+end
+function W.caravan(old,now,roll)
+ if not old or not old.lastOrderAt or not old.era or old.battle.result~="" then return nil end
+ local hours=math.min(8,math.floor((now-old.lastOrderAt)/3600))
+ local s=copy(old)
+ local count=0
+ for i=1,hours do
+  if not next(s.tasks) and #s.queues==0 and s.study=="" then break end
+  if s.tasks.wood then s.progress=s.progress or {} s.progress.delivery=true end
+  for _,j in s.queues do if j.kind=="Collect" then s.progress=s.progress or {} s.progress.cart=true end end
+  settle(s,roll,true) count+=1
+ end
+ if count==0 then return nil end
+ s.revision+=1 s.lastOrderAt=now
+ s.caravan=("Caravan · %d shifts · %+d wood · %+d gold · check Journal"):format(count,s.wood-old.wood,s.gold-old.gold)
+ note(s,s.caravan,"District")
+ assert(W.valid(s))
+ return s
 end
 local function queued(s,key)
  for _,j in s.queues do if j.kind==key then return true end end
@@ -175,11 +216,34 @@ end
 local function apply(s,op,roll)
  local fields=op:split(":")
  local k,a,x,y=table.unpack(fields)
- local arity=({Build=4,Study=2,Act=3,Cancel=2})[k] or 1
+ local arity=({Levy=2,Crest=2,Build=4,Study=2,Act=3,Cancel=2})[k] or 1
  if #fields~=arity or op:find("::") or op:sub(-1)==":" then return nil,"Malformed order" end
  local price=B.prices[k] or {}
  local function paid()
   B.change(s,price,-1)
+ end
+ if k=="Crest" and s.era then
+  local style=tonumber(a)
+  if not style or style%1~=0 or style<1 or style>3 or (style==3 and s.crowns<1 and (s.ascents or 0)<1) then return nil,"Secure Fir Gate to unlock" end
+  s.crest=style
+  return "Standard raised"
+ end
+ if k=="Ascend" then
+  if s.crowns~=5 or s.battle.result~="Victory" then return nil,"Secure Crownfall first" end
+  local keep,receipts,level,crest,week=s.revision,s.receipts,(s.ascents or 0)+1,s.crest,s.week
+  local nextCycle=W.campaign(nil,nil,week or 9)
+  table.clear(s)
+  for name,v in nextCycle do s[name]=v end
+  s.week=week s.revision=keep s.receipts=receipts s.ascents=level s.crest=crest
+  s.gold+=math.min(level,5)
+  return "Ascended · "..level.." · standard retained"
+ end
+ if k=="Restart" and s.era then
+  if s.battle.result=="Victory" and s.era<5 then s.beaconPaid=false end
+  if s.battle.result=="Victory" then s.era=math.min(5,s.era+1) end
+  s.battle=Reach.start()
+  Reach.setup(s,s.week and (s.week+(s.era-1)*97) or 1+math.floor(roll*1000000))
+  return Reach.eras[s.era][1].." · Saffron supplies retained"
  end
  if k=="Restart" and s.mini then
   local keep=s.revision local receipts=s.receipts
@@ -191,7 +255,7 @@ local function apply(s,op,roll)
  end
  if s.mini and s.battle.result~="" then return nil,"Campaign finished" end
  if k=="End" then return settle(s,roll) end
- if k=="Act" or k=="Recruit" or k=="Shield" then return Reach.action(s,k,a,x) end
+ if k=="Act" or k=="Levy" or k=="Recruit" or k=="Shield" then return Reach.action(s,k,a,x) end
  if k=="Hire" or k=="Mason" or k=="Smith" then
   if B.short(s,price) then return nil,B.short(s,price) end
   if k=="Hire" then
@@ -225,10 +289,10 @@ local function apply(s,op,roll)
     end
    end
    if k=="Saw" and B.count(s,"Mill")==0 then return nil,"Build a sawmill first" end
-   if k=="Saw" then t.qty=mill end
+   if k=="Saw" then t.qty=mill elseif s.tech.Coppice then t.qty+=1 end
   elseif resource=="stone" then
    if not s.stonekeeper then return nil,"Hire a stonekeeper" end
-   t.qty=k=="Distant" and 7 or 3
+   t.qty=k=="Distant" and 7 or (s.tech.Masonry and 4 or 3)
    if k=="Distant" then t.left=s.tech.Riding and 2 or 3 end
   else
    if not s.smith or B.count(s,"Forge")==0 then return nil,"Hire a smith at a forge" end
@@ -336,7 +400,7 @@ function W.order(old,q,roll)
    note(s,msg,"Grove")
   end
   for _,j in old.queues do if j.kind=="Collect" then s.progress.cart=true msg="Cart delivered · +"..(s.gold-old.gold).." gold" end end
- elseif q.op=="Gather" then msg="Gathering queued · +4 at turn end"
+ elseif q.op=="Gather" then msg="Gathering queued · +"..s.tasks.wood.qty.." at turn end"
  elseif q.op=="Collect" then msg="Cart booked · +"..math.min(s.tech.Dispatch and 8 or 4,s.pit).." gold at turn end"
  elseif q.op=="Study:Drill" or q.op=="Mine2" or q.op:find("^Build:Store:") then s.progress.invested=true end
  if q.op~="End" then note(s,msg,q.op:split(":")[1]) end

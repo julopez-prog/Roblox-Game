@@ -13,6 +13,12 @@ else
  ds=data:GetDataStore(trial and "Cloudmarch_E2_Checks" or studio and "Cloudmarch_E2_Studio" or "Cloudmarch_E2")
  if not trial then legacy=data:GetDataStore(studio and "Cloudmarch_E1_Studio" or "Cloudmarch_E1") end
 end
+local function cycle()
+ return 1+math.floor((os.time()-345600)/604800)%1000000
+end
+local function standings(week)
+ return game:GetService("DataStoreService"):GetOrderedDataStore(trial and "KeepScoresQA" or studio and "KeepScoresStudio" or "KeepScores", (trial or "Week").."_"..week)
+end
 local sessions={}
 local rand=Random.new()
 local function result(s,receipt,why,again)
@@ -28,26 +34,37 @@ local function process(p,entry,slot,q)
   local opt=Instance.new("DataStoreGetOptions") opt.UseCache=false
   local pref=ds and ds:GetAsync(profile(p),opt) or entry.preferences or {}
   entry.preferences=pref
-  slot=pref.slot=="Home" and "Home" or "Reach"
+  slot="Reach"
  end
- local mini=slot=="Reach"
- local key=(trial or "E2").."_"..slot.."_"..p.UserId
+ local mini=true
+ local key=(trial or "E2").."_Campaign_"..p.UserId
  local s=entry[slot]
  if q=="Load" then
   if ds then
    local options=Instance.new("DataStoreGetOptions") options.UseCache=false
    s=ds:GetAsync(key,options)
    if s then entry[slot.."Saved"]=true else assert(not entry[slot.."Saved"],"Missing checkpoint") end
-   if not s and legacy and not mini then
-    s=legacy:GetAsync("Sunward_"..p.UserId,options)
-   end
   end
-  if mini and not s then
-   local initial=W.open(nil,true,trial and script:GetAttribute("TestSeed") or rand:NextInteger(1,1000000))
+  if not s then
+   local home,reach
+   if legacy then
+    local opt=Instance.new("DataStoreGetOptions") opt.UseCache=false
+    home=ds:GetAsync("E2_Home_"..p.UserId,opt) or legacy:GetAsync("Sunward_"..p.UserId,opt)
+    if not home then reach=ds:GetAsync("E2_Reach_"..p.UserId,opt) end
+   end
+   local initial=W.campaign(home,reach,trial and script:GetAttribute("TestSeed") or cycle())
+   initial.week=cycle()
    if ds then
     s=ds:UpdateAsync(key,function(old) return old or initial end)
     entry[slot.."Saved"]=true
    else s=initial end
+  end
+  if ds and s.lastOrderAt and os.time()-s.lastOrderAt>=3600 then
+   local now,roll=os.time(),rand:NextNumber()
+   local updated=ds:UpdateAsync(key,function(old) return W.caravan(old,now,roll) end)
+   local check=Instance.new("DataStoreGetOptions") check.UseCache=false
+   s=updated or ds:GetAsync(key,check)
+   assert(s,"Missing campaign")
   end
   s=W.open(s,mini)
   if mini and s.battle.keep then assert(G.get(s.battle.seed).signature==s.battle.signature,"World version mismatch") end
@@ -63,10 +80,14 @@ local function process(p,entry,slot,q)
  -- Draw once, outside UpdateAsync. Retries of the transform resolve to the same outcome.
  local roll=rand:NextNumber()
  if trial and script:GetAttribute("TestMisses") and s.attempts<3 and type(q)=="table" and q.op=="End" then roll=.90 end
+ local week=cycle()
+ if type(q)=="table" and (q.op=="Restart" or q.op=="Ascend") then s=table.clone(s) s.week=week end
  local nextState,receipt,again=W.order(s,q,roll)
  if not nextState then return result(s,nil,receipt) end
  if again then return result(s,receipt,nil,true) end
+
  if ds then
+  local now=os.time()
   local current,problem,duplicate
   local saved=ds:UpdateAsync(key,function(old)
    if old==nil then
@@ -74,9 +95,11 @@ local function process(p,entry,slot,q)
     old=s
    end
    current=W.open(old,mini)
+   if q.op=="Restart" or q.op=="Ascend" then current=table.clone(current) current.week=week end
    local updated,r,replayed=W.order(current,q,roll)
    problem,duplicate,receipt=not updated,replayed,r
    if problem or replayed then return nil end
+   updated.lastOrderAt=now updated.caravan=nil
    return updated
   end)
   if duplicate or problem then
@@ -88,16 +111,44 @@ local function process(p,entry,slot,q)
   entry[slot.."Saved"]=true nextState=saved
  end
  entry[slot]=nextState
+ if q.op=="End" and nextState.battle.result=="Victory" and nextState.week==week and entry.preferences and entry.preferences.ranked then
+  local score=W.points(nextState)
+  entry.best=math.max(entry.best or 0,score)
+  if ds then
+   local ok=pcall(function()
+    standings(week):UpdateAsync("User_"..p.UserId,function(x) return math.max(x or 0,score) end)
+   end)
+   entry.scorePending=not ok
+  end
+ end
  if trial and script:GetAttribute("DropGather") and q.op=="Gather" then
   script:SetAttribute("DropGather",nil)
   return result(nil,nil,"Confirmation lost")
  end
  return result(nextState,receipt)
 end
+local ladder=Instance.new("RemoteFunction")
+ladder.Name="SkyScores"
+ladder.OnServerInvoke=function(p)
+ local t=sessions[p]
+ if not t or not t.Reach then return {} end
+ if t.fetched and os.clock()-t.fetched<6 then return t.ranks or {} end
+ t.fetched=os.clock()
+ local data={week=cycle(),rows={},pending=t.scorePending}
+ if ds then
+  local ok,rows=pcall(function() return standings(data.week):GetSortedAsync(false,5):GetCurrentPage() end)
+  if ok then
+   for _,row in rows do table.insert(data.rows,{points=row.value,mine=row.key=="User_"..p.UserId}) end
+  else data.offline=true end
+ elseif t.best then data.rows={{points=t.best,mine=true}} end
+ t.ranks=data
+ return data
+end
+ladder.Parent=rs
 local rpc=Instance.new("RemoteFunction")
 rpc.Name="VillageOrders"
 rpc.OnServerInvoke=function(p,slot,q)
- if slot~="Home" and slot~="Reach" and not (slot=="Resume" and q=="Load") then return result(nil,nil,"Unknown world") end
+ if slot~="Reach" and not (slot=="Resume" and q=="Load") then return result(nil,nil,"Unknown world") end
  local t=sessions[p] or {last=-1}
  sessions[p]=t
  if t.busy or os.clock()-t.last<.13 then return result(t[slot],nil,"Please wait a moment") end
@@ -126,7 +177,7 @@ prefs.OnServerEvent:Connect(function(p,q)
  local t=sessions[p]
  if not t or type(q)~="table" or (q.slot~="Reach" and q.slot~="Home") or not t[q.slot] then return end
  local v={slot=q.slot}
- for _,name in {"quiet","large","still","paused","skip","contrast","musicOff","sfxOff","ambientOff","captionsOff","simple"} do v[name]=q[name]==true end
+ for _,name in {"ranked","metrics","quiet","large","still","paused","skip","contrast","musicOff","sfxOff","ambientOff","captionsOff","simple"} do v[name]=q[name]==true end
  for _,key in {"x","z","zoom","last","actor"} do
   local n=q[key]
   if type(n)=="number" and n==n then v[key]=math.clamp(n,-4096,4096) end

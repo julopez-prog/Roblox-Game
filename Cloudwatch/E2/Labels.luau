@@ -3,6 +3,7 @@ return function(board,marks,view,ui,bounds)
  board:layout()
  local size=view.AbsoluteSize
  local seen,sorted={},{}
+ if board.full then seen={{0,0,size.X,48},{0,size.Y-54,size.X,size.Y}} end
  for key,t in board.targets do
   t.pick=nil
   table.insert(sorted,{key,t})
@@ -27,7 +28,7 @@ return function(board,marks,view,ui,bounds)
   if small and board.full then
    str=str:gsub("Warrior · ","W  "):gsub("Archer · ","A  "):gsub(" · Acted","  ✓"):gsub("Rainvale · ","Rain  "):gsub("Rosethorn · ","Rose  ")
   end
-  local w=str=="" and 19 or math.clamp(13+utf8.len(str)*(small and 5.6 or 6.88),34,186)
+  local w=str=="" and 19 or math.clamp(13+utf8.len(str)*(small and 6.1 or 7.45),34,214)
   local h=small and 20 or 24
   o.Text=str o.TextSize=small and 10 or 12
   o.Visible=false
