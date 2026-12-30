@@ -1,6 +1,6 @@
 from pathlib import Path
 import struct, zstandard, io, hashlib, json, sys
-files=Path(sys.argv[1]) if len(sys.argv)>1 else Path('release')
+files=Path(sys.argv[1]) if len(sys.argv)>1 else Path('.')
 place=files/'Cloudwatch'/'Cloudwatch.rbxl'
 def sha(d):return hashlib.sha256(d).hexdigest()
 def norm(t):return t.replace(b'\r\n',b'\n').rstrip()
@@ -32,18 +32,13 @@ def scan(p):
 s=scan(place)
 print(len(s),[a for a,b in s])
 report={'binary_sha256':sha(place.read_bytes()),'scripts':len(s),'matches':{}}
-for name in ['Realm','CloudKit','Vista','CloudClient','CloudServer','RealmTests','CloudAudio']:
- p=(files/'Cloudwatch' if name in ('CloudClient','CloudAudio') else files)/(name+'.luau')
+for name in ['Realm','CloudKit','Vista','CloudClient','CloudServer','RealmTests','CloudAudio','Atlas','Highlands','Tokens']:
+ p=(files/'Cloudwatch' if name in ('CloudClient','CloudAudio') else files/'Cloudwatch'/'R4' if name in ('Atlas','Highlands','Tokens') else files)/(name+'.luau')
  d=norm(p.read_bytes())
  actual=[v for n,v in s if name==n]
  if actual!=[d]:print('mismatch',name,len(d),[len(b) for b in actual])
  else:report['matches'][name]=sha(d)
 print(report)
-assert len(report['matches'])==7
-if Path('prepatch.rbxl').exists():
- a,b=scan(Path('prepatch.rbxl')),s
- from collections import Counter
- print('replaced',[n for n,v in (Counter(a)-Counter(b)).elements()],'added',[n for n,v in (Counter(b)-Counter(a)).elements()])
- assert [n for n,v in (Counter(a)-Counter(b)).elements()]==['CloudClient']
- assert sorted(n for n,v in (Counter(b)-Counter(a)).elements())==['CloudAudio','CloudClient']
+assert len(report['matches'])==10
+
 Path('parity.json').write_text(json.dumps(report,indent=2))

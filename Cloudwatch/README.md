@@ -1,28 +1,26 @@
-# Tribes of Cloudmarch · Studio edition 02
+# Tribes of Cloudmarch · R4
 
-Choose **Cloudwatch.rbxl** in this folder. The island board visible in Edit mode is the legacy naval preview. The tribal campaign draws its own board when the client runs.
+[Open the Studio place](Cloudwatch.rbxl) · [Studio test record](QA/R4-Verification.md) · [Figma prototype](https://www.figma.com/design/6uIkczmwCungiuv9m00y8s/Roblox-Game?node-id=21-2204) · [Blender project](R4/Cloudmarch-R4.blend)
 
-## Play on Windows
+![Sunward at Saffron, captured in Studio](R4/DesktopR4Title.jpg)
 
-1. Extract the entire kit. Open **Cloudwatch.rbxl** in Roblox Studio and leave Studio open.
-2. On a new Windows installation, open PowerShell in the **Cloudwatch** folder and run `.\SetupCloudwatch.ps1`. It adds six local Ogg files under the running Studio version’s content/sounds/CloudmarchV2 folder, checks every copy and refuses to overwrite different files. Run it again after a Studio update if sounds disappear. The edited place and audio already ran together on the authoring installation.
-3. Use **Play** (F5), then **New Game**. The first view shows Saffron, two Warriors, 545 points, seven stars and three food. The Roblox **Run** command skips the normal player entry.
-4. Select the orange Warrior just east of Saffron, then the blue move marker one tile farther east. Check for **570 points**. Drag empty terrain to pan, use **Map** to zoom out and select **Next Turn** to let the other tribes act.
-5. Open **Menu → Settings** to switch visual effects, music, ambience or sound effects separately. **Menu → Title screen → Resume Game** resumes in the same server. A new session resets the campaign.
+## Play in Studio
 
-## Files
+1. Open **Cloudwatch.rbxl** from this folder. Saffron, the Phoenix and an electric Rider stand above the clouds in Edit mode. Press **F5** to start a player session. Studio's **Run** command skips the player.
+2. Choose **New Game**. The name below the diorama cycles through four previews. You always command Sunward against Rainvale, Nightfin and Rosethorn.
+3. Select the Warrior to the right of Saffron. Pick the blue destination one tile east. Five newly discovered tiles raise your score from 545 to 570. Drag empty space to pan. Use **Map** to change scale.
+4. Open **Tech Tree** and research Riding for five stars. Use **Next Turn** to let your rivals act. Tap Saffron to train a Rider when you can afford it and the city tile is free. Tap an enemy in range to check the forecast before choosing whether to attack.
+5. **Menu → Settings** controls motion, music, ambience and effects independently. **Resume Game** returns to the current server's match. Stopping Studio resets it.
 
-- [100-page production guide](Guide/Tribes-of-Cloudmarch.pdf) with linked contents, page bookmarks, original music and effects previews in the PDF attachments panel.
-- [AI master prompt](Guide/Cloudmarch-Master-Prompt.md) with 35 figures. Start on page 3, choose the first open milestone on pages 95–96 and use page 100 for handoff.
-- [Machine-readable brief](Guide/Cloudmarch.json) separates baseline facts and proposed guardian rules.
-- [Figma design](https://www.figma.com/design/6uIkczmwCungiuv9m00y8s/Roblox-Game?node-id=9-3) with six reference panels. The full-resolution export and original project SVG are in Art. Treat the +5 Food reward as a reserve increase. See page 53 for the copy correction.
-- **Art** contains two Blender renders, the source library, original concept sheet and the mesh inventory. Select the Cloudmarch scene if Blender opens an empty scene.
-- **Audio** contains the six runtime clips. **Listening** contains WAV and MP3 previews. [Verification](QA/Verification.md) records the evidence and outstanding tests.
+## Local audio
 
-## Scope
+The authoring installation already has the sounds. On another Windows machine, extract the complete kit, open the place and run `.\SetupCloudwatch.ps1` in PowerShell from this folder with Studio open. Start a fresh Play session. Run the installer again after Studio updates if needed. It checks the 18 Ogg copies under the running Studio version's content/sounds/CloudmarchR4 and refuses to overwrite any different file.
 
-This build adds the local mix, four independent settings controls, a first-move hint and darker action labels. The guide specifies future hybrid-realism art, modern civilizations, guardian events and summons. Those proposals remain on the roadmap. The game is a solo campaign with computer opponents.
+Music, district loops and effects use local Studio paths. Public playback needs authorized Roblox audio asset IDs, updated routing and a test in the intended experience. No publish or audio upload is included.
 
-The root project’s older build task produces a separate place. To preserve this edition, save Cloudwatch.rbxl directly in Studio and keep its client and mix in this folder aligned with the saved binary. CloudAudio is a ModuleScript under ReplicatedStorage. CloudClient is a LocalScript under StarterPlayerScripts. The other tribal sources live in the repository root.
+## Source and scope
 
-Local audio uses Studio resource paths. To ship audio on Roblox, obtain authorized asset IDs for the intended experience, replace the local routing, remove the Studio-only loading guard and verify in a clean client. No Roblox publication or sound upload is included.
+- [Studio opening](R4/StudioFront.jpg) uses persistent pieces. Play builds the [angled board](R4/DesktopR4.jpg) from the Blender triangles in [Atlas](R4/Atlas.luau). If runtime mesh allocation fails, the client uses simplified parts. The old naval previews are archived in ServerStorage.
+- [Focus studies](R4/Studies-Focus.png), [Map studies](R4/Studies-Map.png), [troops](R4/Forces.png) and [buildings](R4/Works.png) document the art pass. [Figma frame IDs](R4/Figma.json) identify the 36 editable interface screens. See [tokens](R4/Tokens.luau) for live colors.
+- [The supplied 100-page guide](Guide/Tribes-of-Cloudmarch.pdf) and [master prompt](Guide/Cloudmarch-Master-Prompt.md) describe the original baseline and roadmap. The R4 test record supersedes the older v2 verification. Mythology is a preview. Home guardians cannot fight. Field allies and their quest economy belong to R5.
+- Edit this place directly in Studio. The older root build script produces a separate place. Use this folder's **CloudClient** and **CloudAudio**, plus **R4/Atlas**, **R4/Highlands** and **R4/Tokens**. Realm, RealmTests, CloudServer, CloudKit and Vista are in the repository root. Run the checks in the [test record](QA/R4-Verification.md) after saving.

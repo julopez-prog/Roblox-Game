@@ -1,0 +1,61 @@
+{
+  "url": "https://www.figma.com/design/6uIkczmwCungiuv9m00y8s/Roblox-Game?node-id=21-2204",
+  "frames": {
+    "Desktop": {
+      "Title": "21:2204",
+      "Board": "21:2205",
+      "Menu": "21:2206",
+      "Settings": "21:2207",
+      "Growth": "21:2208",
+      "Production": "21:2209",
+      "Research": "21:2210",
+      "Standings": "21:2211",
+      "Forecast": "21:2212",
+      "Chronicle": "21:2213",
+      "Results": "21:2214",
+      "Resume": "21:2215"
+    },
+    "Landscape": {
+      "Title": "21:8755",
+      "Board": "21:8756",
+      "Menu": "21:8757",
+      "Settings": "21:8758",
+      "Growth": "21:8759",
+      "Production": "21:8760",
+      "Research": "21:8761",
+      "Standings": "21:8762",
+      "Forecast": "21:8763",
+      "Chronicle": "21:8764",
+      "Results": "21:8765",
+      "Resume": "21:8766"
+    },
+    "Portrait": {
+      "Title": "21:15306",
+      "Board": "21:15307",
+      "Menu": "21:15308",
+      "Settings": "21:15309",
+      "Growth": "21:15310",
+      "Production": "21:15311",
+      "Research": "21:15312",
+      "Standings": "21:15313",
+      "Forecast": "21:15314",
+      "Chronicle": "21:15315",
+      "Results": "21:15316",
+      "Resume": "21:15317"
+    }
+  },
+  "links": 96,
+  "components": {
+    "Primary": "20:18",
+    "Secondary": "20:20",
+    "Badge": "20:22",
+    "City": "20:24",
+    "Cost": "20:26",
+    "Target": "20:28",
+    "Resource": "20:30",
+    "Quest": "20:32",
+    "Modal": "20:34",
+    "Reason": "20:36",
+    "Board": "20:38"
+  }
+}

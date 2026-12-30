@@ -1,73 +1,84 @@
--- Local mix for the Cloudwatch Studio build. Replace the URLs with permitted
--- audio asset IDs before publishing. Unavailable audio never blocks an order.
-local Mix = {}
-local players = {}
-local enabled = {Music=true, Ambience=true, SFX=true}
-local bus = {Sky="Music", Rain="Ambience", Select="SFX", Step="SFX", Reveal="SFX", Reward="SFX"}
-local gain = {Sky=.36, Rain=.33, Select=.85, Step=.75, Reveal=.6, Reward=.8}
-local root = Instance.new("Folder")
-root.Name="CloudmarchAudio"
-root.Parent=game:GetService("SoundService")
-local output = Instance.new("AudioDeviceOutput")
-output.Parent=root
-local onBoard=false
-if game:GetService("RunService"):IsStudio() then
-    for name,volume in pairs(gain) do
-        local p=Instance.new("AudioPlayer")
-        p.Name=name
-        p.Volume=volume
-        p.Looping=bus[name]~="SFX"
-        p.Asset="rbxasset://sounds/CloudmarchV2/"..name..".ogg"
-        p.Parent=root
-        local wire=Instance.new("Wire")
-        wire.SourceInstance=p
-        wire.TargetInstance=output
-        wire.Parent=p
-        players[name]=p
-    end
+-- Studio-local originals. The server never reads or waits for a cue.
+local Audio={}
+local players={}
+local groups={Music=true,Ambience=true,SFX=true}
+local base={March=.52,Tension=.27,Bloom=.29,Court=.44,Cistern=.4,Glass=.46,Quay=.38,Rain=.29,
+ Select=.84,Step=.76,Reveal=.52,Reward=.84,Hoof=.67,Gravel=.64,Splash=.67,Drive=.64,Impact=.78}
+local zones={"Court","Cistern","Quay","Glass"}
+local root=Instance.new("Folder")
+root.Name="CloudmarchAudio" root.Parent=game.SoundService
+local out=Instance.new("AudioDeviceOutput") out.Parent=root
+local run=game:GetService("RunService")
+local function bus(n)
+ if n=="March" or n=="Tension" or n=="Bloom" then return "Music" end
+ if n=="Rain" or table.find(zones,n) then return "Ambience" end
+ return "SFX"
 end
-local function refresh()
-    for name,p in pairs(players) do
-        if not enabled[bus[name]] or (name=="Rain" and not onBoard) then
-            p:Stop()
-        elseif p.Looping and not p.IsPlaying then
-            p:Play()
-        end
-    end
+if run:IsStudio() then
+ for n in pairs(base) do
+  local p=Instance.new("AudioPlayer") p.Name=n p.Volume=0
+  p.Looping=bus(n)~="SFX" and n~="Bloom"
+  p.Asset="rbxasset://sounds/CloudmarchR4/"..n..".ogg" p.Parent=root
+  local wire=Instance.new("Wire") wire.SourceInstance=p wire.TargetInstance=out wire.Parent=p
+  players[n]=p
+ end
 end
-function Mix.board(active)
-    onBoard=active
-    refresh()
+local onBoard,threat=false,false
+local desired,zone,since,duck,epoch=nil,nil,0,0,0
+function Audio.focus(k)
+ local n=zones[k] or "Rain"
+ if desired~=n then desired=n since=os.clock() end
 end
-function Mix.isOn(key) return enabled[key] end
-function Mix.toggle(key)
-    enabled[key]=not enabled[key]
-    refresh()
+function Audio.danger(active) threat=active end
+function Audio.board(active)
+ onBoard=active epoch+=1 threat=false zone=nil desired=nil
+ for n,p in pairs(players) do if p.Looping and not p.IsPlaying then p:Play() elseif not p.Looping then p:Stop() end end
 end
-function Mix.cue(name)
-    local p=players[name]
-    if not p or not p.IsReady or not enabled.SFX then return end
-    p.TimePosition=0
-    p:Play()
+local link=run.Heartbeat:Connect(function(dt)
+ if os.clock()-since>.75 and desired~=zone then zone=desired root:SetAttribute("District",zone) end
+ for n,p in pairs(players) do
+  if not p.Looping then continue end
+  local active=groups[bus(n)] and (n=="March" or onBoard and (n==zone or (n=="Tension" and threat)))
+  local gain=active and base[n] or 0
+  if bus(n)=="Music" and os.clock()<duck then gain*=.56 end
+  local speed=bus(n)=="Music" and 5 or .667
+  p.Volume+=math.clamp(gain-p.Volume,-dt*speed*base[n],dt*speed*base[n])
+ end
+end)
+function Audio.isOn(k) return groups[k] end
+function Audio.toggle(k)
+ groups[k]=not groups[k]
+ if not groups[k] then
+  for n,p in pairs(players) do if bus(n)==k then p.Volume=0 if not p.Looping then p:Stop() end end end
+ end
 end
-function Mix.accept(op,before,after)
-    if op=="Move" then
-        Mix.cue("Step")
-        for i,seen in ipairs(after.teams[1].seen) do
-            if seen and not before.teams[1].seen[i] then
-                task.delay(.36,function()
-                    if onBoard then Mix.cue("Reveal") end
-                end)
-                break
-            end
-        end
-    elseif op=="Reward" or op=="Research" or op=="Train" then
-        Mix.cue("Reward")
-    end
+function Audio.cue(n)
+ local p=players[n]
+ if not p or not groups[bus(n)] or not p.IsReady then return end
+ if n=="Reward" or n=="Impact" then duck=os.clock()+.61 end
+ p.Volume=base[n] p.TimePosition=0 p:Play()
 end
-function Mix.release()
-    onBoard=false
-    table.clear(players)
-    root:Destroy()
+function Audio.accept(op,b,a,i,j)
+ if op=="New" then return end
+ if op=="Move" then
+  local n="Step"
+  local land=a.tiles[j].land
+  for _,u in b.units do if u.i==i and (u.name=="Knight" or u.name=="Rider") then n=(u.k==1 or u.k==3) and "Drive" or "Hoof" end end
+  Audio.cue(land=="Water" and "Splash" or n=="Step" and (land=="Desert" or land=="Mountain") and "Gravel" or n)
+  for q,v in ipairs(a.teams[1].seen) do
+   if v and not b.teams[1].seen[q] then
+    local id=epoch
+    task.delay(.27,function() if onBoard and id==epoch then Audio.cue("Reveal") end end)
+    break
+   end
+  end
+ elseif op=="Reward" or op=="Research" or op=="Train" or op=="Build" then Audio.cue("Reward") end
+ local hit,contact=false,false
+ for _,e in a.events do
+  if e[3]=="hit" then hit=true elseif e[3]=="contact" then contact=true end
+ end
+ if hit then Audio.cue("Impact") end
+ if contact then Audio.cue("Reward") end
 end
-return Mix
+function Audio.release() link:Disconnect() epoch+=1 root:Destroy() table.clear(players) end
+return Audio

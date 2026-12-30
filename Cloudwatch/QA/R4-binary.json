@@ -1,0 +1,16 @@
+{
+  "binary_sha256": "5f075226eb16811401e03f28527e85d168575eb9e158e89198d540a57ca83d00",
+  "scripts": 38,
+  "matches": {
+    "Realm": "7d268ff0ce71194f9cb6f88c707ea693ea96bd3fa60b7dcf3da8816731029737",
+    "CloudKit": "b0271ad05a83dbdd660eab22978eef9f3922b2dc80fc97c7968306c8e7a3d14f",
+    "Vista": "472c4c222edaaf7debbd514adefcdf5b19ee449d33207e8c1530b76f6d3f3f26",
+    "CloudClient": "739b648ddadcea3448cec963c6a75a70e22d6aeb22ce30f42f482a786e17e0ea",
+    "CloudServer": "8d2e4b31d2110087e2e6fa5b01118d4218a1bf3352c6442f23eeae6dd3a4c4cb",
+    "RealmTests": "374cfa6f4d3965d1b4fbd8e2a0ec24cddda12aefbe8db5f6e8cbfb6963c35576",
+    "CloudAudio": "92201cddb1b806e0c9abd23b8f36e4d589e4a02bcf85e902e1e95fc6bc379769",
+    "Atlas": "1c2bcbbe21f105a96bcab3e1bebcec86f77169872e00464b434f384cda32a8b6",
+    "Highlands": "c39e22397e1a80cbfc762878cbb37f480223b9b767f321e55c438044deeee9aa",
+    "Tokens": "e0862163af1de0467ac530618122b8a59d4ae268d4b8e585d9dc91f19dbb2e19"
+  }
+}
