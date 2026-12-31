@@ -3,6 +3,7 @@ local B=require(script.Parent.VillageBook)
 local V=require(script.Parent.Highlands)
 local T=require(script.Parent.Reach)
 local Stage=require(script.Parent.RangeStage)
+local A=require(script.Parent.FieldArmy)
 local C={}
 function C.menu(ui,advice,nav,cmd,add,icon)
  local p,s=ui.page,ui.s
@@ -86,7 +87,7 @@ function C.menu(ui,advice,nav,cmd,add,icon)
   end
   tab("Research","Research","Power & tools","Waylight") tab("Build","Construction","Production sites","Granary")
  elseif p=="Port" then
-  advice("Iris harbor",u.voyage and "Dawn aboard. Wait for a clear landing or return." or status..". Sea freight takes 3 turns.")
+  advice("Iris harbor",u.voyage and (u.voyage.waiting or "Dawn aboard. Wait for a clear landing or return.") or status..". Sea freight takes 3 turns.")
   act("TogglePort",g.port and "Close port" or "Open port","Both docks","A closed dock holds sea arrivals. An occupied berth cannot be double booked.","Waylight")
   act("SendStone","Send stone",h.stone.." at Iris","Ship up to 4 stone to free home storage.","Bore2")
   act("SendFood","Send food",h.food.." at Iris","Ship up to 4 food to the home granary.","TerraceFarm")
@@ -94,7 +95,7 @@ function C.menu(ui,advice,nav,cmd,add,icon)
   else act("Sail","Sail with Dawn","2 movement","Start at either village. Land next turn. Move the following turn.","SunwardGuard") end
   tab("Crossing","Road","Bridge status","Starbridge")
  elseif p=="Patrol" then
-  advice("Dawn · "..u.hp.." HP · T"..s.turn,u.voyage and "Aboard until turn "..u.voyage.due..". Check the port." or "Moves "..u.moves.."/2 · Attack "..(u.attack and "ready" or "used")..". Roads cost 1, trails 2. Watch ruins north of home.")
+  advice("Dawn · "..u.hp.." HP · T"..s.turn,u.voyage and (u.voyage.waiting or "Aboard until turn "..u.voyage.due..". Check the port.") or "Moves "..u.moves.."/2 · Attack "..(u.attack and "ready" or "used")..". Roads cost 1, trails 2. Watch ruins north of home.")
   for _,d in {"North","South","West","East"} do
    local op="MoveScout:"..d
    local _,why=require(script.Parent.VillageWorld).preview(s,op)
@@ -124,9 +125,13 @@ function C.draw(marks,ui,button,board)
  local origin=v(256,0,0)
  local m=Instance.new("Model") m.Name="Regional terrain" m.WorldPivot=CFrame.new()
  local owned={Aureole=true,Granary=true,MintHall=true,Wharf=true,TerraceFarm=true,Market=true,TimberMill=true,Haven1=true,Haven2=true,Haven3=true,Aurum1=true,Bore1=true}
+ local c=s.corps
+ local field=A.views[ui.page] or ui.page=="Confirm" and ui.quote and A.ops[ui.quote.op:split(":")[1]]
+ local selected=c and c.men[ui.soldier or ""]
  local scout=ui.page=="Patrol" or ui.page=="Survey"
  local cx,cy=0,0
  if scout then cx=p.x cy=p.y end
+ if field and selected and selected.state=="active" and (ui.page=="Company" or ui.page=="March" or ui.page=="Forecast") then cx=selected.x cy=selected.y end
  local center=v(cx*4,0,cy*4)
  local function put(key,pos,size,angle)
   local model=V.place(m,key,pos,T.colors[1],math.rad(angle or 0),"Focus")
@@ -180,7 +185,13 @@ function C.draw(marks,ui,button,board)
   elseif not lite and k~="Road" then
    put((k=="Dunes" or west) and "Goldgrass" or "Rushes",pos+v(0,.032,0),.89,rot*90)
   end
-  if k=="Span" then
+  if c and y==-2 and x==1 then put("Barracks",pos,.84)
+  elseif c and y==-2 and x==3 and c.post>0 then put("Outpost",pos,.66+c.post*.1)
+  elseif c and y==2 and x==2 and c.ward>0 then put(c.broken and "BayClosed" or A.beds(c)>0 and "BayActive" or "Infirmary",pos,.88)
+  elseif c and y==2 and x==3 and c.air then put("Kestrel",pos,.85)
+  elseif c and y==2 and x==-3 and c.tower then put("SignalTower",pos,.85)
+  elseif c and y==-2 and x==-1 and s.rail then put("RailBattery",pos,.78,90)
+  elseif k=="Span" then
    if r.open then put("Starbridge",pos+v(0,.5,0),1,90)
    else for _,j in {-1,1} do box(pos+v(j*1.61,.49,0),.68,.35,1.75,"A0603F") end end
   elseif k=="Road" then
@@ -222,21 +233,54 @@ function C.draw(marks,ui,button,board)
  local pins={}
  local function mark(id,title,page,pos)
   local o=button(marks,id,title,function()
+   if id:match("^Field%d") then ui.soldier=id:sub(6) end
    if page=="Ship" then ui.follow=true end
    if page=="Boundary" then ui.follow=false end
    ui:go(page)
   end)
   o.TextSize=12 o.AnchorPoint=Vector2.new(.5,.5) o.Size=UDim2.fromOffset(id=="WestPort" and 53 or id=="Harbor" and 54 or 68,25)
   o.BackgroundColor3=color("10365B")
-  table.insert(pins,{o,pos})
+  table.insert(pins,{o,pos}) return o
  end
- if not scout and ui.page~="Confirm" then
+ if c then
+  local function actor(u,enemy)
+   if math.abs(cx-u.x)>4 or math.abs(cy-u.y)>3 then return end
+   local pos=v(u.x*4,.5,u.y*4)
+   if u.x==2 or u.x==-2 or u.y~=0 then pos+=v(.8,0,1.28) end
+   local key=A.roles[u.role][9]
+   local model=V.place(m,key,pos,T.colors[enemy and 4 or 1],math.rad(enemy and -90 or 90),"Focus")
+   model:ScaleTo(.78) Stage.finish(model,key)
+   local line=make(model,"Highlight","Field colors")
+   line.Adornee=model line.FillTransparency=.8 line.OutlineColor=color(enemy and "FB6856" or "43CAFF") line.FillColor=line.OutlineColor
+   if field and ui.page~="Confirm" then
+    local pin=mark(enemy and "Enemy" or "Field"..u.id,(enemy and "Rival" or "#"..u.id).." · "..u.hp,enemy and "Forecast" or "Company",pos+v(0,2.65,0))
+    if enemy then pin.BackgroundColor3=color("902D38") end
+   end
+  end
+  for _,u in c.men do if u.state=="active" then actor(u,false) end end
+  if c.foe then actor(c.foe,true) end
+  if c.foe and c.foe.sortie then
+   for x=-2,2 do box(v(x*4,.47,0),3.4,.075,.25,"FF6F45") end
+   if field and ui.page~="Confirm" then mark("AirAlert","Air T"..c.foe.sortie,"Forecast",v(0,2,-1.55)) end
+  end
+  if c.charge then
+   for x=c.charge.x,2 do box(v(x*4,.43,0),3.55,.055,.21,"FF733D") end
+   if field and ui.page~="Confirm" then mark("RailAlert",s.auto and "Rail T"..c.charge.due or "Rail off","Airpower",v(0,2,-1.55)) end
+  end
+  if field and ui.page~="Confirm" then
+   mark("ArmyBase","Base","Enlist",v(4,3.6,-8))
+   mark("FieldPost",c.post>0 and "Post "..c.post or "Outpost","Fortify",v(12,3.6,-8))
+   local n,limit,w=A.beds(c)
+   mark("WardBadge",w>0 and w.." urgent" or n.."/"..limit.." beds","Hospital",v(8,3.2,8))
+  end
+ end
+ if not field and not scout and ui.page~="Confirm" then
   mark("WestPort","Iris","Iris",v(-8,4.4,-.45))
   mark("EastGate",g.gate and "East gate" or "Shut gate","Boundary",v(8,5.1,-.65))
   if r.cart then mark("Cart","Cart #"..r.cart.id,"Ship",cart+v(1,2.55,-.6)) end
   mark("Harbor","Port","Port",v(-.2,0,8.7))
  end
- local mode=scout and "scout" or "road"
+ local mode=field and "army" or scout and "scout" or "road"
  ui.cameras=ui.cameras or {}
  local q=ui.cameras[mode] or {x=0,y=0,zoom=1}
  ui.cameras[mode]=q
@@ -246,7 +290,7 @@ function C.draw(marks,ui,button,board)
   if board.chart~=m then return end
   local size=pane.AbsoluteSize
   if size.Y<1 or size.X<1 then return end
-  local focus=(ui.follow and r.cart and not scout) and cart or center+v(q.x,0,q.y)
+  local focus=(ui.follow and r.cart and not scout and not field) and cart or center+v(q.x,0,q.y)
   board.chartFocus=origin-center+focus-v(0,1.12,0)
   board.chartScale=q.zoom
   board:layout()

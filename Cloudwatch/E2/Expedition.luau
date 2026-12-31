@@ -22,6 +22,7 @@ local function make(p,k,id,bg,r)
  end
  o.Parent=p return o
 end
+local FieldArmy=require(rs.FieldArmy)
 local Region=require(rs.Marchlands)
 local Chart=require(rs.MarchChart)
 local function outline(o,col)
@@ -476,8 +477,8 @@ local function start()
    local biome=T.eras[s.era or 1][1]
    if p=="Lesson" and not self.notice and b.result=="" then self.notice=biome.."  ·  "..(s.worker=="" and "Stock the keep" or "Hold through turn 8") end
   end
-  local alert=T.danger(s)
-  local label=p=="Inspect" and "FIELD REPORT" or p=="Confirm" and (self.blocked and "WHAT YOU NEED" or "CONFIRM ACTION") or self.face and (p=="Title" and "E3   /   IRIS PASSAGE" or (self.pref.skip and "SUNWARD" or "CAPTAIN MIRA")) or (s.mini and "LANTERN REACH" or string.upper(s.village)).."   /   "..string.upper(self.save)
+  local alert=T.danger(s) or (s.corps~=nil and s.corps.foe~=nil)
+  local label=p=="Inspect" and "FIELD REPORT" or p=="Confirm" and (self.blocked and "WHAT YOU NEED" or "CONFIRM ACTION") or self.face and (p=="Title" and "E4   /   FIELD ARMY" or (self.pref.skip and "SUNWARD" or "CAPTAIN MIRA")) or (s.mini and "LANTERN REACH" or string.upper(s.village)).."   /   "..string.upper(self.save)
   eyebrow.Text=regional and ("WORLD TURN   /   "..s.turn) or label
   eyebrow.TextColor3=hex(alert and "FFA595" or mint)
   local values={s.mini and math.min(8,T.round(s)).."/8" or s.turn,s.gold,s.wood.."/"..B.limit(s,"wood"),s.stone.."/"..B.limit(s,"stone"),s.diamonds,s.mythos,s.food}
@@ -554,6 +555,10 @@ local function start()
   elseif p=="Lesson" and not done and not self.pref.skip and not self.pref.paused then
    local hint=({Hire="Tap the woodcutters to hire a worker.",Gather="Tap the log symbol to gather wood.",Collect="Tap the gold cart to bring gold home.",Invest="Tap the palace to compare investments.",Salvage="Tap the palace to salvage wood.",Defense=b.standard and "Select the palace to shield your people." or "Select a soldier and take the beacon.",End=d})[cue]
    note.Text=(self.notice and self.notice:find("·") and "" or self.notice and self.notice.."   " or "").."Mira  ·  "..(hint or d)
+  end
+  if not self.step and p=="Lesson" and s.corps and not done then
+   local warning=FieldArmy.warning(s)
+   if warning then note.Text=warning.." · Orders → Field army" end
   end
   local focus=p=="Walls" and self.edge or p=="SitePlan" and self.pad or p=="Crew" and b.field.crew[tostring(self.job)].i or (p=="Inspect" or p=="Confirm" and self.history[#self.history]=="Inspect") and self.focusId or p=="Tactics" and b.army[self.actor].i or nil
   board:render(s,world,{focus=focus,cue=not self.pref.skip and not self.pref.paused and self.mapCue or nil,worker=p=="Crew" and self.job or nil,pads=self.padList,pad=self.pad,plan=self.job,offers=self.offers,trade=p=="Trade" and self.trade or nil,simple=self.pref.simple,selected=key,kind=p=="Plot" and self.kind or nil,slot=self.plot,rot=self.rot,actor=p=="Tactics" and self.actor or nil,route=p=="Confirm" and self.quote.op=="Gather"})
@@ -632,7 +637,7 @@ local function start()
   end
   self.busy=false
   if not opening then self:settings() end
-  audioStart() Audio.danger(T.danger(self.s))
+  audioStart() Audio.danger(T.danger(self.s) or (self.s.corps~=nil and self.s.corps.foe~=nil))
   if not gui:GetAttribute("ControlReady") then gui:SetAttribute("ControlReady",math.floor((os.clock()-boot)*1000)) end
  end
  function ui:send(op,retry)
@@ -669,6 +674,9 @@ local function start()
     elseif old.battle and (s.battle.hp<old.battle.hp or s.battle.army[1].hp<old.battle.army[1].hp) then event="Impact"
     elseif old.tasks.wood then event="Reward"
     elseif s.mythos>old.mythos then event="Reveal" end
+   elseif FieldArmy.ops[op:split(":")[1]] then
+    local key=op:split(":")[1]
+    event=({Fight="Impact",Sortie="Impact",MarchUnit="Step",Deploy="Hoof",Ward="Gravel",AimRail="Aegis",Medicine="Reveal",Book="Latch"})[key] or "Reward"
    elseif op:match("^Act:") then event=a.receipt.msg:find("Advanced") and "Step" or "Impact"
    elseif op:match("^Walk:") then event="Step"
    elseif op:match("^Train:") then event="Hoof"
@@ -686,6 +694,8 @@ local function start()
    Audio.cue(event)
   end
   self.notice=a.receipt.msg
+  if s.corps and old.corps and s.corps.victories>old.corps.victories and not a.duplicate then Audio.cue("Bloom") end
+  if s.corps and old.corps and old.corps.broken and not s.corps.broken and not a.duplicate then Audio.cue("Latch") end
   if s.mini and op=="End" and s.log[1] then
    self.notice=a.receipt.msg.."   ·   Pit "..s.pit
    if not self.pref.captionsOff and T.danger(s) then self.notice..="   ·   Rival near" end
@@ -704,6 +714,16 @@ local function start()
   elseif siteId then
    self.history={"Lesson"} self.page="Inspect" self.focusId=T.site(s.battle,siteId) self.pinSite=true self:draw()
   elseif jid then self.history={"Lesson"} self.job=jid self.page="Crew" self:draw()
+  elseif FieldArmy.ops[op:split(":")[1]] or op=="End" and FieldArmy.views[self.page] then
+   local action,id=table.unpack(op:split(":"))
+   local page=action=="End" and "Command" or FieldArmy.ops[action][2]
+   if action=="Deploy" then self.soldier=id end
+   if s.battle.result~="" and action=="End" then self:root("Lesson")
+   else
+    self.pages={} self.page=page self.history={"Lesson","More"}
+    if page~="Command" then table.insert(self.history,"Command") end
+    self:draw()
+   end
   elseif op=="CharterIris" or Region.pages[op:split(":")[1]] then
    self.page=Region.pages[op:split(":")[1]] or "Crossing"
    self.history={"Lesson","More"}

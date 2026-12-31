@@ -1,7 +1,7 @@
 {
   "unchangedFromE1": 41,
-  "place": "12e87d5b4c9c6fc2e78674125953970320c43c2f8c842489b6af01ea6618b492",
-  "count": 65,
+  "place": "949f048446951b655222fd5b20c47b68523b6b2fc44269554ed61f1564685af3",
+  "count": 67,
   "matches": {
     "CloudClient": "6397bcf5798692a84263f66d88e7c95d558a7fe8ff99cb1959aa3e3a21ad49d1",
     "TideRules": "8027fbf70f1e6dec19f609f904883ae9baf7ddc3f49025cf4fb8f6efe547cd52",
@@ -24,10 +24,10 @@
     "LanternAtlas": "66c3817991932aae5ce8fe348fe3876e9caca5cc8befba08082ef53596c076d3",
     "Reach": "d813624608467498f1767f2b5bd46bbb607e94cf697a735099e796cffab351b5",
     "VillageBook": "d71db25187a8eead88f805353904ace886534355f081007d58b93874a841b4b3",
-    "VillageWorld": "3147f95e0167cafa9336bf94dbb1c92862919f4f6f5ae9484b08fd5131a22319",
+    "VillageWorld": "d523daae38647b608764658403fdead36c98ff42eb0f82a909b8758e034c4561",
     "Islands": "da40c48c158d305a7170ca0c97f8949f183ee927158c333f724966e5ff0425bb",
-    "Orders": "e8374ed2ebd30872dc9914c91defc920758ff70e2b5fc738250928c904b52267",
-    "Expedition": "b7eb933c2d8f56259fdc854184b966416c88304cfe05ae0f0cfe728b123d34c7",
+    "Orders": "c883e417c145e539cb32c3c54f48dc597d2601e81b3759bb51e9486165c28370",
+    "Expedition": "ef9ec2e05486063adb8ffa7bfab734e1c6c04853067e22117e438a83f440243d",
     "Watershed": "b2fc177715c52415b729ecd8832f05202e5bb40eb5dc4c15c2357d978b626098",
     "AsterAtlas": "73f7c9e3efa48c9cf1045c41aa4196134600d3f6cb0b93d579f21b3978313d8f",
     "Starfield": "2506cc3d92da1e41e5edc4448f9b7c76ce00ae5dc69de9ceee8c125931f0d4d0",
@@ -39,9 +39,11 @@
     "Instruments": "68cfdba0773085ae7e6cbc94e9ac84b8f3b88708c204d97dd05801169249266e",
     "EventFXService": "ed0de95cacaafd2622a54ec9b64f4a6490aedbbc71d541c785f013d1f8a72a1e",
     "WreckAtlas": "15a88bb5066e5f64b8347e5f06b430c4425ef232adcb041bb6ac93487b27fe71",
-    "FrontierAtlas": "215e10eeb18fdb0f6d901c6a5f1368a5372ca37d3369a8546b8faa6d971958a1",
-    "Marchlands": "5e1dfd74adacfd90919451c81073822e0880ed01867b5d92feaafa6b02c971d5",
-    "MarchChart": "c91aa71ffcb92fb71bf3867106e2662a6e9e454737ee461b8ff0f5487fc0e81e",
+    "FrontierAtlas": "f8071220747c8e7f9d2e654e8d000bf4bb1c104cb4c790efb296cdd1e1a0f41c",
+    "Marchlands": "0f9bfcfec7d61a305dac4163ec6c2d83069fe2739edd260cf4818658e2e10ce4",
+    "MarchChart": "3b834e28f1909b8f43818be864bf87e4b5bda027500758c9232b1e4e53ee7e52",
+    "FieldArmy": "2328ce0c87213f98274c6e0bf3393773e94358582ea4e104692e747f4d169914",
+    "FieldDesk": "62fd8f11f08c95e98b241a8000e1d46ea2e981e2530b2f91559b2c515d50e41a",
     "TideTests": "254349f0a00a64ef86c1bac9e0bdf6d6b282c8b6c91939494aa414f31057679d",
     "M2Tests": "702d01094f37a5ac2ac9e63580f4029eed44ba3d7c94b87dcd92781eba5185be",
     "RealmTests": "374cfa6f4d3965d1b4fbd8e2a0ec24cddda12aefbe8db5f6e8cbfb6963c35576",
@@ -51,6 +53,10 @@
     "E2Server": "b189f73b6a6bef18dbd9dd65814251d7d0b969331623bfcc3a02577580b48305"
   },
   "captures": {
+    "Admitted.jpg": [
+      838,
+      812
+    ],
     "After21.jpg": [
       838,
       812
@@ -63,12 +69,20 @@
       1798,
       812
     ],
+    "Arrival.jpg": [
+      838,
+      812
+    ],
     "BattleResult.jpg": [
       563,
       812
     ],
     "BeaconGuide.jpg": [
       563,
+      812
+    ],
+    "Booked.jpg": [
+      838,
       812
     ],
     "ClosedBridge.jpg": [
@@ -79,8 +93,16 @@
       542,
       812
     ],
+    "Deadline.jpg": [
+      838,
+      812
+    ],
     "Delivered.jpg": [
       1798,
+      812
+    ],
+    "Deployed.jpg": [
+      838,
       812
     ],
     "Diamonds26.jpg": [
@@ -89,6 +111,10 @@
     ],
     "DirectGuide.jpg": [
       1268,
+      812
+    ],
+    "Expiry4.jpg": [
+      838,
       812
     ],
     "FieldPhone.jpg": [
@@ -100,6 +126,10 @@
       812
     ],
     "Focus26.jpg": [
+      838,
+      812
+    ],
+    "Forecast4.jpg": [
       838,
       812
     ],
@@ -133,6 +163,10 @@
     ],
     "IslandWon.jpg": [
       563,
+      812
+    ],
+    "LastCall.jpg": [
+      838,
       812
     ],
     "LocalOpening.jpg": [
@@ -239,12 +273,24 @@
       1798,
       812
     ],
+    "Rejoined.jpg": [
+      838,
+      812
+    ],
     "Reloaded.jpg": [
       1798,
       812
     ],
     "ResearchCircle.jpg": [
       542,
+      812
+    ],
+    "Reserve4.jpg": [
+      838,
+      812
+    ],
+    "Return4.jpg": [
+      838,
       812
     ],
     "Road21.jpg": [
@@ -261,6 +307,14 @@
     ],
     "SecondIsland.jpg": [
       1798,
+      812
+    ],
+    "Shut.jpg": [
+      838,
+      812
+    ],
+    "Strike.jpg": [
+      838,
       812
     ],
     "TallCard.jpg": [
@@ -440,6 +494,15 @@
     "LogCart_Focus": 542,
     "Granary_Focus": 1313,
     "TerraceFarm_Focus": 2813,
-    "TimberMill_Focus": 1387
+    "TimberMill_Focus": 1387,
+    "Infirmary_Focus": 434,
+    "BayClosed_Focus": 380,
+    "BayActive_Focus": 454,
+    "Lancer_Focus": 395,
+    "FieldRifle_Focus": 234,
+    "Pavise_Focus": 264,
+    "Kestrel_Focus": 84,
+    "RailBattery_Focus": 160,
+    "SignalTower_Focus": 152
   }
 }

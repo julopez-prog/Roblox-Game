@@ -1,0 +1,1372 @@
+{
+  "localPlaceSHA256": "949f048446951b655222fd5b20c47b68523b6b2fc44269554ed61f1564685af3",
+  "localSources": {
+    "VillageWorld": "35347.2594197144",
+    "RangeStage": "4252.1478629597",
+    "WreckAtlas": "125836.290536349",
+    "Marchlands": "17619.1144198695",
+    "CloudAudio": "6132.2749183394",
+    "Orders": "59594.1687800409",
+    "Islands": "14420.1444645112",
+    "Starfield": "13501.2356987444",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Gestures": "3639.2884721520",
+    "FieldDesk": "10122.2025471292",
+    "Labels": "3300.3757928427",
+    "Helm": "5690.468752157",
+    "MarchChart": "18777.1718251534",
+    "Reach": "21653.663339059",
+    "Astrolabe": "16680.459501412",
+    "FrontierAtlas": "96068.1219474664",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "46775.1792348342",
+    "E2Server": "9003.3960996417",
+    "FieldArmy": "20543.1279299319",
+    "VillageBook": "9310.1312532391",
+    "Watershed": "7764.3017227235"
+  },
+  "connectedSources": {
+    "VillageWorld": "35347.2594197144",
+    "RangeStage": "4252.1478629597",
+    "WreckAtlas": "125836.290536349",
+    "Marchlands": "17619.1144198695",
+    "CloudAudio": "6132.2749183394",
+    "Orders": "59594.1687800409",
+    "Islands": "14420.1444645112",
+    "Starfield": "13501.2356987444",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Gestures": "3639.2884721520",
+    "FieldDesk": "10122.2025471292",
+    "Labels": "3300.3757928427",
+    "Helm": "5690.468752157",
+    "MarchChart": "18777.1718251534",
+    "Reach": "21653.663339059",
+    "Astrolabe": "16680.459501412",
+    "FrontierAtlas": "96068.1219474664",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "46775.1792348342",
+    "E2Server": "9003.3960996417",
+    "FieldArmy": "20543.1279299319",
+    "VillageBook": "9310.1312532391",
+    "Watershed": "7764.3017227235"
+  },
+  "afterTesting": {
+    "VillageWorld": "35347.2594197144",
+    "RangeStage": "4252.1478629597",
+    "WreckAtlas": "125836.290536349",
+    "Marchlands": "17619.1144198695",
+    "CloudAudio": "6132.2749183394",
+    "Orders": "59594.1687800409",
+    "Islands": "14420.1444645112",
+    "Starfield": "13501.2356987444",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Gestures": "3639.2884721520",
+    "FieldDesk": "10122.2025471292",
+    "Labels": "3300.3757928427",
+    "Helm": "5690.468752157",
+    "MarchChart": "18777.1718251534",
+    "Reach": "21653.663339059",
+    "Astrolabe": "16680.459501412",
+    "FrontierAtlas": "96068.1219474664",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "46775.1792348342",
+    "E2Server": "9003.3960996417",
+    "FieldArmy": "20543.1279299319",
+    "VillageBook": "9310.1312532391",
+    "Watershed": "7764.3017227235"
+  },
+  "teamCreateVersion": 66,
+  "fieldSessions": [
+    {
+      "before": {
+        "wood": 20,
+        "revision": 1,
+        "turn": 1,
+        "gold": 160,
+        "latest": {
+          "id": "Fixture",
+          "msg": "Iris joined · 6 of 12 wood reserved locally",
+          "rev": 0,
+          "op": "CharterIris"
+        },
+        "era": 3,
+        "open": true,
+        "metal": 12
+      },
+      "info": {
+        "Revision": 1,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3174
+      },
+      "slot": "A",
+      "run": 1,
+      "sha": "949f048446951b655222fd5b20c47b68523b6b2fc44269554ed61f1564685af3",
+      "after": {
+        "wood": 20,
+        "latest": {
+          "id": "09eb87b5-1a99-40db-99af-ab3e9563d940",
+          "msg": "Rider #2 deployed · ready T3",
+          "rev": 7,
+          "op": "Deploy:2:1"
+        },
+        "open": true,
+        "turn": 2,
+        "corps": {
+          "post": 1,
+          "last": "Rider #2 deployed · ready T3",
+          "version": 1,
+          "nextId": 3,
+          "ward": 0,
+          "men": {
+            "2": {
+              "move": 0,
+              "id": 2,
+              "hp": 10,
+              "state": "active",
+              "x": 1,
+              "xp": 0,
+              "y": 0,
+              "role": "Rider",
+              "ready": false
+            }
+          },
+          "history": {
+            "1": "Rider #2 deployed · ready T3",
+            "2": "Rider #2 trained · select exit",
+            "3": "Rider #2 booked · deploy T2",
+            "4": "Booking cancelled · +6 gold · 1 space freed",
+            "5": "Warrior #1 booked · deploy T2",
+            "6": "Outpost · 20 spaces"
+          },
+          "victories": 0
+        },
+        "gold": 146,
+        "era": 3,
+        "revision": 8,
+        "metal": 12
+      },
+      "shots": [
+        {
+          "id": "Booked",
+          "title": "Field roster",
+          "line": "0 active + 2 booked / 20. Select a soldier for orders, booking or care.",
+          "rev": 6,
+          "actions": "Man2 Enlist Hospital",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Granary",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Haven1",
+            "Wharf",
+            "Bore1",
+            "Barracks",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "Starbridge",
+            "Rushes",
+            "Mesa",
+            "Mist",
+            "Waylight"
+          ],
+          "playing": {
+            "March": true,
+            "Glass": true,
+            "Sky": true,
+            "Tension": true,
+            "Cistern": true,
+            "Rain": true,
+            "Court": true,
+            "Quay": true
+          },
+          "notice": "Rider #2 booked · deploy T2",
+          "clipped": ""
+        },
+        {
+          "id": "Arrival",
+          "title": "Rider #2 · 10 HP",
+          "line": "1,0 · 0 MP · Range 1 · 0 XP. Acts next turn",
+          "rev": 8,
+          "actions": "March SelectBand_2 Skirmish Disband_2 Register",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Mist",
+            "Haven1",
+            "Granary",
+            "Rushes",
+            "Lancer",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "Bore1",
+            "Starbridge",
+            "Mesa",
+            "Barracks",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Tension": true,
+            "Cistern": true,
+            "March": true,
+            "Hoof": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Quay": true
+          },
+          "notice": "Rider #2 deployed · ready T3",
+          "clipped": ""
+        }
+      ],
+      "errors": [
+        "",
+        ""
+      ],
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 41,
+        "model": false
+      }
+    },
+    {
+      "before": {
+        "wood": 20,
+        "latest": {
+          "id": "09eb87b5-1a99-40db-99af-ab3e9563d940",
+          "msg": "Rider #2 deployed · ready T3",
+          "rev": 7,
+          "op": "Deploy:2:1"
+        },
+        "open": true,
+        "turn": 2,
+        "corps": {
+          "post": 1,
+          "last": "Rider #2 deployed · ready T3",
+          "version": 1,
+          "nextId": 3,
+          "ward": 0,
+          "men": {
+            "2": {
+              "move": 0,
+              "id": 2,
+              "hp": 10,
+              "state": "active",
+              "x": 1,
+              "xp": 0,
+              "y": 0,
+              "role": "Rider",
+              "ready": false
+            }
+          },
+          "history": {
+            "1": "Rider #2 deployed · ready T3",
+            "2": "Rider #2 trained · select exit",
+            "3": "Rider #2 booked · deploy T2",
+            "4": "Booking cancelled · +6 gold · 1 space freed",
+            "5": "Warrior #1 booked · deploy T2",
+            "6": "Outpost · 20 spaces"
+          },
+          "victories": 0
+        },
+        "gold": 146,
+        "era": 3,
+        "revision": 8,
+        "metal": 12
+      },
+      "info": {
+        "Revision": 8,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3011
+      },
+      "slot": "A",
+      "run": 2,
+      "sha": "949f048446951b655222fd5b20c47b68523b6b2fc44269554ed61f1564685af3",
+      "after": {
+        "wood": 20,
+        "latest": {
+          "id": "dd41d8c8-22e8-4ecd-8c17-5eb4f0654520",
+          "msg": "Turn 3 complete",
+          "rev": 12,
+          "op": "End"
+        },
+        "open": true,
+        "turn": 4,
+        "corps": {
+          "post": 1,
+          "last": "Rider #2 admitted · discharge T6",
+          "nextId": 3,
+          "foe": {
+            "y": 0,
+            "role": "Warrior",
+            "hp": 5,
+            "x": -1
+          },
+          "version": 1,
+          "men": {
+            "2": {
+              "moved": true,
+              "id": 2,
+              "xp": 1,
+              "state": "care",
+              "role": "Rider",
+              "roll": 0.08353392634141729,
+              "due": 6,
+              "hp": 0,
+              "fell": 4
+            }
+          },
+          "history": {
+            "1": "Rider #2 admitted · discharge T6",
+            "2": "Rider #2 wounded · bed by T6",
+            "3": "Rival hits #2 for 6 · reply 0",
+            "4": "Dealt 5 · received 5 · 5 HP",
+            "5": "#2 → 0,0 · 1 MP",
+            "6": "Warrior approaching from Iris · inspect Forecast",
+            "7": "Rider #2 deployed · ready T3",
+            "8": "Rider #2 trained · select exit",
+            "9": "Rider #2 booked · deploy T2",
+            "10": "Booking cancelled · +6 gold · 1 space freed",
+            "11": "Warrior #1 booked · deploy T2",
+            "12": "Outpost · 20 spaces"
+          },
+          "ward": 0,
+          "victories": 0
+        },
+        "gold": 146,
+        "era": 3,
+        "revision": 13,
+        "metal": 12
+      },
+      "shots": [
+        {
+          "id": "Forecast4",
+          "title": "Rider #2 vs Warrior",
+          "line": "Hit 5 · reply 5 · HP after 5 / 5 · cover ×1. 0/1 beds · 0 waiting",
+          "rev": 11,
+          "actions": "Fight_2 March Register Hospital",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Starbridge",
+            "Mesa",
+            "Haven1",
+            "Barracks",
+            "Granary",
+            "Lancer",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "Bore1",
+            "Rushes",
+            "SunwardGuard",
+            "Mist",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "Rivals approaching",
+          "clipped": ""
+        },
+        {
+          "id": "Strike",
+          "title": "Rider #2 · 5 HP",
+          "line": "0,0 · 0 MP · Range 1 · 1 XP. Acts next turn",
+          "rev": 12,
+          "actions": "March SelectBand_2 Forecast Disband_2 Register",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Starbridge",
+            "Mesa",
+            "Haven1",
+            "Barracks",
+            "Granary",
+            "Lancer",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "Bore1",
+            "Rushes",
+            "SunwardGuard",
+            "Mist",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "Dealt 5 · received 5 · 5 HP",
+          "clipped": ""
+        },
+        {
+          "id": "Return4",
+          "title": "Field army · 20 free",
+          "line": "0 active + 0 booked / 20. Rider #2 admitted · discharge T6",
+          "rev": 13,
+          "actions": "Enlist Register Hospital Fortify Forecast Dispatches",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Starbridge",
+            "Haven1",
+            "Granary",
+            "SunwardGuard",
+            "Barracks",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "Bore1",
+            "Rushes",
+            "Mesa",
+            "Mist",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "Turn 3 complete   ·   Pit 12   ·   Rival near",
+          "clipped": ""
+        }
+      ],
+      "errors": [
+        "",
+        ""
+      ],
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 31,
+        "model": false
+      }
+    },
+    {
+      "before": {
+        "wood": 0,
+        "latest": {
+          "id": "Fixture",
+          "msg": "Iris joined · 6 of 12 wood reserved locally",
+          "rev": 0,
+          "op": "CharterIris"
+        },
+        "open": false,
+        "turn": 12,
+        "corps": {
+          "post": 1,
+          "last": "Rider #2 wounded · bed by T14",
+          "nextId": 3,
+          "history": {
+            "1": "Rider #2 wounded · bed by T14"
+          },
+          "version": 1,
+          "broken": true,
+          "men": {
+            "1": {
+              "state": "care",
+              "role": "Warrior",
+              "due": 15,
+              "xp": 1,
+              "hp": 0,
+              "id": 1
+            },
+            "2": {
+              "state": "waiting",
+              "role": "Rider",
+              "roll": 0.39,
+              "deadline": 14,
+              "id": 2,
+              "fell": 12,
+              "xp": 4,
+              "hp": 0
+            }
+          },
+          "ward": 1,
+          "victories": 0
+        },
+        "gold": 160,
+        "era": 3,
+        "revision": 1,
+        "metal": 12
+      },
+      "info": {
+        "Revision": 1,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3139
+      },
+      "slot": "B",
+      "run": 3,
+      "sha": "949f048446951b655222fd5b20c47b68523b6b2fc44269554ed61f1564685af3",
+      "after": {
+        "wood": 0,
+        "latest": {
+          "id": "8d903692-fa3b-414b-aa19-9dd5e2f7f795",
+          "msg": "Turn 13 complete",
+          "rev": 4,
+          "op": "End"
+        },
+        "open": false,
+        "turn": 14,
+        "corps": {
+          "post": 1,
+          "last": "Rider #2 admitted · discharge T16",
+          "version": 1,
+          "nextId": 3,
+          "ward": 1,
+          "men": {
+            "1": {
+              "state": "care",
+              "role": "Warrior",
+              "due": 15,
+              "xp": 1,
+              "hp": 0,
+              "id": 1
+            },
+            "2": {
+              "state": "care",
+              "role": "Rider",
+              "roll": 0.39,
+              "fell": 12,
+              "id": 2,
+              "hp": 0,
+              "xp": 4,
+              "due": 16
+            }
+          },
+          "history": {
+            "1": "Rider #2 admitted · discharge T16",
+            "2": "Ward open",
+            "3": "Ward crew · opens T14",
+            "4": "Salvage · 2 wood next turn",
+            "5": "Rider #2 wounded · bed by T14"
+          },
+          "victories": 0
+        },
+        "gold": 160,
+        "era": 3,
+        "revision": 5,
+        "metal": 12
+      },
+      "shots": [
+        {
+          "id": "Shut",
+          "title": "Hospital · 1/1",
+          "line": "◆ Rider #2 · 2 turns for a bed. Ward closed. Current patients stay.",
+          "rev": 1,
+          "actions": "MendWard SalvageBay Medicine Man2 Man1 Register",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Haven1",
+            "Mist",
+            "Bore1",
+            "Barracks",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "BayClosed",
+            "Forestbank",
+            "Outpost",
+            "Granary",
+            "Torrent",
+            "Mesa",
+            "Rushes",
+            "Waylight"
+          ],
+          "playing": {
+            "March": true,
+            "Glass": true,
+            "Sky": true,
+            "Tension": true,
+            "Cistern": true,
+            "Rain": true,
+            "Court": true,
+            "Quay": true
+          },
+          "notice": "Hold through turn 8",
+          "clipped": ""
+        },
+        {
+          "id": "LastCall",
+          "title": "Hospital · 1/1",
+          "line": "◆ Rider #2 · last turn for a bed. Ward closed. Current patients stay.",
+          "rev": 3,
+          "actions": "MendWard Medicine Man2 Man1 Register",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Haven1",
+            "Mist",
+            "Bore1",
+            "Barracks",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "BayClosed",
+            "Forestbank",
+            "Outpost",
+            "Granary",
+            "Torrent",
+            "Mesa",
+            "Rushes",
+            "Waylight"
+          ],
+          "playing": {
+            "March": true,
+            "Glass": true,
+            "Sky": true,
+            "Tension": true,
+            "Cistern": true,
+            "Rain": true,
+            "Court": true,
+            "Quay": true
+          },
+          "notice": "Hold through turn 8",
+          "clipped": ""
+        },
+        {
+          "id": "Admitted",
+          "title": "Hospital · 2/4",
+          "line": "Earliest deadline first. 2 turns in care.",
+          "rev": 5,
+          "actions": "Ward Medicine Man1 Man2 Register",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Mist",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "BayActive",
+            "Haven1",
+            "Aureole",
+            "Barracks",
+            "Bore1",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "Granary",
+            "Rushes",
+            "Mesa",
+            "Wharf",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Tension": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Quay": true,
+            "Gust": true
+          },
+          "notice": "Hold through turn 8",
+          "clipped": ""
+        }
+      ],
+      "errors": [
+        "",
+        ""
+      ],
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 28,
+        "model": false
+      }
+    },
+    {
+      "before": {
+        "wood": 0,
+        "latest": {
+          "id": "Fixture",
+          "msg": "Iris joined · 6 of 12 wood reserved locally",
+          "rev": 0,
+          "op": "CharterIris"
+        },
+        "open": false,
+        "turn": 12,
+        "corps": {
+          "post": 1,
+          "last": "Rider #2 wounded · bed by T14",
+          "nextId": 3,
+          "history": {
+            "1": "Rider #2 wounded · bed by T14"
+          },
+          "version": 1,
+          "broken": true,
+          "men": {
+            "1": {
+              "state": "care",
+              "role": "Warrior",
+              "due": 15,
+              "xp": 1,
+              "hp": 0,
+              "id": 1
+            },
+            "2": {
+              "state": "waiting",
+              "role": "Rider",
+              "roll": 0.39,
+              "deadline": 14,
+              "id": 2,
+              "fell": 12,
+              "xp": 4,
+              "hp": 0
+            }
+          },
+          "ward": 1,
+          "victories": 0
+        },
+        "gold": 160,
+        "era": 3,
+        "revision": 1,
+        "metal": 12
+      },
+      "info": {
+        "Revision": 1,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3355
+      },
+      "slot": "C",
+      "run": 4,
+      "sha": "949f048446951b655222fd5b20c47b68523b6b2fc44269554ed61f1564685af3",
+      "after": {
+        "wood": 2,
+        "latest": {
+          "id": "3e13210a-e2de-4916-a2b2-e4c1dfc09942",
+          "msg": "Turn 13 complete",
+          "rev": 3,
+          "op": "End"
+        },
+        "open": false,
+        "turn": 14,
+        "corps": {
+          "post": 1,
+          "last": "Rider #2 lost · no bed by T14",
+          "nextId": 3,
+          "history": {
+            "1": "Rider #2 lost · no bed by T14",
+            "2": "Salvage · 2 wood next turn",
+            "3": "Rider #2 wounded · bed by T14"
+          },
+          "version": 1,
+          "broken": true,
+          "men": {
+            "1": {
+              "state": "care",
+              "role": "Warrior",
+              "due": 15,
+              "xp": 1,
+              "hp": 0,
+              "id": 1
+            },
+            "2": {
+              "state": "lost",
+              "role": "Rider",
+              "roll": 0.39,
+              "lostAt": 14,
+              "id": 2,
+              "hp": 0,
+              "xp": 4,
+              "fell": 12
+            }
+          },
+          "ward": 1,
+          "victories": 0
+        },
+        "gold": 160,
+        "era": 3,
+        "revision": 4,
+        "metal": 12
+      },
+      "shots": [
+        {
+          "id": "Deadline",
+          "title": "Rider #2",
+          "line": "◆ Bed by T14 · 4 XP · needs 2 slots · 20 free",
+          "rev": 3,
+          "actions": "Priority_2 Fortify Hospital",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Haven1",
+            "Mist",
+            "Bore1",
+            "Barracks",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "BayClosed",
+            "Forestbank",
+            "Outpost",
+            "Granary",
+            "Torrent",
+            "Mesa",
+            "Rushes",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Stream": true,
+            "Sky": true,
+            "Rain": true,
+            "Tension": true,
+            "Court": true
+          },
+          "notice": "Hold through turn 8",
+          "clipped": ""
+        },
+        {
+          "id": "Expiry4",
+          "title": "Rider #2",
+          "line": "Permanent loss · T14 · 4 XP. Service record retained.",
+          "rev": 4,
+          "actions": "Fortify Hospital",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Haven1",
+            "Mist",
+            "Bore1",
+            "Barracks",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "BayClosed",
+            "Forestbank",
+            "Outpost",
+            "Granary",
+            "Torrent",
+            "Mesa",
+            "Rushes",
+            "Waylight"
+          ],
+          "playing": {
+            "March": true,
+            "Glass": true,
+            "Sky": true,
+            "Tension": true,
+            "Cistern": true,
+            "Rain": true,
+            "Court": true,
+            "Quay": true
+          },
+          "notice": "Hold through turn 8",
+          "clipped": ""
+        }
+      ],
+      "errors": [
+        "",
+        ""
+      ],
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 25,
+        "model": false
+      }
+    },
+    {
+      "before": {
+        "wood": 0,
+        "latest": {
+          "id": "8d903692-fa3b-414b-aa19-9dd5e2f7f795",
+          "msg": "Turn 13 complete",
+          "rev": 4,
+          "op": "End"
+        },
+        "open": false,
+        "turn": 14,
+        "corps": {
+          "post": 1,
+          "last": "Rider #2 admitted · discharge T16",
+          "version": 1,
+          "nextId": 3,
+          "ward": 1,
+          "men": {
+            "1": {
+              "state": "care",
+              "role": "Warrior",
+              "due": 15,
+              "xp": 1,
+              "hp": 0,
+              "id": 1
+            },
+            "2": {
+              "state": "care",
+              "role": "Rider",
+              "roll": 0.39,
+              "fell": 12,
+              "id": 2,
+              "hp": 0,
+              "xp": 4,
+              "due": 16
+            }
+          },
+          "history": {
+            "1": "Rider #2 admitted · discharge T16",
+            "2": "Ward open",
+            "3": "Ward crew · opens T14",
+            "4": "Salvage · 2 wood next turn",
+            "5": "Rider #2 wounded · bed by T14"
+          },
+          "victories": 0
+        },
+        "gold": 160,
+        "era": 3,
+        "revision": 5,
+        "metal": 12
+      },
+      "info": {
+        "Revision": 5,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3066
+      },
+      "slot": "B",
+      "run": 5,
+      "sha": "949f048446951b655222fd5b20c47b68523b6b2fc44269554ed61f1564685af3",
+      "after": {
+        "wood": 0,
+        "latest": {
+          "id": "23798dc5-ba97-44df-bd72-1e4d34cb717f",
+          "msg": "Rider #2 deployed · ready T17",
+          "rev": 8,
+          "op": "Deploy:2:1"
+        },
+        "open": false,
+        "turn": 16,
+        "corps": {
+          "post": 1,
+          "last": "Rider #2 deployed · ready T17",
+          "version": 1,
+          "nextId": 3,
+          "ward": 1,
+          "men": {
+            "1": {
+              "state": "reserve",
+              "role": "Warrior",
+              "id": 1,
+              "hp": 10,
+              "xp": 1
+            },
+            "2": {
+              "move": 0,
+              "id": 2,
+              "xp": 4,
+              "y": 0,
+              "x": 1,
+              "fell": 12,
+              "roll": 0.39,
+              "hp": 10,
+              "state": "active",
+              "role": "Rider",
+              "ready": false
+            }
+          },
+          "history": {
+            "1": "Rider #2 deployed · ready T17",
+            "2": "Return booked · select a free exit",
+            "3": "Rider #2 recovered · reserve",
+            "4": "Warrior #1 recovered · reserve",
+            "5": "Rider #2 admitted · discharge T16",
+            "6": "Ward open",
+            "7": "Ward crew · opens T14",
+            "8": "Salvage · 2 wood next turn",
+            "9": "Rider #2 wounded · bed by T14"
+          },
+          "victories": 0
+        },
+        "gold": 160,
+        "era": 3,
+        "revision": 9,
+        "metal": 12
+      },
+      "shots": [
+        {
+          "id": "Rejoined",
+          "title": "Hospital · 2/4",
+          "line": "Earliest deadline first. 2 turns in care.",
+          "rev": 5,
+          "actions": "Ward Medicine Man1 Man2 Register",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Mist",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "BayActive",
+            "Haven1",
+            "Aureole",
+            "Barracks",
+            "Bore1",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "Granary",
+            "Rushes",
+            "Mesa",
+            "Wharf",
+            "Waylight"
+          ],
+          "playing": {
+            "March": true,
+            "Glass": true,
+            "Sky": true,
+            "Tension": true,
+            "Cistern": true,
+            "Rain": true,
+            "Court": true,
+            "Quay": true
+          },
+          "notice": "Hold through turn 8",
+          "clipped": ""
+        },
+        {
+          "id": "Reserve4",
+          "title": "Rider #2",
+          "line": "In reserve · 4 XP · needs 2 slots · 20 free",
+          "rev": 7,
+          "actions": "Recall_2 Fortify Hospital",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Haven1",
+            "Aureole",
+            "Infirmary",
+            "Barracks",
+            "Bore1",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "Rushes",
+            "Granary",
+            "Mesa",
+            "Mist",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "Rivals approaching",
+          "clipped": ""
+        },
+        {
+          "id": "Deployed",
+          "title": "Rider #2 · 10 HP",
+          "line": "1,0 · 0 MP · Range 1 · 4 XP. Acts next turn",
+          "rev": 9,
+          "actions": "March SelectBand_2 Skirmish Disband_2 Register",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Aurum1",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Mist",
+            "Haven1",
+            "Bore1",
+            "Rushes",
+            "Lancer",
+            "Aureole",
+            "Infirmary",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "Fen",
+            "Granary",
+            "Mesa",
+            "Barracks",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "Rider #2 deployed · ready T17",
+          "clipped": ""
+        }
+      ],
+      "errors": [
+        "",
+        ""
+      ],
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 28,
+        "model": false
+      }
+    }
+  ],
+  "rules": {
+    "Repair": "care",
+    "replacements8": {
+      "lost": 3,
+      "recovered": 5,
+      "active": 20
+    },
+    "combat": 6,
+    "checks": 260,
+    "replacements0": {
+      "lost": 3,
+      "recovered": 5,
+      "active": 12
+    },
+    "Discharge": "care",
+    "replacements3": {
+      "lost": 3,
+      "recovered": 5,
+      "active": 15
+    },
+    "Expiry": "lost"
+  },
+  "regression": {
+    "features": {
+      "trades": 5,
+      "studies": 30,
+      "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+      "sites": 12,
+      "recovery": "All economic and military sites captured, ruined and restored",
+      "troops": 6,
+      "checks": 327,
+      "walls": 3
+    },
+    "legacy": {
+      "ready": "Gold, wood, stone, diamonds. Queue, stock, siege, frost and end state.",
+      "cabinet": "16 entries, ascent multiplier + leaderboard",
+      "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+      "activeWins": 5,
+      "ascend": "standard kept, +1 starting gold",
+      "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+      "effects": "Production, travel, first conquest, siege timers and damage",
+      "caravan": "queued work only, no siege, no duplicate",
+      "islands": 5,
+      "keep": "Destroyed",
+      "reclaim": "Move and order",
+      "sites": 8,
+      "collection": "pity on third search, name validation",
+      "weather": "Frost, rain, embers, aurora",
+      "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+      "studies": 15
+    },
+    "guidance": {
+      "blocks": "materials, storage, crew, research, currency, exit, army cap",
+      "checks": 30,
+      "legacyCart": true,
+      "instant": "gold, Dispatch, wood, stone",
+      "crewRefund": true
+    },
+    "trade": {
+      "partial": 2,
+      "port": 10,
+      "bridge": 10,
+      "checks": 20
+    },
+    "regtest": {
+      "revisit": 15,
+      "checks": 72,
+      "troops": 0,
+      "walls": 0,
+      "migration": true,
+      "balance": 1,
+      "sites": 0,
+      "wood": 24,
+      "scout": 4,
+      "trades": 0,
+      "studies": 0
+    },
+    "surveytest": {
+      "failures": [],
+      "rejected": 0,
+      "river": 1000,
+      "accepted": 1000
+    },
+    "tourTest": {
+      "victories": 200,
+      "seeds": 100,
+      "orders": 3998,
+      "objectives": {
+        "hire": 100,
+        "study": 100,
+        "claim": 560,
+        "shield": 110,
+        "troop": 944,
+        "heal": 372,
+        "base": 100,
+        "end": 1212,
+        "work": 100,
+        "train": 100,
+        "result": 200,
+        "place": 100
+      }
+    }
+  },
+  "steps": [
+    "World Command Muster Confirm Post Confirm Back Enlist ClassWarrior Book_Warrior Confirm Man1 WithdrawOrder_1 Confirm Enlist ClassRider Book_Rider Confirm @Booked End Register Man2 Deploy_2_1 Confirm @Arrival",
+    "World Command End Skirmish Confirm Register Man2 March MarchUnit_2_West_Solo Confirm Forecast @Forecast4 Fight_2 Confirm @Strike End @Return4",
+    "World Command Hospital @Shut SalvageBay Confirm End Hospital @LastCall MendWard Confirm End Hospital @Admitted",
+    "World Command Hospital SalvageBay Confirm End Hospital Man2 @Deadline End Register Man2 @Expiry4",
+    "World Command Hospital @Rejoined End End Hospital Man2 @Reserve4 Recall_2 Confirm Man2 Deploy_2_1 Confirm @Deployed"
+  ]
+}

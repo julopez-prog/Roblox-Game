@@ -4,6 +4,7 @@ local W=require(script.Parent.VillageWorld)
 local Audio=require(script.Parent.CloudAudio)
 local Region=require(script.Parent.Marchlands)
 local Chart=require(script.Parent.MarchChart)
+local Field=require(script.Parent.FieldDesk)
 local M={}
 local intro="Lantern Reach"
 local names={Hire="Lumberjack",Mason="Stonekeeper",Smith="Blacksmith",Gather="Gather wood",Quarry="Cut stone",Distant="High quarry",Saw="Mill timber",Smelt="Smelt ore",Collect="Collect gold",Salvage="Salvage wood",Search="Seek Mythos",Survey="Survey seam",Excavate="Excavate",Diamonds="Collect diamonds",Recruit="Call archers",Shield="Shield keep",Scout="Scout ridge",Stabilize="Stabilize vein",Extract="Extract Logiae",Rail="Rail assembly",ResumeWork="Finish frame",Scrap="Salvage frame",Auto="Switch power",Restart="New rehearsal"}
@@ -263,6 +264,7 @@ function M.show(ui)
  end
  local function defense()
   local n,cap=T.capacity(b)
+  if s.route then nav("Command","Field army","Iris front") icon("Pavise") end
   advice("Defense · "..n.."/"..cap.." slots",T.available(b,10) and "Inspect a troop to train. Outposts add 2 spaces." or "Build a military base before training.")
   if not T.site(b,10) then add("Base","Build base","3 gold",function() plan(10) end) icon("Barracks") ui.cue="Base"
   elseif T.available(b,10) then nav("Train","Train troops","Instant") ui.cue="Train" end
@@ -281,6 +283,12 @@ function M.show(ui)
   if b.result~="" then
    local win=b.result=="Victory"
    advice(win and (s.crowns==5 and "Crownfall secured" or "Victory") or "Keep lost",win and "The village keeps your supplies. See your campaign record." or "Retake the beacon early. Your village is safe.")
+   if s.corps then
+    local A=require(script.Parent.FieldArmy)
+    local busy,cap,waiting=A.beds(s.corps)
+    line=A.warning(s) or busy.."/"..cap.." in care · "..waiting.." waiting. Rescue clocks carry over."
+    nav("Hospital","Hospital","Check deadlines") icon("Infirmary")
+   end
    cmd("Restart",win and s.era<5 and "Next island" or "Try again","Keep "..s.village,"Reset troops and keep. Carry all village supplies forward.")
    if win then nav("Postcard","Victory card","Save a view") end
    nav("Eras","Island route") nav("Record","Campaign record")
@@ -552,11 +560,14 @@ function M.show(ui)
   add("Research","Research",s.study~="" and s.study or "Tech tree",function() research(not s.tech.Forestry and "Forestry" or nil) end)
   icon("Waylight") ui.cue="Research"
   nav("Defense","Defense","Army & walls")
+  if s.route then nav("Command","Field army","Base & care") icon("Pavise") end
   nav("Supplies","Resources","Workers & stores")
   nav("Develop","Develop","Build & research")
   if b then nav("Record","Campaign","Islands & scores") else nav("Gate","East gate","Forecast") end
   if s.era then nav("Crossing","Trade routes",s.route and (s.route.open and "Iris" or "Bridge down") or "Connect Iris") icon("Starbridge")
   else nav("Reports","Intel","Reports & guide") end
+ elseif s.route and Field.views[p] then
+  Field.menu(ui,advice,nav,cmd,add,icon)
  elseif s.route and Region.views[p] then
   Chart.menu(ui,advice,nav,cmd,add,icon)
  elseif p=="Crossing" then
@@ -926,6 +937,10 @@ function M.show(ui)
   local q=ui.quote
   local _,why=W.preview(s,q.op)
   local cost=q.cost and B.words(q.cost) or ""
+  if s.corps and (q.op=="MendRoad" or q.op:match("^Build:")) then
+   local warn=require(script.Parent.FieldArmy).warning(s)
+   if warn then q.desc=warn..". Repairing elsewhere can cost a bed." end
+  end
   if q.op=="Gather" and not q.amount then q.desc="Two legs · 1 turn · "..wood.." wood · "..(B.limit(s,"wood")-s.wood).." free slots." end
   ui.blocked=why
   local cancel=q.op:match("^Cancel:")
@@ -934,6 +949,7 @@ function M.show(ui)
   if not why then ui.cue="Confirm" add("Confirm",cancel and "Cancel job" or ({Hire="Hire for 4 gold",Gather="Confirm gathering",Collect="Send the cart",Mine2="Upgrade mine",["Study:Drill"]="Study Drill",Restart=q.label})[q.op] or q.label,cost,function() send(q.op) end)
   else
    local needs=why:lower()
+   if needs:find("space") and s.corps then nav("Fortify","Inspect outpost","View capacity") icon("Outpost") end
    local study=why:match("^Requires (%w+)") or why:match("^Research (%w+)")
    if needs:find("crew on") or needs:find("underway") or needs:find("finish ") or needs:find("queued") then
     nav("Queue","Work queue","Check time left")

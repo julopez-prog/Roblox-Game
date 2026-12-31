@@ -1,6 +1,32 @@
+## E4 · Armies and treatment
+
+The expansion guide on page 144 defines this milestone. Pages 67–73 cover recruitment and combat, pages 81–86 cover casualty handling, and pages 128 and 142 describe the ward deadline and the repair handoff. The five sessions below exercise E4 on the same build. The siege, mythical ally and campaign routes in the broader test plan on page 147 belong to later milestones.
+
+[Session evidence](E4.json) · [Field rules](field-rules.luau) · [Test saves](field-fixtures.luau) · [Client observations](field-ui.luau) · [Server readback](field-readback.luau)
+
+| Play session | Save | What happened | Revision |
+| --- | --- | --- | --- |
+| 1 | A | Built a base and outpost, refunded a Warrior, [booked a Rider](Screens/Booked.jpg) and [deployed](Screens/Arrival.jpg) with zero movement. | 1 → 8 |
+| 2 | A | Rejoined with 146 gold and Rider #2. The [forecast](Screens/Forecast4.jpg) matched the [exchange](Screens/Strike.jpg). Each side took 5 damage. The next attack sent the Rider to hospital. | 8 → 13 |
+| 3 | B | Started with a [shut ward](Screens/Shut.jpg), no wood and a full Palace. Salvaged two wood and [repaired](Screens/LastCall.jpg) for admission on [turn 14](Screens/Admitted.jpg). | 1 → 5 |
+| 4 | C | Repeated the same emergency with [no repair](Screens/Deadline.jpg). The [service record](Screens/Expiry4.jpg) shows the loss on turn 14, two turns after the wound. | 1 → 4 |
+| 5 | B | [Rejoined](Screens/Rejoined.jpg) after the repair, discharged to [reserve](Screens/Reserve4.jpg) on turn 16 and [redeployed](Screens/Deployed.jpg) Rider #2 with 4 XP. | 5 → 9 |
+
+The corrected build waits for an occupied dock to clear before landing Dawn. The regression sends a Rider into the destination after departure, clears the landing, and checks that Dawn arrives with zero movement. The combat suite checks all six forecasts. For the sample force of 20 it reconciles 12 fit, 5 recovering and 3 lost, then verifies identity and capacity with 0, 3 or 8 replacements.
+
+### Repeat in Studio
+
+Use a connected Studio test place with DataStore access. Run the fixture script in the server context of a separate setup session. It writes three fresh keys in `Cloudmarch_E2_Checks`, with an Iris charter and late research already available. It rejects occupied keys. In Edit mode set the E2Server Trial attribute to the printed prefix followed by the letter in the table and TestSeed to 9. Start a fresh Play session for each row using the same test account. The steps array names the visible controls in order. An @ entry names a screenshot. Open Orders → Field army to start.
+
+Compare the server readback at entry and exit. It disables the DataStore cache. Receipt revisions refer to the state before the order. The accepted state advances by one. Check the same records across sessions 1–2 and 3–5. Stop Play and clear test attributes before saving. Run `uv run --with zstandard --with pillow python Cloudwatch/QA/Ridge/verify.py` from the repository with FFmpeg and ffprobe installed.
+
+### Scope
+
+The source checks compare all 24 active scripts in the local file with the connected Studio place. The five runs use Studio mouse input and a desktop viewport. They do not measure physical phones or use production player saves. The client probe checks for clipped labels and active music layers. The audio decoder checks file integrity. The Figma importer test runs locally against a mock document. Older QA sections below contain their original build evidence.
+
 ## Mira on Islands 1 and 2
 
-[Current evidence](Mira.json) follows one campaign across five Studio Play sessions in the dedicated Cloudmarch_E2_Checks store. Each session ends with a cache-disabled read, including the final handoff to Island 3. Each subsequent start checks the saved revision and compares the visible target with the previous session. All test attributes were cleared before saving the release.
+[Mira evidence](Mira.json) follows one campaign across five Studio Play sessions in the dedicated Cloudmarch_E2_Checks store. Each session ends with a cache-disabled read, including the final handoff to Island 3. Each subsequent start checks the saved revision and compares the visible target with the previous session. All test attributes were cleared before saving the release.
 
 | Session | Verified handoff | Revision |
 | --- | --- | --- |

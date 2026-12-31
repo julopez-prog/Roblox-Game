@@ -61,6 +61,7 @@ function M.observe(s)
  sight(-1,0,2) sight(1,0,2)
  if not p.voyage then sight(p.x,p.y,2) end
  if g.lit then sight(-2,2,3) end
+ if s.corps then for _,u in s.corps.men do if u.state=="active" then sight(u.x,u.y,3) end end end
 end
 local function visible(g,x,y)
  local p=g.scout
@@ -77,6 +78,7 @@ function M.public(s,state)
   local x,y=tonumber(a),tonumber(b)
   local k,h=M.tile(g,x,y)
   local live=visible(g,x,y)
+  if s.corps then for _,u in s.corps.men do if u.state=="active" and abs(x-u.x)<=3 and abs(y-u.y)<=3 then live=true break end end end
   map[id]={k,h,live and 0 or turn,floor(hash(g.seed,x,y,4)*4)}
  end
  g.seed=nil g.seen=nil g.map=map
@@ -201,11 +203,22 @@ function M.produce(s,log)
  if g.halt~="" then log(g.halt,"District") end
 end
 local dirs={North={0,-1},South={0,1},East={1,0},West={-1,0}}
+-- Check the destination again on arrival. A free dock can fill after departure.
+local function fieldOccupant(s,x,y)
+ if not s.corps then return end
+ for _,u in s.corps.men do
+  if u.state=="active" and u.x==x and u.y==y then return u.role.." #"..u.id end
+ end
+ local f=s.corps.foe
+ if f and f.x==x and f.y==y then return "rival patrol" end
+end
 local function step(s,d)
  local r=s.route local g=r.region local p=g.scout
  if p.voyage then return nil,"Scout aboard. Wait for landing." end
  local x,y=p.x+dirs[d][1],p.y+dirs[d][2]
  local k=kind(g,x,y)
+ local occupant=fieldOccupant(s,x,y)
+ if occupant then return nil,"Occupied by "..occupant end
  if k=="Sea" or k=="River" or k=="Edge" then return nil,"Use the bridge, ford or port" end
  if k=="Span" and not r.open then return nil,"Bridge down. Use the ford or repair." end
  if k=="Home" and not g.gate then return nil,"Open the east gate" end
@@ -314,10 +327,12 @@ function M.apply(s,k,a,b)
  elseif k=="Sail" then
   if not g.port or p.voyage or c and c.port then return nil,"Port closed or berth occupied" end
   if p.moves<2 or abs(p.x)~=2 or p.y~=0 then return nil,"Start at either village with 2 movement" end
+  local occupant=fieldOccupant(s,-p.x,0)
+  if occupant then return nil,"Clear the landing first · "..occupant end
   p.voyage={origin=p.x,target=-p.x,due=s.turn+1} p.moves=0
   return "Dawn embarked · moves spent"
  elseif k=="ReturnShip" and p.voyage then
-  p.voyage.target=p.voyage.origin p.voyage.due=s.turn+1
+  p.voyage.target=p.voyage.origin p.voyage.due=s.turn+1 p.voyage.waiting=nil
   return "Returning to origin next turn"
  elseif k=="Light" and g.lit~=nil then g.lit=not g.lit M.observe(s) return g.lit and "Light restored" or "Chart retained" end
  return nil,"Choose an available regional action"
@@ -334,8 +349,15 @@ function M.next(s,log)
  end
  local trip=p.voyage
  if trip then
-  if trip.due<=s.turn and (trip.target==trip.origin or g.port and (trip.target<0 or g.gate)) then
-   p.x=trip.target p.y=0 p.voyage=nil log("Dawn landed · moves next turn","Gate")
+  if trip.due<=s.turn then
+   local occupant=fieldOccupant(s,trip.target,0)
+   if occupant or trip.target~=trip.origin and (not g.port or trip.target>0 and not g.gate) then
+    trip.waiting=occupant and ("Clear landing · "..occupant) or "Open the port and east gate"
+    trip.due=s.turn+1
+    log("Dawn aboard · "..trip.waiting,"Gate")
+   else
+    p.x=trip.target p.y=0 p.voyage=nil log("Dawn landed · moves next turn","Gate")
+   end
   end
  else p.moves=2 p.attack=true end
  if not g.cleared then g.patrol={x=-2+s.turn%3,y=-3} end

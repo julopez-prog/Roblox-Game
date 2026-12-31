@@ -2,7 +2,27 @@
 
 [Open Cloudwatch](Cloudwatch.rbxl) · [Studio checks](QA/Ridge/README.md) · [Local Figma kit](Interface/README.md) · [Blender source](E2/Ridge/Frontier.blend)
 
-[M2 rendering specification](LookDev/M2.md) · [Blender light rig](LookDev/FirstLight.blend) · [Studio test record](QA/Ridge/studio.json)
+[M2 rendering specification](LookDev/M2.md) · [Blender light rig](LookDev/FirstLight.blend) · [Studio test record](QA/Ridge/E4.json)
+
+## E4 · Armies and treatment
+
+Open **Orders → Field army** once you have connected Iris. If Mira is still teaching the opening islands, finish both lessons or choose **Tasks → Pause guide**. In **Orders → Trade routes**, use the Storehouse and Iris charter if the field army is missing.
+
+The permanent field roster uses the Iris road and spends your village resources. The home defense force and Mira’s instant training remain available for island battles. Field soldiers keep their ID and experience when the next island starts.
+
+![Rider training and reservations](QA/Ridge/Screens/Booked.jpg)
+
+1. Build the field base for 3 gold and raise an outpost for 2. It holds 20 spaces. Each of two expansions adds ten. The active and booked counts include the space cost of each class.
+2. Open **Recruit** and inspect the class. A booking takes one world turn. Cancel on the booking turn for a full refund. Open **Roster**, select the trained unit and choose an open exit. A new deployment can act from the following turn.
+3. Use **Move** for a single patrol. **Group up** adds a soldier to the formation. Switch to **Hold formation** in Move to preview all endpoints. If any member cannot move, the group stays put. A solo move detaches the leading soldier.
+4. **Face patrol** starts a regional encounter. Check **Forecast** for cover, possible return fire and final health. Leaving the preview costs nothing. The first victory awards a Guard in reserve. Check **Outpost → Air & rail** for late-game projects.
+5. Open **Hospital** to see patients and their deadlines. A defeated soldier immediately frees army space. Medical care preserves the ID and experience. A recovered soldier enters reserve until you book space and choose a deployment exit. A permanent loss stays in the roster.
+
+![Saved on the last rescue turn](QA/Ridge/Screens/Admitted.jpg)
+
+There is one Palace bed. A ward raises total beds to four, then six. A damaged ward keeps its patients but stops new admissions to the damaged beds. **Salvage** provides two wood next turn. **Repair bay** takes two wood and one turn. Finish before the deadline. Discharges and repairs happen before admissions and expiry. Field Medicine costs 6 gold and changes future wounds to a 70% survival roll and newly admitted patients to one turn in treatment.
+
+[Blender models](E2/Ridge/FieldService.blend) · [Model sheet](E2/Ridge/FieldService.png) · [Local interface assets](Interface/README.md) · [Studio evidence](QA/Ridge/E4.json)
 
 ## E3 · Linked maps and trade
 

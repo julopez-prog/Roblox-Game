@@ -3,6 +3,7 @@ local Reach=require(script.Parent.Reach)
 local Old=require(script.Parent.Settlement)
 local M=require(script.Parent.Marchlands)
 local G=require(script.Parent.Watershed)
+local A=require(script.Parent.FieldArmy)
 local W={}
 function W.public(s) return M.public(s,Reach.public(s)) end
 local function copy(t)
@@ -131,6 +132,7 @@ function W.valid(s)
   end
   return true
  end
+ if not A.valid(s) then return false end
  if not spent(s.harvests,20) then return false end
  if s.study~="" and not B.tech[s.study] then return false end
  if type(s.village)~="string" or type(s.searchResult)~="string" or not whole(s.shortage) then return false end
@@ -310,6 +312,7 @@ local function settle(s,roll,away)
  end
  s.turn+=1
  if s.route then M.next(s,log) end
+ if s.corps then A.tick(s,roll,log) end
  return "Turn "..before.." complete"
 end
 local function recordFinds(s)
@@ -355,7 +358,7 @@ end
 local function apply(s,op,roll)
  local fields=op:split(":")
  local k,a,x,y=table.unpack(fields)
- local arity=({Deposit=3,Withdraw=3,CrewIris=2,MoveScout=2,Machine=2,Place=4,HireJob=2,Train=3,Wall=3,Walk=3,Harvest=2,Ration=2,Reclaim=2,Raise=2,Name=2,Levy=2,Crest=2,Build=4,Study=2,Act=3,Cancel=2})[k] or 1
+ local arity=A.ops[k] and A.ops[k][1] or ({Deposit=3,Withdraw=3,CrewIris=2,MoveScout=2,Machine=2,Place=4,HireJob=2,Train=3,Wall=3,Walk=3,Harvest=2,Ration=2,Reclaim=2,Raise=2,Name=2,Levy=2,Crest=2,Build=4,Study=2,Act=3,Cancel=2})[k] or 1
  if #fields~=arity or op:find("::") or op:sub(-1)==":" then return nil,"Malformed order" end
  local price=B.prices[k] or {}
  local function paid()
@@ -398,6 +401,10 @@ local function apply(s,op,roll)
   for name,v in W.open(nil,true,seed) do s[name]=v end
   s.revision=keep s.receipts=receipts
   return "Lantern Reach restarted"
+ end
+ if A.ops[k] then
+  if s.battle.result~="" and not ({Ward=true,MendWard=true,Priority=true,Medicine=true,SalvageBay=true,Recall=true})[k] then return nil,"Start the next island to issue field orders" end
+  return A.apply(s,k,a,x,y,roll)
  end
  if s.mini and s.battle.result~="" then return nil,"Campaign finished" end
  if k=="CharterIris" then
@@ -627,6 +634,7 @@ local function apply(s,op,roll)
    table.insert(reasons,"Need "..(need-s[key]).." more "..key.." ("..s[key].."/"..need..").")
   end
  end
+ if s.corps and s.corps.work then return nil,"Crew on hospital duty until T"..s.corps.work.due end
  if #s.queues>=(s.hall>=2 and 2 or 1) then
   local first=s.queues[1]
   for _,job in s.queues do if job.left<first.left then first=job end end
