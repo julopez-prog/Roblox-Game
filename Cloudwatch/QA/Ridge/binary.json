@@ -1,6 +1,6 @@
 {
   "unchangedFromE1": 41,
-  "place": "6f71e5aa2acd3478ca6fe315dd8427fc8b242bdcc3f246dd2fc211ed957f60a7",
+  "place": "8a249a4cbf3ce3245557ac226d0105eee4fb72bf6d85e14901ee632a7c1cdb67",
   "count": 63,
   "matches": {
     "CloudClient": "6397bcf5798692a84263f66d88e7c95d558a7fe8ff99cb1959aa3e3a21ad49d1",
@@ -26,7 +26,7 @@
     "VillageBook": "0ccd36d34db394443a35daffeaf1402cea236331450b25e68fb64b420edb61c6",
     "VillageWorld": "06711f210794940554dacdea5789fa420a9624bc62719c9119ac1717706f90ea",
     "Islands": "46939e9dbeca1c3ea0bda8b081d312427693b02f433279f6459a844648c476f0",
-    "Orders": "ad196d5dad685e277717df6c92bd7b258838ccf7cc07c42071bb8b400d820522",
+    "Orders": "ae6db6df2356692a98ddb4494a89de49a5f0f41f4b23eaff9632bfbdf9216315",
     "Expedition": "5cd8aabd244ce2e1ae6d1f06b33d6cdfdc36fd6f4fd6e03b64d8d8a765433069",
     "Watershed": "c3e2f0f8c6bba7e6e5edb11601c7718944abadaeaf355c20bb260218fff690b3",
     "AsterAtlas": "73f7c9e3efa48c9cf1045c41aa4196134600d3f6cb0b93d579f21b3978313d8f",
@@ -154,6 +154,10 @@
       812
     ],
     "PostSlots.jpg": [
+      1798,
+      812
+    ],
+    "ProspectGuarantee.jpg": [
       1798,
       812
     ],

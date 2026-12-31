@@ -95,6 +95,13 @@ for k,(count,parts) in atlas.items():
  assert count==sum(len(v[1])//4 for v in parts.values())
 assert len(report['captures'])>=5
 qa=json.loads(Path(__file__).with_name('studio.json').read_bytes())
+latest=json.loads(Path(__file__).with_name('current.json').read_bytes())['release']
+qa.update(json.loads(Path(__file__).with_name(latest+'.json').read_bytes()))
+assert len(qa['tests'])==5
+for i,row in enumerate(qa['tests']):
+ assert not row['errors'] and row['avatar']['absent'] and row['features']['checks']==327 and row['legacy']['activeWins']==5 and row['guidance']['checks']>=30
+ assert row['play']['info']['Save']=='Studio'
+ if i:assert row['play']['info']['Revision']==qa['tests'][i-1]['save']['revision']
 assert qa['localPlaceSHA256']==report['place']
 parity=[qa['localSources'],qa['connectedSources'],qa['afterTesting']]
 assert parity[0]==parity[1]==parity[2]

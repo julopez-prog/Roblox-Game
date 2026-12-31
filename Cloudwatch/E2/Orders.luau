@@ -671,8 +671,14 @@ function M.show(ui)
    cmd(k,"Mine Lv. "..(s.mine+1),B.words(B.prices[k]),"Produces "..B.harvest(s,s.mine+1).." gold per turn.")
   else nav("Queue","Work queue") end
  elseif p=="Prospects" then
-  advice("Prospecting","Search for Mythos or explore the ridge.")
+  local active=false
+  for _,job in s.queues do if job.kind=="Search" then active=true end end
+  local hint=s.found and ("Mythos held: "..s.mythos..". Future searches have a 15% chance.") or (s.attempts>=2 and "Two misses. Your next completed search guarantees 1 Mythos." or s.attempts.."/3 searches complete. First Mythos guaranteed by search 3.")
+  advice("Prospecting",active and "Search underway. End the turn to reveal the result." or hint)
+  if active then nav("Queue","Search in progress","View crew")
+  else
   cmd("Search",nil,"2 gold",not s.found and s.attempts>=2 and "Two misses recorded. Complete this search for your first Mythos." or "One turn. 15% chance. "..(s.found and "First find claimed." or "First find by search 3.").." Completed "..s.attempts..".")
+  end
   nav("Ridge","Logiae ridge",s.ridge==0 and "Unsurveyed" or s.remaining.." left")
   nav("Queue","Work queue")
  elseif p=="Seam" and f and not f.crew["2"] then

@@ -1,0 +1,662 @@
+{
+  "localPlaceSHA256": "8a249a4cbf3ce3245557ac226d0105eee4fb72bf6d85e14901ee632a7c1cdb67",
+  "connectedSources": {
+    "VillageWorld": "32110.4196302132",
+    "RangeStage": "3300.16382335",
+    "FrontierAtlas": "38612.2692577511",
+    "CloudAudio": "6132.2749183394",
+    "Orders": "52291.3515225393",
+    "Islands": "14278.2375154724",
+    "Starfield": "13589.3742254922",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Gestures": "3541.3982911816",
+    "Helm": "5132.1336686679",
+    "Labels": "2710.1405388211",
+    "WreckAtlas": "125836.290536349",
+    "Astrolabe": "16441.3274143157",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "43057.1562954672",
+    "E2Server": "9007.2723345477",
+    "Reach": "21629.92909289",
+    "VillageBook": "9290.1894636044",
+    "Watershed": "6982.3437601454"
+  },
+  "localSources": {
+    "VillageWorld": "32110.4196302132",
+    "RangeStage": "3300.16382335",
+    "FrontierAtlas": "38612.2692577511",
+    "CloudAudio": "6132.2749183394",
+    "Orders": "52291.3515225393",
+    "Islands": "14278.2375154724",
+    "Starfield": "13589.3742254922",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Gestures": "3541.3982911816",
+    "Helm": "5132.1336686679",
+    "Labels": "2710.1405388211",
+    "WreckAtlas": "125836.290536349",
+    "Astrolabe": "16441.3274143157",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "43057.1562954672",
+    "E2Server": "9007.2723345477",
+    "Reach": "21629.92909289",
+    "VillageBook": "9290.1894636044",
+    "Watershed": "6982.3437601454"
+  },
+  "afterTesting": {
+    "VillageWorld": "32110.4196302132",
+    "RangeStage": "3300.16382335",
+    "FrontierAtlas": "38612.2692577511",
+    "CloudAudio": "6132.2749183394",
+    "Orders": "52291.3515225393",
+    "Islands": "14278.2375154724",
+    "Starfield": "13589.3742254922",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Gestures": "3541.3982911816",
+    "Helm": "5132.1336686679",
+    "Labels": "2710.1405388211",
+    "WreckAtlas": "125836.290536349",
+    "Astrolabe": "16441.3274143157",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "43057.1562954672",
+    "E2Server": "9007.2723345477",
+    "Reach": "21629.92909289",
+    "VillageBook": "9290.1894636044",
+    "Watershed": "6982.3437601454"
+  },
+  "release": "E2-Prospecting",
+  "tests": [
+    {
+      "play": {
+        "title": "Saffron",
+        "line": "Claim the beacon for +4 gold.",
+        "info": {
+          "ControlReady": 3676,
+          "Revision": 0,
+          "IntroSettled": true,
+          "Slot": "Reach",
+          "Mode": "Lesson",
+          "Save": "Studio",
+          "LessonStep": 1,
+          "LessonTarget": "Pin1888"
+        },
+        "arrow": true,
+        "notice": "Mira 1/10  ·  Select the Warrior to guard the beacon.",
+        "clipped": "",
+        "actions": "",
+        "size": "1798, 812"
+      },
+      "save": {
+        "stone": 2,
+        "study": "",
+        "hp": 14,
+        "turn": 2,
+        "gold": 14,
+        "mythos": 0,
+        "era": 1,
+        "result": "",
+        "attempts": 0,
+        "revision": 3,
+        "food": 0,
+        "tech": {
+          "Forestry": true
+        },
+        "units": 3,
+        "wood": 2,
+        "found": false,
+        "crowns": 0,
+        "queues": [],
+        "pit": 4,
+        "standard": true,
+        "store": false,
+        "field": {
+          "crop": 5,
+          "reserved": [],
+          "sites": [],
+          "uses": [],
+          "walls": [],
+          "targets": [],
+          "crew": []
+        }
+      },
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 21,
+        "model": false
+      },
+      "visual": {
+        "": 1,
+        "Works4": "Owned/40aaff/Market_Focus",
+        "Palace": 1,
+        "Works6": "Owned/40aaff/Croft_Focus",
+        "character": false,
+        "healthUI": false,
+        "Works1": "Owned/40aaff/Aurum1_Focus",
+        "fire": 0,
+        "bars": 3,
+        "Fort": "Owned/40aaff/Aureole_Focus"
+      },
+      "errors": "",
+      "features": {
+        "trades": 5,
+        "studies": 30,
+        "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+        "sites": 12,
+        "recovery": "All economic and military sites captured, ruined and restored",
+        "troops": 6,
+        "checks": 327,
+        "walls": 3
+      },
+      "guidance": {
+        "blocks": "materials, storage, crew, research, currency, exit, army cap",
+        "checks": 30,
+        "legacyCart": true,
+        "instant": "gold, Dispatch, wood, stone",
+        "crewRefund": true
+      },
+      "legacy": {
+        "ready": "Gold, wood, stone, gems. Queue, stock, siege, frost and end state.",
+        "cabinet": "16 entries, ascent multiplier + leaderboard",
+        "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+        "activeWins": 5,
+        "ascend": "standard kept, +1 starting gold",
+        "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+        "effects": "Production, travel, first conquest, siege timers and damage",
+        "caravan": "queued work only, no siege, no duplicate",
+        "islands": 5,
+        "keep": "Destroyed",
+        "reclaim": "Move and order",
+        "sites": 8,
+        "collection": "pity on third search, name validation",
+        "weather": "Frost, rain, embers, aurora",
+        "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+        "studies": 15
+      }
+    },
+    {
+      "play": {
+        "title": "Saffron",
+        "line": "Guard the Palace through turn 8.",
+        "info": {
+          "Revision": 3,
+          "ControlReady": 2962,
+          "Slot": "Reach",
+          "Mode": "Lesson",
+          "Save": "Studio",
+          "LessonStep": 6,
+          "LessonTarget": "Pin2142"
+        },
+        "arrow": true,
+        "notice": "Mira 6/10  ·  Tap Timber again to place woodcutters.",
+        "clipped": "",
+        "actions": "",
+        "size": "1798, 812"
+      },
+      "save": {
+        "stone": 2,
+        "study": "",
+        "hp": 14,
+        "turn": 2,
+        "gold": 14,
+        "mythos": 0,
+        "era": 1,
+        "result": "",
+        "attempts": 0,
+        "revision": 9,
+        "food": 0,
+        "tech": {
+          "Forestry": true
+        },
+        "units": 3,
+        "wood": 6,
+        "found": false,
+        "crowns": 0,
+        "queues": [],
+        "pit": 0,
+        "standard": true,
+        "store": false,
+        "field": {
+          "crop": 5,
+          "reserved": {
+            "2": true
+          },
+          "sites": {
+            "3": 2078
+          },
+          "uses": {
+            "2142": 1
+          },
+          "walls": [],
+          "targets": {
+            "3": 2142
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": true
+            }
+          }
+        }
+      },
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 35,
+        "model": false
+      },
+      "visual": {
+        "": 1,
+        "Works4": "Owned/40aaff/Market_Focus",
+        "Palace": 1,
+        "Works6": "Owned/40aaff/Croft_Focus",
+        "character": false,
+        "healthUI": false,
+        "Works1": "Owned/40aaff/Aurum1_Focus",
+        "Works3": "Owned/40aaff/Timber1_Focus",
+        "fire": 0,
+        "bars": 2,
+        "Fort": "Owned/40aaff/Aureole_Focus"
+      },
+      "errors": "",
+      "features": {
+        "trades": 5,
+        "studies": 30,
+        "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+        "sites": 12,
+        "recovery": "All economic and military sites captured, ruined and restored",
+        "troops": 6,
+        "checks": 327,
+        "walls": 3
+      },
+      "guidance": {
+        "blocks": "materials, storage, crew, research, currency, exit, army cap",
+        "checks": 30,
+        "legacyCart": true,
+        "instant": "gold, Dispatch, wood, stone",
+        "crewRefund": true
+      },
+      "legacy": {
+        "ready": "Gold, wood, stone, gems. Queue, stock, siege, frost and end state.",
+        "cabinet": "16 entries, ascent multiplier + leaderboard",
+        "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+        "activeWins": 5,
+        "ascend": "standard kept, +1 starting gold",
+        "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+        "effects": "Production, travel, first conquest, siege timers and damage",
+        "caravan": "queued work only, no siege, no duplicate",
+        "islands": 5,
+        "keep": "Destroyed",
+        "reclaim": "Move and order",
+        "sites": 8,
+        "collection": "pity on third search, name validation",
+        "weather": "Frost, rain, embers, aurora",
+        "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+        "studies": 15
+      }
+    },
+    {
+      "play": {
+        "title": "Saffron",
+        "line": "Guard the Palace through turn 8.",
+        "info": {
+          "Revision": 9,
+          "Slot": "Reach",
+          "Save": "Studio",
+          "Mode": "Lesson",
+          "ControlReady": 2738
+        },
+        "arrow": false,
+        "notice": "Fir Gate  ·  Hold through turn 8",
+        "clipped": "",
+        "actions": "",
+        "size": "1798, 812"
+      },
+      "save": {
+        "stone": 2,
+        "study": "",
+        "hp": 14,
+        "turn": 3,
+        "gold": 12,
+        "mythos": 0,
+        "era": 1,
+        "result": "",
+        "attempts": 1,
+        "revision": 11,
+        "food": 0,
+        "tech": {
+          "Forestry": true
+        },
+        "units": 3,
+        "wood": 6,
+        "found": false,
+        "crowns": 0,
+        "queues": [],
+        "pit": 4,
+        "standard": true,
+        "store": false,
+        "field": {
+          "crop": 10,
+          "reserved": {
+            "2": true
+          },
+          "sites": {
+            "3": 2078
+          },
+          "uses": {
+            "2142": 1
+          },
+          "walls": [],
+          "targets": {
+            "3": 2142
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            }
+          }
+        }
+      },
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 21,
+        "model": false
+      },
+      "visual": {
+        "": 1,
+        "Works4": "Owned/40aaff/Market_Focus",
+        "Palace": 1,
+        "Works6": "Owned/40aaff/Croft_Focus",
+        "character": false,
+        "healthUI": false,
+        "Works1": "Owned/40aaff/Aurum1_Focus",
+        "Works3": "Owned/40aaff/Timber1_Focus",
+        "fire": 0,
+        "bars": 4,
+        "Fort": "Owned/40aaff/Aureole_Focus"
+      },
+      "errors": "",
+      "features": {
+        "trades": 5,
+        "studies": 30,
+        "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+        "sites": 12,
+        "recovery": "All economic and military sites captured, ruined and restored",
+        "troops": 6,
+        "checks": 327,
+        "walls": 3
+      },
+      "guidance": {
+        "blocks": "materials, storage, crew, research, currency, exit, army cap",
+        "checks": 30,
+        "legacyCart": true,
+        "instant": "gold, Dispatch, wood, stone",
+        "crewRefund": true
+      },
+      "legacy": {
+        "ready": "Gold, wood, stone, gems. Queue, stock, siege, frost and end state.",
+        "cabinet": "16 entries, ascent multiplier + leaderboard",
+        "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+        "activeWins": 5,
+        "ascend": "standard kept, +1 starting gold",
+        "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+        "effects": "Production, travel, first conquest, siege timers and damage",
+        "caravan": "queued work only, no siege, no duplicate",
+        "islands": 5,
+        "keep": "Destroyed",
+        "reclaim": "Move and order",
+        "sites": 8,
+        "collection": "pity on third search, name validation",
+        "weather": "Frost, rain, embers, aurora",
+        "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+        "studies": 15
+      }
+    },
+    {
+      "play": {
+        "title": "Saffron",
+        "line": "Guard the Palace through turn 8.",
+        "info": {
+          "Revision": 11,
+          "Slot": "Reach",
+          "Save": "Studio",
+          "Mode": "Lesson",
+          "ControlReady": 2391
+        },
+        "arrow": false,
+        "notice": "Fir Gate  ·  Hold through turn 8",
+        "clipped": "",
+        "actions": "",
+        "size": "1798, 812"
+      },
+      "save": {
+        "stone": 2,
+        "study": "",
+        "hp": 14,
+        "turn": 4,
+        "gold": 10,
+        "mythos": 0,
+        "era": 1,
+        "result": "",
+        "attempts": 2,
+        "revision": 13,
+        "food": 0,
+        "tech": {
+          "Forestry": true
+        },
+        "units": 3,
+        "wood": 6,
+        "found": false,
+        "crowns": 0,
+        "queues": [],
+        "pit": 8,
+        "standard": true,
+        "store": false,
+        "field": {
+          "crop": 15,
+          "reserved": {
+            "2": true
+          },
+          "sites": {
+            "3": 2078
+          },
+          "uses": {
+            "2142": 1
+          },
+          "walls": [],
+          "targets": {
+            "3": 2142
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            }
+          }
+        }
+      },
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 20,
+        "model": false
+      },
+      "visual": {
+        "": 1,
+        "Works4": "Owned/40aaff/Market_Focus",
+        "Palace": 1,
+        "Works6": "Owned/40aaff/Croft_Focus",
+        "character": false,
+        "healthUI": false,
+        "Works1": "Owned/40aaff/Aurum1_Focus",
+        "Works3": "Owned/40aaff/Timber1_Focus",
+        "fire": 0,
+        "bars": 4,
+        "Fort": "Owned/40aaff/Aureole_Focus"
+      },
+      "errors": "",
+      "features": {
+        "trades": 5,
+        "studies": 30,
+        "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+        "sites": 12,
+        "recovery": "All economic and military sites captured, ruined and restored",
+        "troops": 6,
+        "checks": 327,
+        "walls": 3
+      },
+      "guidance": {
+        "blocks": "materials, storage, crew, research, currency, exit, army cap",
+        "checks": 30,
+        "legacyCart": true,
+        "instant": "gold, Dispatch, wood, stone",
+        "crewRefund": true
+      },
+      "legacy": {
+        "ready": "Gold, wood, stone, gems. Queue, stock, siege, frost and end state.",
+        "cabinet": "16 entries, ascent multiplier + leaderboard",
+        "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+        "activeWins": 5,
+        "ascend": "standard kept, +1 starting gold",
+        "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+        "effects": "Production, travel, first conquest, siege timers and damage",
+        "caravan": "queued work only, no siege, no duplicate",
+        "islands": 5,
+        "keep": "Destroyed",
+        "reclaim": "Move and order",
+        "sites": 8,
+        "collection": "pity on third search, name validation",
+        "weather": "Frost, rain, embers, aurora",
+        "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+        "studies": 15
+      }
+    },
+    {
+      "play": {
+        "title": "Saffron",
+        "line": "Rivals nearby. Move a troop or shield the Palace.",
+        "info": {
+          "Revision": 13,
+          "Slot": "Reach",
+          "Save": "Studio",
+          "Mode": "Lesson",
+          "ControlReady": 2561
+        },
+        "arrow": false,
+        "notice": "Fir Gate  ·  Hold through turn 8",
+        "clipped": "",
+        "actions": "",
+        "size": "1798, 812"
+      },
+      "save": {
+        "stone": 2,
+        "study": "",
+        "hp": 14,
+        "turn": 5,
+        "gold": 8,
+        "mythos": 1,
+        "era": 1,
+        "result": "",
+        "attempts": 3,
+        "revision": 15,
+        "food": 0,
+        "tech": {
+          "Forestry": true
+        },
+        "units": 3,
+        "wood": 6,
+        "found": true,
+        "crowns": 0,
+        "queues": [],
+        "pit": 12,
+        "standard": true,
+        "store": false,
+        "field": {
+          "crop": 15,
+          "reserved": {
+            "2": true
+          },
+          "sites": {
+            "3": 2078
+          },
+          "uses": {
+            "2142": 1
+          },
+          "walls": [],
+          "targets": {
+            "3": 2142
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            }
+          }
+        }
+      },
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 21,
+        "model": false
+      },
+      "visual": {
+        "": 1,
+        "Works4": "Owned/40aaff/Market_Focus",
+        "Palace": 1,
+        "Works6": "Owned/40aaff/Croft_Focus",
+        "character": false,
+        "healthUI": false,
+        "Works1": "Owned/40aaff/Aurum1_Focus",
+        "Works3": "Owned/40aaff/Timber1_Focus",
+        "fire": 0,
+        "bars": 4,
+        "Fort": "Owned/40aaff/Aureole_Focus"
+      },
+      "errors": "",
+      "features": {
+        "trades": 5,
+        "studies": 30,
+        "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+        "sites": 12,
+        "recovery": "All economic and military sites captured, ruined and restored",
+        "troops": 6,
+        "checks": 327,
+        "walls": 3
+      },
+      "guidance": {
+        "blocks": "materials, storage, crew, research, currency, exit, army cap",
+        "checks": 30,
+        "legacyCart": true,
+        "instant": "gold, Dispatch, wood, stone",
+        "crewRefund": true
+      },
+      "legacy": {
+        "ready": "Gold, wood, stone, gems. Queue, stock, siege, frost and end state.",
+        "cabinet": "16 entries, ascent multiplier + leaderboard",
+        "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+        "activeWins": 5,
+        "ascend": "standard kept, +1 starting gold",
+        "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+        "effects": "Production, travel, first conquest, siege timers and damage",
+        "caravan": "queued work only, no siege, no duplicate",
+        "islands": 5,
+        "keep": "Destroyed",
+        "reclaim": "Move and order",
+        "sites": 8,
+        "collection": "pity on third search, name validation",
+        "weather": "Frost, rain, embers, aurora",
+        "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+        "studies": 15
+      }
+    }
+  ]
+}
