@@ -291,6 +291,29 @@ function T.canHit(b,u,id)
  return T.distance(b,u.i,id)<=T.range(u) and T.sight(b,u.i,id)
 end
 function T.price(j) return j==10 and 3 or 2 end
+-- A free bed and a walkable deployment square are different requirements.
+function T.training(s,j)
+ local b=s.battle
+ if not T.available(b,10) then return "Build or restore your military base.","Base" end
+ if not T.allies[j] then return "Choose a troop.","Train" end
+ if j~=6 and j>s.era then return "Unlock on island "..j..". You are on island "..s.era..".","Island" end
+ local n,cap=T.capacity(b)
+ if n>=cap then
+  for p=11,13 do
+   if not T.available(b,p) then
+    return T.site(b,p) and "Restore an outpost to regain 2 slots." or "An outpost adds 2 slots for 2 gold.","Post",p
+   end
+  end
+  return "All three posts active. Army at full capacity.","Roster"
+ end
+ for _,id in T.moves(b,T.site(b,10)) do
+  if not T.address(b,id) then
+   if s.gold<4 and s.diamonds<1 then return "Need "..(4-s.gold).." more gold or 1 gem.","Funds" end
+   return nil,nil,id
+  end
+ end
+ return "No exit. Move a unit off an unwalled tile beside the base.","Exit"
+end
 function T.fieldOrder(s,op,a,x,y)
  local b=s.battle local f=b.field
  local j,id=tonumber(a),tonumber(x)
@@ -305,7 +328,7 @@ function T.fieldOrder(s,op,a,x,y)
   if job and not s.tech[job[1]] then return nil,"Research "..job[1].." first" end
   if not id or not table.find(T.pads(s,j),id) then return nil,"Choose a free foundation" end
   local cost=T.price(j)
-  if s.gold<cost then return nil,"Collect "..cost.." gold" end
+  if s.gold<cost then return nil,"Need "..(cost-s.gold).." more gold ("..s.gold.."/"..cost..")." end
   if y and tonumber(y)~=0 then
    local target=tonumber(y)
    if not target or not job or T.land(s,target)~=job[2] then return nil,"Choose a matching deposit" end
@@ -326,13 +349,9 @@ function T.fieldOrder(s,op,a,x,y)
   f.walls[key]={a=j,b=id,level=level,hp=4*level}
   return "Wall · level "..level.." · "..4*level.." HP"
  elseif op=="Train" then
-  if not T.available(b,10) then return nil,"Build or reclaim the military base" end
-  if not T.allies[j] or j~=6 and j>s.era then return nil,"Reach this island first" end
+  local problem,_,spawn=T.training(s,j)
+  if problem then return nil,problem end
   local n,cap=T.capacity(b)
-  if n>=cap then return nil,"Build an army outpost for +2 spaces" end
-  local spawn
-  for _,i in T.moves(b,T.site(b,10)) do if not T.worker(b,i) and not T.address(b,i) then spawn=i break end end
-  if not spawn then return nil,"Clear a square beside the base" end
   if x=="Gold" and s.gold>=4 then s.gold-=4
   elseif x=="Gems" and s.gold<4 and s.diamonds>=1 then s.diamonds-=1
   else return nil,"Train for 4 gold or use 1 gem if short" end
@@ -345,7 +364,7 @@ function T.fieldOrder(s,op,a,x,y)
  local w=f.crew[a]
  if op=="HireJob" then
   if w then return nil,"Already staffed" end
-  if s.gold<2 then return nil,"Need 2 gold to hire" end
+  if s.gold<2 then return nil,"Need "..(2-s.gold).." more gold to hire ("..s.gold.."/2)." end
   local i=T.steps(s,j,true)[1]
   if not i then return nil,"Clear a tile next to the site" end
   f.crew[a]={i=i,used=false,worked=false} s.gold-=2

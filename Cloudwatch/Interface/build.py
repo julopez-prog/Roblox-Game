@@ -47,7 +47,7 @@ def medal(name,x,y,d,c):
   values=" ".join(f"{u:.2f},{v:.2f}" for u,v in pt)
   g.append(f'<polygon fill="#{color}" stroke="#{color}" stroke-width=".32" points="{values}"/>')
  g.append('</g>')
-for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Yards','PRODUCTION YARDS',''],['Ownership','CONTROL OF THE GOLD MINE',''],['Wheel','RESEARCH   /   FIELD TRADES',''],['Train','MILITARY BASE   /   TRAIN',''],['Field','FIELD STRUCTURES','']]):
+for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Yards','PRODUCTION YARDS',''],['Ownership','CONTROL OF THE GOLD MINE',''],['Wheel','RESEARCH   /   FIELD TRADES',''],['Train','MILITARY BASE   /   TRAIN',''],['Field','FIELD STRUCTURES',''],['Tasks','TASKS   /   AVAILABLE NOW',''],['Queue','WORK QUEUE   /   RESERVATIONS',''],['Mira','MIRA   /   ONE STEP AT A TIME','']]):
  text=[]
  g=['<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">']
  rect(1,1,918,518,ink,K['line'],18)
@@ -80,12 +80,13 @@ for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Y
    rect(x+52,32,1,36,J['shade'],J['shade'],0)
   rect(819,26,77,50,K['tile'],K['line'],4);label('Menu',858,51,14,K['paper'])
   rect(19,98,96,48,K['tile'],K['line'],4);label('Orders',67,122,15,K['paper'])
+  rect(19,152,96,48,K['tile'],K['line'],4);label('Tasks',67,176,15,K['paper'])
   rect(158,98,404,45,J['glass'],J['bezel'],4)
   label('Island 1  ·  Beacon by 5 or −5 HP/turn',360,115,14,gold)
   for k in range(8):rect(172+k*47,133,41,2,gold if k==0 else J['shade'],J['shade'],0)
   for k,(asset,tag) in enumerate([('Timber1','Woodcutters'),('Aureole','Palace'),('Market','Market'),('Palisade','Wall'),('Croft','Farm'),('Bore1','Quarry')]):
    x=109+(k%3)*184
-   y=222+(k//3)*148
+   y=250+(k//3)*135
    medal(asset,x,y,114,gold if k==0 else K['line'])
    label(tag,x,y+69,13,K['paper'])
   rect(601,158,298,263,K['card'],J['bezel'],6)
@@ -141,14 +142,44 @@ for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Y
    rect(x-134,y-65,268,137,'112B3D',c)
    medal(model,x-68,y,99,c)
    label(kind,x+51,y-14,17,c)
-   label('4 gold' if j<2 else 'Island '+str(j),x+51,y+16,13,faint)
-  label('1 / 3 spaces    ·    Ready instantly    ·    Spend 1 gem if gold is short',460,462,16,mint)
+   label('1 slot · 4 gold' if j<2 else 'Island '+str(j),x+51,y+16,13,faint)
+  label('1 / 3 slots used    ·    1 per troop    ·    Spend 1 gem if gold is short',460,462,16,mint)
  elif i==8:
   for j,(kind,model,sub) in enumerate([('Hunting lodge','Lodge','Hire a hunter'),('Woodcutters','Timber1','Hire a lumberjack'),('Farm','Croft','Collect food'),('Military base','Barracks','Train troops'),('Army outpost','Outpost','Heal and support'),('Wall','Palisade','Upgrade an edge')]):
    x,y=172+288*(j%3),175+193*(j//3)
    medal(model,x,y-13,127,gold)
    label(kind,x,y+69,17,K['paper'])
    label(sub,x,y+91,14,mint)
+ elif i==9:
+  rect(42,107,134,52,K['tile'],K['line'],5);label('Orders',109,133,16,K['paper'])
+  rect(42,169,134,52,gold,gold,5);label('Tasks',109,195,16,ink)
+  label('Pick a suggestion. Each order updates the list.',526,96,15,mint)
+  for j,(asset,action,sub) in enumerate([('Croft','Work queue','1 crew busy'),('Aurum1','Claim gold','+4 now'),('Timber1','Gather wood','+4 now'),('Longbow','Archer','Strike in range')]):
+   x=212+320*(j%2);y=133+(j//2)*129
+   rect(x,y,300,112,K['tile'],K['line'])
+   medal(asset,x+58,y+56,84,gold)
+   label(action,x+196,y+43,18,K['paper']);label(sub,x+196,y+71,15,mint)
+  label('Tap a cart or a worker to claim a free harvest.',526,428,16,gold)
+ elif i==10:
+  for j,(asset,tag,head,lines,cta) in enumerate([
+    ('Aureole','WHAT YOU NEED','Palace 2',['Cost 12 wood, 6 stone.','Wood 8/8. Need 4 more.','Increase the storage limit.'],'Build Storehouse'),
+    ('Market','0/1 CREWS FREE','Storehouse',['1 turn left.','End turn to finish work.','Cancel to return 4 gold, 6 wood.'],'Cancel job?'),
+    ('Longbow','1 SLOT PER TROOP','Archer',['7 HP, 3 damage, 3 range.','0 of 3 army slots free.','Outpost adds 2 slots.'],'Outpost · 2 gold')]):
+   x=167+293*j
+   rect(x-136,91,272,377,K['card'],K['line'],6)
+   label(tag,x,119,13,mint);medal(asset,x,194,105,gold);label(head,x,268,21,K['paper'])
+   for row,t in enumerate(lines):label(t,x,309+row*25,13,faint)
+   rect(x-111,389,222,49,K['tile'],gold,6);label(cta,x,414,16,gold)
+ elif i==11:
+  label('04 / 10     •     Forestry',460,99,17,mint)
+  for j,(asset,tag) in enumerate([('Bore1','Mining'),('Forestbank','Forestry'),('Lode','Geology')]):
+   x=205+j*255
+   c=gold if j==1 else K['line']
+   medal(asset,x,225,139,c);label(tag,x,323,19,c)
+  g.append(f'<polygon points="341,208 372,225 341,242 349,225" fill="#{gold}"/>')
+  rect(51,382,818,83,K['card'],K['line'],7)
+  medal('SunwardGuard',104,423,65,mint)
+  label('Mining won’t unlock cutting. Choose Forestry to unlock woodcutters.',489,423,15,K['paper'])
  else:
   medal('Haven1',294,270,208,gold)
   medal('Harrier',626,270,208,gold)
@@ -167,8 +198,8 @@ async function main() {
   const center=figma.viewport.center;
   const sheet=figma.createFrame();
   sheet.name="Cloudmarch / Crown Passage";
-  sheet.resize(2880,1680);
-  sheet.x=center.x-1440; sheet.y=center.y-840;
+  sheet.resize(2880,2230);
+  sheet.x=center.x-1440; sheet.y=center.y-1115;
   sheet.fills=[{type:'SOLID',color:{r:.02,g:.045,b:.105}}];
   for(let j=0;j<boards.length;j++) {
     const b=boards[j];

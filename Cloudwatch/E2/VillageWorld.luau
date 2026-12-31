@@ -30,6 +30,18 @@ function W.open(record,mini,seed)
   if record.era and not record.battle.field then
    record=copy(record) Reach.init(record,true)
   end
+  -- Settle an older save's already dispatched cart once, on a private copy.
+  if record.battle and record.battle.field then
+   for i,j in record.queues do
+    if j.kind=="Collect" then
+     record=copy(record)
+     local n=math.min(record.pit,record.tech.Dispatch and 8 or 4)
+     record.pit-=n record.gold+=n table.remove(record.queues,i)
+     record.progress=record.progress or {} record.progress.cart=true
+     break
+    end
+   end
+  end
   return record
  end
  assert(not mini and Old.valid(record),"Unknown legacy save")
@@ -375,8 +387,12 @@ local function apply(s,op,roll)
    if j==3 then n=B.load(s) elseif j==5 then n=2+B.tier(s,5)+(s.tech.Masonry and 1 or 0) elseif j==2 then n=B.tier(s,2) end
    if kind~="Herd" then uses=3 end
    w.worked=true
-   n=math.min(n,B.limit(s,key)-s[key])
-   if n<=0 then return nil,"Make room in your stores" end
+   local reserved=W.reserved(s)[key] or 0
+   n=math.min(n,B.limit(s,key)-s[key]-reserved)
+   if n<=0 then
+    if reserved>0 then return nil,reserved.." "..key.." slots held for refunds. Finish the queued work first." end
+    return nil,key.." full ("..s[key].."/"..B.limit(s,key).."). Spend some"..(s.store and " first." or " or build a Storehouse.")
+   end
   end
   if kind=="Herd" then
    if not s.tech.Hunting then return nil,"Research Hunting first" end
@@ -387,7 +403,7 @@ local function apply(s,op,roll)
   s[key]+=n
   if f then
    local count=(f.uses[a] or 0)+1
-   if count<uses then f.uses[a]=count return "+"..n.." "..key.." · "..(uses-count).." harvests left" end
+   if count<uses then f.uses[a]=count return "+"..n.." "..key.." · "..(uses-count)..(uses-count==1 and " harvest left" or " harvests left") end
    f.uses[a]=nil
   end
   local owner=slot and s or s.battle
@@ -493,9 +509,9 @@ local function apply(s,op,roll)
  if k=="Cancel" then
   local index=tonumber(a) local j=s.queues[index]
   if not j then return nil,"Job already finished" end
-  B.change(s,j.cost,1)
   table.remove(s.queues,index)
-  return "Cancelled "..j.kind.." / "..(next(j.cost) and B.words(j.cost).." returned" or "crew released")
+  for key,n in j.cost do deliver(s,key,n) end
+  return "Cancelled "..B.project(j.kind).." / "..(next(j.cost) and B.words(j.cost).." returned" or "crew released")
  end
  if k=="Scrap" then
   if s.frame==0 or queued(s,"Workshop") then return nil,"Cancel a partial workshop first" end
@@ -514,7 +530,12 @@ local function apply(s,op,roll)
   slot=s.frame rot=B.at(s,slot).rot price={wood=4,stone=2} k="Workshop"
  elseif k=="Collect" then
   if not Reach.available(s.battle,1) then return nil,"Reclaim the gold mine in Defense" end
-  if s.pit==0 then return nil,"Mine pays at turn end" end
+  if s.pit==0 then return nil,"Mine empty. End turn for +"..B.harvest(s).." gold in the cart." end
+  if f then
+   local amount=math.min(s.pit,s.tech.Dispatch and 8 or 4)
+   s.pit-=amount s.gold+=amount
+   return "+"..amount.." gold now · "..s.pit.." left at the mine"
+  end
  elseif k=="Salvage" then
   if s.wood>=B.limit(s,"wood") then return nil,"Wood storage full" end
  elseif k=="Search" then
@@ -538,12 +559,28 @@ local function apply(s,op,roll)
  elseif (k=="Mine"..(s.mine+1) or k=="Hall"..(s.hall+1)) and B.prices[k] then
   -- Fixed next tier only.
  else return nil,"Unknown order or tier" end
- if queued(s,k) then return nil,"Already in progress" end
- if #s.queues>=(s.hall>=2 and 2 or 1) then return nil,"Crew busy / see work queue" end
- if B.short(s,price) then return nil,B.short(s,price) end
+ local reasons={}
+ if queued(s,k) then
+  for _,j in s.queues do if j.kind==k then return nil,B.project(k).." underway. Finish in "..B.time(j.left).."." end end
+ end
+ for _,key in B.resources do
+  local need=price[key] or 0
+  if need>B.limit(s,key) then
+   local expanding=queued(s,"Store")
+   table.insert(reasons,(expanding and "Finish Storehouse" or "Build Storehouse").." ("..key.." "..s[key].."/"..B.limit(s,key)..", need +"..(need-s[key])..").")
+  elseif need>s[key] then
+   table.insert(reasons,"Need "..(need-s[key]).." more "..(key=="diamonds" and "gems" or key).." ("..s[key].."/"..need..").")
+  end
+ end
+ if #s.queues>=(s.hall>=2 and 2 or 1) then
+  local first=s.queues[1]
+  for _,job in s.queues do if job.left<first.left then first=job end end
+  table.insert(reasons,"Crew on "..B.project(first.kind).." for "..B.time(first.left)..".")
+ end
+ if #reasons>0 then return nil,table.concat(reasons," ") end
  paid()
  table.insert(s.queues,{kind=k,left=left,cost=copy(price),slot=slot,rot=rot})
- return k.." booked / "..left.." turn(s)"
+ return B.project(k).." started · "..B.time(left).." left"
 end
 function W.preview(s,op)
  local temp=copy(s)
@@ -557,9 +594,19 @@ local dispatch={
  [3]={"Gather","Wood","Gather wood",3},
  [5]={"Quarry","Stone","Quarry stone",4},
 }
+function W.instant(s,op)
+ if not s.battle or not s.battle.field then return false end
+ local id=op:match("^Harvest:(%d+)$")
+ return op=="Collect" or op=="Reap" or (id~=nil and Reach.land(s,tonumber(id))~="Herd")
+end
 function W.offer(s,site)
  local f=s.battle and s.battle.field
  if f and s.battle.result=="" then
+  if site==1 then
+   if s.pit<=0 or not Reach.available(s.battle,1) then return end
+   local n=math.min(s.pit,s.tech.Dispatch and 8 or 4)
+   return {op="Collect",label="Claim gold",amount=n,kind="Gold",index=2,turns=0,desc="+"..n.." gold now"}
+  end
   if site==6 and f.crop>0 and Reach.available(s.battle,6) then return {op="Reap",label="Collect food",amount=f.crop,kind="Food",index=7,turns=0,desc="+"..f.crop.." food now"} end
   local job=Reach.jobs[site]
   local w=f.crew[tostring(site)]
@@ -596,7 +643,7 @@ function W.order(old,q,roll)
    return old,r,true
   end
  end
- if old.revision~=q.rev then return nil,"Village changed. Review the latest price." end
+ if old.revision~=q.rev then return nil,"Village changed. Open the action again for its new price." end
  local s=copy(old)
  local msg,err=apply(s,q.op,roll)
  if not msg then return nil,err end
@@ -614,6 +661,7 @@ function W.order(old,q,roll)
   for _,j in old.queues do if j.kind=="Collect" then s.progress.cart=true msg="Cart delivered · +"..math.min(old.tech.Dispatch and 8 or 4,old.pit).." gold" end end
  elseif q.op:match("^Harvest:") and s.wood>old.wood then s.progress.delivery=true
  elseif q.op=="Gather" then msg="Gathering queued · +"..s.tasks.wood.qty.." at turn end"
+ elseif q.op=="Collect" and s.battle and s.battle.field then s.progress.cart=true
  elseif q.op=="Collect" then msg="Cart booked · +"..math.min(s.tech.Dispatch and 8 or 4,s.pit).." gold at turn end"
  elseif q.op=="Study:Drill" or q.op=="Mine2" or q.op:find("^Build:Store:") then s.progress.invested=true end
  if q.op~="End" then note(s,msg,q.op:split(":")[1]) end

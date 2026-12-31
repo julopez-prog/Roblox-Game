@@ -24,6 +24,9 @@ function Stage.open(self)
  local deck=V.box(self.scene,v(0,-26,0),v(1550,2,1550),"285069")
  deck.Material=Enum.Material.Slate deck.CastShadow=false deck.Name="Cloud shadow"
  self.deck=deck
+ self.halo=Instance.new("BloomEffect")
+ self.halo.Name="Beacon glint" self.halo.Size=15 self.halo.Intensity=.12 self.halo.Threshold=1.28
+ self.halo.Parent=light
  self.tone=Instance.new("ColorCorrectionEffect",light)
  self.tone.Name="Evening light" self.tone.Saturation=.045 self.tone.Contrast=.04
  c.CameraType=Enum.CameraType.Scriptable
@@ -60,7 +63,7 @@ function Stage.close(self)
  self.watch:Disconnect()
  self.scene:Destroy()
  for _,o in self.archived do o.Parent=workspace end
- self.tone:Destroy()
+ self.halo:Destroy() self.tone:Destroy()
  for k,val in self.oldLight do light[k]=val end
  local c=workspace.CurrentCamera
  if c then c.CameraType,c.CFrame,c.FieldOfView,c.Focus=table.unpack(self.oldCamera) end

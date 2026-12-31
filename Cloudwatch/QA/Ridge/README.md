@@ -1,28 +1,38 @@
-# Cloudmarch · Research and field orders
+# Cloudmarch • Field guide verification
 
-[Open the place](../../Cloudwatch.rbxl) · [Five Studio runs](studio.json) · [Binary audit](binary.json) · [Map sweep](sweep.json) · [How to play](../../README.md)
+[Play the place](../../Cloudwatch.rbxl) · [13 connected runs](studio.json) · [Binary audit](binary.json) · [Map sweep](sweep.json) · [Controls](../../README.md) · [Look development](../../LookDev/M2.md)
 
-## Studio run log
+Saved to the connected Cloudmarch place as **version 46** and to the standalone Cloudwatch.rbxl. The place was saved in Studio. It was not published to players. The earlier [version 41 report](studio-v41.json) covers the previous field trades release.
 
-Each Play session started from Edit in the connected Cloudmarch Studio place. The isolated Cloudmarch_E2_Checks DataStore used a fresh trial prefix and map seed 9. Server reads bypassed the cache. The next launch reloaded each saved revision. No production player key was used. The trial attributes were removed before saving.
+## Connected Studio playtests
 
-| Play | Start → end revision | Observed outcome |
+The runs used the same isolated test campaign in Cloudmarch_E2_Checks with seed 9. A separate server-side [readback](readback.luau) bypassed the cache after each run and validated the record. The next run's first client revision matched the last readback in all 12 transitions. No test used public player records. Trial attributes were removed before saving. The records below cover an iterative debugging pass. Runs 5–8 included the updated deployment text and the correction that removed a duplicate Storehouse option. Runs 9–13 used the final scripts, including the singular harvest receipt fix.
+
+| Run | Loaded → saved | Observed in play |
 |---|---|---|
-| 1 | 0 → 6 | Opted in on test profile, studied Forestry, placed woodcutters, hired, walked two tiles and cut wood. Stores changed from 2 to 6. |
-| 2 | 6 → 10 | Captured the beacon, collected 5 food, placed a base, opened the archer card and trained for 4 gold. |
-| 3 | 10 → 15 | Placed an outpost. Checked the living roster and 5 spaces. Ordered the gold cart, built a wall and upgraded it to level 2. |
-| 4 | 15 → 26 | Read the saved level 2 edge, upgraded to level 3, used shields and won the first defense. |
-| 5 | 26 → 27 | Reloaded the victory, advanced to island 2, verified crown, retained Forestry and new field state. |
+| 1 | 0 → 2 | [Early end](Screens/MissTurn.jpg), [wrong move](Screens/MissBeacon.jpg) and [wrong study](Screens/MissResearch.jpg) stayed on target. Forestry pending. |
+| 2 | 2 → 5 | Finished research. Rejected [wrong plot](Screens/MissBuild.jpg). Built and [hired](Screens/Hired.jpg). |
+| 3 | 5 → 9 | Restored worker, cut timber, blocked [wrong claim](Screens/MissCart.jpg), collected [gold](Screens/InstantGold.jpg) and food. [Tasks](Screens/TaskBoard.jpg) led to the Palace and [storage requirement](Screens/NeedStore.jpg). |
+| 4 | 9 → 13 | Reopened [queue](Screens/QueueOpen.jpg), checked [cancellation refund](Screens/Refund.jpg), finished the Storehouse, gathered wood and gold, started Mining. |
+| 5 | 13 → 18 | Built a quarry via Tasks, hired, walked and collected stone immediately. |
+| 6 | 18 → 21 | Claimed mine gold and built a military base. Checked [archer stats](Screens/Archer.jpg) and trained immediately. |
+| 7 | 21 → 23 | Trained a second recruit. Confirmed [0 of 3 slots free](Screens/ArmyLimit.jpg). |
+| 8 | 23 → 27 | Stone 5 → 8 and [wood 4 → 8](Screens/WoodNow.jpg) on turn 5. Claimed gold and placed an [outpost](Screens/Outpost.jpg). |
+| 9 | 27 → 29 | [Two of five slots free](Screens/PostSlots.jpg) with a blocked physical exit. Shield and end turn. |
+| 10 | 29 → 31 | Continued the defense. Shield consumed two wood and the pit reached 8. |
+| 11 | 31 → 33 | Kept all 14 Palace HP. Pit reached 12 and wood fell to 2. |
+| 12 | 33 → 35 | Defended through turn 8 and [won](Screens/Hold12.jpg) with one crown. |
+| 13 | 35 → 36 | Loaded the victory, advanced to [Ember Steps](Screens/SecondIsland.jpg), retained the Storehouse and both studies. Local work crews reset. |
 
-[Orders](Screens/OrdersFinal.jpg) · [Wheel](Screens/TreeFinal.jpg) · [Narrow screen](Screens/ResearchCircle.jpg) · [Worker](Screens/CrewField.jpg) · [Army](Screens/TrainCards.jpg) · [Outpost](Screens/OutpostAlive.jpg) · [Upgraded wall](Screens/WallThree.jpg) · [Victory](Screens/FieldVictory.jpg) · [Island two](Screens/IslandTwo.jpg)
+Every run included the 327-order [field suite](field-tests.luau), the [legacy suite](features.luau), avatar absence, world visuals, and server and client error checks. Runs 5–13 also exercised 30 additional [claim and blocker checks](guidance.luau), including replay protection, a legacy cart, reserved refunds, full roster, blocked exit, storage cap and insufficient currency. DataStore access was verified with Studio. A test campaign cannot establish availability for all live clients.
 
-## Coverage and limits
+## Other checks
 
-- Each Studio run also ran [field-tests.luau](field-tests.luau) on the server. It checked 327 orders with duplicate receipts, locked and invalid actions, 30 studies, five trades, gold and gem training for six troops, population, worker refresh, attack sight, wall breaches and upgrades, friendly and lost posts, and 12 sites taken, destroyed and recovered. [features.luau](features.luau) isolates the previous economy for compatibility checks. The legacy tests bypass field initialization only in their test fixtures.
-- No character spawned in the five sampled sessions. The health interface stayed off. In a separate local session, the camera recovered after a scene interruption. All 21 damaged model variants passed the fire and reduced motion checks. The local audio probe observed 6,291 frames in 105 seconds, two music loops, zero missing scenes, stops or stalls, and 71 loaded audio players. This measures local playback. Public audio IDs still need a separate release step.
-- [The map runner](check.mjs) verified 1,000 distinct seeds, 20,000 district slots and four defended bridge configurations per map. No fallback maps or passive wins occurred. [The campaign runner](progress.mjs) checked ten five-island campaigns. These are automated rules checks. The five Studio runs exercised the table above, with additional server fixtures for cases such as the gem fallback.
-- The [Blender file](../../E2/Ridge/Frontier.blend) includes new lodges, bases and outposts with damaged variants. The [local Figma kit](../../Interface/README.md) was tested with its offline importer mock. The release uses Roblox controls and the same models in Studio. No online Figma file was changed.
-- The audit compares 20 Studio source fingerprints before and after testing and reads all executable sources directly from the saved place. Earlier evidence is available in commit `33fee04`.
+- [Panel checks](panels.luau) ran against the final local client. A Palace with 8/8 wood and 8 stone showed the shortage of 4 wood and offered the Storehouse. With the Storehouse already queued it showed the remaining crew time and suppressed the duplicate plan.
+- [Layout checks](layout.luau) changed the UI layout reference size in a local Studio playtest. The blocked Palace, Tasks and Queue had zero visible clipped labels at 390 × 790, 720 × 390, 1024 × 760 and 1366 × 768. These are simulated dimensions. No physical phone or controller was tested.
+- The [audio and frame probe](probe.luau) monitored the local Studio playhead for 105 seconds in two runs. The undisturbed pass sampled 6,301 frames at 60 FPS mean and 17.9 ms p95, with two loops and no recorded audio stalls, stops or missing scenes. The stress pass included deliberate removal of terrain and camera replacement and counted one missing frame. [Recovery](recover.luau) restored both with zero measured camera drift. All 71 local AudioPlayers reported ready in the stress pass. These checks measure playback state, not perceived sound quality.
+- The terrain sweep used 1,000 distinct seeds, 4,000 defended runs, 20,000 plot checks and 100 duplicate scenarios. No fallback worlds or passive wins. Ten progression simulations finished 50 islands. The local Figma mock checked 12 frames and 182 editable labels. The Blender 5.3.1 background render saved [FirstLight.png](../../LookDev/FirstLight.png) from 44 scene objects and 104 materials.
+- The saved file contained 63 script records. The binary audit found 44 matching source files directly, including every redesigned script. It also checked older baseline fingerprints, atlas geometry and all bundled Ogg files. Twenty final module fingerprints matched the local place, connected place and exported sources.
 
 ## Reproduce the automated checks
 

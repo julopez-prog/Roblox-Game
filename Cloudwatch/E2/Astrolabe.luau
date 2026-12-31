@@ -37,7 +37,7 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
  end
  function self:tick(dt,blocked)
   local o=self.owner
-  if blocked or ui.busy or not o or not o.Parent or not o.Visible or ui.pref.paused or ui.pref.skip or layer.Visible then arrow.Visible=false return end
+  if blocked or ui.busy or not o or not o.Parent or not o.Visible or ui.pref.paused or ui.pref.skip or (layer.Visible and ui.page~="Research") then arrow.Visible=false return end
   local p=o.AbsolutePosition-gui.AbsolutePosition
   local size=o.AbsoluteSize
   if o.Parent:IsA("ScrollingFrame") and (p.Y<o.Parent.AbsolutePosition.Y-gui.AbsolutePosition.Y-1 or p.Y+size.Y>o.Parent.AbsolutePosition.Y-gui.AbsolutePosition.Y+o.Parent.AbsoluteSize.Y+1) then arrow.Visible=false return end
@@ -52,7 +52,7 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
   arrow.Position=off(x,y) arrow.Visible=true
   if idle>=10 and o:FindFirstChild("Edge") then o.Edge.Thickness=2 end
   if idle>=15 and not self.reminded and ui.page=="Lesson" then
-   self.reminded=true gui.Explain.Visible=true gui.Explain.Position=gui.World.Position+UDim2.fromOffset(0,54)
+   self.reminded=true if ui.step then gui.Receipt.Text="Mira · "..(ui.correction or ui.step.msg).."  Tasks pauses the guide." end
   end
  end
  local function plate(parent,id,x,y,w,h,c,r,border)
@@ -157,6 +157,7 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
    local x,y=v[1],v[2]
    local c=s.tech[key] and "80FFD8" or selected and gold or locked and "859AB5" or sky
    local o=button(circle,it.id,"",function() ui.studyFocus=key it.fn() end,"132438")
+   if ui.step and it.id==ui.step.id then self:aim(o) end
    bounds(o,x-46,y-36,92,72)
    o.BackgroundTransparency=1 o.Edge.Enabled=false
    medallion(o,v[3],46,21,41,c,false)
@@ -173,7 +174,12 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
   local back=button(strip,"Close","‹ Back",function() ui:back() end,mid)
   bounds(back,5,3,78,36)
   local line=ui.studyFocus and B.tech[ui.studyFocus]
-  title(strip,line and "RESEARCH   /   "..line[2] or "RESEARCH   /   30 studies",84,0,w-88,43,w<470 and 13 or 17,gold)
+  local prompt=ui.step and ("Mira · "..(ui.correction or ui.step.msg))
+  local ribbon=title(strip,prompt or line and "RESEARCH   /   "..line[2] or "RESEARCH   /   30 studies",84,0,w-88,43,w<470 and 13 or 17,gold)
+  if prompt then
+   ribbon.TextWrapped=true ribbon.TextScaled=true
+   local constraint=Instance.new("UITextSizeConstraint",ribbon) constraint.MaxTextSize=15
+  end
  end
  local function cards(host,w,h,items,p)
   if h<186 or w<286 then return end

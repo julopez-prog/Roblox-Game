@@ -1,6 +1,6 @@
 {
   "unchangedFromE1": 41,
-  "place": "3597ef31f03c2529ce2f69ce789a9ff5131e51edef199e548f441ee2dfb7d077",
+  "place": "6f71e5aa2acd3478ca6fe315dd8427fc8b242bdcc3f246dd2fc211ed957f60a7",
   "count": 63,
   "matches": {
     "CloudClient": "6397bcf5798692a84263f66d88e7c95d558a7fe8ff99cb1959aa3e3a21ad49d1",
@@ -22,22 +22,22 @@
     "SaffronView": "bd2220127277043040b34d85b1e77b9e26ed81ffbf7b55a61443afa7908ed379",
     "E1Client": "b9cb3e2978a6478a7a2e1001f849e6da41a7e8904fabda12b312b1145f8fd18d",
     "LanternAtlas": "66c3817991932aae5ce8fe348fe3876e9caca5cc8befba08082ef53596c076d3",
-    "Reach": "adf055c1098fcea8194c9b99ef8fff5103e52e4fd9d17bb9d0ec6d9473be3205",
-    "VillageBook": "c43a1813698998c5a264c4b4050a951bd52d93174f39c97b4425df1f8f7cfc9b",
-    "VillageWorld": "3ee5c976d2809b67646178fe1e39d1de209b33ac74158e803efa8afa8c507510",
+    "Reach": "fc70b1d95e3a99a338773b5447c8a96b8163244f0322fef0b7c4e73977a49f28",
+    "VillageBook": "0ccd36d34db394443a35daffeaf1402cea236331450b25e68fb64b420edb61c6",
+    "VillageWorld": "06711f210794940554dacdea5789fa420a9624bc62719c9119ac1717706f90ea",
     "Islands": "46939e9dbeca1c3ea0bda8b081d312427693b02f433279f6459a844648c476f0",
-    "Orders": "8111381dc70bf77d70fd4f2f0e1d007f60e9fb2846fb9075aec5ada02e30ebf4",
-    "Expedition": "37e11e0abe98f92e3b63aa4d50ea04c1e79b519864e3a7090efe3d7459bb622a",
+    "Orders": "ad196d5dad685e277717df6c92bd7b258838ccf7cc07c42071bb8b400d820522",
+    "Expedition": "5cd8aabd244ce2e1ae6d1f06b33d6cdfdc36fd6f4fd6e03b64d8d8a765433069",
     "Watershed": "c3e2f0f8c6bba7e6e5edb11601c7718944abadaeaf355c20bb260218fff690b3",
     "AsterAtlas": "73f7c9e3efa48c9cf1045c41aa4196134600d3f6cb0b93d579f21b3978313d8f",
-    "Starfield": "bb8da0f001bb51be86bfe518470f8bffdb03b1ff62326075b67cdcc0cc4cc7c0",
-    "Astrolabe": "e758d80ed77d38636ab0ff6c1bf57bafad44b4f59767cee2cd4ae2c00e60a93e",
-    "Helm": "cef5926665bd10edecb98f9cecf1f95a6ce3e715fa5edd8e628993c6b8378971",
+    "Starfield": "830a677cf05c8c5db75598c0102780c96d5c21e366d3bc83e9cc24d39aea1083",
+    "Astrolabe": "113126ddbeb8fccfdd6afd203887e6f445743bc2e035a3dd00e0073e234e6130",
+    "Helm": "83fd6c13ce9fd2a0fa9fb127c697173033d0588dbc70ee9f109db96579fd1f02",
     "Labels": "13dd61b57cb559473426b2df9fee790057d7f084d79c8c5d3f7e09e5bdf93196",
     "Gestures": "443e6458ad23c4fdfda557bcb67db4f5c857fda566371ad67bed29d543e25bd6",
-    "RangeStage": "cd6b5c2daf001ece93a8579637ab0803fca761da245750bf19898ee6fa9c7725",
+    "RangeStage": "a2d58cb78c3ee39732a9b2bf83ca0119b6ac367a0d8314b41ae87bcce279f9f8",
     "Instruments": "68cfdba0773085ae7e6cbc94e9ac84b8f3b88708c204d97dd05801169249266e",
-    "EventFXService": "f3e0e8861cdd291123188f392e3d67156d30e1738c47a0e1f91c20ca6c59393c",
+    "EventFXService": "ed0de95cacaafd2622a54ec9b64f4a6490aedbbc71d541c785f013d1f8a72a1e",
     "WreckAtlas": "15a88bb5066e5f64b8347e5f06b430c4425ef232adcb041bb6ac93487b27fe71",
     "FrontierAtlas": "1c63576dd1048f6ebf619bf68a6c0f6432b60da3878dfc530e52b1f5c5af6f41",
     "TideTests": "254349f0a00a64ef86c1bac9e0bdf6d6b282c8b6c91939494aa414f31057679d",
@@ -49,6 +49,14 @@
     "E2Server": "78c8cb887c4e7ea4fb432ab6b6fa86031efea2a6788319c612d94f1c13903329"
   },
   "captures": {
+    "Archer.jpg": [
+      1798,
+      812
+    ],
+    "ArmyLimit.jpg": [
+      1798,
+      812
+    ],
     "BattleResult.jpg": [
       563,
       812
@@ -73,8 +81,20 @@
       542,
       812
     ],
+    "Hired.jpg": [
+      1798,
+      812
+    ],
+    "Hold12.jpg": [
+      1798,
+      812
+    ],
     "Hunting.jpg": [
       1266,
+      812
+    ],
+    "InstantGold.jpg": [
+      1798,
       812
     ],
     "IslandTwo.jpg": [
@@ -89,12 +109,40 @@
       1266,
       812
     ],
+    "MissBeacon.jpg": [
+      1798,
+      812
+    ],
+    "MissBuild.jpg": [
+      1798,
+      812
+    ],
+    "MissCart.jpg": [
+      1798,
+      812
+    ],
+    "MissResearch.jpg": [
+      1798,
+      812
+    ],
+    "MissTurn.jpg": [
+      1798,
+      812
+    ],
+    "NeedStore.jpg": [
+      1798,
+      812
+    ],
     "OneField.jpg": [
       1268,
       812
     ],
     "OrdersFinal.jpg": [
       838,
+      812
+    ],
+    "Outpost.jpg": [
+      1798,
       812
     ],
     "OutpostAlive.jpg": [
@@ -105,13 +153,33 @@
       1266,
       812
     ],
+    "PostSlots.jpg": [
+      1798,
+      812
+    ],
+    "QueueOpen.jpg": [
+      1798,
+      812
+    ],
+    "Refund.jpg": [
+      1798,
+      812
+    ],
     "ResearchCircle.jpg": [
       542,
+      812
+    ],
+    "SecondIsland.jpg": [
+      1798,
       812
     ],
     "TallCard.jpg": [
       288,
       627
+    ],
+    "TaskBoard.jpg": [
+      1798,
+      812
     ],
     "TrainCards.jpg": [
       542,
@@ -131,6 +199,10 @@
     ],
     "Woodcutters.jpg": [
       1268,
+      812
+    ],
+    "WoodNow.jpg": [
+      1798,
       812
     ]
   },

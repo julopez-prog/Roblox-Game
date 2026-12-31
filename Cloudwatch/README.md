@@ -1,18 +1,28 @@
-# Tribes of Cloudmarch · Field trades
+# Tribes of Cloudmarch · Field guide
 
 [Open Cloudwatch](Cloudwatch.rbxl) · [Studio checks](QA/Ridge/README.md) · [Local Figma kit](Interface/README.md) · [Blender source](E2/Ridge/Frontier.blend)
 
-![Research and the battlefield](QA/Ridge/Screens/OrdersFinal.jpg)
+[M2 rendering specification](LookDev/M2.md) · [Blender light rig](LookDev/FirstLight.blend) · [Studio test record](QA/Ridge/studio.json)
+
+![Mira explains an early End turn](QA/Ridge/Screens/MissTurn.jpg)
+
+## Choose a next action
+
+**Tasks** sits immediately below **Orders**. During Mira’s ten-step opening, use Tasks to resume or pause the guide. In free play the first card opens **Work queue**. The other suggestions come from available claims, ready troops, research, buildings and workers in your current save. Use Next to see more suggestions. A task opens the relevant choice. A free claim pays immediately.
+
+A wrong lesson action is rejected before it can change selection, spend resources or end a turn. Read Mira’s correction and use the single pointer. Back returns to the previous choice. Menu → Settings → Guidance controls pausing and skipping. The opening is limited to the first two turns of the first island and ends with the first gold claim. It resumes from saved campaign progress.
+
+**Work queue** lists unoccupied construction crews, jobs and remaining turns. Select a job to see the refund. Confirm cancellation to release the crew. A completed stage stays built. Research and worker deliveries have their own timers. If the Palace needs more wood than the starting limit of 8, build a Storehouse for 4 gold and 6 wood, end the turn and refill. Wood capacity becomes 24, stone becomes 20.
 
 ## First two turns
 
 1. Open **Cloudwatch.rbxl** and press **F5**. Select the starting warrior and move to the beacon for 4 gold. Take it by turn 5, or by turn 4 on Ember Steps, to prevent siege fire. Hold through turn 8 or defeat both rivals.
-2. Tap the marked forest, or open **Orders → Research**. Pick **Forestry** on the gold ring, confirm 2 gold and end the turn.
-3. Select the trees again. Choose a mint foundation or use **Next plot**. Spend 2 gold to place the woodcutters. Hire the lumberjack for another 2 gold.
+2. Tap the marked forest. In free play you can also open **Orders → Research**. Pick **Forestry** on the gold ring, confirm 2 gold and end the turn.
+3. Select the trees again. Choose **Build here** at the suggested foundation. In free play use **Next plot** to change it. Spend 2 gold to place the woodcutters. Hire the lumberjack for another 2 gold.
 4. Select a worker and move up to two cardinal steps once per turn. If they already stand on timber, they can cut immediately. Work and movement have separate allowances and refresh at turn end. A worker can collect again next turn on an unspent deposit.
-5. Tap a coin to send a gold cart. Tap the steak bubble on a farm to move its food into stores immediately. The worker and stock indicators show which claims are available. Pan by dragging and zoom with pinch or +/−.
+5. Tap the gold cart to claim up to 4 gold now, or 8 with Dispatch. Claim again if more is waiting. A cart and a free worker harvest use no construction crew. Tap the steak bubble on a farm to move its food into stores immediately. The worker and stock indicators show which claims are available. Pan by dragging and zoom with pinch or +/−.
 
-![The single research wheel](QA/Ridge/Screens/TreeFinal.jpg)
+![One study at a time](QA/Ridge/Screens/MissResearch.jpg)
 
 ## Field trades
 
@@ -28,7 +38,7 @@ Raw deposits yield up to three times, subject to storage. A hunt clears a herd i
 
 ## Defense
 
-**Orders → Defense** opens the army and defenses. A military base costs 3 gold and brings the living troop limit to three. Tap a portrait to review health, range and damage. Train immediately for 4 gold. When gold is short, the confirmation offers 1 gem instead. New island victories unlock more troop types.
+**Orders → Defense** opens the army and defenses. A military base costs 3 gold and brings the living troop limit to three. Each troop takes one slot. Tap a portrait for free slots, health, range and damage. A full roster needs outpost capacity. When an exit is blocked, move the unit standing on an open edge next to the base. Train immediately for 4 gold. When gold is short, the confirmation offers 1 gem instead. New island victories unlock more troop types.
 
 Each friendly army outpost adds two spaces. A friendly soldier on the post or on any of its eight neighboring squares gets +3 damage against visible targets with a clear shot. It heals up to 4 HP at turn end. Bonuses do not stack. Take back a lost post to restore the benefit. Select a post for the living roster.
 
@@ -36,7 +46,7 @@ Choose **Walls**, select a tile and select an edge. The adjacent tile shares tha
 
 Research carries between islands. Worksites, workers, defenses and wild deposits belong to the current battlefield. Restarting a defense creates a new battlefield. Confirmed investments on the old battlefield are spent. Palace supplies and permanent construction travel with you.
 
-![Training portraits and costs](QA/Ridge/Screens/TrainCards.jpg)
+![Army slot limit](QA/Ridge/Screens/ArmyLimit.jpg)
 
 ## Saves and sound
 

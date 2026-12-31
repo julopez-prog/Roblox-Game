@@ -123,6 +123,7 @@ local function check(seed)
     a=act(a,"Harvest:"..id)
     assert(a.wood==6 and a.gold==10)
     a=act(a,"Collect")
+    assert(a.gold==14 and a.pit==0 and #a.queues==0 and a.turn==2 and a.progress.cart)
    end
    if t==3 then a=act(a,"Study:Drill") end
    if t>=6 then a=act(a,"Shield") end

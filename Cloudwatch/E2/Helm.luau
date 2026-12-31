@@ -32,6 +32,7 @@ return function(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
  bind(input:GetPropertyChangedSignal("PreferredInput"),focus)
  local function cycle()
   if not ui.s.battle or ui.s.battle.result~="" then return end
+  if ui.step and ui.step.n~=1 then ui:mistake("Changing troops would skip a step.") return end
   local army=ui.s.battle.army
   for j=1,#army do
    local n=((ui.actor or 0)+j-1)%#army+1 local u=army[n]
@@ -77,7 +78,7 @@ return function(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
   if k=="E" or k=="ButtonY" then pick(gui.Card.End)
   elseif k=="Tab" then
    local list=grid.Visible and grid:GetChildren() or {}
-   for _,btn in {gui.Card.Back,gui.Card.End,gui.World,gui.Journal,gui.Treasury.Menu} do if btn.Visible then table.insert(list,btn) end end
+   for _,btn in {gui.Card.Back,gui.Card.End,gui.World,gui.Tasks,gui.Journal,gui.Treasury.Menu} do if btn.Visible then table.insert(list,btn) end end
    if #list>0 then pick(list[(table.find(list,gs.SelectedObject) or 0)%#list+1]) end
   elseif k=="Return" or k=="ButtonA" then activate()
   elseif ui.page=="Confirm" then return

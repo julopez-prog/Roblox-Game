@@ -44,10 +44,11 @@ function F.bind(gui,ui,board,bind,refresh)
   local o=V.box(root,v(),v(.1,.1,.1),"FFF2C8")
   o.Transparency=1 o.CastShadow=false pool[i]=o
  end
+ local phase=0
  local function burst(pos,c,high,count)
   for j=1,math.min(count or 12,#pool,ui.pref.simple and 5 or 24) do
    local o=table.remove(pool)
-   local off=v(math.sin(j*5.94),0,math.cos(j*5.94))*(1.4+j%3*.32)
+   local off=v(math.sin(j*5.94+phase),0,math.cos(j*5.94+phase))*(1.4+j%3*.32)
    local d=high and .135 or .19
    o.Color=Color3.fromHex(c) o.Size=v(d,.085,d*.55) o.Material=high and Enum.Material.Neon or Enum.Material.Slate
    animate(.41+(j%4)*.085,function(t)
@@ -120,6 +121,17 @@ function F.bind(gui,ui,board,bind,refresh)
   elseif s.attempts>old.attempts then label((s.searchResult or "Prospecting").."   •   "..math.min(s.attempts,3).." / 3","A5EEE3",nil,1.65)
   elseif s.era>old.era then label(require(rs.Reach).eras[s.era][1].."   •   "..require(rs.Reach).allies[s.era],"FFDE98",nil,1.7) end
   if ui.pref.still then return end
+  phase=((b.seed or b.keep)*37+s.revision*17)%101*.062
+  local tile=tonumber(op:match("^Harvest:(%d+)"))
+  if tile then
+   local chips=s.wood>old.wood and "EBBF7F" or s.stone>old.stone and "D1DCE5" or s.diamonds>old.diamonds and "74F3F8" or "F5D576"
+   burst(Star.point(b,tile),chips,false,9)
+  elseif op=="Collect" or op=="Reap" then
+   local at=Star.point(b,require(rs.Reach).site(b,op=="Collect" and 1 or 6))
+   burst(at,op=="Collect" and "FFD57A" or "BFE294",false,8)
+  elseif op=="End" and s.metal>old.metal then
+   burst(keep,"FFBC78",true,10)
+  end
   if op=="Restart" or op=="Ascend" then springPopStructure(board.fx:FindFirstChild("Fort")) return end
   local function flash(model)
    if not model then return end

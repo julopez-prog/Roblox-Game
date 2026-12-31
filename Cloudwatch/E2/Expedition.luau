@@ -90,6 +90,28 @@ local function start()
  local function audioStart()
   if not ui.started then ui.started=true Audio.board(true) Audio.focus(3) end
  end
+ -- Reject off-path input before changing selection, navigation or a server order.
+ -- This preserves the current interaction and cannot undo an acknowledged save.
+ function ui:mistake(reason)
+  if self.step then
+   self.correction=reason.." "..self.step.msg
+   self:draw()
+  end
+ end
+ function ui:allow(id)
+  local step=self.step
+  if not step then return true end
+  if id==step.id or id=="Plus" or id=="Minus" or id=="Back" or id=="Close" or id=="Menu" or id=="Tasks" then
+   self.correction=nil return true
+  end
+  local wrong=id:match("^Study_(.+)")
+  local reason=wrong and ((B.tech[wrong] and B.tech[wrong][2] or wrong).." won’t unlock cutting.") or
+   id=="End" and "Ending now skips your task." or id=="NextPad" and "That puts the worker farther away." or
+   id:match("^Act_") and "That move misses the beacon." or id:match("^Walk_") and "Moving would leave the trees." or
+   id:match("^Claim") and "That’s a different harvest." or id=="World" and "Orders would leave this lesson." or "That leaves the lesson."
+  self:mistake(reason)
+  return false
+ end
  local function button(parent,id,str,f,c)
   local o=make(parent,"TextButton",id,c or tile,4)
   gradient(o,"FFFFFF",c==gold and "D79647" or "909996")
@@ -98,6 +120,7 @@ local function start()
   ui.handlers[o]=function()
    if ui.skipIntro then ui.skipIntro() end
    if ui.busy or not o.Parent or not o.Visible then return end
+   if not ui:allow(id) then return end
    ui.notice=nil
    if not gui:GetAttribute("FirstChoiceMs") and gui:GetAttribute("ControlReady") then gui:SetAttribute("FirstChoiceMs",math.floor((os.clock()-boot)*1000)-gui:GetAttribute("ControlReady")) end
    audioStart()
@@ -141,6 +164,9 @@ local function start()
  local quick=button(gui,"World","",function()
   if ui.page=="More" then ui:back() else ui.landSlot=nil ui:go("More") end
  end)
+ local tasks=button(gui,"Tasks","Tasks",function()
+  if ui.page=="Tasks" then ui:back() else ui.pages.Tasks=1 ui:go("Tasks") end
+ end)
  local overview=button(gui,"Overview","Map",function() if ui.page=="Overview" then ui:back() else ui:go("Overview") end end)
  local journal=button(gui,"Journal","Journal",function() ui.pref.last=ui.s.revision ui:settings() ui:go("Log") end)
  local objective=text(gui,"Objective","",14,gold)
@@ -151,6 +177,7 @@ local function start()
  local shortcuts={}
  local function offerOrder(q)
   if not q or ui.busy then return end
+  if W.instant(ui.s,q.op) then ui:send(q.op) return end
   ui.quote=q ui:go("Confirm")
  end
  for _,i in {2,3,4,5,7} do
@@ -160,6 +187,7 @@ local function start()
   local function open()
    if not o.Visible or ui.busy then return end
    if ui.skipIntro then ui.skipIntro() end
+   if not ui:allow(o.Name) then return end
    ui.folded=false ui.notice=nil
    audioStart() Audio.cue("Select")
    offerOrder(ui.shortcuts[i])
@@ -209,7 +237,7 @@ local function start()
   portrait.Visible=ui.face and face>0 and not ui.pref.skip and not ui.pref.paused
   local f=(back.Visible or endTurn.Visible) and 62 or 4
   local headerH=short and 36 or 64
-  local dh=short and 35 or math.ceil(52*large)
+  local dh=short and 35 or math.ceil((ui.blocked and 74 or 52)*large)
   local row=math.ceil(54*(short and math.min(large,1.1) or large))
   local primary=ui.page=="Lesson" and ui.s.battle and ui.s.battle.result==""
   local cols=(#items==1 or ui.page=="Confirm" or ui.page=="Log" or ui.pref.large) and 1 or 2
@@ -226,6 +254,9 @@ local function start()
   if rows==3 and ph<target and not ui.pref.large and not short then
    headerH=42 dh=38 face=34 row=math.clamp(math.floor((ph-headerH-dh-f-8)/3)-7,43,54)
   end
+  if (ui.blocked or ui.page=="Troop" or ui.page=="Queue") and ph>=215 then
+   headerH=math.min(headerH,48) dh=math.min(ph-headerH-f-62,math.max(dh,64))
+  end
   local px=side and w-pad-pw or (w-pw)/2
   local py=side and boardY+(space-ph)*.5 or h-ph-pad
   if ui.folded then px=w+6 py=h end
@@ -237,7 +268,10 @@ local function start()
   if ui.page=="Research" then panel.Visible=false end
   bounds(view,0,boardY,vw,vh)
   marks.Size=view.Size marks.Position=view.Position
-  bounds(quick,pad,boardY,86,48)
+  local compact=vh<173
+  bounds(quick,pad,boardY,86,compact and 39 or 48)
+  bounds(tasks,pad,boardY+(compact and 42 or 54),86,compact and 39 or 48)
+  tasks.Visible=quick.Visible and ui.s.battle and ui.s.battle.field~=nil and vh>=138
   local width=vw-pad
   bounds(plus,width-48,boardY,48,48) bounds(minus,width-101,boardY,48,48)
   bounds(overview,width-158,boardY,52,48)
@@ -311,7 +345,7 @@ local function start()
   refresh()
   lens:overlay(view,allItems)
   if travel(ui.page) or ui.page=="Codex" or ui.page=="Research" or ui.page=="Invest" or ui.page=="Stats" or ui.page=="Overview" then
-   for _,o in {marks,plus,minus,overview,quick,status,journal,objective,note} do o.Visible=false end
+   for _,o in {marks,plus,minus,overview,quick,tasks,status,journal,objective,note} do o.Visible=false end
   else
    marks.Visible=true plus.Visible=true minus.Visible=true status.Visible=not primary
   end
@@ -378,7 +412,20 @@ local function start()
   grid:ClearAllChildren() grid.CanvasPosition=Vector2.zero
   local h,d
   h,d,items=Actions.show(self)
-  if self.cue and p=="Tactics" then table.sort(items,function(a,b) return a.id==self.cue and b.id~=self.cue end) end
+  local field=s.battle and s.battle.field
+  local inPath=({Lesson=true,Tactics=true,Inspect=true,SitePlan=true,Crew=true,Research=true,Confirm=true})[p]
+  self.step=inPath and Actions.timeline(self) or nil
+  if field then self.cue=nil self.mapCue=nil end
+  if self.step then
+   local step=self.step
+   self.cue=step.id
+   if not step.id or step.id=="ClaimGold" then self.mapCue=step.tile end
+   if p=="Tactics" or p=="Crew" or p=="SitePlan" or p=="Inspect" then d=self.correction or step.msg end
+  else self.correction=nil end
+  gui:SetAttribute("LessonStep",self.step and self.step.n or nil)
+  gui:SetAttribute("LessonTarget",self.step and (self.step.id or "Pin"..self.step.tile) or nil)
+  gui:SetAttribute("Correction",self.correction)
+  if self.cue and (p=="Tactics" or p=="Crew") then table.sort(items,function(a,b) return a.id==self.cue and b.id~=self.cue end) end
   local titlePage=p=="Title" or p=="Load" or p=="Error"
   self.face=(s.mini and (p=="Lesson" or p=="Tactics" or p=="Guide")) or p=="Title"
   allItems=items
@@ -409,7 +456,7 @@ local function start()
    if p=="Lesson" and not self.notice and b.result=="" then self.notice=biome.."  ·  "..(s.worker=="" and "Stock the keep" or "Hold through turn 8") end
   end
   local alert=T.danger(s)
-  local label=p=="Inspect" and "FIELD REPORT" or p=="Confirm" and "REVIEW ORDER" or self.face and (p=="Title" and "E2   /   FIRST LIGHT" or (self.pref.skip and "SUNWARD" or "CAPTAIN MIRA")) or (s.mini and "LANTERN REACH" or string.upper(s.village)).."   /   "..string.upper(self.save)
+  local label=p=="Inspect" and "FIELD REPORT" or p=="Confirm" and (self.blocked and "WHAT YOU NEED" or "CONFIRM ACTION") or self.face and (p=="Title" and "E2   /   FIRST LIGHT" or (self.pref.skip and "SUNWARD" or "CAPTAIN MIRA")) or (s.mini and "LANTERN REACH" or string.upper(s.village)).."   /   "..string.upper(self.save)
   eyebrow.Text=label
   eyebrow.TextColor3=hex(alert and "FFA595" or mint)
   local values={s.mini and math.min(8,T.round(s)).."/8" or s.turn,s.gold,s.wood.."/"..B.limit(s,"wood"),s.stone.."/"..B.limit(s,"stone"),s.diamonds,s.mythos,s.food}
@@ -418,7 +465,7 @@ local function start()
   if ({Inspect=true,Lesson=true,More=true,Village=true,Supplies=true,Labor=true,Mine=true,Seam=true,Works=true,Ledger=true})[p] then
    for _,siteId in {1,2,3,5,6,9,14} do
     local q=W.offer(s,siteId)
-    if q then self.offers[siteId]=q self.shortcuts[q.index]=q end
+    if q then self.offers[siteId]=q self.shortcuts[q.index]=self.shortcuts[q.index] or q end
    end
   end
   for i,hit in shortcuts do
@@ -429,6 +476,7 @@ local function start()
   local done=s.mini and s.battle.result~=""
   back.Visible=not titlePage and #self.history>0 and p~="Reconcile"
   endTurn.Visible=p~="Postcard" and not titlePage and not done and p~="Reconcile" and not travel(p) and p~="Scores" and p~="Codex" and p~="Overview" and p~="Access" and p~="Listening" and p~="Display" and p~="Guidance" and p~="Privacy" and p~="Stats" and p~="Invest" and p~="Research" and p~="Confirm" and p~="Sound" and p~="Menu" and p~="Plot" and p~="Guide"
+  if p=="Tasks" and Actions.timeline(self) then endTurn.Visible=false end
   back.Text=#self.history>0 and "Back" or "Main menu"
   menu.Visible=not titlePage
   quick.Visible=s.mini and not done and p~="Confirm" and p~="Error"
@@ -474,7 +522,12 @@ local function start()
   Audio.industry(site,site and B.tier(s,site) or 1,B.industry(s),board.zoom)
   board.listening=site
   board.motionOff=self.pref.still
-  if p=="Lesson" and not done and not self.pref.skip and not self.pref.paused then
+  if board.halo then board.halo.Enabled=not self.pref.simple and not self.pref.contrast end
+  if self.blocked then note.Text="No resources spent" elseif field and self.step then
+   note.Text="Mira "..self.step.n.."/10  ·  "..(self.correction or self.step.msg)
+  elseif field and p=="Lesson" and not done then
+   note.Text=self.notice or d
+  elseif p=="Lesson" and not done and not self.pref.skip and not self.pref.paused then
    local hint=({Hire="Tap the woodcutters to hire a worker.",Gather="Tap the log symbol to gather wood.",Collect="Tap the gold cart to bring gold home.",Invest="Tap the palace to compare investments.",Salvage="Tap the palace to salvage wood.",Defense=b.standard and "Select the palace to shield your people." or "Select a soldier and take the beacon.",End=d})[cue]
    note.Text=(self.notice and self.notice:find("·") and "" or self.notice and self.notice.."   " or "").."Mira  ·  "..(hint or d)
   end
@@ -491,7 +544,7 @@ local function start()
      for _,u in b.army do if u.k==1 and not u.used and u.hp>0 then guideId=u.i break end end
     end
    end
-  elseif p=="Tactics" and cue then guideId=tonumber(cue:match("_(%d+)$")) end
+  elseif p=="Tactics" and not b.field and cue then guideId=tonumber(cue:match("_(%d+)$")) end
   for name,t in board.targets do
    if t.raw then continue end
    if t.facility and t.facility>0 and t.style=="owned" and not t.offer and name~=guideId and focus~=name then continue end
@@ -503,7 +556,8 @@ local function start()
    outline(o,t.offer and "FFCE74" or t.style=="owned" and "48B1FF" or t.style=="lost" and "FF6654" or t.style=="friend" and gold or t.style=="move" and ink or t.style=="gold" and white or line)
   end
   preview(board,self,focus)
-  if guideId and marks:FindFirstChild("Pin"..guideId) then lens:aim(marks["Pin"..guideId]) end
+  if self.step and self.step.id=="ClaimGold" then lens:aim(marks:FindFirstChild("Pin"..self.step.tile) or shortcuts[2])
+  elseif guideId and marks:FindFirstChild("Pin"..guideId) then lens:aim(marks["Pin"..guideId]) end
   if self.started then
    Audio.danger(alert) Audio.focus(world=="Battle" and 3 or p=="Mine" and 4 or p=="Labor" and 2 or 1)
   end
@@ -514,11 +568,12 @@ local function start()
  end
  function ui:go(p)
   if p~=self.page then table.insert(self.history,self.page) end
+  if p=="Tasks" then self.pages.Tasks=1 end
   self.page=p self:draw()
  end
  function ui:back()
   if #self.history==0 then self:load("Reach",true) return end
-  self.page=table.remove(self.history) self:draw()
+  self.correction=nil self.page=table.remove(self.history) self:draw()
  end
  function ui:call(q)
   self.busy=true
@@ -556,6 +611,13 @@ local function start()
  end
  function ui:send(op,retry)
   if self.busy then return end
+  if not retry then
+   if self.step and self.step.op~=op then self:mistake("That would skip a step.") return end
+   if not self.step and Actions.timeline(self) then
+    self:root("Lesson") self:mistake("Finish this step or pause in Tasks.") return
+   end
+  end
+  self.correction=nil
   local old=self.s
   if not retry then self.pending={op=op,id=game:GetService("HttpService"):GenerateGUID(false),rev=old.revision} end
   local a=self:call(self.pending)
@@ -592,6 +654,7 @@ local function start()
    Audio.cue(event)
   end
   self.notice=a.receipt.msg
+  if op=="Collect" and self.step and self.step.n==10 then self.notice="Mira · "..a.receipt.msg..". Lesson complete! Open Tasks for ideas." end
   if s.mini and op=="End" and s.log[1] then
    self.notice=a.receipt.msg.."   ·   Pit "..s.pit
    if not self.pref.captionsOff and T.danger(s) then self.notice..="   ·   Rival near" end
@@ -665,6 +728,21 @@ local function start()
   if self.page=="Title" or self.page=="Reconcile" or self.page=="Error" or self.page=="Load" then return end
   self.notice=nil
   local target=board.targets[k]
+  if self.page=="Tasks" and Actions.timeline(self) then self:back() self:mistake("Resume the marked action.") return end
+  if self.step then
+   local step=self.step
+   if not step.tile or k~=step.tile then
+    local here=target and target.text or ""
+    if #here>18 or here=="" then here="That tile" end
+    self:mistake(here..(step.n==2 and " misses the beacon." or (step.n==3 or step.n==6) and " isn’t the marked forest." or " isn’t the target."))
+    return
+   end
+   self.correction=nil
+   if step.id=="ClaimGold" then offerOrder(self.offers[1]) return end
+   if self.page=="SitePlan" then
+    local o=grid:FindFirstChild(step.id) if o then self.handlers[o]() end return
+   end
+  end
   if self.page=="Confirm" or self.page=="Postcard" then return end
   if target and target.offer and onPin and self.page~="Walls" and self.page~="Crew" and self.page~="SitePlan" then offerOrder(target.offer) return end
   if board.mode=="Battle" then
@@ -717,7 +795,7 @@ local function start()
    end
   else self:go(({Palace="Labor",Quarry="Labor",Seam="Seam",Grove="Labor",Worker="Labor",Yard="Build",Gate="Research",Mine="Mine"})[k] or "Village") end
  end
- local pointer=require(rs.Gestures)(ui,gui,view,board,zoom,refresh,bind,{plus,minus,quick,overview,journal,help,drawer,panel,note,objective},audioStart)
+ local pointer=require(rs.Gestures)(ui,gui,view,board,zoom,refresh,bind,{plus,minus,quick,tasks,overview,journal,help,drawer,panel,note,objective},audioStart)
  local elapsed,t=0,0
  bind(game:GetService("RunService").Heartbeat,function(dt)
   elapsed+=dt

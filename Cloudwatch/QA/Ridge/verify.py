@@ -106,35 +106,44 @@ for name,expected in parity[0].items():
 t=qa['playtests']
 assert qa['recovery']['visible'] and qa['recovery']['recovered']
 assert qa['recovery']['drift']<0.01
-assert [t['hired']['step'],t['avatar1']['step'],t['avatar2']['step'],t['avatar4']['step'],t['avatar5']['step']]==[1,2,3,4,5]
-assert t['save5']['era']==2 and t['save5']['crowns']==1
-assert t['save5']['tech']['Forestry'] and not t['save5']['field']['crew']
 motion=json.loads((root/'E2'/'Ridge'/'Motion.json').read_bytes())
 assert len(motion)==37 and json.loads(re.search(rb'JSONDecode\(\[==\[(.*?)\]==\]\)',dict(scripts)['EventFXService'])[1])==motion
-for i in range(1,6):
- assert t[f'suite{i}']==qa['features']
+for i in range(1,14):
+ assert t[f'features{i}']['checks']==327 and t[f'features{i}']['studies']==30
+ assert t[f'legacy{i}']['activeWins']==5 and t[f'legacy{i}']['studies']==15
+ if i>=5:
+  new=t[f'guidance{i}']
+  assert new['checks']>=30 and new['legacyCart'] and new['crewRefund']
  av=t[f'avatar{i}']
  assert av['absent'] and not av['model'] and not av['auto'] and av['uptime']>=5
  view=t[f'visual{i}']
  assert not view['character'] and not view['healthUI'] and view['bars']>=1
- assert t[f'play{i}']['info']['Save']=='Studio'
- assert t[f'save{i}']['revision']>0
-for i in range(1,6):
- assert not t[f'errors{i}']
- assert t[f'legacy{i}']['activeWins']==5 and t[f'legacy{i}']['studies']==15
- if i>1:assert t[f'play{i}']['info']['Revision']==t[f'save{i-1}']['revision']
-assert t['save1']['wood']==6 and t['save1']['field']['crew']['3']==dict(i=2014,worked=True,used=True)
-assert t['save2']['standard'] and t['save2']['food']==5 and t['save2']['units']==4
-assert '10' in t['save2']['field']['sites'] and '11' in t['save3']['field']['sites']
-assert t['save3']['field']['walls']['1952:2016']['level']==2
-assert t['reloadWall']['field']==t['save3']['field']
-assert t['save4']['result']=='Victory' and t['save4']['field']['walls']['1952:2016']['level']==3
-assert qa['features']['checks']>=327 and qa['features']['studies']==30 and qa['features']['trades']==5
-assert qa['features']['troops']==6 and qa['features']['walls']==3 and qa['features']['sites']==12
+ v=t[f'play{i}']['info']
+ assert v['Save']=='Studio' and not t[f'errors{i}']
+ assert v['Revision']==(t[f'save{i-1}']['revision'] if i>1 else 0)
+ assert t[f'save{i}']['revision']>v['Revision']
+d=qa['device']
+for name,step,rev in [('MissTurn',1,0),('MissBeacon',2,0),('MissResearch',4,1),('MissBuild',7,3),('MissCart',10,6)]:
+ cue=d[name]['info']
+ assert cue['Revision']==rev and cue['LessonStep']==step and cue['Correction'] and d[name]['arrow']
+assert t['save1']['study']=='Forestry' and t['play2']['info']['LessonStep']==5
+assert t['save2']['field']['crew']['3']['i']==2142 and t['play3']['info']['LessonStep']==9
+assert d['InstantGold']['info']['Revision']==7 and not d['InstantGold']['arrow']
+assert 'Storehouse' in d['NeedStore']['line'] and 'stone' in d['NeedStore']['line']
+assert t['save3']['queues']['1']['kind']=='Store' and t['save4']['store']
+assert t['save5']['stone']==5 and t['save8']['stone']==8 and t['save8']['wood']==8
+assert t['save8']['turn']==t['save7']['turn'] and not t['save8']['queues']
+assert '0/3 free' in d['ArmyLimit']['line'] and '2/5 free' in d['PostSlots']['line'] and 'No exit' in d['PostSlots']['line']
+assert t['visual8']['Works10'].endswith('Barracks_Focus') and t['visual8']['Works11'].endswith('Outpost_Focus')
+assert t['save12']['result']=='Victory' and t['save13']['era']==2 and t['save13']['crowns']==1
+assert t['save13']['tech']['Forestry'] and not t['save13']['field']['crew']
 assert qa['wrecks']['burning']==21 and qa['wrecks']['raid'] and qa['wrecks']['still']
-assert t['visual4']['Works10'].endswith('Barracks_Focus') and t['visual4']['Works11'].endswith('Outpost_Focus')
-assert len(qa['meshes'])==17 and {'Outpost','Barracks','Lodge','Palisade'}<=qa['meshes'].keys()
-assert all(row['1']=='Blender' for row in qa['meshes'].values())
+assert len(parity[0])==20
+with Image.open(root/'LookDev'/'FirstLight.png') as im:
+ im.load()
+ assert im.size==(1360,864)
+assert (root/'LookDev'/'FirstLight.blend').stat().st_size>500000
+assert all((root/'Interface'/f'{key}.svg').exists() for key in ['Tasks','Queue','Mira'])
 probe=qa['audioLocal']['stats']
 assert probe['AudioStalls']==probe['Stops']==probe['MissingScenes']==0 and probe['Wraps']>=2
 assert probe['Samples']>1000 and probe['MeanFPS']>=30

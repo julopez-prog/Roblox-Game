@@ -69,7 +69,19 @@ function S.render(self,s,opts,tag)
    local side=rear==1 and math.sin(a) or rear==-1 and -math.sin(a) or math.cos(a)*rear/64
    local radius=17.25+math.clamp(side*12,0,5.25)
    local p=v(math.sin(a)*radius,-4.42+.5*math.sin(j*1.88),math.cos(a)*radius)
-   if j%2==0 or not opts.simple then put(root,"Mist",p,1.24+.31*math.sin(j*4),a) end
+   if j%2==0 or not opts.simple then
+    local mist=put(root,"Mist",p,1.24+.31*math.sin(j*4),a)
+    if not opts.simple and j%4==0 then
+     local vapor=Instance.new("ParticleEmitter")
+     vapor.Name="Veil" vapor.Texture="rbxasset://textures/particles/smoke_main.dds"
+     vapor.Rate=1.35 vapor.Lifetime=NumberRange.new(3.2,4.8) vapor.Speed=NumberRange.new(.08,.24)
+     vapor.Color=ColorSequence.new(Color3.fromRGB(197,226,247),Color3.fromRGB(242,249,255))
+     vapor.Rotation=NumberRange.new(0,360) vapor.RotSpeed=NumberRange.new(-7,7)
+     vapor.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(.42,.69),NumberSequenceKeypoint.new(1,1)})
+     vapor.Size=NumberSequence.new(4.2,7.4) vapor.LightInfluence=.23
+     vapor.Parent=mist:FindFirstChildWhichIsA("BasePart",true)
+    end
+   end
    if side<.36 and (j>=11 and j<=22 or j==6 or j==26) and (j%2==0 or not opts.simple) then
     put(root,"Alpine",p+v(0,2.99,0),1.22+.43*math.sin(j*1.22),a)
    end
@@ -96,6 +108,13 @@ function S.render(self,s,opts,tag)
   end
  end
  for i,r in self.cache do if not live[i] then r.model:Destroy() self.cache[i]=nil end end
+ if self.lastStill~=self.motionOff or self.veilRoot~=root then
+  self.lastStill=self.motionOff self.veilRoot=root
+  for _,o in root:GetChildren() do
+   local fog=o:FindFirstChild("Veil",true)
+   if fog then fog.Enabled=not self.motionOff if self.motionOff then fog:Clear() end end
+  end
+ end
  if root.Parent~=self.scene then root.Parent=self.scene end
  if self.retire then self.retire:Destroy() self.retire=nil end
  self.breeze={}
@@ -105,13 +124,7 @@ function S.render(self,s,opts,tag)
   end
   for _,data in self.cache do
    for _,o in data.model:GetChildren() do
-    if o.Name:sub(1,7)=="Weather" then
-   local rising=o.Name=="Weather2" or o.Name=="Weather5"
-   local rate=o.Name=="Weather3" and 8.7 or 1.44
-   local y=(x*2+t*rate)%6
-   o.CFrame=base+v(math.sin(x+t)*.92,rising and y or 6-y,math.cos(x+t))
-   o.Transparency=.95-.67*math.sin(y*math.pi/6)
-  elseif o.Name=="Ripple" then self.breeze[o]=o:GetAttribute("Origin") or o.CFrame o:SetAttribute("Origin",self.breeze[o]) end
+    if o.Name=="Ripple" then self.breeze[o]=o:GetAttribute("Origin") or o.CFrame o:SetAttribute("Origin",self.breeze[o]) end
    end
   end
  end
@@ -279,7 +292,13 @@ function S.drift(board,t)
  for o,base in board.breeze or {} do
   if not o.Parent then continue end
   local x=base.Position.X
-  if o.Name=="Ripple" then o.CFrame=base+v(.24*math.sin(t*1.75+x),0,.24*math.cos(t*1.31+x))
+  if o.Name:sub(1,7)=="Weather" then
+   local rising=o.Name=="Weather2" or o.Name=="Weather5"
+   local rate=o.Name=="Weather3" and 8.7 or 1.44
+   local y=(x*2+t*rate)%6
+   o.CFrame=base+v(math.sin(x+t)*.92,rising and y or 6-y,math.cos(x+t))
+   o.Transparency=.95-.67*math.sin(y*math.pi/6)
+  elseif o.Name=="Ripple" then o.CFrame=base+v(.24*math.sin(t*1.75+x),0,.24*math.cos(t*1.31+x))
   elseif o.Name=="Pennant" then o.CFrame=base*ang(0,.22*math.sin(t*3),.07*math.sin(t*2))
   else o:PivotTo(base+v(.22*math.cos(t*.41+x),.21*math.sin(t*.53+x),0)) end
  end

@@ -63,10 +63,19 @@ function B.words(price)
  for _,k in B.resources do if (price[k] or 0)>0 then table.insert(out,price[k].." "..k) end end
  return #out==0 and "Free" or table.concat(out,", ")
 end
+function B.project(k)
+ if B.plan[k] then return B.plan[k][2] end
+ if k:match("^Hall%d") then return "Palace "..k:sub(-1) end
+ if k:match("^Mine%d") then return "Gold mine "..k:sub(-1) end
+ return ({Collect="Gold cart",Gems="Gem cart",Search="Mythos search",Excavate="Excavation",Scout="Ridge survey",Stabilize="Vein supports",Extract="Logiae",Rail="Rail assembly"})[k] or k
+end
+function B.time(n)
+ return n==1 and "1 turn" or n.." turns"
+end
 function B.short(s,price)
  local t={}
  for _,k in B.resources do
-  if (price[k] or 0)>s[k] then table.insert(t,((price[k] or 0)-s[k]).." "..k) end
+  if (price[k] or 0)>s[k] then table.insert(t,(price[k]-s[k]).." "..(k=="diamonds" and "gems" or k)) end
  end
  if #t>0 then return "Short "..table.concat(t,", ") end
 end
