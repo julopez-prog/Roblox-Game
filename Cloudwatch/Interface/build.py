@@ -14,6 +14,7 @@ ink,gold,mint,faint=map(K.get,['ink','gold','mint','faint'])
 models.update(read(src/'Ridge'/'Ridge.json'))
 models.update(read(src/'Ridge'/'Frontier.json'))
 models.update(read(src/'Ridge'/'Wrecks.json'))
+models.update(read(src/'Ridge'/'PassageModels.json'))
 boards=[]
 def unit(v):
  return np.asarray(v)/np.linalg.norm(v)
@@ -47,7 +48,7 @@ def medal(name,x,y,d,c):
   values=" ".join(f"{u:.2f},{v:.2f}" for u,v in pt)
   g.append(f'<polygon fill="#{color}" stroke="#{color}" stroke-width=".32" points="{values}"/>')
  g.append('</g>')
-for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Yards','PRODUCTION YARDS',''],['Ownership','CONTROL OF THE GOLD MINE',''],['Wheel','RESEARCH   /   FIELD TRADES',''],['Train','MILITARY BASE   /   TRAIN',''],['Field','FIELD STRUCTURES',''],['Tasks','TASKS   /   AVAILABLE NOW',''],['Queue','WORK QUEUE   /   RESERVATIONS',''],['Mira','MIRA   /   ONE STEP AT A TIME',''],['Crossing','IRIS   /   TIMBER ROAD','']]):
+for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Yards','PRODUCTION YARDS',''],['Ownership','CONTROL OF THE GOLD MINE',''],['Wheel','RESEARCH   /   FIELD TRADES',''],['Train','MILITARY BASE   /   TRAIN',''],['Field','FIELD STRUCTURES',''],['Tasks','TASKS   /   AVAILABLE NOW',''],['Queue','WORK QUEUE   /   RESERVATIONS',''],['Mira','MIRA   /   ONE STEP AT A TIME',''],['Crossing','IRIS   /   TIMBER ROAD',''],['Vaults','IRIS   /   TREASURY',''],['Routes','REGIONAL ECONOMY','']]):
  text=[]
  g=['<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">']
  rect(1,1,918,518,ink,K['line'],18)
@@ -84,7 +85,7 @@ for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Y
   rect(158,98,404,45,J['glass'],J['bezel'],4)
   label('Island 1  ·  Beacon by 5 or −5 HP/turn',360,115,14,gold)
   for k in range(8):rect(172+k*47,133,41,2,gold if k==0 else J['shade'],J['shade'],0)
-  for k,(asset,tag) in enumerate([('Timber1','Woodcutters'),('Aureole','Palace'),('Market','Market'),('Palisade','Wall'),('Croft','Farm'),('Bore1','Quarry')]):
+  for k,(asset,tag) in enumerate([('Timber1','Woodcutters'),('Aureole','Palace'),('Market','Market'),('Palisade','Wall'),('TerraceFarm','Farm'),('Bore1','Quarry')]):
    x=109+(k%3)*184
    y=250+(k//3)*135
    medal(asset,x,y,114,gold if k==0 else K['line'])
@@ -119,13 +120,13 @@ for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Y
  elif i==6:
   for r in [78,133,188,208]:
    g.append(f'<circle cx="460" cy="286" r="{r}" fill="none" stroke="#3D6F81" stroke-width="1.5"/>')
-  for j,(study,model) in enumerate([["Hunting","Yak"],["Riding","Rider"],["Drill","SunwardGuard"],["Wind","Falconer"],["Mail","Warden"],["Ballista","Longbow"],["Geology","Lode"],["Lore","Waylight"],["Bond","Seraph"],["Resonance","Opal"],["Engineering","Barracks"],["Bulwark","Palisade"],["Mining","Alpine"],["Metallurgy","Foundry"],["Power","Arc1"],["Kiln","Bore1"],["Air","Pikeman"],["Masonry","Outpost"],["Prospect","Aurum1"],["Trade","Market"],["Banking","Storehouse"],["Vault","Aurum2"],["Charters","Haven1"],["Dispatch","Aurum3"],["Forestry","Forestbank"],["Tools","Timber1"],["Mechanization","Timber3"],["Coppice","Lodge"],["Granary","Croft"],["Automatic","Timber2"]]):
+  for j,(study,model) in enumerate([["Hunting","Yak"],["Riding","Rider"],["Drill","SunwardGuard"],["Wind","Falconer"],["Mail","Warden"],["Ballista","Longbow"],["Geology","Lode"],["Lore","Waylight"],["Bond","Seraph"],["Resonance","Opal"],["Engineering","Barracks"],["Bulwark","Palisade"],["Mining","Alpine"],["Metallurgy","Foundry"],["Power","Arc1"],["Kiln","Bore1"],["Air","Pikeman"],["Masonry","Outpost"],["Prospect","Aurum1"],["Trade","Market"],["Banking","Storehouse"],["Vault","Aurum2"],["Charters","Haven1"],["Dispatch","Aurum3"],["Forestry","Forestbank"],["Tools","Timber1"],["Mechanization","Timber3"],["Coppice","Lodge"],["Granary",'TerraceFarm'],["Automatic","Timber2"]]):
    ring=j%6
    a=math.radians(j//6*72-90+[0,-18,18,-24,0,24][ring])
    radius=[.155,.305,.305,.45,.45,.45][ring]
    x=460+math.cos(a)*radius*675
    y=282+math.sin(a)*radius*438
-   asset={'Yak':'Lodge','Rider':'SunwardGuard','Foundry':'Arc2','Storehouse':'Market'}.get(model,model)
+   asset={'Yak':'Lodge','Rider':'SunwardGuard','Foundry':'Arc2','Storehouse':'Granary'}.get(model,model)
    c=gold if study=='Forestry' else mint if ring==0 else faint
    medal(asset,x,y-5,31,c)
    label(study,x,y+18,10,c)
@@ -143,9 +144,9 @@ for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Y
    medal(model,x-68,y,99,c)
    label(kind,x+51,y-14,17,c)
    label('1 slot · 4 gold' if j<2 else 'Island '+str(j),x+51,y+16,13,faint)
-  label('1 / 3 slots used    ·    1 per troop    ·    Spend 1 gem if gold is short',460,462,16,mint)
+  label('1 / 3 slots used    ·    1 per troop    ·    Spend 1 diamond if gold is short',460,462,16,mint)
  elif i==8:
-  for j,(kind,model,sub) in enumerate([('Hunting lodge','Lodge','Hire a hunter'),('Woodcutters','Timber1','Hire a lumberjack'),('Farm','Croft','Collect food'),('Military base','Barracks','Train troops'),('Army outpost','Outpost','Heal and support'),('Wall','Palisade','Upgrade an edge')]):
+  for j,(kind,model,sub) in enumerate([('Hunting lodge','Lodge','Hire a hunter'),('Woodcutters','Timber1','Hire a lumberjack'),('Farm','TerraceFarm','Collect food'),('Military base','Barracks','Train troops'),('Army outpost','Outpost','Heal and support'),('Wall','Palisade','Upgrade an edge')]):
    x,y=172+288*(j%3),175+193*(j//3)
    medal(model,x,y-13,127,gold)
    label(kind,x,y+69,17,K['paper'])
@@ -154,7 +155,7 @@ for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Y
   rect(42,107,134,52,K['tile'],K['line'],5);label('Orders',109,133,16,K['paper'])
   rect(42,169,134,52,gold,gold,5);label('Tasks',109,195,16,ink)
   label('Pick a suggestion. Each order updates the list.',526,96,15,mint)
-  for j,(asset,action,sub) in enumerate([('Croft','Work queue','1 crew busy'),('Aurum1','Claim gold','+4 now'),('Timber1','Gather wood','+4 now'),('Longbow','Archer','Strike in range')]):
+  for j,(asset,action,sub) in enumerate([('TerraceFarm','Work queue','1 crew busy'),('Aurum1','Claim gold','+4 now'),('Timber1','Gather wood','+4 now'),('Longbow','Archer','Strike in range')]):
    x=212+320*(j%2);y=133+(j//2)*129
    rect(x,y,300,112,K['tile'],K['line'])
    medal(asset,x+58,y+56,84,gold)
@@ -163,13 +164,25 @@ for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Y
  elif i==10:
   for j,(asset,tag,head,lines,cta) in enumerate([
     ('Aureole','WHAT YOU NEED','Palace 2',['Cost 12 wood, 6 stone.','Wood 8/8. Need 4 more.','Increase the storage limit.'],'Build Storehouse'),
-    ('Market','0/1 CREWS FREE','Storehouse',['1 turn left.','End turn to finish work.','Cancel to return 4 gold, 6 wood.'],'Cancel job?'),
+    ('Granary','0/1 CREWS FREE','Storehouse',['1 turn left.','End turn to finish work.','Cancel to return 4 gold, 6 wood.'],'Cancel job?'),
     ('Longbow','1 SLOT PER TROOP','Archer',['7 HP, 3 damage, 3 range.','0 of 3 army slots free.','Outpost adds 2 slots.'],'Outpost · 2 gold')]):
    x=167+293*j
    rect(x-136,91,272,377,K['card'],K['line'],6)
    label(tag,x,119,13,mint);medal(asset,x,194,105,gold);label(head,x,268,21,K['paper'])
    for row,t in enumerate(lines):label(t,x,309+row*25,13,faint)
    rect(x-111,389,222,49,K['tile'],gold,6);label(cta,x,414,16,gold)
+ elif i in (13,14):
+  label('World turn 3     /     '+('Gold is shared only after deposit' if i==13 else 'Iris to Saffron     •     direct road'),460,93,17,mint)
+  cards=[('Aureole','Saffron','4 gold'),('MintHall','Bank','8 gold'),('Haven2','Iris','3 gold')] if i==13 else [('LogCart','Cart  01','6 wood in transit'),('Wharf','Port detour','2 extra turns'),('Arc2','Forge','2 ore → 2 metal')]
+  for j,(asset,tag,detail) in enumerate(cards):
+   x=180+280*j
+   rect(x-130,126,260,245,K['tile'],K['line'])
+   medal(asset,x,217,151,gold)
+   label(tag,x,315,21,gold)
+   label(detail,x,346,16,K['paper'])
+  rect(50,390,820,87,K['card'],K['line'])
+  label('Upgrade Iris   /   10 gold' if i==13 else 'Dispatch   /   6 wood held for Iris',460,420,18,gold)
+  label('Pay 3 at Iris and 7 from the bank. The bank will have 1 left.' if i==13 else 'Automatic orders pause at a closed bridge or a full Storehouse.',460,449,16,mint)
  elif i==12:
   label('Turn 7     /     Shipment 1     /     6 wood held at the crossing',460,95,17,mint)
   for j,(asset,tag,detail) in enumerate([('Haven2','Iris','6 wood reserved'),('Starbridge','Bridge down','Cart paused'),('Aureole','Saffron','4 of 10 wood')]):

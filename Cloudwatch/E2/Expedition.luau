@@ -22,41 +22,8 @@ local function make(p,k,id,bg,r)
  end
  o.Parent=p return o
 end
-local function crossing(marks,s)
- local V=require(rs.Highlands)
- local m=make(marks,"ViewportFrame","IrisRoad","16334A",12)
- m.Size=UDim2.fromScale(1,1) m.Active=true
- m.Ambient=hex("BBCCDA") m.LightColor=hex("FFE3C3") m.LightDirection=Vector3.new(.5,-1,-.4)
- local cam=make(m,"Camera","Chart")
- m.CurrentCamera=cam cam.FieldOfView=34
- local function fit()
-  local d=math.max(38,43*m.AbsoluteSize.Y/math.max(1,m.AbsoluteSize.X))
-  cam.CFrame=CFrame.lookAt(Vector3.new(.22,.79,.59).Unit*d,Vector3.zero)
- end
- fit() m:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
- local function put(key,x,y,z,size,a)
-  local model=V.place(m,key,Vector3.new(4*x,z or 0,-4*y),T.colors[1],math.rad(a or 0),"Focus")
-  model:ScaleTo(size or 1)
- end
- local r=s.route
- for x=-2,2 do for y=-1,2 do
-  put(x==0 and "Torrent" or "Meadow",x,y,x==0 and -.25 or 0,1,(x+2*y)%4*90)
-  if y==2 and x~=0 then put("Alpine",x,y,0,.94+.1*math.sin(x),x*49) end
-  if y==0 and math.abs(x)==1 then V.box(m,Vector3.new(x*4,.14,0),Vector3.new(4,.12,1.55),"C99555") end
- end end
- for i,o in {{"Timber2",-2,0},{"Forestbank",-2,1},{"Starbridge",0,0,0.24,1,90},{"Aureole",2,0},{"Market",2,-1},{"Waylight",-1,-1},{"Haven2",-2,-1},{"Forestbank",1,1},{"Starbridge",0,-1,0.24,0.78,90}} do
-  if i~=3 or not r or r.open then put(table.unpack(o)) end
- end
- if r and r.cart then
-  local pos=Vector3.new(-4,.55,r.cart.port and 4 or 0)
-  V.box(m,pos,Vector3.new(1.65,.56,1.24),"853D24")
-  for _,side in {-1,1} do
-   local w=V.box(m,pos+Vector3.new(0,-.1,side*.68),Vector3.new(.16,.76,.76),"38283C")
-   w.Shape=Enum.PartType.Cylinder w.CFrame*=CFrame.Angles(0,math.pi/2,0)
-  end
-  for j=-1,1 do V.box(m,pos+Vector3.new(0,.47,j*.4),Vector3.new(1.88,.35,.35),"FFCE74") end
- end
-end
+local Region=require(rs.Marchlands)
+local Chart=require(rs.MarchChart)
 local function outline(o,col)
  local s=make(o,"UIStroke","Edge") s.Color=hex(col) s.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
 end
@@ -84,7 +51,7 @@ local function start()
  local marks=make(gui,"Frame","Targets") marks.ClipsDescendants=true
  local top=make(gui,"Frame","Treasury",ink,5) outline(top,line) top.Edge.Thickness=1.6
  local header={}
- for i,n in {"Turn","Gold","Wood","Stone","Gems","Mythos","Food"} do
+ for i,n in {"Turn","Gold","Wood","Stone","Diamonds","Mythos","Food"} do
   header[i]=text(top,n,"",15,({white,gold,"FFD2A1",muted,"90DFEF","FFB5D7","FFD0A3"})[i])
  end
  local panel=make(gui,"Frame","Card",card,6) outline(panel,line)
@@ -181,7 +148,7 @@ local function start()
  local star=require(rs.Starfield)
  local labels=require(rs.Labels)
  local function refresh()
-  labels(board,marks,view,ui,bounds)
+  if not ui.chartZoom then labels(board,marks,view,ui,bounds) end
   if board.listening and board.camera then
    local source=board.fx:FindFirstChild("Works"..board.listening)
    if source then Audio.distance((source:GetPivot().Position-board.camera.CFrame.Position).Magnitude) end
@@ -189,7 +156,7 @@ local function start()
  end
  local events=require(rs.EventFXService).bind(gui,ui,board,bind,refresh)
  local function home() board.center=Vector2.zero board.zoom=1 refresh() end
- local function zoom(n) board.zoom=math.clamp(board.zoom*n,.75,2.25) refresh() end
+ local function zoom(n) if ui.chartZoom then ui.chartZoom(n) return end board.zoom=math.clamp(board.zoom*n,.75,2.25) refresh() end
 
  local plus=button(gui,"Plus","+",function() zoom(1.19) end)
  local minus=button(gui,"Minus","–",function() zoom(.84) end)
@@ -382,8 +349,8 @@ local function start()
   if travel(ui.page) or ui.page=="Codex" or ui.page=="Research" or ui.page=="Invest" or ui.page=="Stats" or ui.page=="Overview" then
    for _,o in {marks,plus,minus,overview,quick,tasks,status,journal,objective,note} do o.Visible=false end
   else
-   marks.Visible=true plus.Visible=ui.page~="Crossing" minus.Visible=plus.Visible status.Visible=not primary
-   if ui.page=="Crossing" then overview.Visible=false end
+   marks.Visible=true plus.Visible=true minus.Visible=true status.Visible=not primary
+   if Region.views[ui.page] then overview.Visible=false end
   end
  end
  local prefs=rs:WaitForChild("SkyPreferences")
@@ -443,7 +410,11 @@ local function start()
   help.Visible=false
   local s,p=self.s,self.page
   if p~="Lesson" or (s.battle and s.battle.result~="") then self.folded=false end
-  Audio.ceremony(p=="Crossing" or travel(p) or p=="Research" or (s.battle and s.battle.result=="Victory"))
+  self.chartZoom=nil
+  local previousChart=board.chart
+  board.chart=nil board.chartFocus=nil
+  local regional=s.route and (Region.views[p] or p=="Confirm" and self.quote and Region.pages[self.quote.op:split(":")[1]])
+  Audio.ceremony(regional or travel(p) or p=="Research" or (s.battle and s.battle.result=="Victory"))
   gui:SetAttribute("Mode",p) gui:SetAttribute("Slot",self.slot) gui:SetAttribute("Revision",s.revision) gui:SetAttribute("Save",self.save)
   grid:ClearAllChildren() grid.CanvasPosition=Vector2.zero
   local h,d
@@ -492,8 +463,8 @@ local function start()
    if p=="Lesson" and not self.notice and b.result=="" then self.notice=biome.."  ·  "..(s.worker=="" and "Stock the keep" or "Hold through turn 8") end
   end
   local alert=T.danger(s)
-  local label=p=="Inspect" and "FIELD REPORT" or p=="Confirm" and (self.blocked and "WHAT YOU NEED" or "CONFIRM ACTION") or self.face and (p=="Title" and "E2   /   FIRST LIGHT" or (self.pref.skip and "SUNWARD" or "CAPTAIN MIRA")) or (s.mini and "LANTERN REACH" or string.upper(s.village)).."   /   "..string.upper(self.save)
-  eyebrow.Text=label
+  local label=p=="Inspect" and "FIELD REPORT" or p=="Confirm" and (self.blocked and "WHAT YOU NEED" or "CONFIRM ACTION") or self.face and (p=="Title" and "E3   /   IRIS PASSAGE" or (self.pref.skip and "SUNWARD" or "CAPTAIN MIRA")) or (s.mini and "LANTERN REACH" or string.upper(s.village)).."   /   "..string.upper(self.save)
+  eyebrow.Text=regional and ("WORLD TURN   /   "..s.turn) or label
   eyebrow.TextColor3=hex(alert and "FFA595" or mint)
   local values={s.mini and math.min(8,T.round(s)).."/8" or s.turn,s.gold,s.wood.."/"..B.limit(s,"wood"),s.stone.."/"..B.limit(s,"stone"),s.diamonds,s.mythos,s.food}
   for i,value in values do header[i].Text=tostring(value) end
@@ -581,9 +552,10 @@ local function start()
     end
    end
   elseif p=="Tactics" and not b.field and cue then guideId=tonumber(cue:match("_(%d+)$")) end
-  if p=="Crossing" then crossing(marks,s) end
+  if regional then Chart.draw(marks,self,button,board) end
+  if previousChart then previousChart:Destroy() end
   for name,t in board.targets do
-   if p=="Crossing" then break end
+   if self.chartZoom then break end
    if t.raw then continue end
    if t.facility and t.facility>0 and t.style=="owned" and not t.offer and name~=guideId and focus~=name then continue end
    local o=text(marks,"Pin"..name,t.text,12,t.style=="gold" and ink or white)
@@ -686,7 +658,10 @@ local function start()
    elseif op:match("^Train:") then event="Hoof"
    elseif op:match("^Build:") or op:match("^Place:") or op:match("^Wall:") then event="Gravel"
    elseif op=="Recruit" or op:match("^Levy:") then event="Hoof"
-   elseif op=="CloseRoad" then event="Impact"
+   elseif op=="CloseRoad" or op=="Volley" then event="Impact"
+   elseif op:match("^MoveScout:") then event="Step"
+   elseif op:match("^Deposit:") or op:match("^Withdraw:") or op=="ToggleGate" then event="Latch"
+   elseif op=="Sail" or op=="Light" then event="Reveal"
    elseif op=="SendTimber" or op=="UsePort" then event="Latch"
    elseif op=="MendRoad" or op=="CharterIris" then event="Bloom"
    elseif op=="Shield" then event="Aegis"
@@ -711,8 +686,12 @@ local function start()
   if siteId then
    self.history={"Lesson"} self.page="Inspect" self.focusId=T.site(s.battle,siteId) self.pinSite=true self:draw()
   elseif jid then self.history={"Lesson"} self.job=jid self.page="Crew" self:draw()
-  elseif ({CharterIris=true,SendTimber=true,CloseRoad=true,UsePort=true,MendRoad=true,UnloadCart=true})[op] then
-   self.history={"Lesson","More"} self.page="Crossing" self:draw()
+  elseif op=="CharterIris" or Region.pages[op:split(":")[1]] then
+   self.page=Region.pages[op:split(":")[1]] or "Crossing"
+   self.history={"Lesson","More"}
+   if self.page~="Crossing" then table.insert(self.history,"Crossing") end
+   if self.page=="Vaults" or self.page=="Lines" or self.page=="Schedule" then table.insert(self.history,"Region") end
+   self:draw()
   elseif op:match("^Wall:") then self.history={"Lesson","Defense"} self.page="Walls" self:draw()
   else self:root(s.mini and "Lesson" or op=="End" and "Report" or "Village") end
   if not a.duplicate then events.accept(old,s,op) end

@@ -84,7 +84,7 @@ function T.at(b,i)
 end
 -- State is sparse so an older campaign has intact, friendly sites on load.
 T.lots=G.district
-T.facilities={"Gold mine","Gem mine","Woodcutters","Market","Quarry","Farm","West wall","East wall","Hunting lodge","Military base","Army outpost I","Army outpost II","Army outpost III","Gold works"}
+T.facilities={"Gold mine","Diamond mine","Woodcutters","Market","Quarry","Farm","West wall","East wall","Hunting lodge","Military base","Army outpost I","Army outpost II","Army outpost III","Gold works"}
 function T.site(b,j)
  if not b.sites then return end
  if j==0 then return b.keep end
@@ -144,7 +144,7 @@ function T.available(b,j)
 end
 -- Field orders share one ruleset for server execution and fog-filtered previews.
 T.jobs={
- [2]={"Geology","Crystal","Gem miner",8,"Gems",5},
+ [2]={"Geology","Crystal","Diamond miner",8,"Diamonds",5},
  [3]={"Forestry","Timber","Lumberjack",7,"Wood",3},
  [5]={"Mining","Rock","Stonecutter",9,"Stone",4},
  [9]={"Hunting","Herd","Hunter",6,"Food",7},
@@ -308,7 +308,7 @@ function T.training(s,j)
  end
  for _,id in T.moves(b,T.site(b,10)) do
   if not T.address(b,id) then
-   if s.gold<4 and s.diamonds<1 then return "Need "..(4-s.gold).." more gold or 1 gem.","Funds" end
+   if s.gold<4 and s.diamonds<1 then return "Need "..(4-s.gold).." more gold or 1 diamond.","Funds" end
    return nil,nil,id
   end
  end
@@ -353,8 +353,8 @@ function T.fieldOrder(s,op,a,x,y)
   if problem then return nil,problem end
   local n,cap=T.capacity(b)
   if x=="Gold" and s.gold>=4 then s.gold-=4
-  elseif x=="Gems" and s.gold<4 and s.diamonds>=1 then s.diamonds-=1
-  else return nil,"Train for 4 gold or use 1 gem if short" end
+  elseif x=="Diamonds" and s.gold<4 and s.diamonds>=1 then s.diamonds-=1
+  else return nil,"Train for 4 gold or use 1 diamond if short" end
   local hp=T.health[j]+(s.tech.Mail and 3 or 0)
   table.insert(b.army,{i=spawn,hp=hp,maxHp=hp,k=1,unit=T.allies[j],wind=s.tech.Wind and (j==1 or j==4),used=false})
   return T.allies[j].." ready · "..(n+1).."/"..cap

@@ -1,6 +1,6 @@
 -- Aster design tokens and live overlays. Components never hold game state.
 local M={}
-M.design=game:GetService("HttpService"):JSONDecode([==[{"name":"Crown Passage","palette":{"ink":"14222C","card":"223741","tile":"344C53","gold":"FFD487","mint":"95E6CF","paper":"FFF2D6","line":"B99259","faint":"CBD6C9"},"waypoints":[[0.126,0.61],[0.311,0.392],[0.5,0.61],[0.689,0.392],[0.874,0.61]],"names":["Fir Gate","Ember Steps","Reed Mirror","Glacier Run","Crownfall"],"bosses":["Watch captain","Firebrand","Marsh archer","Iron ram","Storm lord"],"trim":["FFD076","7AF2DF","DBABFF"],"standards":["Sun gold","Seaglass","Orchid"],"panels":[["Eras","THE SKY ROUTE","Secure five keeps"],["Crests","HOUSE STANDARDS","Choose your colours"],["Record","THE CAMPAIGN","Saffron"]],"instruments":{"bezel":"E3BD7C","shade":"644934","glass":"162731","key":"F6BF65","gauges":["TURN","GOLD","WOOD","STONE","GEMS","MYTHOS","FOOD"],"ready":["FFCF55","E9A36B","BCCFE3","56EBED","BD246E","E17456"]}}]==])
+M.design=game:GetService("HttpService"):JSONDecode([==[{"name":"Crown Passage","palette":{"ink":"14222C","card":"223741","tile":"344C53","gold":"FFD487","mint":"95E6CF","paper":"FFF2D6","line":"B99259","faint":"CBD6C9"},"waypoints":[[0.126,0.61],[0.311,0.392],[0.5,0.61],[0.689,0.392],[0.874,0.61]],"names":["Fir Gate","Ember Steps","Reed Mirror","Glacier Run","Crownfall"],"bosses":["Watch captain","Firebrand","Marsh archer","Iron ram","Storm lord"],"trim":["FFD076","7AF2DF","DBABFF"],"standards":["Sun gold","Seaglass","Orchid"],"panels":[["Eras","THE SKY ROUTE","Secure five keeps"],["Crests","HOUSE STANDARDS","Choose your colours"],["Record","THE CAMPAIGN","Saffron"]],"instruments":{"bezel":"E3BD7C","shade":"644934","glass":"162731","key":"F6BF65","gauges":["TURN","GOLD","WOOD","STONE","DIAMONDS","MYTHOS","FOOD"],"ready":["FFCF55","E9A36B","BCCFE3","56EBED","BD246E","E17456"]}}]==])
 local V=require(script.Parent.Highlands)
 local B=require(script.Parent.VillageBook)
 local hex,off=Color3.fromHex,UDim2.fromOffset
@@ -110,8 +110,8 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
    {"Yak","Rider","SunwardGuard","Falconer","Warden","Longbow"},
    {"Lode","Waylight","Seraph","Opal","Barracks","Palisade"},
    {"Alpine","Foundry","Arc1","Bore1","Pikeman","Outpost"},
-   {"Aurum1","Market","Storehouse","Aurum2","Haven1","Aurum3"},
-   {"Forestbank","Timber1","Timber3","Lodge","Croft","Timber2"},
+   {"Aurum1","Market","Granary","Aurum2","Haven1","Aurum3"},
+   {"Forestbank","Timber1","Timber3","Lodge","TerraceFarm","Timber2"},
   }
   local D=math.clamp(math.min(w-42,h-72),634,820)
   local scale=math.clamp(math.min(w/(D+48),(h-44)/(D+36)),.745,1)
@@ -165,7 +165,7 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
    local cap=plate(o,"Caption",0,42,92,30,selected and "815220" or "122539",6,c)
    local label=title(cap,({Mechanization="Machinery",Resonance="Resonance",Automatic="Auto mill"})[key] or it.t,0,0,92,15,12,pale)
    label.TextWrapped=false
-   local price=def[3].gold and def[3].gold.." G"..(def[3].metal and " + metal" or def[3].diamonds and " + gem" or "") or "Gems + ruby"
+   local price=def[3].gold and def[3].gold.." G"..(def[3].metal and " + metal" or def[3].diamonds and " + diamond" or "") or "Diamonds + ruby"
    title(cap,s.tech[key] and "Known" or s.study==key and "Studying" or locked and "Locked" or price,0,14,92,15,11,c)
    if selected then fx,fy=(W-D*scale)/2+x*scale,(H-D*scale)/2+y*scale end
   end
@@ -199,7 +199,7 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
     title(o,it.sub,ww*.5,0,ww*.49,hh,ww<340 and 12 or 15)
    else
     local r=math.min(hh*.206,ww*.29)
-    medallion(o,({"Storehouse","Mine","SunwardGuard"})[i],ww/2,hh*.28,2*r,color)
+    medallion(o,({"Granary","Mine","SunwardGuard"})[i],ww/2,hh*.28,2*r,color)
     gradient(o,"FFFFFF","ADBEE1")
     title(o,it.t,1,hh*.49,ww-2,hh*.21,ww<125 and 12 or 18,color)
     title(o,it.sub,3,hh*.695,ww-6,hh*.28,ww<125 and 11 or 14)
@@ -270,7 +270,7 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
    plate(panel,"Index",12+(i-1)*(ww-24)/16,31,(ww-24)/16-2,4,seen[i] and gold or "52656D")
   end
   local R=require(script.Parent.Reach)
-  local keys={"Storehouse","Foundry","Arc2","Skyglass","Lode","Starbridge"}
+  local keys={"Granary","Foundry","Arc2","Skyglass","Lode","Starbridge"}
   local names={"Islands","Rivals","Works","Relics"}
   local line=(hh-45)/4
   for row=1,4 do

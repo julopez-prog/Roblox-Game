@@ -1,7 +1,9 @@
 local B=require(script.Parent.VillageBook)
 local Reach=require(script.Parent.Reach)
 local Old=require(script.Parent.Settlement)
+local M=require(script.Parent.Marchlands)
 local W={}
+function W.public(s) return M.public(s,Reach.public(s)) end
 local function copy(t)
  if type(t)~="table" then return t end
  local a={}
@@ -14,7 +16,7 @@ local function fresh(mini)
  s.ore=0 s.metal=0 s.diamonds=0 s.mythos=0 s.logiae=0
  s.stonekeeper=false s.smith=false s.hall=1 s.plots={} s.queues={} s.frame=0
  s.population=5 s.food=0 s.stars=2 s.shortage=0 s.cargo={} s.tasks={} s.tech={} s.study=""
- s.seam=0 s.gemBin=0 s.attempts=0 s.found=false s.ridge=0 s.remaining=4 s.rail=false
+ s.seam=0 s.diamondBin=0 s.attempts=0 s.found=false s.ridge=0 s.remaining=4 s.rail=false
  s.auto=false s.log={} s.searchResult=""
  if mini then s.battle=Reach.start() s.village="Lantern Reach" s.seed=3883 end
  return s
@@ -26,6 +28,25 @@ function W.open(record,mini,seed)
   return s
  end
  if record.schema==2 then
+  -- Only this compatibility path reads the pre-Diamonds format. Preserve IDs for retries.
+  if record.gemBin~=nil then
+   record=copy(record)
+   record.diamondBin=record.diamondBin or record.gemBin
+   record.gemBin=nil
+   local function convert(line)
+    if type(line)=="string" then
+     return (line:gsub("%f[%a]Gems%f[%A]","Diamonds"):gsub("%f[%a]Gem%f[%A]","Diamond"):gsub("%f[%a]gems%f[%A]","diamonds"):gsub("%f[%a]gem%f[%A]","diamond"))
+    end
+    return line
+   end
+   for _,list in {record.queues,record.log,record.receipts} do
+    for i,row in list do
+     if type(row)=="table" then
+      for key,value in row do if key~="id" then row[key]=convert(value) end end
+     else list[i]=convert(row) end
+    end
+   end
+  end
   assert(record.mini==mini and W.valid(record),"Unsupported save")
   if record.era and not record.battle.field then
    record=copy(record) Reach.init(record,true)
@@ -42,6 +63,7 @@ function W.open(record,mini,seed)
     end
    end
   end
+  if record.route and not record.route.region then record=copy(record) M.init(record) end
   return record
  end
  assert(not mini and Old.valid(record),"Unknown legacy save")
@@ -82,15 +104,16 @@ function W.valid(s)
  if s.route~=nil then
   local t=s.route
   if type(t)~="table" or type(t.open)~="boolean" or not whole(t.stock) or not whole(t.id) or t.stock>12 or t.stock<6 then return false end
+  if not M.valid(t,whole) then return false end
   if t.cart~=nil then
    local c=t.cart
-   if type(c)~="table" or c.id~=t.id or not whole(c.qty) or c.qty<1 or c.qty>6 or not whole(c.due) or type(c.port)~="boolean" or c.from~="Iris" or c.to~="Home" then return false end
+   if type(c)~="table" or c.material~=nil and not table.find({"wood","food","stone"},c.material) or c.id~=t.id or not whole(c.qty) or c.qty<1 or c.qty>6 or not whole(c.due) or type(c.port)~="boolean" or c.from~="Iris" or c.to~="Home" then return false end
   end
  end
  for _,k in B.resources do
   if not whole(s[k]) or not whole(s.cargo[k] or 0) or s[k]>B.limit(s,k) then return false end
  end
- for _,k in {"revision","turn","mine","hall","pit","gemBin","seam","attempts","population","food","remaining","frame","ridge"} do if not whole(s[k]) then return false end end
+ for _,k in {"revision","turn","mine","hall","pit","diamondBin","seam","attempts","population","food","remaining","frame","ridge"} do if not whole(s[k]) then return false end end
  for _,name in {"rail","auto","smith","stonekeeper","tracks"} do if type(s[name])~="boolean" then return false end end
  if s.stars~=nil and (not whole(s.stars) or s.stars>8) then return false end
  if s.lastTrade~=nil and not whole(s.lastTrade) then return false end
@@ -154,7 +177,7 @@ function W.valid(s)
    if u.hp>0 then if taken[u.i] then return false end taken[u.i]=true end
   end
  end
- if s.turn<1 or s.mine<1 or s.mine>4 or s.pit>B.output[s.mine]*3 or s.hall<1 or s.hall>4 or #s.queues>(s.hall>1 and 2 or 1) or s.gemBin>3 then return false end
+ if s.turn<1 or s.mine<1 or s.mine>4 or s.pit>B.output[s.mine]*3 or s.hall<1 or s.hall>4 or #s.queues>(s.hall>1 and 2 or 1) or s.diamondBin>3 then return false end
  for _,j in s.queues do
   if not whole(j.left) or j.left==0 or type(j.cost)~="table" then return false end
   for k,n in j.cost do if not whole(n) or not table.find(B.resources,k) then return false end end
@@ -177,27 +200,11 @@ local function note(s,msg,site)
  table.insert(s.log,1,{turn=s.turn,text=msg,site=site or "Palace"})
  if #s.log>60 then table.remove(s.log) end
 end
-local function room(s)
- return math.max(0,B.limit(s,"wood")-s.wood-(W.reserved(s).wood or 0))
-end
-function W.loadOffer(s)
- local r=s.route
- if not r or r.cart then return 0 end
- return math.min(6,8,r.stock-6,room(s))
-end
-local function unload(s)
- local r=s.route
- local c=r and r.cart
- if not c or c.due>s.turn or not (r.open or c.port) or room(s)<c.qty then return end
- s.wood+=c.qty
- r.cart=nil
- local msg="Iris #"..c.id.." delivered "..c.qty.." wood to "..s.village
- note(s,msg,"Palace")
- return msg
-end
+W.loadOffer=M.load
 local function settle(s,roll,away)
  local function log(msg,site) note(s,msg,site) end
  local before=s.turn
+ M.init(s)
  local harvest=B.harvest(s)
  -- Consume this stage before unloading. Only unspent stages still need refund space.
  for _,j in s.queues do
@@ -211,8 +218,8 @@ local function settle(s,roll,away)
   if j.kind=="Collect" then
    local amount=math.min(s.tech.Dispatch and 8 or 4,s.pit)
    s.gold+=amount s.pit-=amount log("Delivered "..amount.." gold","Mine")
-  elseif j.kind=="Gems" then
-   log("Delivered "..s.gemBin.." diamonds","Seam") s.diamonds+=s.gemBin s.gemBin=0
+  elseif j.kind=="Diamonds" then
+   log("Delivered "..s.diamondBin.." diamonds","Seam") s.diamonds+=s.diamondBin s.diamondBin=0
   elseif j.kind=="Salvage" then deliver(s,"wood",2) log("Salvaged 2 wood")
   elseif j.kind=="Search" then
    s.attempts+=1
@@ -223,7 +230,7 @@ local function settle(s,roll,away)
   end
  end
  if Reach.available(s.battle,1) then s.pit=math.min(B.output[s.mine]*3,s.pit+harvest) end
- if s.seam==2 and Reach.available(s.battle,2) then s.gemBin=math.min(3,s.gemBin+B.tier(s,2)) end
+ if s.seam==2 and Reach.available(s.battle,2) then s.diamondBin=math.min(3,s.diamondBin+B.tier(s,2)) end
  local food,mill=B.neighborOutput(s)
  if s.battle and s.battle.sites then
   if Reach.available(s.battle,6) then
@@ -242,6 +249,11 @@ local function settle(s,roll,away)
  if s.food>=4 then s.food-=4 s.population+=1 log("Population grew to "..s.population,"District") end
  local ore=B.count(s,"Ore")*(s.tech.Kiln and 4 or 3)
  if ore>0 then s.ore+=math.min(ore,B.limit(s,"ore")-s.ore) end
+ if s.route and not away then
+  local received=M.arrive(s,s.turn+1)
+  if received then log(received,"Palace") end
+  M.produce(s,log)
+ end
  for _,k in {"wood","stone","metal"} do
   local t=s.tasks[k]
   if t then
@@ -250,7 +262,7 @@ local function settle(s,roll,away)
     local n=deliver(s,k,t.qty)
     s.tasks[k]=nil log("Delivered "..n.." "..k,k=="wood" and "Grove" or "District")
    end
-  elseif s.auto and (not s.era or k=="metal") and not ((s.cargo[k] or 0)>0) then
+  elseif s.auto and not s.route and (not s.era or k=="metal") and not ((s.cargo[k] or 0)>0) then
    if k=="wood" and B.count(s,"Mill")>0 and s.wood<B.limit(s,k) then deliver(s,k,3)
    elseif k=="stone" and s.stonekeeper and s.stone<B.limit(s,k) then deliver(s,k,2)
    elseif k=="metal" and B.count(s,"Forge")>0 and s.ore>=2 and s.metal<B.limit(s,k) then s.ore-=2 deliver(s,k,2) end
@@ -292,7 +304,7 @@ local function settle(s,roll,away)
   end
  end
  s.turn+=1
- if s.route then s.route.stock=math.min(12,s.route.stock+1) unload(s) end
+ if s.route then M.next(s,log) end
  return "Turn "..before.." complete"
 end
 local function recordFinds(s)
@@ -308,7 +320,7 @@ end
 function W.caravan(old,now,roll)
  if not old or not old.lastOrderAt or not old.era or old.battle.result~="" then return nil end
  local hours=math.min(8,math.floor((now-old.lastOrderAt)/3600))
- local s=copy(old)
+ local s=copy(W.open(old,old.mini))
  local count=0
  for i=1,hours do
   if not next(s.tasks) and #s.queues==0 and s.study=="" then break end
@@ -338,7 +350,7 @@ end
 local function apply(s,op,roll)
  local fields=op:split(":")
  local k,a,x,y=table.unpack(fields)
- local arity=({Place=4,HireJob=2,Train=3,Wall=3,Walk=3,Harvest=2,Ration=2,Reclaim=2,Raise=2,Name=2,Levy=2,Crest=2,Build=4,Study=2,Act=3,Cancel=2})[k] or 1
+ local arity=({Deposit=3,Withdraw=3,CrewIris=2,MoveScout=2,Machine=2,Place=4,HireJob=2,Train=3,Wall=3,Walk=3,Harvest=2,Ration=2,Reclaim=2,Raise=2,Name=2,Levy=2,Crest=2,Build=4,Study=2,Act=3,Cancel=2})[k] or 1
  if #fields~=arity or op:find("::") or op:sub(-1)==":" then return nil,"Malformed order" end
  local price=B.prices[k] or {}
  local function paid()
@@ -387,38 +399,11 @@ local function apply(s,op,roll)
   if not s.era or s.route then return nil,"One Iris charter per campaign cycle" end
   if not s.store then return nil,"Build a Storehouse at the Palace first" end
   s.route={stock=12,open=true,id=0}
+  M.init(s)
+  if s.auto then s.route.region.lines.metal=true end
   return "Iris joined · 6 of 12 wood reserved locally"
  end
- if k=="SendTimber" or k=="CloseRoad" or k=="MendRoad" or k=="UsePort" or k=="UnloadCart" then
-  local r=s.route
-  if not r then return nil,"Charter Iris at the Storehouse first" end
-  local c=r.cart
-  if k=="SendTimber" then
-   if c then return nil,"Cart #"..c.id.." is still out" end
-   if not r.open then return nil,"Repair the bridge before dispatch" end
-   local qty=W.loadOffer(s)
-   if qty<1 then return nil,room(s)==0 and "Free wood storage at home" or "Iris keeps 6 wood. End turn for +1 wood." end
-   r.stock-=qty r.id+=1
-   r.cart={id=r.id,from="Iris",to="Home",qty=qty,due=s.turn+1,port=false}
-   return "Cart #"..r.id.." · "..qty.." wood · arrives next turn"
-  elseif k=="CloseRoad" then
-   if not r.open or not c or c.port or c.due<=s.turn then return nil,"Send a road cart first" end
-   r.open=false
-   return "Bridge down · cargo held at Iris crossing"
-  elseif k=="MendRoad" then
-   if r.open then return nil,"Bridge already open" end
-   if s.stone<2 then return nil,"Need "..(2-s.stone).." more stone at home" end
-   s.stone-=2 r.open=true
-   return unload(s) or "Bridge repaired · check cart arrival"
-  elseif k=="UsePort" then
-   if r.open or not c or c.port then return nil,"Only stranded carts can use the port" end
-   c.port=true c.due=math.max(s.turn,c.due)+2
-   return "Port booked · arrival on turn "..c.due
-  end
-  local result=unload(s)
-  if result then return result end
-  return nil,"Wait for arrival and clear space for the whole load"
- end
+ if M.pages[k] then return M.apply(s,k,a,x) end
  local f=s.battle and s.battle.field
  if k=="Place" or k=="Train" or k=="HireJob" or k=="Walk" or k=="Wall" or k=="Reap" then
   if not f then return nil,"Enter a campaign first" end
@@ -427,7 +412,7 @@ local function apply(s,op,roll)
  if f then
   if ({Hire=true,Mason=true,Gather=true,Quarry=true,Distant=true,Saw=true,Salvage=true})[k] then return nil,"Research, build and send a worker to the deposit" end
   if k=="Build" and a=="Ore" and (not f.crew["5"] or not Reach.available(s.battle,5)) then return nil,"Research Mining and staff a quarry" end
-  if (k=="Excavate" or k=="Survey" or k=="Gems") and (not f.crew["2"] or not Reach.available(s.battle,2)) then return nil,"Staff your gem mine" end
+  if (k=="Excavate" or k=="Survey" or k=="Diamonds") and (not f.crew["2"] or not Reach.available(s.battle,2)) then return nil,"Staff your diamond mine" end
  end
  if k=="Harvest" then
   local id=tonumber(a)
@@ -446,6 +431,7 @@ local function apply(s,op,roll)
    if not Reach.available(s.battle,j) then return nil,"Build or reclaim "..Reach.facilities[j] end
    local w=f.crew[tostring(j)]
    if not w or w.i~=id then return nil,"Send a "..job[3].." to this tile" end
+   if s.route and s.auto and s.route.region.lines[key] and not M.reason(s,key) then return nil,"Switch the "..key.." line to manual in Trade routes" end
    if w.worked then return nil,"Work again next turn" end
    if j==3 then n=B.load(s) elseif j==5 then n=2+B.tier(s,5)+(s.tech.Masonry and 1 or 0) elseif j==2 then n=B.tier(s,2) end
    if kind~="Herd" then uses=3 end
@@ -472,7 +458,7 @@ local function apply(s,op,roll)
   local owner=slot and s or s.battle
   local field=slot and "harvests" or "cuts"
   owner[field]=owner[field] or {} owner[field][tostring(slot or id)]=true
-  return (kind=="Herd" and "+1 citizen  ·  " or "").."+"..n.." "..(key=="diamonds" and "gem" or key)
+  return (kind=="Herd" and "+1 citizen  ·  " or "").."+"..n.." "..(key=="diamonds" and "diamond" or key)
  end
  if k=="TradeFood" then
   if not s.battle or not s.battle.sites or not Reach.available(s.battle,4) then return nil,"Recover the market" end
@@ -523,6 +509,7 @@ local function apply(s,op,roll)
  end
  if k=="Gather" or k=="Quarry" or k=="Distant" or k=="Smelt" or k=="Saw" then
   local resource=({Gather="wood",Quarry="stone",Distant="stone",Smelt="metal",Saw="wood"})[k]
+  if s.route and s.auto and s.route.region.lines[resource] and not M.reason(s,resource) then return nil,"Switch to manual in Trade routes" end
   if s.tasks[resource] then return nil,"Worker already assigned" end
   if (s.cargo[resource] or 0)>0 or s[resource]>=B.limit(s,resource) then return nil,"Make space for "..resource end
   local _,mill,qty=B.neighborOutput(s)
@@ -607,9 +594,9 @@ local function apply(s,op,roll)
   if s.seam~=0 then return nil,"Seam already surveyed" end
  elseif k=="Excavate" then
   if s.seam~=1 then return nil,"Survey a closed seam first" end
- elseif k=="Gems" then
-  if not Reach.available(s.battle,2) then return nil,"Reclaim the gem mine in Defense" end
-  if s.gemBin==0 then return nil,"No diamonds at the seam" end
+ elseif k=="Diamonds" then
+  if not Reach.available(s.battle,2) then return nil,"Reclaim the diamond mine in Defense" end
+  if s.diamondBin==0 then return nil,"No diamonds at the seam" end
  elseif k=="Scout" then
   if not s.tech.Prospect or s.ridge~=0 then return nil,"Study Prospecting, then scout once" end
  elseif k=="Stabilize" then
@@ -632,7 +619,7 @@ local function apply(s,op,roll)
    local expanding=queued(s,"Store")
    table.insert(reasons,(expanding and "Finish Storehouse" or "Build Storehouse").." ("..key.." "..s[key].."/"..B.limit(s,key)..", need +"..(need-s[key])..").")
   elseif need>s[key] then
-   table.insert(reasons,"Need "..(need-s[key]).." more "..(key=="diamonds" and "gems" or key).." ("..s[key].."/"..need..").")
+   table.insert(reasons,"Need "..(need-s[key]).." more "..key.." ("..s[key].."/"..need..").")
   end
  end
  if #s.queues>=(s.hall>=2 and 2 or 1) then
@@ -653,7 +640,7 @@ end
 -- must never queue a worker, consume a turn or grant inventory.
 local dispatch={
  [1]={"Collect","Gold","Send gold cart",2},
- [2]={"Gems","Gems","Haul gems",5},
+ [2]={"Diamonds","Diamonds","Haul diamonds",5},
  [3]={"Gather","Wood","Gather wood",3},
  [5]={"Quarry","Stone","Quarry stone",4},
 }
@@ -688,7 +675,7 @@ function W.offer(s,site)
  local trial=copy(s)
  if not apply(trial,d[1],1) then return end
  local taskInfo=site==3 and trial.tasks.wood or site==5 and trial.tasks.stone
- local amount=taskInfo and taskInfo.qty or site==1 and math.min(s.pit,s.tech.Dispatch and 8 or 4) or s.gemBin
+ local amount=taskInfo and taskInfo.qty or site==1 and math.min(s.pit,s.tech.Dispatch and 8 or 4) or s.diamondBin
  local turns=taskInfo and taskInfo.left or 1
  if amount<=0 then return end
  local room=taskInfo and B.limit(s,d[2]:lower())-s[d[2]:lower()] or amount
@@ -708,6 +695,7 @@ function W.order(old,q,roll)
  end
  if old.revision~=q.rev then return nil,"Village changed. Open the action again for its new price." end
  local s=copy(old)
+ M.init(s)
  local msg,err=apply(s,q.op,roll)
  if not msg then return nil,err end
  s.revision+=1

@@ -42,7 +42,7 @@ end
 local rand=Random.new()
 local function result(s,receipt,why,again)
  local state
- if s then state=Reach.public(s) end
+ if s then state=W.public(s) end
  return {state=state,receipt=receipt,problem=why,duplicate=again,mode=mode}
 end
 local function profile(p)

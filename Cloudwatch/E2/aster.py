@@ -49,7 +49,7 @@ def end():
 
 # Opal glass buttresses, gilded observatory, split deck and three skyline profiles.
 aqua='60F4F2'; blue='116DA1'; indigo='443890'; pink='FF74C4'; brass='D18A38'
-def gem(x,y,z,w,h,c,edge,tilt=0):
+def diamond(x,y,z,w,h,c,edge,tilt=0):
  b('Prism',c,x,y,z+h*.31,w,w,h*.62,tilt,5,.83)
  b('Facet',edge,x+math.sin(tilt)*h*.5,y,z+h*.805,w*.83,w*.83,h*.39,tilt,5,.01)
  b('Glint','CCFFFF',x-w*.17,y-w*.45,z+h*.4,.046,.027,h*.39,tilt)
@@ -87,7 +87,7 @@ for side in [-1,1]:
 end()
 start('Opal',4.4)
 for i,(x,y,h,c,e) in enumerate([(-.94,.04,2.5,blue,aqua),(.087,.21,4.58,indigo,'89DFFF'),(.958,.039,2.96,'9846B5',pink),(-.3,-.691,1.87,'1589AB',aqua),(.61,-.82,1.11,indigo,'CAA2FF')]):
- gem(x,y,0,1.485 if i==1 else .96,h,c,e,x*.169)
+ diamond(x,y,0,1.485 if i==1 else .96,h,c,e,x*.169)
 end()
 start('Ember',-8.5)
 for j in range(3):
@@ -96,7 +96,7 @@ for j in range(3):
  b('Mesa','AD5544',x,.07,h*.5,1.69,1.89,h,n=6,tip=.787)
  b('Seam','FFAC63',x,.07,h,1.454,1.55,.26,n=6)
  b('Spur','D66739',x,.07,h+.293,1.37,1.36,.399,n=6,tip=.66)
-gem(.13,-.81,0,.64,1.729,'D2468B','FF9B7D',.22)
+diamond(.13,-.81,0,.64,1.729,'D2468B','FF9B7D',.22)
 end()
 start('Reeds',8.5)
 for j in range(7):
@@ -106,7 +106,7 @@ for j in range(7):
  b('Rush',gold,x+x*.097,.23*math.cos(j),z,.148,.153,.383,x*.23)
 for x in [-.657,.178,.72]:
  b('Lily','2CAE95',x,-.71+.373*math.sin(x*5),.044,.831,.716,.083,n=7)
-gem(.31,-.636,.081,.318,.573,indigo,pink)
+diamond(.31,-.636,.081,.318,.573,indigo,pink)
 end()
 start('Crownwood',0)
 for x,y,h in [(-.76,.33,2.54),(.216,.437,3.275),(.92,-.39,1.93)]:
@@ -141,7 +141,7 @@ end()
 for obj in collection.objects: obj.location.y+=4.09
 start('Waylight',4.4)
 for z,w,h,c in [(.1,1.7,.194,navy),(.24,1.33,.155,brass),(.38,1.175,.139,sun),(.628,.649,.416,indigo)]: b('Seal',c,0,0,z,w,w,h,n=8)
-gem(0,0,.836,.955,1.63,'2AB8E7',aqua)
+diamond(0,0,.836,.955,1.63,'2AB8E7',aqua)
 for side in [-1,1]:
  b('Fan',gold,side*.618,0,1.427,.256,.226,1.459,side*.418,6,.11)
 end()

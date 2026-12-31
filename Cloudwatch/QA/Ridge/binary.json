@@ -1,7 +1,7 @@
 {
   "unchangedFromE1": 41,
-  "place": "fd0b4728a7698e1c9f629a65035ac4839fbc3cd53ac063f3cf074d94107934d9",
-  "count": 63,
+  "place": "51b4e41f25e291db4d7dbd02fff98ed8a8b48a1819d9bf2fc33e2a50b2f59745",
+  "count": 65,
   "matches": {
     "CloudClient": "6397bcf5798692a84263f66d88e7c95d558a7fe8ff99cb1959aa3e3a21ad49d1",
     "TideRules": "8027fbf70f1e6dec19f609f904883ae9baf7ddc3f49025cf4fb8f6efe547cd52",
@@ -22,33 +22,39 @@
     "SaffronView": "bd2220127277043040b34d85b1e77b9e26ed81ffbf7b55a61443afa7908ed379",
     "E1Client": "b9cb3e2978a6478a7a2e1001f849e6da41a7e8904fabda12b312b1145f8fd18d",
     "LanternAtlas": "66c3817991932aae5ce8fe348fe3876e9caca5cc8befba08082ef53596c076d3",
-    "Reach": "fc70b1d95e3a99a338773b5447c8a96b8163244f0322fef0b7c4e73977a49f28",
-    "VillageBook": "0ccd36d34db394443a35daffeaf1402cea236331450b25e68fb64b420edb61c6",
-    "VillageWorld": "eec9442ff0f08466d9172d6ee3daee31b3cd7f57aee0b4c4cba53b079bd54800",
-    "Islands": "46939e9dbeca1c3ea0bda8b081d312427693b02f433279f6459a844648c476f0",
-    "Orders": "fc0f3997db98d46893160369043f96a72cdbc5d17b84a0b5419db9b378ae77fe",
-    "Expedition": "1ef67d7da4f702e01adf072f8e119da13706cd6032c498e741fa745dd24edbcd",
+    "Reach": "d813624608467498f1767f2b5bd46bbb607e94cf697a735099e796cffab351b5",
+    "VillageBook": "d71db25187a8eead88f805353904ace886534355f081007d58b93874a841b4b3",
+    "VillageWorld": "317e705b15bc70ed45efad095338beb6d1ed1ee236ee1e045cd46fec4fe07f0e",
+    "Islands": "da40c48c158d305a7170ca0c97f8949f183ee927158c333f724966e5ff0425bb",
+    "Orders": "fbeac5bddf240a85d36c1a41579983512294d4e486b0626543a459464490947a",
+    "Expedition": "ff6d5cf47a703240d26372cf9d76279315951d3fbdba73c2fe8bd698770c5d6f",
     "Watershed": "c3e2f0f8c6bba7e6e5edb11601c7718944abadaeaf355c20bb260218fff690b3",
     "AsterAtlas": "73f7c9e3efa48c9cf1045c41aa4196134600d3f6cb0b93d579f21b3978313d8f",
-    "Starfield": "830a677cf05c8c5db75598c0102780c96d5c21e366d3bc83e9cc24d39aea1083",
-    "Astrolabe": "113126ddbeb8fccfdd6afd203887e6f445743bc2e035a3dd00e0073e234e6130",
+    "Starfield": "2506cc3d92da1e41e5edc4448f9b7c76ce00ae5dc69de9ceee8c125931f0d4d0",
+    "Astrolabe": "accd5ac7148f5cf29e1d1e12a56ad9cb45c7b0a7c06f0997774f6bddde6e0cc0",
     "Helm": "83fd6c13ce9fd2a0fa9fb127c697173033d0588dbc70ee9f109db96579fd1f02",
-    "Labels": "13dd61b57cb559473426b2df9fee790057d7f084d79c8c5d3f7e09e5bdf93196",
-    "Gestures": "443e6458ad23c4fdfda557bcb67db4f5c857fda566371ad67bed29d543e25bd6",
-    "RangeStage": "a2d58cb78c3ee39732a9b2bf83ca0119b6ac367a0d8314b41ae87bcce279f9f8",
+    "Labels": "3bea2c16c8d19415e7accfab2dfb89585ba94100c0fb6652693b8ed4988efdee",
+    "Gestures": "d3405aba7db49dceafb17f36a35f8882af1979a95f7a9536d9d065b4095f6eb0",
+    "RangeStage": "51b990bcc122d8a1b98cdd71f6b39a518c3b9ca627a9a827cebccd8f13208a9b",
     "Instruments": "68cfdba0773085ae7e6cbc94e9ac84b8f3b88708c204d97dd05801169249266e",
     "EventFXService": "ed0de95cacaafd2622a54ec9b64f4a6490aedbbc71d541c785f013d1f8a72a1e",
     "WreckAtlas": "15a88bb5066e5f64b8347e5f06b430c4425ef232adcb041bb6ac93487b27fe71",
-    "FrontierAtlas": "1c63576dd1048f6ebf619bf68a6c0f6432b60da3878dfc530e52b1f5c5af6f41",
+    "FrontierAtlas": "215e10eeb18fdb0f6d901c6a5f1368a5372ca37d3369a8546b8faa6d971958a1",
+    "Marchlands": "5e1dfd74adacfd90919451c81073822e0880ed01867b5d92feaafa6b02c971d5",
+    "MarchChart": "c91aa71ffcb92fb71bf3867106e2662a6e9e454737ee461b8ff0f5487fc0e81e",
     "TideTests": "254349f0a00a64ef86c1bac9e0bdf6d6b282c8b6c91939494aa414f31057679d",
     "M2Tests": "702d01094f37a5ac2ac9e63580f4029eed44ba3d7c94b87dcd92781eba5185be",
     "RealmTests": "374cfa6f4d3965d1b4fbd8e2a0ec24cddda12aefbe8db5f6e8cbfb6963c35576",
     "HarborServer": "d1bc05ae8011a60b108a3ac7b8afdebc14a2cdc2891c03b0b72f7f825767c063",
     "CloudServer": "8d2e4b31d2110087e2e6fa5b01118d4218a1bf3352c6442f23eeae6dd3a4c4cb",
     "E1Server": "250edc069a2a96f86506e3485e191c6895748bb4fb3c86435a00b4c70d72810d",
-    "E2Server": "78c8cb887c4e7ea4fb432ab6b6fa86031efea2a6788319c612d94f1c13903329"
+    "E2Server": "b189f73b6a6bef18dbd9dd65814251d7d0b969331623bfcc3a02577580b48305"
   },
   "captures": {
+    "After21.jpg": [
+      838,
+      812
+    ],
     "Archer.jpg": [
       1798,
       812
@@ -77,6 +83,10 @@
       1798,
       812
     ],
+    "Diamonds26.jpg": [
+      838,
+      812
+    ],
     "DirectGuide.jpg": [
       1268,
       812
@@ -89,12 +99,24 @@
       542,
       812
     ],
+    "Focus26.jpg": [
+      838,
+      812
+    ],
+    "Gate23.jpg": [
+      838,
+      812
+    ],
     "Hired.jpg": [
       1798,
       812
     ],
     "Hold12.jpg": [
       1798,
+      812
+    ],
+    "Hold22.jpg": [
+      838,
       812
     ],
     "Hunting.jpg": [
@@ -111,6 +133,10 @@
     ],
     "IslandWon.jpg": [
       563,
+      812
+    ],
+    "LocalOpening.jpg": [
+      838,
       812
     ],
     "Market.jpg": [
@@ -157,6 +183,10 @@
       542,
       812
     ],
+    "Paid22.jpg": [
+      838,
+      812
+    ],
     "PalaceRuin.jpg": [
       1266,
       812
@@ -165,8 +195,16 @@
       1798,
       812
     ],
+    "Port25.jpg": [
+      838,
+      812
+    ],
     "PostSlots.jpg": [
       1798,
+      812
+    ],
+    "Power24.jpg": [
+      838,
       812
     ],
     "ProspectGuarantee.jpg": [
@@ -189,8 +227,16 @@
       542,
       812
     ],
+    "Road21.jpg": [
+      838,
+      812
+    ],
     "Route13.jpg": [
       1798,
+      812
+    ],
+    "Ruin24.jpg": [
+      838,
       812
     ],
     "SecondIsland.jpg": [
@@ -210,6 +256,10 @@
       812
     ],
     "TreeFinal.jpg": [
+      838,
+      812
+    ],
+    "Unloaded22.jpg": [
       838,
       812
     ],
@@ -364,6 +414,12 @@
     "Lodge_Focus": 291,
     "WreckLodge_Focus": 321,
     "Rushes_Focus": 198,
-    "Goldgrass_Focus": 198
+    "Goldgrass_Focus": 198,
+    "MintHall_Focus": 506,
+    "Wharf_Focus": 508,
+    "LogCart_Focus": 542,
+    "Granary_Focus": 1313,
+    "TerraceFarm_Focus": 2813,
+    "TimberMill_Focus": 1387
   }
 }

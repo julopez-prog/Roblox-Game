@@ -2,9 +2,11 @@ local B=require(script.Parent.VillageBook)
 local T=require(script.Parent.Reach)
 local W=require(script.Parent.VillageWorld)
 local Audio=require(script.Parent.CloudAudio)
+local Region=require(script.Parent.Marchlands)
+local Chart=require(script.Parent.MarchChart)
 local M={}
 local intro="Lantern Reach"
-local names={Hire="Lumberjack",Mason="Stonekeeper",Smith="Blacksmith",Gather="Gather wood",Quarry="Cut stone",Distant="High quarry",Saw="Mill timber",Smelt="Smelt ore",Collect="Collect gold",Salvage="Salvage wood",Search="Seek Mythos",Survey="Survey seam",Excavate="Excavate",Gems="Collect gems",Recruit="Call archers",Shield="Shield keep",Scout="Scout ridge",Stabilize="Stabilize vein",Extract="Extract Logiae",Rail="Rail assembly",ResumeWork="Finish frame",Scrap="Salvage frame",Auto="Switch power",Restart="New rehearsal"}
+local names={Hire="Lumberjack",Mason="Stonekeeper",Smith="Blacksmith",Gather="Gather wood",Quarry="Cut stone",Distant="High quarry",Saw="Mill timber",Smelt="Smelt ore",Collect="Collect gold",Salvage="Salvage wood",Search="Seek Mythos",Survey="Survey seam",Excavate="Excavate",Diamonds="Collect diamonds",Recruit="Call archers",Shield="Shield keep",Scout="Scout ridge",Stabilize="Stabilize vein",Extract="Extract Logiae",Rail="Rail assembly",ResumeWork="Finish frame",Scrap="Salvage frame",Auto="Switch power",Restart="New rehearsal"}
 local function fmt(s,k) return (s[k] or 0).."/"..B.limit(s,k) end
 local function summary(s) return s.gold.." gold at home, "..s.pit.." at pit. Wood "..fmt(s,"wood")..", stone "..fmt(s,"stone").."." end
 local function nextThreat(s)
@@ -122,7 +124,7 @@ function M.show(ui)
   local op="Harvest:"..w.i
   local msg,why=W.preview(s,op)
   advice(job[3],(w.used and "Moved" or "Move up to 2 steps").."  ·  "..(w.worked and "Worked" or "Free work").."\n"..(msg or (kind==job[2] and why or "Tap a mint tile toward "..job[2]:lower()..".")))
-  if msg then cmd(op,({[2]="Extract gems",[3]="Cut wood",[5]="Excavate",[9]="Hunt",[14]="Pan gold"})[j],j==9 and "2 stars" or "Free",msg) icon(T.tools[j]) ui.cue=items[#items].id end
+  if msg then cmd(op,({[2]="Extract diamonds",[3]="Cut wood",[5]="Excavate",[9]="Hunt",[14]="Pan gold"})[j],j==9 and "2 stars" or "Free",msg) icon(T.tools[j]) ui.cue=items[#items].id end
   for _,i in T.steps(s,j) do
    if T.land(s,i)==job[2] then
     local x,y=(i-1)%64-(w.i-1)%64,math.ceil(i/64)-math.ceil(w.i/64)
@@ -322,19 +324,19 @@ function M.show(ui)
   advice("Train · "..n.."/"..cap.." used","Each troop needs 1 slot. "..math.max(0,cap-n).." free. Tap for stats and deployment.")
   for _,i in {6,1,2,3,4,5} do
    local ok=i==6 or i<=s.era
-   add("Troop"..i,T.allies[i],ok and (s.gold<4 and "1 slot · 1 gem" or "1 slot · 4 gold") or "Island "..i,function() ui.tier=i go("Troop") end)
+   add("Troop"..i,T.allies[i],ok and (s.gold<4 and "1 slot · 1 diamond" or "1 slot · 4 gold") or "Island "..i,function() ui.tier=i go("Troop") end)
    icon(T.models[i]) items[#items].locked=not ok
   end
  elseif p=="Troop" then
   local i=ui.tier local unit=T.allies[i] local hp=T.health[i]+(s.tech.Mail and 3 or 0)
   local a={unit=unit,wind=s.tech.Wind and (i==1 or i==4)}
-  local currency=s.gold<4 and "Gems" or "Gold"
+  local currency=s.gold<4 and "Diamonds" or "Gold"
   local op="Train:"..i..":"..currency
   local why,reason,j=T.training(s,i)
   local n,cap=T.capacity(b)
   local stat="ATK "..T.hit(s,a).." · Range "..T.range(a).." · 1 slot · "..math.max(0,cap-n).."/"..cap.." free"
   advice(unit.." · "..hp.." HP",stat.."\n"..(why or "Deploys beside your base immediately."))
-  if not why then cmd(op,"Train "..unit,currency=="Gold" and "4 gold" or "1 gem",unit.." · 1 slot. "..(n+1).."/"..cap.." used after training.") icon(T.models[i])
+  if not why then cmd(op,"Train "..unit,currency=="Gold" and "4 gold" or "1 diamond",unit.." · 1 slot. "..(n+1).."/"..cap.." used after training.") icon(T.models[i])
   elseif reason=="Island" then nav("Eras","Island route","Unlock on "..i)
   elseif reason=="Post" and not T.site(b,j) then
    add("Post","Build outpost","2 gold · +2 slots",function() plan(j) end) icon("Outpost")
@@ -427,7 +429,7 @@ function M.show(ui)
     end
    end
    if not s.store and W.preview(s,"Build:Store:"..B.free(s,"Store")..":0") then
-    add("Expand","Storehouse","Raise wood cap to 24",function() ui.kind="Store" ui.plot=B.free(s,"Store") ui.rot=0 go("Plot") end) icon("Storehouse")
+    add("Expand","Storehouse","Raise wood cap to 24",function() ui.kind="Store" ui.plot=B.free(s,"Store") ui.rot=0 go("Plot") end) icon("Granary")
    end
    if not T.site(b,10) and s.gold>=3 and T.pads(s,10)[1] then
     add("Base","Military base","Build · 3 gold",function() plan(10) end) icon("Barracks")
@@ -450,6 +452,8 @@ function M.show(ui)
   if b then nav("Record","Campaign","Islands & scores") else nav("Gate","East gate","Forecast") end
   if s.era then nav("Crossing","Trade routes",s.route and (s.route.open and "Iris" or "Bridge down") or "Connect Iris") icon("Starbridge")
   else nav("Reports","Intel","Reports & guide") end
+ elseif s.route and Region.views[p] then
+  Chart.menu(ui,advice,nav,cmd,add,icon)
  elseif p=="Crossing" then
   local r=s.route
   if not r then
@@ -459,26 +463,12 @@ function M.show(ui)
     add("Expand","Storehouse","4 gold · 6 wood",function() ui.kind="Store" ui.plot=B.free(s,"Store") ui.rot=0 go("Plot") end)
     nav("Queue","Work queue")
    end
-  else
-   local c=r.cart
-   local qty=W.loadOffer(s)
-   local eta=c and math.max(0,c.due-s.turn)
-   local paused=c and not c.port and not r.open
-   local status=c and ("#"..c.id.." · "..c.qty.." wood · "..(paused and "stranded" or eta==0 and "storage full" or (c.port and "port" or "road").." · "..B.time(eta))) or "Cart empty"
-   advice("Iris → "..s.village.." · T"..s.turn,"Iris "..r.stock.."/12 (keep 6) · Home "..s.wood.."/"..B.limit(s,"wood").." wood. "..status)
-   if not r.open then
-    cmd("MendRoad","Repair bridge","2 stone","Spend 2 stone at home. Due cargo unloads immediately if it fits.")
-    if paused then cmd("UsePort","Port detour","+2 turns","Keep this load and travel by sea. No extra wood charged.") end
-   elseif not c then
-    cmd("SendTimber","Send timber",qty.." wood","Move "..qty.." wood from Iris in one turn. Six stay in reserve.")
-   elseif not c.port and eta>0 then cmd("CloseRoad","Simulate raid","Break bridge","Close the crossing and hold the load until repair or detour.") end
-   if c and eta==0 and not paused then cmd("UnloadCart","Unload cart",c.qty.." wood","Transfer to home storage.") end
   end
   nav("Ledger","Stores","Home stock")
   nav("Reports","Intel","Reports & guide")
  elseif p=="Supplies" then
   advice("Resources","Choose a crew or check deliveries.")
-  nav("Labor","Workers","Wood & stone") nav("Mine","Mines","Gold & gems")
+  nav("Labor","Workers","Wood & stone") nav("Mine","Mines","Gold & diamonds")
   nav("Ledger","Stores","Inventory") nav("Queue","Work queue",#s.queues.." booked")
  elseif p=="Develop" then
   advice("Develop","Choose what to improve.")
@@ -563,6 +553,7 @@ function M.show(ui)
    elseif f and j>=11 and j<=13 then roster()
    elseif j==0 then
     advice("Palace · Lv. "..s.hall,hpText.."   ·   "..s.population.." people   ·   "..(s.stars or 2).." stars")
+    if s.route then nav("Boundary","East gate",s.route.region.gate and "Open" or "Closed") end
     nav("Defense","Defense","Troops & shield") nav("Invest","Invest","Compare plans")
     if s.hall<4 then
      local op="Hall"..(s.hall+1)
@@ -571,13 +562,14 @@ function M.show(ui)
     if W.preview(s,"Salvage") then cmd("Salvage","Salvage","+2 wood") else nav("Research","Research") end
     ui.cue=ui.lessonCue=="Salvage" and "Salvage" or ui.lessonCue=="Invest" and "Invest" or ui.lessonCue=="Defense" and "Defense" or nil
    elseif j==4 then
-    advice("Market",hpText.."  ·  "..s.food.." food  ·  One trade each turn")
+    advice("Market",hpText.." · "..s.food.." food · "..(s.route and ("+"..Region.market(s).." gold/turn from adjacent works") or "One trade each turn"))
+    if s.route then nav("Region","Trade","Iris & banking") end
     if s.lastTrade~=s.turn then cmd("TradeFood","Sell food","2 food → 2 gold") end
     nav("Ledger","Stores") nav("Research","Research")
    elseif j==6 then
     local food=B.neighborOutput(s)+5+(s.era==3 and 1 or 0)
     advice("Farm",hpText.." · "..food.." food/turn for "..s.population.." people. Every 4 surplus adds a citizen.")
-    if f and f.crop>0 then cmd("Reap","Collect food","+"..f.crop,"Collect "..f.crop.." food now.") icon("Croft") end
+    if f and f.crop>0 then cmd("Reap","Collect food","+"..f.crop,"Collect "..f.crop.." food now.") icon("TerraceFarm") end
     nav("Build","Build","Farm or mill")
     if not s.tech.Granary then study("Granary") end
    elseif j>=7 then
@@ -586,7 +578,7 @@ function M.show(ui)
     if not b.shield then cmd("Shield","Shield","2 wood") end
    else
     local tier=j==1 and s.mine or B.tier(s,j)
-    local info=({[1]=s.pit.."/"..B.output[s.mine]*3 .." gold · +"..B.harvest(s).."/turn",[2]=s.seam==2 and s.gemBin.."/3 gems · +"..tier.."/turn" or "Seam not open",[3]=B.load(s).." wood per trip",[5]=(2+tier).." stone per trip"})[j]
+    local info=({[1]=s.pit.."/"..B.output[s.mine]*3 .." gold · +"..B.harvest(s).."/turn",[2]=s.seam==2 and s.diamondBin.."/3 diamonds · +"..tier.."/turn" or "Seam not open",[3]=B.load(s).." wood per trip",[5]=(2+tier).." stone per trip"})[j]
     advice(T.facilities[j].." · Lv. "..tier,hpText.."    "..info)
     local q=W.offer(s,j)
     if q then cmd(q.op,q.label,"+"..q.amount..(q.turns==0 and " now" or " · "..B.time(q.turns)),q.desc) ui.cue=q.op
@@ -600,14 +592,14 @@ function M.show(ui)
      local benefit=j==1 and ("Gold per turn "..B.harvest(s).." → "..B.harvest(s,tier+1).." · Capacity "..B.output[tier]*3 .." → "..B.output[tier+1]*3) or B.yields[j]
      cmd(op,"Upgrade",B.words(price),benefit)
     end
-    nav(j==1 and "Mine" or j==2 and "Seam" or "Labor",j==1 and "Prospect" or j==2 and "Gem works" or "Workers")
+    nav(j==1 and "Mine" or j==2 and "Seam" or "Labor",j==1 and "Prospect" or j==2 and "Diamond works" or "Workers")
    end
   elseif id==b.flag then
    advice("Beacon",b.standard and "Secured. Hold the palace." or "Move a troop here for 4 gold and stop siege fire.")
    nav("Defense","Choose troop")
   else
    local kind,slot,lot=T.land(s,id)
-   local ops={Rock={"Mountain","Excavate","+3 stone"},Timber={"Forest","Cut trees","+3 wood"},Crystal={"Crystal vein","Extract","+1 gem"},Herd={"Forest yak","Hunt","2 stars"}}
+   local ops={Rock={"Mountain","Excavate","+3 stone"},Timber={"Forest","Cut trees","+3 wood"},Crystal={"Crystal vein","Extract","+1 diamond"},Herd={"Forest yak","Hunt","2 stars"}}
    local o=ops[kind]
    if f and T.job(kind) then
     local job=T.job(kind)
@@ -687,12 +679,14 @@ function M.show(ui)
   cmd("Saw",nil,"+"..mill.." wood","A sawmill gains one wood per adjacent hut, up to three.")
   cmd("Distant",nil,(6+B.tier(s,5)).." stone / "..((s.tech.Riding and 2 or 3)+B.wind(s)).." turns","Five outbound steps. Riding shortens this trip.")
   end
+  if s.route then nav("Lines","Machines","Power & sites") else
   cmd("Auto",s.auto and "Power off" or "Power on","Automation",f and "Automate the forge. Field workers wait for your orders." or "Idle jobs only. Automated mill, lift and forge stop at capacity.")
+  end
  elseif p=="Mine" then
   local rate=B.output[s.mine]
   advice("Gold mine · Lv. "..s.mine,T.available(b,1) and (s.pit.."/"..(rate*3).." stored. +"..B.harvest(s).." per turn.") or "Production stopped. Reclaim this site in Defense.")
   cmd("Collect",nil,"Up to "..(s.tech.Dispatch and 8 or 4)..(f and " now" or ""),"Haul existing gold before the next payout.")
-  nav("Seam","Gem mine",s.gemBin.."/3 gems")
+  nav("Seam","Diamond mine",s.diamondBin.."/3 diamonds")
   nav("Prospects","Prospecting","Mythos & ridge")
   if s.mine<4 then
    local k="Mine"..(s.mine+1)
@@ -710,14 +704,14 @@ function M.show(ui)
   nav("Ridge","Logiae ridge",s.ridge==0 and "Unsurveyed" or s.remaining.." left")
   nav("Queue","Work queue")
  elseif p=="Seam" and f and not f.crew["2"] then
-  advice("Gem mine","Research Geology, place your mine and hire a miner.")
-  add("OpenGem","Geology",s.tech.Geology and "Manage mine" or "Research",function() openJob(2) end) icon("Lode")
+  advice("Diamond mine","Research Geology, place your mine and hire a miner.")
+  add("OpenDiamond","Geology",s.tech.Geology and "Manage mine" or "Research",function() openJob(2) end) icon("Lode")
  elseif p=="Seam" then
-  advice("Diamond seam","Stock "..s.diamonds.."  /  Pit "..s.gemBin.."/3. +"..B.tier(s,2).." per turn after excavation.")
+  advice("Diamond seam","Stock "..s.diamonds.."  /  Pit "..s.diamondBin.."/3. +"..B.tier(s,2).." per turn after excavation.")
   if s.seam==0 then cmd("Survey",nil,"One turn","Find a workable seam.")
   elseif s.seam==1 then cmd("Excavate",nil,"6 stone","Open the seam for production.")
-  else cmd("Gems",nil,"Haul "..s.gemBin,"Deliver the current bin before production.") end
-  nav("Build","Observatory","3 gems, 4 stone") nav("Research","Research","Banking and Bond")
+  else cmd("Diamonds",nil,"Haul "..s.diamondBin,"Deliver the current bin before production.") end
+  nav("Build","Observatory","3 diamonds, 4 stone") nav("Research","Research","Banking and Bond")
  elseif p=="Ridge" then
   advice("Logiae ridge",s.ridge==0 and "Scout with Prospecting to reveal a rare vein." or s.remaining.." deposits left. "..s.logiae.."/2 secured. "..(s.rail and "Prototype ready." or "Extract over two turns."))
   if s.ridge==0 then cmd("Scout",nil,"Prospecting","Scout the ridge for one turn.")
@@ -792,7 +786,7 @@ function M.show(ui)
   local costs=W.reserved(s)
   for _,k in B.resources do
    local cap=B.limit(s,k)
-   add("Stock"..k,k:sub(1,1):upper()..k:sub(2).."  "..s[k]..(cap<1e6 and "/"..cap or ""),(costs[k] or 0).." held • "..(s.cargo[k] or 0).." moving",function() go(({gold="Mine",diamonds="Seam",mythos="Mine",logiae="Ridge",ore="Build"})[k] or "Labor") end)
+   add("Stock"..k,k:sub(1,1):upper()..k:sub(2).."  "..s[k]..(cap<1e6 and "/"..cap or ""),(costs[k] or 0).." held • "..((s.cargo[k] or 0)+(s.route and s.route.cart and (s.route.cart.material or "wood")==k and s.route.cart.qty or 0)).." moving",function() go(({gold="Mine",diamonds="Seam",mythos="Mine",logiae="Ridge",ore="Build"})[k] or "Labor") end)
   end
  elseif p=="Gate" then
   local sky=B.count(s,"Skyglass")>0
@@ -840,7 +834,7 @@ function M.show(ui)
     nav("Queue","Work queue","Check time left")
    end
    if needs:find("build storehouse") and not s.store then
-    add("Expand","Storehouse","4 gold · 6 wood",function() ui.kind="Store" ui.plot=B.free(s,"Store") ui.rot=0 go("Plot") end) icon("Storehouse")
+    add("Expand","Storehouse","4 gold · 6 wood",function() ui.kind="Store" ui.plot=B.free(s,"Store") ui.rot=0 go("Plot") end) icon("Granary")
    elseif study and B.tech[study] then
     add("Prerequisite",B.tech[study][2],"Open research",function() research(study) end) icon("Waylight")
    elseif needs:find("forge") or needs:find("workshop") then nav("Build","Construction","Find a plot")
@@ -848,7 +842,7 @@ function M.show(ui)
    elseif needs:find("gold") and W.offer(s,1) then
     local cart=W.offer(s,1)
     cmd("Collect","Claim gold","+"..cart.amount.." now") icon("Aurum1")
-   elseif needs:find("wood") or needs:find("stone") or needs:find("worker") or needs:find("gem") then nav("Labor","Workers","Gather supplies")
+   elseif needs:find("wood") or needs:find("stone") or needs:find("worker") or needs:find("diamond") then nav("Labor","Workers","Gather supplies")
    end
    if #items==0 then nav(f and "Tasks" or "Ledger",f and "Available tasks" or "Check stores",f and "Find another action" or "See supplies") end
   end
@@ -863,7 +857,7 @@ function M.show(ui)
    add(key,key,Audio.isOn(key) and "Playing" or "Off",function() Audio.toggle(key) ui.pref[({Music="musicOff",SFX="sfxOff",Ambience="ambientOff"})[key]]=not Audio.isOn(key) ui:settings() ui:draw() end)
   end
  else advice("Opening Saffron","Reading your last checkpoint…") end
- local art={Defense="Barracks",Train="Longbow",Develop="Storehouse",Supplies="Timber1",Record="Haven1",Reports="Mira",Research="Waylight",Labor="Mira",Mine="Aurum1",Build="Storehouse",Works="Foundry",Ledger="Market",Queue="Croft",TradeFood="Market",Confirm=ui.quote and ui.quote.icon}
+ local art={Defense="Barracks",Train="Longbow",Develop="Granary",Supplies="Timber1",Record="Haven1",Reports="Mira",Research="Waylight",Labor="Mira",Mine="Aurum1",Build="Granary",Works="Foundry",Ledger="Market",Queue="TerraceFarm",TradeFood="Market",Confirm=ui.quote and ui.quote.icon}
  for _,a in items do a.icon=a.icon or art[a.id] end
  return head,line,items
 end

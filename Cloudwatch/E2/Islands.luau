@@ -15,7 +15,7 @@ local v,c,hex=Vector3.new,CFrame.new,Color3.fromHex
 local function put(p,key,pos,size,k,angle)
  local m=V.place(p,key,pos,T.colors[k or 1],angle or 0,"Focus")
  m:ScaleTo(size)
- return m
+ return Stage.finish(m,key)
 end
 local function block(p,x,y,z,w,h,d,tint)
  return V.box(p,v(x,y,z),v(w,h,d),tint)
@@ -33,6 +33,7 @@ end
 function M:structure(b,j,key,pos,scale,selected)
  local hp,max,state=T.status(b,j)
  local ruined=state=="Destroyed"
+ if ruined and key=="TerraceFarm" then key="Croft" end
  local m=put(self.fx,(ruined and "Wreck" or "")..key,pos,scale)
  m.Name=j==0 and "Fort" or "Works"..j
  m:SetAttribute("State",state) m:SetAttribute("HP",hp) m:SetAttribute("MaxHP",max)
@@ -149,7 +150,7 @@ function M.new(view)
  for _,sx in {-1,1} do block(self.yard,8.61*sx,-.16,0,.54,.39,13.33,"DFB881") end
  return self
 end
-local types={Store="Storehouse",Mill="Sawmill",Farm="Farm",Hut="Lumber Hut",Ore="Mine",Workshop="Foundry",Forge="Foundry",Skyglass="Skyglass",Windmill="Windmill"}
+local types={Store="Granary",Mill="TimberMill",Farm="TerraceFarm",Hut="Lumber Hut",Ore="Mine",Workshop="Foundry",Forge="Foundry",Skyglass="Skyglass",Windmill="Windmill"}
 local function building(parent,b,pos)
  local p=pos or site(b.slot)
  if b.frame then
@@ -159,12 +160,6 @@ local function building(parent,b,pos)
   local m=put(parent,types[b.kind],p+v(0,0,-.18),.764,1,(b.rot or 0)*math.pi*.5)
   m.Name="Lot"..b.slot
   if not b.preview then mark(m,true) end
-  if b.kind=="Farm" then
-   for j=1,3 do
-    local plant=block(m,p.X-.92+j*.45,.07,p.Z+.82,.265,.14,.64,"769348")
-    plant.Name="Crop"
-   end
-  end
  end
 end
 function M:lot(b,pos) building(self.fx,b,pos) end
@@ -202,7 +197,7 @@ function M:render(s,mode,opts)
   for i,p in {Village.points.Mine,v(-8.3,.2,-1.2),Village.points.Grove,v(.4,.1,-2.6),v(7.83,.1,1.48)} do
    self:structure(s.battle,i,B.works[i]..B.tier(s,i),p+v(0,.13,0),.75,opts.trade==i)
    if i==5 and s.stonekeeper then tag("Quarry",p+v(0,2.05,0),"Stone",nil,1.3,nil,5) end
-   if i==2 then tag("Seam",p+v(0,1.93,0),"Gems",nil,1.3,nil,2) end
+   if i==2 then tag("Seam",p+v(0,1.93,0),"Diamonds",nil,1.3,nil,2) end
   end
   local points=Village.points
   for _,k in {"Palace","Mine","Grove","Yard","Gate","Worker"} do
@@ -284,6 +279,13 @@ function M:layout()
  local sz=self.view.AbsoluteSize
  local cam=self.view.CurrentCamera
  if not cam then return end
+ if self.chartFocus then
+  local t=self.chartFocus
+  local d=math.max(78,78*sz.Y/math.max(1,sz.X))/self.chartScale
+  cam.CFrame=CFrame.lookAt(t+v(.52,1.42,1).Unit*d,t)
+  Stage.camera(self,cam)
+  return
+ end
  local cap=self.full and math.min(9,3.4*self.zoom) or math.min(5,2.7*self.zoom)
  if self.center.Magnitude>cap then self.center=self.center.Unit*cap end
  if self.mode=="Village" then

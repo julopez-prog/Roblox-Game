@@ -1,0 +1,5106 @@
+{
+  "release": "E3-Region",
+  "localPlaceSHA256": "51b4e41f25e291db4d7dbd02fff98ed8a8b48a1819d9bf2fc33e2a50b2f59745",
+  "connectedSources": {
+    "VillageWorld": "34606.1065218020",
+    "RangeStage": "4252.1478629597",
+    "WreckAtlas": "125836.290536349",
+    "Marchlands": "16555.2342493447",
+    "CloudAudio": "6132.2749183394",
+    "Orders": "53700.516038008",
+    "Astrolabe": "16450.741668701",
+    "Starfield": "13501.2356987444",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Gestures": "3581.1698955337",
+    "Helm": "5132.1336686679",
+    "Labels": "2718.948770835",
+    "MarchChart": "16091.1778211172",
+    "Reach": "21653.663339059",
+    "FrontierAtlas": "86132.1184372753",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "44454.2428878462",
+    "E2Server": "9003.3960996417",
+    "Islands": "14420.1444645112",
+    "VillageBook": "9310.1312532391",
+    "Watershed": "6982.3437601454"
+  },
+  "localSources": {
+    "VillageWorld": "34606.1065218020",
+    "RangeStage": "4252.1478629597",
+    "WreckAtlas": "125836.290536349",
+    "Marchlands": "16555.2342493447",
+    "CloudAudio": "6132.2749183394",
+    "Orders": "53700.516038008",
+    "Astrolabe": "16450.741668701",
+    "Starfield": "13501.2356987444",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Gestures": "3581.1698955337",
+    "Helm": "5132.1336686679",
+    "Labels": "2718.948770835",
+    "MarchChart": "16091.1778211172",
+    "Reach": "21653.663339059",
+    "FrontierAtlas": "86132.1184372753",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "44454.2428878462",
+    "E2Server": "9003.3960996417",
+    "Islands": "14420.1444645112",
+    "VillageBook": "9310.1312532391",
+    "Watershed": "6982.3437601454"
+  },
+  "afterTesting": {
+    "VillageWorld": "34606.1065218020",
+    "RangeStage": "4252.1478629597",
+    "WreckAtlas": "125836.290536349",
+    "Marchlands": "16555.2342493447",
+    "CloudAudio": "6132.2749183394",
+    "Orders": "53700.516038008",
+    "Astrolabe": "16450.741668701",
+    "Starfield": "13501.2356987444",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Gestures": "3581.1698955337",
+    "Helm": "5132.1336686679",
+    "Labels": "2718.948770835",
+    "MarchChart": "16091.1778211172",
+    "Reach": "21653.663339059",
+    "FrontierAtlas": "86132.1184372753",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "44454.2428878462",
+    "E2Server": "9003.3960996417",
+    "Islands": "14420.1444645112",
+    "VillageBook": "9310.1312532391",
+    "Watershed": "6982.3437601454"
+  },
+  "robloxVersion": 56,
+  "localStudio": {
+    "opening": {
+      "title": "Saffron",
+      "line": "Claim the beacon for +4 gold.",
+      "info": {
+        "ControlReady": 3868,
+        "Revision": 0,
+        "IntroSettled": true,
+        "Slot": "Reach",
+        "Mode": "Lesson",
+        "Save": "Session",
+        "LessonStep": 1,
+        "LessonTarget": "Pin2016"
+      },
+      "arrow": true,
+      "notice": "Mira 1/10  ·  Select the Warrior to guard the beacon.",
+      "clipped": "",
+      "actions": "",
+      "size": "838, 812"
+    },
+    "visual": {
+      "Works4": "Owned/40aaff/Market",
+      "Palace": 1,
+      "Works6": "Owned/40aaff/TerraceFarm",
+      "character": false,
+      "healthUI": false,
+      "Works1": "Owned/40aaff/Aurum1",
+      "fire": 0,
+      "bars": 1,
+      "Fort": "Owned/40aaff/Aureole"
+    },
+    "audio": {
+      "models": [],
+      "surface": [],
+      "audio": {
+        "Step": {
+          "gain": 0.20350000262260437,
+          "playing": false,
+          "time": 0,
+          "ready": true
+        },
+        "Sky": {
+          "gain": 0,
+          "playing": true,
+          "time": 8.363,
+          "ready": true
+        },
+        "Reveal": {
+          "gain": 0.3240000009536743,
+          "playing": false,
+          "time": 0,
+          "ready": true
+        },
+        "Bloom": {
+          "gain": 0.120899997651577,
+          "playing": false,
+          "time": 0,
+          "ready": true
+        },
+        "March": {
+          "gain": 0.4300000071525574,
+          "playing": true,
+          "time": 8.363,
+          "ready": true
+        },
+        "Latch": {
+          "gain": 0,
+          "playing": false,
+          "time": 0,
+          "ready": true
+        },
+        "Impact": {
+          "gain": 0,
+          "playing": false,
+          "time": 0,
+          "ready": true
+        }
+      },
+      "labels": {
+        "diamonds": true
+      },
+      "mode": "Lesson",
+      "counts": [],
+      "turn": "Saffron"
+    },
+    "errors": ""
+  },
+  "tests": [
+    {
+      "session": 21,
+      "play": {
+        "title": "Saffron",
+        "line": "Claim the beacon for +4 gold.",
+        "info": {
+          "Revision": 5,
+          "Slot": "Reach",
+          "Save": "Studio",
+          "Mode": "Lesson",
+          "ControlReady": 3805
+        },
+        "arrow": false,
+        "notice": "Fir Gate  ·  Hold through turn 8",
+        "clipped": "",
+        "actions": "",
+        "size": "838, 812"
+      },
+      "save": {
+        "stone": 2,
+        "study": "",
+        "hp": 14,
+        "turn": 2,
+        "gold": 12,
+        "mythos": 2,
+        "era": 1,
+        "result": "",
+        "attempts": 0,
+        "revision": 8,
+        "route": {
+          "cart": {
+            "port": false,
+            "to": "Home",
+            "from": "Iris",
+            "due": 2,
+            "material": "wood",
+            "id": 1,
+            "qty": 6
+          },
+          "stock": 7,
+          "region": {
+            "size": 64,
+            "last": "No arrivals",
+            "patrol": {
+              "y": -3,
+              "x": 0
+            },
+            "halt": "",
+            "reserve": 6,
+            "consumed": 0,
+            "scout": {
+              "y": 0,
+              "x": 2,
+              "id": "Dawn",
+              "moves": 2,
+              "hp": 8,
+              "attack": true
+            },
+            "iris": {
+              "stone": 2,
+              "diamonds": 0,
+              "pop": 2,
+              "gold": 3,
+              "work": "Timber",
+              "level": 1,
+              "mythos": 0,
+              "food": 4
+            },
+            "seed": 9,
+            "port": true,
+            "version": 1,
+            "gate": true,
+            "seen": {
+              "-2,0": 2,
+              "-2,-1": 2,
+              "-2,-2": 2,
+              "-2,1": 2,
+              "2,-2": 2,
+              "-1,2": 2,
+              "3,-1": 2,
+              "-3,2": 2,
+              "4,-2": 2,
+              "2,-1": 2,
+              "2,2": 2,
+              "-1,-1": 2,
+              "1,-1": 2,
+              "-3,0": 2,
+              "3,-2": 2,
+              "-1,0": 2,
+              "1,2": 2,
+              "0,2": 2,
+              "3,2": 2,
+              "-3,-1": 2,
+              "0,-1": 2,
+              "4,2": 2,
+              "0,1": 2,
+              "-1,-2": 2,
+              "2,1": 2,
+              "3,1": 2,
+              "-1,1": 2,
+              "1,1": 2,
+              "-3,-2": 2,
+              "3,0": 2,
+              "4,1": 2,
+              "4,-1": 2,
+              "-2,2": 2,
+              "2,0": 2,
+              "1,0": 2,
+              "0,0": 2,
+              "-3,1": 2,
+              "1,-2": 2,
+              "0,-2": 2,
+              "4,0": 2
+            },
+            "lines": [],
+            "auto": false,
+            "bank": {
+              "mythos": 0,
+              "diamonds": 0,
+              "gold": 0
+            }
+          },
+          "id": 1,
+          "open": false
+        },
+        "pit": 4,
+        "tech": {
+          "Forestry": true,
+          "Power": true,
+          "Automatic": true,
+          "Mining": true,
+          "Mechanization": true,
+          "Trade": true,
+          "Tools": true,
+          "Dispatch": true,
+          "Metallurgy": true,
+          "Banking": true
+        },
+        "food": 0,
+        "units": 3,
+        "wood": 4,
+        "found": false,
+        "crowns": 0,
+        "diamonds": 3,
+        "standard": false,
+        "queues": [],
+        "store": true,
+        "field": {
+          "crop": 5,
+          "reserved": {
+            "2": true,
+            "18": true
+          },
+          "sites": {
+            "3": 2078,
+            "5": 2209
+          },
+          "uses": [],
+          "walls": [],
+          "targets": {
+            "3": 2142,
+            "5": 2144
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            },
+            "5": {
+              "used": false,
+              "i": 2145,
+              "worked": false
+            }
+          }
+        }
+      },
+      "visual": {
+        "": 1,
+        "Works4": "Owned/40aaff/Market",
+        "Palace": 1,
+        "Works3": "Owned/40aaff/Timber1",
+        "Works6": "Owned/40aaff/TerraceFarm",
+        "character": false,
+        "healthUI": false,
+        "Works1": "Owned/40aaff/Aurum1",
+        "Works5": "Owned/40aaff/Bore1",
+        "bars": 4,
+        "fire": 0,
+        "Fort": "Owned/40aaff/Aureole"
+      },
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 27,
+        "model": false
+      },
+      "errors": "",
+      "features": {
+        "trades": 5,
+        "studies": 30,
+        "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+        "sites": 12,
+        "recovery": "All economic and military sites captured, ruined and restored",
+        "troops": 6,
+        "checks": 327,
+        "walls": 3
+      },
+      "legacy": {
+        "ready": "Gold, wood, stone, diamonds. Queue, stock, siege, frost and end state.",
+        "cabinet": "16 entries, ascent multiplier + leaderboard",
+        "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+        "activeWins": 5,
+        "ascend": "standard kept, +1 starting gold",
+        "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+        "effects": "Production, travel, first conquest, siege timers and damage",
+        "caravan": "queued work only, no siege, no duplicate",
+        "islands": 5,
+        "keep": "Destroyed",
+        "reclaim": "Move and order",
+        "sites": 8,
+        "collection": "pity on third search, name validation",
+        "weather": "Frost, rain, embers, aurora",
+        "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+        "studies": 15
+      },
+      "guidance": {
+        "blocks": "materials, storage, crew, research, currency, exit, army cap",
+        "checks": 30,
+        "legacyCart": true,
+        "instant": "gold, Dispatch, wood, stone",
+        "crewRefund": true
+      },
+      "surveytest": {
+        "failures": [],
+        "rejected": 0,
+        "river": 1000,
+        "accepted": 1000
+      },
+      "regtest": {
+        "revisit": 15,
+        "checks": 72,
+        "troops": 0,
+        "walls": 0,
+        "migration": true,
+        "balance": 1,
+        "sites": 0,
+        "wood": 24,
+        "scout": 4,
+        "trades": 0,
+        "studies": 0
+      },
+      "trade": {
+        "partial": 2,
+        "port": 10,
+        "bridge": 10,
+        "checks": 20
+      },
+      "live": {
+        "models": [],
+        "surface": [],
+        "audio": {
+          "Step": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Sky": {
+            "gain": 0,
+            "playing": true,
+            "time": 25.216,
+            "ready": true
+          },
+          "Reveal": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Bloom": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "March": {
+            "gain": 0.4300000071525574,
+            "playing": true,
+            "time": 25.216,
+            "ready": true
+          },
+          "Latch": {
+            "gain": 0.5099999904632568,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Impact": {
+            "gain": 0.7200000286102295,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          }
+        },
+        "labels": {
+          "diamonds": true
+        },
+        "mode": "Lesson",
+        "counts": [],
+        "turn": "Saffron"
+      },
+      "before": {
+        "stone": 2,
+        "study": "",
+        "hp": 14,
+        "turn": 1,
+        "gold": 12,
+        "mythos": 2,
+        "era": 1,
+        "result": "",
+        "attempts": 0,
+        "revision": 5,
+        "route": {
+          "id": 0,
+          "stock": 12,
+          "open": true,
+          "region": {
+            "lines": [],
+            "auto": false,
+            "scout": {
+              "y": 0,
+              "x": 2,
+              "id": "Dawn",
+              "moves": 2,
+              "hp": 8,
+              "attack": true
+            },
+            "consumed": 0,
+            "size": 64,
+            "iris": {
+              "stone": 2,
+              "diamonds": 0,
+              "pop": 2,
+              "gold": 3,
+              "work": "Timber",
+              "level": 1,
+              "mythos": 0,
+              "food": 4
+            },
+            "reserve": 6,
+            "port": true,
+            "version": 1,
+            "seed": 9,
+            "seen": {
+              "-2,0": 1,
+              "-2,-1": 1,
+              "-2,-2": 1,
+              "-2,1": 1,
+              "2,-2": 1,
+              "-1,2": 1,
+              "3,-1": 1,
+              "-3,2": 1,
+              "4,-2": 1,
+              "2,-1": 1,
+              "2,2": 1,
+              "-1,-1": 1,
+              "1,-1": 1,
+              "-3,0": 1,
+              "3,-2": 1,
+              "-1,0": 1,
+              "1,2": 1,
+              "0,2": 1,
+              "3,2": 1,
+              "-3,-1": 1,
+              "0,-1": 1,
+              "4,2": 1,
+              "0,1": 1,
+              "-1,-2": 1,
+              "2,1": 1,
+              "3,1": 1,
+              "-1,1": 1,
+              "1,1": 1,
+              "-3,-2": 1,
+              "3,0": 1,
+              "4,1": 1,
+              "4,-1": 1,
+              "-2,2": 1,
+              "2,0": 1,
+              "1,0": 1,
+              "0,0": 1,
+              "-3,1": 1,
+              "1,-2": 1,
+              "0,-2": 1,
+              "4,0": 1
+            },
+            "gate": true,
+            "last": "No arrivals",
+            "bank": {
+              "mythos": 0,
+              "diamonds": 0,
+              "gold": 0
+            }
+          }
+        },
+        "pit": 0,
+        "tech": {
+          "Forestry": true,
+          "Power": true,
+          "Automatic": true,
+          "Mining": true,
+          "Mechanization": true,
+          "Trade": true,
+          "Tools": true,
+          "Dispatch": true,
+          "Metallurgy": true,
+          "Banking": true
+        },
+        "food": 0,
+        "wood": 4,
+        "units": 3,
+        "queues": [],
+        "found": false,
+        "crowns": 0,
+        "oldFormat": false,
+        "diamonds": 3,
+        "standard": false,
+        "store": true,
+        "field": {
+          "crop": 0,
+          "reserved": {
+            "2": true,
+            "18": true
+          },
+          "sites": {
+            "3": 2078,
+            "5": 2209
+          },
+          "uses": [],
+          "walls": [],
+          "targets": {
+            "3": 2142,
+            "5": 2144
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            },
+            "5": {
+              "used": false,
+              "i": 2145,
+              "worked": false
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "Road21",
+          "rev": 6,
+          "ui": {
+            "title": "Iris → Saffron · T1",
+            "line": "Iris 6/12 · Home 4/24 wood. #1 · 6 wood · Road 1 turn",
+            "info": {
+              "FirstChoiceMs": 10638,
+              "Revision": 6,
+              "ControlReady": 3805,
+              "Slot": "Reach",
+              "LastWorldFX": 6,
+              "Save": "Studio",
+              "Mode": "Crossing",
+              "FirstOrderMs": 14020
+            },
+            "arrow": false,
+            "notice": "Cart #1 · 6 wood · due T2",
+            "clipped": "",
+            "actions": "CloseRoad Port Iris Boundary Region Patrol",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "LogCart": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Wharf": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Haven1": true,
+              "Starbridge": true,
+              "Granary": true,
+              "Market": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Bore1": true,
+              "Torrent": true,
+              "Mesa": true,
+              "Mist": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "LogCart": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Wharf": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Haven1": true,
+              "Starbridge": true,
+              "Granary": true,
+              "Market": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Bore1": true,
+              "Torrent": true,
+              "Mesa": true,
+              "Mist": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 16.448,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 16.448,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0.5099999904632568,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Crossing",
+            "counts": {
+              "SmoothPlastic": 55,
+              "Glass": 5,
+              "Slate": 107,
+              "Cobblestone": 10
+            },
+            "turn": "Iris → Saffron · T1"
+          }
+        },
+        {
+          "id": "Bridge21",
+          "rev": 7,
+          "ui": {
+            "title": "Iris → Saffron · T1",
+            "line": "Iris 6/12 · Home 4/24 wood. #1 · 6 wood · Bridge down",
+            "info": {
+              "FirstChoiceMs": 10638,
+              "Revision": 7,
+              "ControlReady": 3805,
+              "Slot": "Reach",
+              "LastWorldFX": 7,
+              "Save": "Studio",
+              "Mode": "Crossing",
+              "FirstOrderMs": 14020
+            },
+            "arrow": false,
+            "notice": "Bridge down · cargo held at Iris crossing",
+            "clipped": "",
+            "actions": "MendRoad UsePort Iris Boundary Region Patrol",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "LogCart": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Wharf": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Haven1": true,
+              "Mist": true,
+              "Bore1": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Granary": true,
+              "Torrent": true,
+              "Mesa": true,
+              "Market": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "LogCart": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Wharf": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Haven1": true,
+              "Mist": true,
+              "Bore1": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Granary": true,
+              "Torrent": true,
+              "Mesa": true,
+              "Market": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 21.141,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 21.141,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0.5099999904632568,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0.7200000286102295,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Crossing",
+            "counts": {
+              "SmoothPlastic": 57,
+              "Glass": 5,
+              "Slate": 106,
+              "Cobblestone": 10
+            },
+            "turn": "Iris → Saffron · T1"
+          }
+        },
+        {
+          "id": "After21",
+          "rev": 8,
+          "ui": {
+            "title": "Saffron",
+            "line": "Claim the beacon for +4 gold.",
+            "info": {
+              "FirstChoiceMs": 10638,
+              "Revision": 8,
+              "LastWorldFX": 8,
+              "Save": "Studio",
+              "ControlReady": 3805,
+              "Slot": "Reach",
+              "Mode": "Lesson",
+              "FirstEndMs": 22386,
+              "FirstOrderMs": 14020
+            },
+            "arrow": false,
+            "notice": "Turn 1 complete   ·   Pit 4",
+            "clipped": "",
+            "actions": "",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": [],
+            "surface": [],
+            "audio": {
+              "Step": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0,
+                "playing": true,
+                "time": 25.131,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.4300000071525574,
+                "playing": true,
+                "time": 25.131,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0.5099999904632568,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0.7200000286102295,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Lesson",
+            "counts": [],
+            "turn": "Saffron"
+          }
+        }
+      ]
+    },
+    {
+      "session": 22,
+      "play": {
+        "title": "Saffron",
+        "line": "Claim the beacon for +4 gold.",
+        "info": {
+          "Revision": 8,
+          "Slot": "Reach",
+          "Save": "Studio",
+          "Mode": "Lesson",
+          "ControlReady": 3726
+        },
+        "arrow": false,
+        "notice": "Fir Gate  ·  Hold through turn 8",
+        "clipped": "",
+        "actions": "",
+        "size": "838, 812"
+      },
+      "save": {
+        "stone": 0,
+        "study": "",
+        "hp": 14,
+        "turn": 2,
+        "gold": 4,
+        "mythos": 2,
+        "era": 1,
+        "result": "",
+        "attempts": 0,
+        "revision": 11,
+        "route": {
+          "id": 1,
+          "stock": 7,
+          "open": true,
+          "region": {
+            "last": "Iris #1 · +6 wood · turn 2",
+            "patrol": {
+              "y": -3,
+              "x": 0
+            },
+            "halt": "",
+            "consumed": 0,
+            "port": true,
+            "bank": {
+              "mythos": 0,
+              "diamonds": 0,
+              "gold": 1
+            },
+            "arrived": 1,
+            "auto": false,
+            "scout": {
+              "y": 0,
+              "x": 2,
+              "id": "Dawn",
+              "moves": 2,
+              "hp": 8,
+              "attack": true
+            },
+            "iris": {
+              "stone": 2,
+              "diamonds": 0,
+              "pop": 2,
+              "gold": 0,
+              "work": "Timber",
+              "level": 2,
+              "mythos": 0,
+              "food": 4
+            },
+            "size": 64,
+            "version": 1,
+            "gate": true,
+            "seen": {
+              "-2,0": 2,
+              "-2,-1": 2,
+              "-2,-2": 2,
+              "-2,1": 2,
+              "2,-2": 2,
+              "-1,2": 2,
+              "3,-1": 2,
+              "-3,2": 2,
+              "4,-2": 2,
+              "2,-1": 2,
+              "2,2": 2,
+              "-1,-1": 2,
+              "1,-1": 2,
+              "-3,0": 2,
+              "3,-2": 2,
+              "-1,0": 2,
+              "1,2": 2,
+              "0,2": 2,
+              "3,2": 2,
+              "-3,-1": 2,
+              "0,-1": 2,
+              "4,2": 2,
+              "0,1": 2,
+              "-1,-2": 2,
+              "2,1": 2,
+              "3,1": 2,
+              "-1,1": 2,
+              "1,1": 2,
+              "-3,-2": 2,
+              "3,0": 2,
+              "4,1": 2,
+              "4,-1": 2,
+              "-2,2": 2,
+              "2,0": 2,
+              "1,0": 2,
+              "0,0": 2,
+              "-3,1": 2,
+              "1,-2": 2,
+              "0,-2": 2,
+              "4,0": 2
+            },
+            "seed": 9,
+            "reserve": 6,
+            "lines": []
+          }
+        },
+        "pit": 4,
+        "tech": {
+          "Forestry": true,
+          "Power": true,
+          "Automatic": true,
+          "Mining": true,
+          "Mechanization": true,
+          "Trade": true,
+          "Tools": true,
+          "Dispatch": true,
+          "Metallurgy": true,
+          "Banking": true
+        },
+        "food": 0,
+        "units": 3,
+        "wood": 10,
+        "found": false,
+        "crowns": 0,
+        "diamonds": 3,
+        "standard": false,
+        "queues": [],
+        "store": true,
+        "field": {
+          "crop": 5,
+          "reserved": {
+            "2": true,
+            "18": true
+          },
+          "sites": {
+            "3": 2078,
+            "5": 2209
+          },
+          "uses": [],
+          "walls": [],
+          "targets": {
+            "3": 2142,
+            "5": 2144
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            },
+            "5": {
+              "used": false,
+              "i": 2145,
+              "worked": false
+            }
+          }
+        }
+      },
+      "visual": {
+        "Works4": "Owned/40aaff/Market",
+        "Works5": "Owned/40aaff/Bore1",
+        "Works6": "Owned/40aaff/TerraceFarm",
+        "character": false,
+        "healthUI": false,
+        "Works1": "Owned/40aaff/Aurum1",
+        "Works3": "Owned/40aaff/Timber1",
+        "bars": 0,
+        "fire": 0,
+        "Fort": "Owned/40aaff/Aureole"
+      },
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 30,
+        "model": false
+      },
+      "errors": "",
+      "features": {
+        "trades": 5,
+        "studies": 30,
+        "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+        "sites": 12,
+        "recovery": "All economic and military sites captured, ruined and restored",
+        "troops": 6,
+        "checks": 327,
+        "walls": 3
+      },
+      "legacy": {
+        "ready": "Gold, wood, stone, diamonds. Queue, stock, siege, frost and end state.",
+        "cabinet": "16 entries, ascent multiplier + leaderboard",
+        "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+        "activeWins": 5,
+        "ascend": "standard kept, +1 starting gold",
+        "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+        "effects": "Production, travel, first conquest, siege timers and damage",
+        "caravan": "queued work only, no siege, no duplicate",
+        "islands": 5,
+        "keep": "Destroyed",
+        "reclaim": "Move and order",
+        "sites": 8,
+        "collection": "pity on third search, name validation",
+        "weather": "Frost, rain, embers, aurora",
+        "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+        "studies": 15
+      },
+      "guidance": {
+        "blocks": "materials, storage, crew, research, currency, exit, army cap",
+        "checks": 30,
+        "legacyCart": true,
+        "instant": "gold, Dispatch, wood, stone",
+        "crewRefund": true
+      },
+      "surveytest": {
+        "failures": [],
+        "rejected": 0,
+        "river": 1000,
+        "accepted": 1000
+      },
+      "regtest": {
+        "revisit": 15,
+        "checks": 72,
+        "troops": 0,
+        "walls": 0,
+        "migration": true,
+        "balance": 1,
+        "sites": 0,
+        "wood": 24,
+        "scout": 4,
+        "trades": 0,
+        "studies": 0
+      },
+      "trade": {
+        "partial": 2,
+        "port": 10,
+        "bridge": 10,
+        "checks": 20
+      },
+      "live": {
+        "models": {
+          "MintHall": true,
+          "Market": true,
+          "Aurum1": true,
+          "Alpine": true,
+          "Granary": true,
+          "Goldgrass": true,
+          "TerraceFarm": true,
+          "Meadow": true,
+          "Wharf": true,
+          "Bore1": true,
+          "Mist": true,
+          "Aureole": true,
+          "Fen": true,
+          "TimberMill": true,
+          "Rushes": true,
+          "Forestbank": true,
+          "Outpost": true,
+          "Haven2": true,
+          "Torrent": true,
+          "Mesa": true,
+          "Starbridge": true,
+          "Waylight": true
+        },
+        "surface": {
+          "MintHall": true,
+          "Market": true,
+          "Aurum1": true,
+          "Alpine": true,
+          "Granary": true,
+          "Goldgrass": true,
+          "TerraceFarm": true,
+          "Meadow": true,
+          "Wharf": true,
+          "Bore1": true,
+          "Mist": true,
+          "Aureole": true,
+          "Fen": true,
+          "TimberMill": true,
+          "Rushes": true,
+          "Forestbank": true,
+          "Outpost": true,
+          "Haven2": true,
+          "Torrent": true,
+          "Mesa": true,
+          "Starbridge": true,
+          "Waylight": true
+        },
+        "audio": {
+          "Step": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Sky": {
+            "gain": 0.3100000023841858,
+            "playing": true,
+            "time": 28.395,
+            "ready": true
+          },
+          "Reveal": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Bloom": {
+            "gain": 0.38999998569488525,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "March": {
+            "gain": 0.20640000700950623,
+            "playing": true,
+            "time": 28.395,
+            "ready": true
+          },
+          "Latch": {
+            "gain": 0.5099999904632568,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Impact": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          }
+        },
+        "labels": {
+          "diamonds": true
+        },
+        "mode": "Iris",
+        "counts": {
+          "SmoothPlastic": 55,
+          "Glass": 5,
+          "Slate": 106,
+          "Cobblestone": 10
+        },
+        "turn": "Iris · Lv. 2 · 2 people"
+      },
+      "before": {
+        "stone": 2,
+        "study": "",
+        "hp": 14,
+        "turn": 2,
+        "gold": 12,
+        "mythos": 2,
+        "era": 1,
+        "result": "",
+        "attempts": 0,
+        "revision": 8,
+        "route": {
+          "cart": {
+            "port": false,
+            "to": "Home",
+            "from": "Iris",
+            "due": 2,
+            "material": "wood",
+            "id": 1,
+            "qty": 6
+          },
+          "stock": 7,
+          "region": {
+            "size": 64,
+            "last": "No arrivals",
+            "patrol": {
+              "y": -3,
+              "x": 0
+            },
+            "halt": "",
+            "reserve": 6,
+            "consumed": 0,
+            "scout": {
+              "y": 0,
+              "x": 2,
+              "id": "Dawn",
+              "moves": 2,
+              "hp": 8,
+              "attack": true
+            },
+            "iris": {
+              "stone": 2,
+              "diamonds": 0,
+              "pop": 2,
+              "gold": 3,
+              "work": "Timber",
+              "level": 1,
+              "mythos": 0,
+              "food": 4
+            },
+            "seed": 9,
+            "port": true,
+            "version": 1,
+            "gate": true,
+            "seen": {
+              "-2,0": 2,
+              "-2,-1": 2,
+              "-2,-2": 2,
+              "-2,1": 2,
+              "2,-2": 2,
+              "-1,2": 2,
+              "3,-1": 2,
+              "-3,2": 2,
+              "4,-2": 2,
+              "2,-1": 2,
+              "2,2": 2,
+              "-1,-1": 2,
+              "1,-1": 2,
+              "-3,0": 2,
+              "3,-2": 2,
+              "-1,0": 2,
+              "1,2": 2,
+              "0,2": 2,
+              "3,2": 2,
+              "-3,-1": 2,
+              "0,-1": 2,
+              "4,2": 2,
+              "0,1": 2,
+              "-1,-2": 2,
+              "2,1": 2,
+              "3,1": 2,
+              "-1,1": 2,
+              "1,1": 2,
+              "-3,-2": 2,
+              "3,0": 2,
+              "4,1": 2,
+              "4,-1": 2,
+              "-2,2": 2,
+              "2,0": 2,
+              "1,0": 2,
+              "0,0": 2,
+              "-3,1": 2,
+              "1,-2": 2,
+              "0,-2": 2,
+              "4,0": 2
+            },
+            "lines": [],
+            "auto": false,
+            "bank": {
+              "mythos": 0,
+              "diamonds": 0,
+              "gold": 0
+            }
+          },
+          "id": 1,
+          "open": false
+        },
+        "pit": 4,
+        "tech": {
+          "Forestry": true,
+          "Power": true,
+          "Automatic": true,
+          "Mining": true,
+          "Mechanization": true,
+          "Trade": true,
+          "Tools": true,
+          "Dispatch": true,
+          "Metallurgy": true,
+          "Banking": true
+        },
+        "food": 0,
+        "wood": 4,
+        "units": 3,
+        "queues": [],
+        "found": false,
+        "crowns": 0,
+        "oldFormat": false,
+        "diamonds": 3,
+        "standard": false,
+        "store": true,
+        "field": {
+          "crop": 5,
+          "reserved": {
+            "2": true,
+            "18": true
+          },
+          "sites": {
+            "3": 2078,
+            "5": 2209
+          },
+          "uses": [],
+          "walls": [],
+          "targets": {
+            "3": 2142,
+            "5": 2144
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            },
+            "5": {
+              "used": false,
+              "i": 2145,
+              "worked": false
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "Hold22",
+          "rev": 8,
+          "ui": {
+            "title": "Iris → Saffron · T2",
+            "line": "Iris 7/12 · Home 4/24 wood. #1 · 6 wood · Bridge down",
+            "info": {
+              "FirstChoiceMs": 9350,
+              "Revision": 8,
+              "Slot": "Reach",
+              "Mode": "Crossing",
+              "Save": "Studio",
+              "ControlReady": 3726
+            },
+            "arrow": false,
+            "notice": "Hold through turn 8",
+            "clipped": "",
+            "actions": "MendRoad UsePort Iris Boundary Region Patrol",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "LogCart": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Wharf": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Haven1": true,
+              "Mist": true,
+              "Bore1": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Granary": true,
+              "Torrent": true,
+              "Mesa": true,
+              "Market": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "LogCart": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Wharf": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Haven1": true,
+              "Mist": true,
+              "Bore1": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Granary": true,
+              "Torrent": true,
+              "Mesa": true,
+              "Market": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.29990649223327637,
+                "playing": true,
+                "time": 11.52,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.21368035674095154,
+                "playing": true,
+                "time": 11.52,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Crossing",
+            "counts": {
+              "SmoothPlastic": 57,
+              "Glass": 5,
+              "Slate": 106,
+              "Cobblestone": 10
+            },
+            "turn": "Iris → Saffron · T2"
+          }
+        },
+        {
+          "id": "Unloaded22",
+          "rev": 9,
+          "ui": {
+            "title": "Iris → Saffron · T2",
+            "line": "Iris 7/12 · Home 10/24 wood. Empty cart",
+            "info": {
+              "FirstChoiceMs": 9350,
+              "Revision": 9,
+              "ControlReady": 3726,
+              "Slot": "Reach",
+              "LastWorldFX": 9,
+              "Save": "Studio",
+              "Mode": "Crossing",
+              "FirstOrderMs": 14148
+            },
+            "arrow": false,
+            "notice": "Iris #1 · +6 wood · turn 2",
+            "clipped": "",
+            "actions": "SendTimber Port Iris Boundary Region Patrol",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Granary": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Haven1": true,
+              "Wharf": true,
+              "Bore1": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Torrent": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Starbridge": true,
+              "Rushes": true,
+              "Mesa": true,
+              "Mist": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Granary": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Haven1": true,
+              "Wharf": true,
+              "Bore1": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Torrent": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Starbridge": true,
+              "Rushes": true,
+              "Mesa": true,
+              "Mist": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 16.576,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0.38999998569488525,
+                "playing": true,
+                "time": 2.432,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 16.576,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Crossing",
+            "counts": {
+              "SmoothPlastic": 55,
+              "Glass": 5,
+              "Slate": 106,
+              "Cobblestone": 10
+            },
+            "turn": "Iris → Saffron · T2"
+          }
+        },
+        {
+          "id": "Savings22",
+          "rev": 10,
+          "ui": {
+            "title": "Bank · gold",
+            "line": "Home 4 · Iris 3 · Bank 8. Transfer from Home.",
+            "info": {
+              "FirstChoiceMs": 9350,
+              "Revision": 10,
+              "ControlReady": 3726,
+              "Slot": "Reach",
+              "LastWorldFX": 10,
+              "Save": "Studio",
+              "Mode": "Vaults",
+              "FirstOrderMs": 14148
+            },
+            "arrow": false,
+            "notice": "Deposit · 8 gold · bank holds 8",
+            "clipped": "",
+            "actions": "Currency Branch Deposit_gold_Home Deposit_gold_Eight Withdraw_gold_Home Withdraw_gold_Eight",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Granary": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Haven1": true,
+              "Wharf": true,
+              "Bore1": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Torrent": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Starbridge": true,
+              "Rushes": true,
+              "Mesa": true,
+              "Mist": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Granary": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Haven1": true,
+              "Wharf": true,
+              "Bore1": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Torrent": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Starbridge": true,
+              "Rushes": true,
+              "Mesa": true,
+              "Mist": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 22.784,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0.38999998569488525,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 22.784,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0.5099999904632568,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Vaults",
+            "counts": {
+              "SmoothPlastic": 55,
+              "Glass": 5,
+              "Slate": 106,
+              "Cobblestone": 10
+            },
+            "turn": "Bank · gold"
+          }
+        },
+        {
+          "id": "Paid22",
+          "rev": 11,
+          "ui": {
+            "title": "Iris · Lv. 2 · 2 people",
+            "line": "0 gold · 2 stone · 4 food · 7 wood. Timber +2/turn.",
+            "info": {
+              "FirstChoiceMs": 9350,
+              "Revision": 11,
+              "ControlReady": 3726,
+              "Slot": "Reach",
+              "LastWorldFX": 11,
+              "Save": "Studio",
+              "Mode": "Iris",
+              "FirstOrderMs": 14148
+            },
+            "arrow": false,
+            "notice": "Iris level 2 · 3 local + 7 bank gold",
+            "clipped": "",
+            "actions": "CrewIris_Timber CrewIris_Stone CrewIris_Farm CrewIris_Gold ImproveIris FeedIris",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Granary": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Wharf": true,
+              "Bore1": true,
+              "Mist": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Haven2": true,
+              "Torrent": true,
+              "Mesa": true,
+              "Starbridge": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Granary": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Wharf": true,
+              "Bore1": true,
+              "Mist": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Haven2": true,
+              "Torrent": true,
+              "Mesa": true,
+              "Starbridge": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 28.224,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0.38999998569488525,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 28.224,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0.5099999904632568,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Iris",
+            "counts": {
+              "SmoothPlastic": 55,
+              "Glass": 5,
+              "Slate": 106,
+              "Cobblestone": 10
+            },
+            "turn": "Iris · Lv. 2 · 2 people"
+          }
+        }
+      ]
+    },
+    {
+      "session": 23,
+      "play": {
+        "title": "Saffron",
+        "line": "Claim the beacon for +4 gold.",
+        "info": {
+          "Revision": 11,
+          "Slot": "Reach",
+          "Save": "Studio",
+          "Mode": "Lesson",
+          "ControlReady": 3923
+        },
+        "arrow": false,
+        "notice": "Fir Gate  ·  Hold through turn 8",
+        "clipped": "",
+        "actions": "",
+        "size": "838, 812"
+      },
+      "save": {
+        "stone": 0,
+        "study": "",
+        "hp": 14,
+        "turn": 3,
+        "gold": 4,
+        "mythos": 2,
+        "era": 1,
+        "result": "",
+        "attempts": 0,
+        "revision": 14,
+        "route": {
+          "id": 1,
+          "stock": 9,
+          "open": true,
+          "region": {
+            "last": "Iris #1 · +6 wood · turn 2",
+            "patrol": {
+              "y": -3,
+              "x": -2
+            },
+            "halt": "",
+            "consumed": 10,
+            "port": true,
+            "bank": {
+              "mythos": 0,
+              "diamonds": 0,
+              "gold": 1
+            },
+            "arrived": 1,
+            "auto": false,
+            "scout": {
+              "y": -1,
+              "x": 2,
+              "id": "Dawn",
+              "moves": 2,
+              "hp": 8,
+              "attack": true
+            },
+            "iris": {
+              "stone": 2,
+              "diamonds": 0,
+              "pop": 2,
+              "gold": 0,
+              "work": "Timber",
+              "level": 2,
+              "mythos": 0,
+              "food": 4
+            },
+            "size": 64,
+            "version": 1,
+            "gate": true,
+            "seen": {
+              "-2,0": 3,
+              "-2,-1": 3,
+              "-2,-2": 3,
+              "-2,1": 3,
+              "4,-1": 3,
+              "2,-2": 3,
+              "-1,2": 3,
+              "0,-2": 3,
+              "-3,2": 3,
+              "3,-1": 3,
+              "0,-3": 3,
+              "4,-2": 3,
+              "3,-2": 3,
+              "4,-3": 3,
+              "3,-3": 3,
+              "2,-3": 3,
+              "1,-3": 3,
+              "1,-1": 3,
+              "-3,0": 3,
+              "2,1": 3,
+              "-1,0": 3,
+              "1,2": 3,
+              "0,2": 3,
+              "3,2": 3,
+              "2,2": 3,
+              "0,-1": 3,
+              "-3,-2": 3,
+              "1,-2": 3,
+              "-1,-2": 3,
+              "-3,1": 3,
+              "3,1": 3,
+              "0,1": 3,
+              "1,1": 3,
+              "3,0": 3,
+              "-1,-1": 3,
+              "4,1": 3,
+              "-1,1": 3,
+              "-2,2": 3,
+              "2,0": 3,
+              "1,0": 3,
+              "0,0": 3,
+              "4,2": 2,
+              "2,-1": 3,
+              "-3,-1": 3,
+              "4,0": 3
+            },
+            "seed": 9,
+            "reserve": 6,
+            "lines": []
+          }
+        },
+        "pit": 8,
+        "tech": {
+          "Forestry": true,
+          "Power": true,
+          "Automatic": true,
+          "Mining": true,
+          "Mechanization": true,
+          "Trade": true,
+          "Tools": true,
+          "Dispatch": true,
+          "Metallurgy": true,
+          "Banking": true
+        },
+        "food": 0,
+        "units": 3,
+        "wood": 0,
+        "found": false,
+        "crowns": 0,
+        "diamonds": 3,
+        "standard": false,
+        "queues": [],
+        "store": true,
+        "field": {
+          "crop": 10,
+          "reserved": {
+            "2": true,
+            "18": true
+          },
+          "sites": {
+            "3": 2078,
+            "5": 2209
+          },
+          "uses": [],
+          "walls": [],
+          "targets": {
+            "3": 2142,
+            "5": 2144
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            },
+            "5": {
+              "used": false,
+              "i": 2145,
+              "worked": false
+            }
+          }
+        }
+      },
+      "visual": {
+        "": 1,
+        "Works4": "Owned/40aaff/Market",
+        "Palace": 1,
+        "Works3": "Owned/40aaff/Timber1",
+        "Works6": "Owned/40aaff/TerraceFarm",
+        "character": false,
+        "healthUI": false,
+        "Works1": "Owned/40aaff/Aurum1",
+        "Works5": "Owned/40aaff/Bore1",
+        "bars": 4,
+        "fire": 0,
+        "Fort": "Owned/40aaff/Aureole"
+      },
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 30,
+        "model": false
+      },
+      "errors": "",
+      "features": {
+        "trades": 5,
+        "studies": 30,
+        "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+        "sites": 12,
+        "recovery": "All economic and military sites captured, ruined and restored",
+        "troops": 6,
+        "checks": 327,
+        "walls": 3
+      },
+      "legacy": {
+        "ready": "Gold, wood, stone, diamonds. Queue, stock, siege, frost and end state.",
+        "cabinet": "16 entries, ascent multiplier + leaderboard",
+        "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+        "activeWins": 5,
+        "ascend": "standard kept, +1 starting gold",
+        "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+        "effects": "Production, travel, first conquest, siege timers and damage",
+        "caravan": "queued work only, no siege, no duplicate",
+        "islands": 5,
+        "keep": "Destroyed",
+        "reclaim": "Move and order",
+        "sites": 8,
+        "collection": "pity on third search, name validation",
+        "weather": "Frost, rain, embers, aurora",
+        "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+        "studies": 15
+      },
+      "guidance": {
+        "blocks": "materials, storage, crew, research, currency, exit, army cap",
+        "checks": 30,
+        "legacyCart": true,
+        "instant": "gold, Dispatch, wood, stone",
+        "crewRefund": true
+      },
+      "surveytest": {
+        "failures": [],
+        "rejected": 0,
+        "river": 1000,
+        "accepted": 1000
+      },
+      "regtest": {
+        "revisit": 15,
+        "checks": 72,
+        "troops": 0,
+        "walls": 0,
+        "migration": true,
+        "balance": 1,
+        "sites": 0,
+        "wood": 24,
+        "scout": 4,
+        "trades": 0,
+        "studies": 0
+      },
+      "trade": {
+        "partial": 2,
+        "port": 10,
+        "bridge": 10,
+        "checks": 20
+      },
+      "live": {
+        "models": [],
+        "surface": [],
+        "audio": {
+          "Step": {
+            "gain": 0.550000011920929,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Sky": {
+            "gain": 0,
+            "playing": true,
+            "time": 28.779,
+            "ready": true
+          },
+          "Reveal": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Bloom": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "March": {
+            "gain": 0.4300000071525574,
+            "playing": true,
+            "time": 28.779,
+            "ready": true
+          },
+          "Latch": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Impact": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          }
+        },
+        "labels": {
+          "diamonds": true
+        },
+        "mode": "Lesson",
+        "counts": [],
+        "turn": "Saffron"
+      },
+      "before": {
+        "stone": 0,
+        "study": "",
+        "hp": 14,
+        "turn": 2,
+        "gold": 4,
+        "mythos": 2,
+        "era": 1,
+        "result": "",
+        "attempts": 0,
+        "revision": 11,
+        "route": {
+          "id": 1,
+          "stock": 7,
+          "open": true,
+          "region": {
+            "last": "Iris #1 · +6 wood · turn 2",
+            "patrol": {
+              "y": -3,
+              "x": 0
+            },
+            "halt": "",
+            "consumed": 0,
+            "port": true,
+            "bank": {
+              "mythos": 0,
+              "diamonds": 0,
+              "gold": 1
+            },
+            "arrived": 1,
+            "auto": false,
+            "scout": {
+              "y": 0,
+              "x": 2,
+              "id": "Dawn",
+              "moves": 2,
+              "hp": 8,
+              "attack": true
+            },
+            "iris": {
+              "stone": 2,
+              "diamonds": 0,
+              "pop": 2,
+              "gold": 0,
+              "work": "Timber",
+              "level": 2,
+              "mythos": 0,
+              "food": 4
+            },
+            "size": 64,
+            "version": 1,
+            "gate": true,
+            "seen": {
+              "-2,0": 2,
+              "-2,-1": 2,
+              "-2,-2": 2,
+              "-2,1": 2,
+              "2,-2": 2,
+              "-1,2": 2,
+              "3,-1": 2,
+              "-3,2": 2,
+              "4,-2": 2,
+              "2,-1": 2,
+              "2,2": 2,
+              "-1,-1": 2,
+              "1,-1": 2,
+              "-3,0": 2,
+              "3,-2": 2,
+              "-1,0": 2,
+              "1,2": 2,
+              "0,2": 2,
+              "3,2": 2,
+              "-3,-1": 2,
+              "0,-1": 2,
+              "4,2": 2,
+              "0,1": 2,
+              "-1,-2": 2,
+              "2,1": 2,
+              "3,1": 2,
+              "-1,1": 2,
+              "1,1": 2,
+              "-3,-2": 2,
+              "3,0": 2,
+              "4,1": 2,
+              "4,-1": 2,
+              "-2,2": 2,
+              "2,0": 2,
+              "1,0": 2,
+              "0,0": 2,
+              "-3,1": 2,
+              "1,-2": 2,
+              "0,-2": 2,
+              "4,0": 2
+            },
+            "seed": 9,
+            "reserve": 6,
+            "lines": []
+          }
+        },
+        "pit": 4,
+        "tech": {
+          "Forestry": true,
+          "Power": true,
+          "Automatic": true,
+          "Mining": true,
+          "Mechanization": true,
+          "Trade": true,
+          "Tools": true,
+          "Dispatch": true,
+          "Metallurgy": true,
+          "Banking": true
+        },
+        "food": 0,
+        "wood": 10,
+        "units": 3,
+        "queues": [],
+        "found": false,
+        "crowns": 0,
+        "oldFormat": false,
+        "diamonds": 3,
+        "standard": false,
+        "store": true,
+        "field": {
+          "crop": 5,
+          "reserved": {
+            "2": true,
+            "18": true
+          },
+          "sites": {
+            "3": 2078,
+            "5": 2209
+          },
+          "uses": [],
+          "walls": [],
+          "targets": {
+            "3": 2142,
+            "5": 2144
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            },
+            "5": {
+              "used": false,
+              "i": 2145,
+              "worked": false
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "Gate23",
+          "rev": 12,
+          "ui": {
+            "title": "East gate · T2",
+            "line": "Reinforced. Empty cart. Road entry open.",
+            "info": {
+              "FirstChoiceMs": 11151,
+              "Revision": 12,
+              "ControlReady": 3923,
+              "Slot": "Reach",
+              "LastWorldFX": 12,
+              "Save": "Studio",
+              "Mode": "Boundary",
+              "FirstOrderMs": 15650
+            },
+            "arrow": false,
+            "notice": "East gate reinforced · 10 wood spent",
+            "clipped": "",
+            "actions": "ToggleGate Ship Crossing ReturnHome",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Granary": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Wharf": true,
+              "Bore1": true,
+              "Mist": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Haven2": true,
+              "Torrent": true,
+              "Mesa": true,
+              "Starbridge": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Granary": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Wharf": true,
+              "Bore1": true,
+              "Mist": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Haven2": true,
+              "Torrent": true,
+              "Mesa": true,
+              "Starbridge": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 17.984,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 17.984,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Boundary",
+            "counts": {
+              "SmoothPlastic": 55,
+              "Glass": 5,
+              "Slate": 106,
+              "Cobblestone": 10
+            },
+            "turn": "East gate · T2"
+          }
+        },
+        {
+          "id": "Scout23",
+          "rev": 13,
+          "ui": {
+            "title": "Dawn · 8 HP · T2",
+            "line": "Moves 0/2 · Attack ready. Roads cost 1, trails 2. Watch ruins north of home.",
+            "info": {
+              "FirstChoiceMs": 11151,
+              "Revision": 13,
+              "ControlReady": 3923,
+              "Slot": "Reach",
+              "LastWorldFX": 13,
+              "Save": "Studio",
+              "Mode": "Patrol",
+              "FirstOrderMs": 15650
+            },
+            "arrow": false,
+            "notice": "Dawn · Grass · 0 movement left",
+            "clipped": "",
+            "actions": "MoveScout_North MoveScout_South MoveScout_West MoveScout_East Survey Port",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Wharf": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Starbridge": true,
+              "Granary": true,
+              "SunwardGuard": true,
+              "Aureole": true,
+              "Bore1": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Torrent": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Haven2": true,
+              "Rushes": true,
+              "Mesa": true,
+              "Mist": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Wharf": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "SunwardGuard_Focus": true,
+              "Mesa": true,
+              "Mist": true,
+              "Granary": true,
+              "Rushes": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Torrent": true,
+              "Forestbank": true,
+              "Outpost": true,
+              "Haven2": true,
+              "Bore1": true,
+              "SunwardGuard": true,
+              "Starbridge": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0.550000011920929,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 24.747,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 24.747,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Patrol",
+            "counts": {
+              "SmoothPlastic": 74,
+              "Glass": 6,
+              "Slate": 101,
+              "Cobblestone": 10
+            },
+            "turn": "Dawn · 8 HP · T2"
+          }
+        },
+        {
+          "id": "Close23",
+          "rev": 14,
+          "ui": {
+            "title": "Saffron",
+            "line": "Claim the beacon for +4 gold.",
+            "info": {
+              "FirstChoiceMs": 11151,
+              "Revision": 14,
+              "LastWorldFX": 14,
+              "Save": "Studio",
+              "ControlReady": 3923,
+              "Slot": "Reach",
+              "Mode": "Lesson",
+              "FirstEndMs": 25982,
+              "FirstOrderMs": 15650
+            },
+            "arrow": false,
+            "notice": "Turn 2 complete   ·   Pit 8",
+            "clipped": "",
+            "actions": "",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": [],
+            "surface": [],
+            "audio": {
+              "Step": {
+                "gain": 0.550000011920929,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0,
+                "playing": true,
+                "time": 28.693,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.4300000071525574,
+                "playing": true,
+                "time": 28.693,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Lesson",
+            "counts": [],
+            "turn": "Saffron"
+          }
+        }
+      ]
+    },
+    {
+      "session": 24,
+      "play": {
+        "title": "Saffron",
+        "line": "Claim the beacon for +4 gold.",
+        "info": {
+          "Revision": 14,
+          "Slot": "Reach",
+          "Save": "Studio",
+          "Mode": "Lesson",
+          "ControlReady": 3519
+        },
+        "arrow": false,
+        "notice": "Fir Gate  ·  Hold through turn 8",
+        "clipped": "",
+        "actions": "",
+        "size": "838, 812"
+      },
+      "save": {
+        "stone": 0,
+        "study": "",
+        "hp": 14,
+        "turn": 4,
+        "gold": 7,
+        "mythos": 2,
+        "era": 1,
+        "result": "",
+        "attempts": 0,
+        "revision": 18,
+        "route": {
+          "id": 1,
+          "stock": 11,
+          "open": true,
+          "region": {
+            "last": "Iris #1 · +6 wood · turn 2",
+            "patrol": {
+              "y": -3,
+              "x": -1
+            },
+            "halt": "",
+            "consumed": 10,
+            "port": true,
+            "bank": {
+              "mythos": 0,
+              "diamonds": 0,
+              "gold": 1
+            },
+            "arrived": 1,
+            "auto": false,
+            "scout": {
+              "y": -2,
+              "x": 2,
+              "id": "Dawn",
+              "moves": 2,
+              "hp": 8,
+              "attack": true
+            },
+            "find": true,
+            "iris": {
+              "stone": 2,
+              "diamonds": 0,
+              "pop": 2,
+              "gold": 0,
+              "work": "Timber",
+              "level": 2,
+              "mythos": 0,
+              "food": 4
+            },
+            "size": 64,
+            "version": 1,
+            "gate": true,
+            "seen": {
+              "-2,0": 4,
+              "-2,-1": 4,
+              "-2,-2": 4,
+              "-3,2": 4,
+              "-1,2": 4,
+              "-2,1": 4,
+              "0,-2": 4,
+              "1,-2": 4,
+              "0,-1": 4,
+              "0,-4": 4,
+              "2,-2": 4,
+              "3,-2": 4,
+              "3,-1": 4,
+              "2,-1": 4,
+              "1,-4": 4,
+              "-2,2": 4,
+              "4,-2": 4,
+              "3,-3": 4,
+              "4,-3": 4,
+              "2,-4": 4,
+              "2,-3": 4,
+              "1,-3": 4,
+              "1,-1": 4,
+              "-3,0": 4,
+              "2,1": 4,
+              "-1,0": 4,
+              "1,2": 4,
+              "0,2": 4,
+              "3,2": 4,
+              "2,2": 4,
+              "0,-3": 4,
+              "-3,-2": 4,
+              "3,-4": 4,
+              "-1,-2": 4,
+              "-3,1": 4,
+              "3,1": 4,
+              "-1,1": 4,
+              "1,1": 4,
+              "4,-1": 4,
+              "0,1": 4,
+              "4,1": 3,
+              "4,-4": 4,
+              "3,0": 4,
+              "2,0": 4,
+              "1,0": 4,
+              "0,0": 4,
+              "-1,-1": 4,
+              "4,2": 2,
+              "-3,-1": 4,
+              "4,0": 4
+            },
+            "seed": 9,
+            "reserve": 6,
+            "lines": {
+              "wood": true
+            }
+          }
+        },
+        "pit": 12,
+        "tech": {
+          "Forestry": true,
+          "Power": true,
+          "Automatic": true,
+          "Mining": true,
+          "Mechanization": true,
+          "Trade": true,
+          "Tools": true,
+          "Dispatch": true,
+          "Metallurgy": true,
+          "Banking": true
+        },
+        "food": 0,
+        "units": 3,
+        "wood": 3,
+        "found": false,
+        "crowns": 0,
+        "diamonds": 3,
+        "standard": false,
+        "queues": [],
+        "store": true,
+        "field": {
+          "crop": 15,
+          "reserved": {
+            "2": true,
+            "18": true
+          },
+          "sites": {
+            "3": 2078,
+            "5": 2209
+          },
+          "uses": [],
+          "walls": [],
+          "targets": {
+            "3": 2142,
+            "5": 2144
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            },
+            "5": {
+              "used": false,
+              "i": 2145,
+              "worked": false
+            }
+          }
+        }
+      },
+      "visual": {
+        "": 1,
+        "Works4": "Owned/40aaff/Market",
+        "Palace": 1,
+        "Works3": "Owned/40aaff/Timber1",
+        "Works6": "Owned/40aaff/TerraceFarm",
+        "character": false,
+        "healthUI": false,
+        "Works1": "Owned/40aaff/Aurum1",
+        "Works5": "Owned/40aaff/Bore1",
+        "bars": 3,
+        "fire": 0,
+        "Fort": "Owned/40aaff/Aureole"
+      },
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 51,
+        "model": false
+      },
+      "errors": "",
+      "features": {
+        "trades": 5,
+        "studies": 30,
+        "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+        "sites": 12,
+        "recovery": "All economic and military sites captured, ruined and restored",
+        "troops": 6,
+        "checks": 327,
+        "walls": 3
+      },
+      "legacy": {
+        "ready": "Gold, wood, stone, diamonds. Queue, stock, siege, frost and end state.",
+        "cabinet": "16 entries, ascent multiplier + leaderboard",
+        "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+        "activeWins": 5,
+        "ascend": "standard kept, +1 starting gold",
+        "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+        "effects": "Production, travel, first conquest, siege timers and damage",
+        "caravan": "queued work only, no siege, no duplicate",
+        "islands": 5,
+        "keep": "Destroyed",
+        "reclaim": "Move and order",
+        "sites": 8,
+        "collection": "pity on third search, name validation",
+        "weather": "Frost, rain, embers, aurora",
+        "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+        "studies": 15
+      },
+      "guidance": {
+        "blocks": "materials, storage, crew, research, currency, exit, army cap",
+        "checks": 30,
+        "legacyCart": true,
+        "instant": "gold, Dispatch, wood, stone",
+        "crewRefund": true
+      },
+      "surveytest": {
+        "failures": [],
+        "rejected": 0,
+        "river": 1000,
+        "accepted": 1000
+      },
+      "regtest": {
+        "revisit": 15,
+        "checks": 72,
+        "troops": 0,
+        "walls": 0,
+        "migration": true,
+        "balance": 1,
+        "sites": 0,
+        "wood": 24,
+        "scout": 4,
+        "trades": 0,
+        "studies": 0
+      },
+      "trade": {
+        "partial": 2,
+        "port": 10,
+        "bridge": 10,
+        "checks": 20
+      },
+      "live": {
+        "models": [],
+        "surface": [],
+        "audio": {
+          "Step": {
+            "gain": 0.550000011920929,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Sky": {
+            "gain": 0,
+            "playing": true,
+            "time": 5.027,
+            "ready": true
+          },
+          "Reveal": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Bloom": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "March": {
+            "gain": 0.4300000071525574,
+            "playing": true,
+            "time": 5.027,
+            "ready": true
+          },
+          "Latch": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Impact": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          }
+        },
+        "labels": {
+          "diamonds": true
+        },
+        "mode": "Lesson",
+        "counts": [],
+        "turn": "Saffron"
+      },
+      "before": {
+        "stone": 0,
+        "study": "",
+        "hp": 14,
+        "turn": 3,
+        "gold": 4,
+        "mythos": 2,
+        "era": 1,
+        "result": "",
+        "attempts": 0,
+        "revision": 14,
+        "route": {
+          "id": 1,
+          "stock": 9,
+          "open": true,
+          "region": {
+            "last": "Iris #1 · +6 wood · turn 2",
+            "patrol": {
+              "y": -3,
+              "x": -2
+            },
+            "halt": "",
+            "consumed": 10,
+            "port": true,
+            "bank": {
+              "mythos": 0,
+              "diamonds": 0,
+              "gold": 1
+            },
+            "arrived": 1,
+            "auto": false,
+            "scout": {
+              "y": -1,
+              "x": 2,
+              "id": "Dawn",
+              "moves": 2,
+              "hp": 8,
+              "attack": true
+            },
+            "iris": {
+              "stone": 2,
+              "diamonds": 0,
+              "pop": 2,
+              "gold": 0,
+              "work": "Timber",
+              "level": 2,
+              "mythos": 0,
+              "food": 4
+            },
+            "size": 64,
+            "version": 1,
+            "gate": true,
+            "seen": {
+              "-2,0": 3,
+              "-2,-1": 3,
+              "-2,-2": 3,
+              "-2,1": 3,
+              "4,-1": 3,
+              "2,-2": 3,
+              "-1,2": 3,
+              "0,-2": 3,
+              "-3,2": 3,
+              "3,-1": 3,
+              "0,-3": 3,
+              "4,-2": 3,
+              "3,-2": 3,
+              "4,-3": 3,
+              "3,-3": 3,
+              "2,-3": 3,
+              "1,-3": 3,
+              "1,-1": 3,
+              "-3,0": 3,
+              "2,1": 3,
+              "-1,0": 3,
+              "1,2": 3,
+              "0,2": 3,
+              "3,2": 3,
+              "2,2": 3,
+              "0,-1": 3,
+              "-3,-2": 3,
+              "1,-2": 3,
+              "-1,-2": 3,
+              "-3,1": 3,
+              "3,1": 3,
+              "0,1": 3,
+              "1,1": 3,
+              "3,0": 3,
+              "-1,-1": 3,
+              "4,1": 3,
+              "-1,1": 3,
+              "-2,2": 3,
+              "2,0": 3,
+              "1,0": 3,
+              "0,0": 3,
+              "4,2": 2,
+              "2,-1": 3,
+              "-3,-1": 3,
+              "4,0": 3
+            },
+            "seed": 9,
+            "reserve": 6,
+            "lines": []
+          }
+        },
+        "pit": 8,
+        "tech": {
+          "Forestry": true,
+          "Power": true,
+          "Automatic": true,
+          "Mining": true,
+          "Mechanization": true,
+          "Trade": true,
+          "Tools": true,
+          "Dispatch": true,
+          "Metallurgy": true,
+          "Banking": true
+        },
+        "food": 0,
+        "wood": 0,
+        "units": 3,
+        "queues": [],
+        "found": false,
+        "crowns": 0,
+        "oldFormat": false,
+        "diamonds": 3,
+        "standard": false,
+        "store": true,
+        "field": {
+          "crop": 10,
+          "reserved": {
+            "2": true,
+            "18": true
+          },
+          "sites": {
+            "3": 2078,
+            "5": 2209
+          },
+          "uses": [],
+          "walls": [],
+          "targets": {
+            "3": 2142,
+            "5": 2144
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            },
+            "5": {
+              "used": false,
+              "i": 2145,
+              "worked": false
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "Ruin24",
+          "rev": 15,
+          "ui": {
+            "title": "Dawn · 8 HP · T3",
+            "line": "Moves 0/2 · Attack ready. Roads cost 1, trails 2. Watch ruins north of home.",
+            "info": {
+              "FirstChoiceMs": 9562,
+              "Revision": 15,
+              "ControlReady": 3519,
+              "Slot": "Reach",
+              "LastWorldFX": 15,
+              "Save": "Studio",
+              "Mode": "Patrol",
+              "FirstOrderMs": 13494
+            },
+            "arrow": false,
+            "notice": "Watch ruins · +3 gold once",
+            "clipped": "",
+            "actions": "MoveScout_North MoveScout_South MoveScout_West MoveScout_East Survey Port",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Starbridge": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Wharf": true,
+              "Aureole": true,
+              "Bore1": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "SunwardGuard": true,
+              "Haven2": true,
+              "Torrent": true,
+              "Mesa": true,
+              "WreckMarket": true,
+              "Mist": true
+            },
+            "surface": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Starbridge": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Wharf": true,
+              "Aureole": true,
+              "Bore1": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "SunwardGuard": true,
+              "Haven2": true,
+              "Torrent": true,
+              "Mesa": true,
+              "WreckMarket": true,
+              "Mist": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0.550000011920929,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 15.68,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 15.68,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Patrol",
+            "counts": {
+              "SmoothPlastic": 75,
+              "Glass": 7,
+              "Slate": 94,
+              "Cobblestone": 10
+            },
+            "turn": "Dawn · 8 HP · T3"
+          }
+        },
+        {
+          "id": "Mill24",
+          "rev": 16,
+          "ui": {
+            "title": "Production lines",
+            "line": "One cycle per site. Manual work takes priority. Lines pause if storage fills.",
+            "info": {
+              "FirstChoiceMs": 9562,
+              "Revision": 16,
+              "ControlReady": 3519,
+              "Slot": "Reach",
+              "LastWorldFX": 16,
+              "Save": "Studio",
+              "Mode": "Lines",
+              "FirstOrderMs": 13494
+            },
+            "arrow": false,
+            "notice": "Mill connected",
+            "clipped": "",
+            "actions": "SwitchGrid Machine_wood Machine_stone Machine_metal Research Build",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Starbridge": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Mist": true,
+              "Granary": true,
+              "SunwardGuard": true,
+              "Wharf": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "WreckMarket": true,
+              "Haven2": true,
+              "Bore1": true,
+              "Mesa": true,
+              "Torrent": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Starbridge": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Mist": true,
+              "Granary": true,
+              "SunwardGuard": true,
+              "Wharf": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "WreckMarket": true,
+              "Haven2": true,
+              "Bore1": true,
+              "Mesa": true,
+              "Torrent": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0.550000011920929,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 32.405,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 32.405,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Lines",
+            "counts": {
+              "SmoothPlastic": 59,
+              "Glass": 6,
+              "Slate": 112,
+              "Cobblestone": 10
+            },
+            "turn": "Production lines"
+          }
+        },
+        {
+          "id": "Power24",
+          "rev": 17,
+          "ui": {
+            "title": "Production lines",
+            "line": "One cycle per site. Manual work takes priority. Lines pause if storage fills.",
+            "info": {
+              "FirstChoiceMs": 9562,
+              "Revision": 17,
+              "ControlReady": 3519,
+              "Slot": "Reach",
+              "LastWorldFX": 17,
+              "Save": "Studio",
+              "Mode": "Lines",
+              "FirstOrderMs": 13494
+            },
+            "arrow": false,
+            "notice": "Power on",
+            "clipped": "",
+            "actions": "SwitchGrid Machine_wood Machine_stone Machine_metal Research Build",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Starbridge": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Mist": true,
+              "Granary": true,
+              "SunwardGuard": true,
+              "Wharf": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "WreckMarket": true,
+              "Haven2": true,
+              "Bore1": true,
+              "Mesa": true,
+              "Torrent": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Starbridge": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Mist": true,
+              "Granary": true,
+              "SunwardGuard": true,
+              "Wharf": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "WreckMarket": true,
+              "Haven2": true,
+              "Bore1": true,
+              "Mesa": true,
+              "Torrent": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0.550000011920929,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 44.821,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 44.821,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Lines",
+            "counts": {
+              "SmoothPlastic": 59,
+              "Glass": 6,
+              "Slate": 112,
+              "Cobblestone": 10
+            },
+            "turn": "Production lines"
+          }
+        },
+        {
+          "id": "Shift24",
+          "rev": 18,
+          "ui": {
+            "title": "Saffron",
+            "line": "Claim the beacon for +4 gold.",
+            "info": {
+              "FirstChoiceMs": 9562,
+              "Revision": 18,
+              "LastWorldFX": 18,
+              "Save": "Studio",
+              "ControlReady": 3519,
+              "Slot": "Reach",
+              "Mode": "Lesson",
+              "FirstEndMs": 46643,
+              "FirstOrderMs": 13494
+            },
+            "arrow": false,
+            "notice": "Turn 3 complete   ·   Pit 12   ·   Rival near",
+            "clipped": "",
+            "actions": "",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": [],
+            "surface": [],
+            "audio": {
+              "Step": {
+                "gain": 0.550000011920929,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0,
+                "playing": true,
+                "time": 4.536,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.4300000071525574,
+                "playing": true,
+                "time": 4.536,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Lesson",
+            "counts": [],
+            "turn": "Saffron"
+          }
+        }
+      ]
+    },
+    {
+      "session": 25,
+      "play": {
+        "title": "Saffron",
+        "line": "Claim the beacon for +4 gold.",
+        "info": {
+          "Revision": 18,
+          "Slot": "Reach",
+          "Save": "Studio",
+          "Mode": "Lesson",
+          "ControlReady": 3433
+        },
+        "arrow": false,
+        "notice": "Fir Gate  ·  Hold through turn 8",
+        "clipped": "",
+        "actions": "",
+        "size": "838, 812"
+      },
+      "save": {
+        "stone": 0,
+        "study": "",
+        "hp": 14,
+        "turn": 5,
+        "gold": 7,
+        "mythos": 2,
+        "era": 1,
+        "result": "",
+        "attempts": 0,
+        "revision": 22,
+        "route": {
+          "cart": {
+            "port": true,
+            "to": "Home",
+            "from": "Iris",
+            "due": 8,
+            "material": "wood",
+            "id": 2,
+            "qty": 6
+          },
+          "stock": 6,
+          "region": {
+            "last": "Iris #1 · +6 wood · turn 2",
+            "patrol": {
+              "y": -3,
+              "x": 0
+            },
+            "halt": "",
+            "consumed": 10,
+            "port": true,
+            "bank": {
+              "mythos": 0,
+              "diamonds": 0,
+              "gold": 1
+            },
+            "arrived": 1,
+            "auto": true,
+            "scout": {
+              "y": -2,
+              "x": 2,
+              "id": "Dawn",
+              "moves": 2,
+              "hp": 8,
+              "attack": true
+            },
+            "find": true,
+            "iris": {
+              "stone": 2,
+              "diamonds": 0,
+              "pop": 2,
+              "gold": 0,
+              "work": "Timber",
+              "level": 2,
+              "mythos": 0,
+              "food": 4
+            },
+            "size": 64,
+            "version": 1,
+            "gate": true,
+            "seen": {
+              "-2,0": 5,
+              "-2,-1": 5,
+              "-2,-2": 5,
+              "-3,2": 5,
+              "-1,2": 5,
+              "-2,1": 5,
+              "0,-2": 5,
+              "1,-2": 5,
+              "0,-1": 5,
+              "0,-4": 5,
+              "2,-2": 5,
+              "3,-2": 5,
+              "3,-1": 5,
+              "2,-1": 5,
+              "1,-4": 5,
+              "-2,2": 5,
+              "4,-2": 5,
+              "3,-3": 5,
+              "4,-3": 5,
+              "2,-4": 5,
+              "2,-3": 5,
+              "1,-3": 5,
+              "1,-1": 5,
+              "-3,0": 5,
+              "2,1": 5,
+              "-1,0": 5,
+              "1,2": 5,
+              "0,2": 5,
+              "3,2": 5,
+              "2,2": 5,
+              "0,-3": 5,
+              "-3,-2": 5,
+              "3,-4": 5,
+              "-1,-2": 5,
+              "-3,1": 5,
+              "3,1": 5,
+              "-1,1": 5,
+              "1,1": 5,
+              "4,-1": 5,
+              "0,1": 5,
+              "4,1": 3,
+              "4,-4": 5,
+              "3,0": 5,
+              "2,0": 5,
+              "1,0": 5,
+              "0,0": 5,
+              "-1,-1": 5,
+              "4,2": 2,
+              "-3,-1": 5,
+              "4,0": 5
+            },
+            "seed": 9,
+            "reserve": 6,
+            "lines": {
+              "wood": true
+            }
+          },
+          "id": 2,
+          "open": false
+        },
+        "pit": 12,
+        "tech": {
+          "Forestry": true,
+          "Power": true,
+          "Automatic": true,
+          "Mining": true,
+          "Mechanization": true,
+          "Trade": true,
+          "Tools": true,
+          "Dispatch": true,
+          "Metallurgy": true,
+          "Banking": true
+        },
+        "food": 0,
+        "units": 3,
+        "wood": 6,
+        "found": false,
+        "crowns": 0,
+        "diamonds": 3,
+        "standard": false,
+        "queues": [],
+        "store": true,
+        "field": {
+          "crop": 15,
+          "reserved": {
+            "2": true,
+            "18": true
+          },
+          "sites": {
+            "3": 2078,
+            "5": 2209
+          },
+          "uses": [],
+          "walls": [],
+          "targets": {
+            "3": 2142,
+            "5": 2144
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            },
+            "5": {
+              "used": false,
+              "i": 2145,
+              "worked": false
+            }
+          }
+        }
+      },
+      "visual": {
+        "Works4": "Owned/40aaff/Market",
+        "Works5": "Owned/40aaff/Bore1",
+        "Works6": "Owned/40aaff/TerraceFarm",
+        "character": false,
+        "healthUI": false,
+        "Works1": "Owned/40aaff/Aurum1",
+        "Works3": "Owned/40aaff/Timber1",
+        "bars": 0,
+        "fire": 0,
+        "Fort": "Owned/40aaff/Aureole"
+      },
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 34,
+        "model": false
+      },
+      "errors": "",
+      "features": {
+        "trades": 5,
+        "studies": 30,
+        "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+        "sites": 12,
+        "recovery": "All economic and military sites captured, ruined and restored",
+        "troops": 6,
+        "checks": 327,
+        "walls": 3
+      },
+      "legacy": {
+        "ready": "Gold, wood, stone, diamonds. Queue, stock, siege, frost and end state.",
+        "cabinet": "16 entries, ascent multiplier + leaderboard",
+        "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+        "activeWins": 5,
+        "ascend": "standard kept, +1 starting gold",
+        "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+        "effects": "Production, travel, first conquest, siege timers and damage",
+        "caravan": "queued work only, no siege, no duplicate",
+        "islands": 5,
+        "keep": "Destroyed",
+        "reclaim": "Move and order",
+        "sites": 8,
+        "collection": "pity on third search, name validation",
+        "weather": "Frost, rain, embers, aurora",
+        "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+        "studies": 15
+      },
+      "guidance": {
+        "blocks": "materials, storage, crew, research, currency, exit, army cap",
+        "checks": 30,
+        "legacyCart": true,
+        "instant": "gold, Dispatch, wood, stone",
+        "crewRefund": true
+      },
+      "surveytest": {
+        "failures": [],
+        "rejected": 0,
+        "river": 1000,
+        "accepted": 1000
+      },
+      "regtest": {
+        "revisit": 15,
+        "checks": 72,
+        "troops": 0,
+        "walls": 0,
+        "migration": true,
+        "balance": 1,
+        "sites": 0,
+        "wood": 24,
+        "scout": 4,
+        "trades": 0,
+        "studies": 0
+      },
+      "trade": {
+        "partial": 2,
+        "port": 10,
+        "bridge": 10,
+        "checks": 20
+      },
+      "live": {
+        "models": {
+          "MintHall": true,
+          "LogCart": true,
+          "Aurum1": true,
+          "Alpine": true,
+          "Granary": true,
+          "Goldgrass": true,
+          "TerraceFarm": true,
+          "Meadow": true,
+          "Mist": true,
+          "Wharf": true,
+          "SunwardGuard": true,
+          "Bore1": true,
+          "Aureole": true,
+          "Fen": true,
+          "TimberMill": true,
+          "Rushes": true,
+          "Forestbank": true,
+          "WreckMarket": true,
+          "Haven2": true,
+          "Torrent": true,
+          "Mesa": true,
+          "Market": true,
+          "Waylight": true
+        },
+        "surface": {
+          "MintHall": true,
+          "Market": true,
+          "Aurum1": true,
+          "Alpine": true,
+          "Granary": true,
+          "Goldgrass": true,
+          "TerraceFarm": true,
+          "Meadow": true,
+          "SunwardGuard_Focus": true,
+          "LogCart": true,
+          "SunwardGuard": true,
+          "Wharf": true,
+          "WreckMarket": true,
+          "Aureole": true,
+          "Fen": true,
+          "TimberMill": true,
+          "Torrent": true,
+          "Forestbank": true,
+          "Bore1": true,
+          "Haven2": true,
+          "Rushes": true,
+          "Mesa": true,
+          "Mist": true,
+          "Waylight": true
+        },
+        "audio": {
+          "Step": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Sky": {
+            "gain": 0.3100000023841858,
+            "playing": true,
+            "time": 32.704,
+            "ready": true
+          },
+          "Reveal": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Bloom": {
+            "gain": 0,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "March": {
+            "gain": 0.20640000700950623,
+            "playing": true,
+            "time": 32.704,
+            "ready": true
+          },
+          "Latch": {
+            "gain": 0.5099999904632568,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          },
+          "Impact": {
+            "gain": 0.7200000286102295,
+            "playing": false,
+            "time": 0,
+            "ready": true
+          }
+        },
+        "labels": {
+          "diamonds": true
+        },
+        "mode": "Crossing",
+        "counts": {
+          "SmoothPlastic": 62,
+          "Glass": 6,
+          "Slate": 112,
+          "Cobblestone": 10
+        },
+        "turn": "Iris → Saffron · T5"
+      },
+      "before": {
+        "stone": 0,
+        "study": "",
+        "hp": 14,
+        "turn": 4,
+        "gold": 7,
+        "mythos": 2,
+        "era": 1,
+        "result": "",
+        "attempts": 0,
+        "revision": 18,
+        "route": {
+          "id": 1,
+          "stock": 11,
+          "open": true,
+          "region": {
+            "last": "Iris #1 · +6 wood · turn 2",
+            "patrol": {
+              "y": -3,
+              "x": -1
+            },
+            "halt": "",
+            "consumed": 10,
+            "port": true,
+            "bank": {
+              "mythos": 0,
+              "diamonds": 0,
+              "gold": 1
+            },
+            "arrived": 1,
+            "auto": false,
+            "scout": {
+              "y": -2,
+              "x": 2,
+              "id": "Dawn",
+              "moves": 2,
+              "hp": 8,
+              "attack": true
+            },
+            "find": true,
+            "iris": {
+              "stone": 2,
+              "diamonds": 0,
+              "pop": 2,
+              "gold": 0,
+              "work": "Timber",
+              "level": 2,
+              "mythos": 0,
+              "food": 4
+            },
+            "size": 64,
+            "version": 1,
+            "gate": true,
+            "seen": {
+              "-2,0": 4,
+              "-2,-1": 4,
+              "-2,-2": 4,
+              "-3,2": 4,
+              "-1,2": 4,
+              "-2,1": 4,
+              "0,-2": 4,
+              "1,-2": 4,
+              "0,-1": 4,
+              "0,-4": 4,
+              "2,-2": 4,
+              "3,-2": 4,
+              "3,-1": 4,
+              "2,-1": 4,
+              "1,-4": 4,
+              "-2,2": 4,
+              "4,-2": 4,
+              "3,-3": 4,
+              "4,-3": 4,
+              "2,-4": 4,
+              "2,-3": 4,
+              "1,-3": 4,
+              "1,-1": 4,
+              "-3,0": 4,
+              "2,1": 4,
+              "-1,0": 4,
+              "1,2": 4,
+              "0,2": 4,
+              "3,2": 4,
+              "2,2": 4,
+              "0,-3": 4,
+              "-3,-2": 4,
+              "3,-4": 4,
+              "-1,-2": 4,
+              "-3,1": 4,
+              "3,1": 4,
+              "-1,1": 4,
+              "1,1": 4,
+              "4,-1": 4,
+              "0,1": 4,
+              "4,1": 3,
+              "4,-4": 4,
+              "3,0": 4,
+              "2,0": 4,
+              "1,0": 4,
+              "0,0": 4,
+              "-1,-1": 4,
+              "4,2": 2,
+              "-3,-1": 4,
+              "4,0": 4
+            },
+            "seed": 9,
+            "reserve": 6,
+            "lines": {
+              "wood": true
+            }
+          }
+        },
+        "pit": 12,
+        "tech": {
+          "Forestry": true,
+          "Power": true,
+          "Automatic": true,
+          "Mining": true,
+          "Mechanization": true,
+          "Trade": true,
+          "Tools": true,
+          "Dispatch": true,
+          "Metallurgy": true,
+          "Banking": true
+        },
+        "food": 0,
+        "wood": 3,
+        "units": 3,
+        "queues": [],
+        "found": false,
+        "crowns": 0,
+        "oldFormat": false,
+        "diamonds": 3,
+        "standard": false,
+        "store": true,
+        "field": {
+          "crop": 15,
+          "reserved": {
+            "2": true,
+            "18": true
+          },
+          "sites": {
+            "3": 2078,
+            "5": 2209
+          },
+          "uses": [],
+          "walls": [],
+          "targets": {
+            "3": 2142,
+            "5": 2144
+          },
+          "crew": {
+            "3": {
+              "used": false,
+              "i": 2142,
+              "worked": false
+            },
+            "5": {
+              "used": false,
+              "i": 2145,
+              "worked": false
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "id": "Orders25",
+          "rev": 19,
+          "ui": {
+            "title": "Standing dispatch",
+            "line": "Keep 6 of 11 wood. Request 6 · cart 8 · room 21. Next load 5.",
+            "info": {
+              "FirstChoiceMs": 10213,
+              "Revision": 19,
+              "ControlReady": 3433,
+              "Slot": "Reach",
+              "LastWorldFX": 19,
+              "Save": "Studio",
+              "Mode": "Schedule",
+              "FirstOrderMs": 15628
+            },
+            "arrow": false,
+            "notice": "Automatic dispatch on",
+            "clipped": "",
+            "actions": "Standing Reserve Ship Research",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Starbridge": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Mist": true,
+              "Granary": true,
+              "SunwardGuard": true,
+              "Wharf": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "WreckMarket": true,
+              "Haven2": true,
+              "Bore1": true,
+              "Mesa": true,
+              "Torrent": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Starbridge": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Mist": true,
+              "Granary": true,
+              "SunwardGuard": true,
+              "Wharf": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "WreckMarket": true,
+              "Haven2": true,
+              "Bore1": true,
+              "Mesa": true,
+              "Torrent": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 17.813,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 17.813,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Schedule",
+            "counts": {
+              "SmoothPlastic": 56,
+              "Glass": 6,
+              "Slate": 112,
+              "Cobblestone": 10
+            },
+            "turn": "Standing dispatch"
+          }
+        },
+        {
+          "id": "Launch25",
+          "rev": 20,
+          "ui": {
+            "title": "Iris → Saffron · T5",
+            "line": "Iris 6/12 · Home 6/24 wood. #2 · 6 wood · Road 1 turn",
+            "info": {
+              "FirstChoiceMs": 10213,
+              "Revision": 20,
+              "LastWorldFX": 20,
+              "Save": "Studio",
+              "ControlReady": 3433,
+              "Slot": "Reach",
+              "Mode": "Crossing",
+              "FirstEndMs": 19078,
+              "FirstOrderMs": 15628
+            },
+            "arrow": false,
+            "notice": "Rivals approaching",
+            "clipped": "",
+            "actions": "CloseRoad Port Iris Boundary Region Patrol",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "LogCart": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Starbridge": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Mist": true,
+              "Mesa": true,
+              "Market": true,
+              "Granary": true,
+              "WreckMarket": true,
+              "Bore1": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Torrent": true,
+              "Forestbank": true,
+              "Wharf": true,
+              "Haven2": true,
+              "Rushes": true,
+              "SunwardGuard": true,
+              "Aureole": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Starbridge": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "SunwardGuard_Focus": true,
+              "LogCart": true,
+              "SunwardGuard": true,
+              "Mist": true,
+              "WreckMarket": true,
+              "Wharf": true,
+              "Bore1": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Torrent": true,
+              "Forestbank": true,
+              "Rushes": true,
+              "Haven2": true,
+              "Aureole": true,
+              "Mesa": true,
+              "Granary": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3003261089324951,
+                "playing": true,
+                "time": 23.573,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.2133777141571045,
+                "playing": true,
+                "time": 23.573,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Crossing",
+            "counts": {
+              "SmoothPlastic": 60,
+              "Glass": 6,
+              "Slate": 113,
+              "Cobblestone": 10
+            },
+            "turn": "Iris → Saffron · T5"
+          }
+        },
+        {
+          "id": "Break25",
+          "rev": 21,
+          "ui": {
+            "title": "Iris → Saffron · T5",
+            "line": "Iris 6/12 · Home 6/24 wood. #2 · 6 wood · Bridge down",
+            "info": {
+              "FirstChoiceMs": 10213,
+              "Revision": 21,
+              "LastWorldFX": 21,
+              "Save": "Studio",
+              "ControlReady": 3433,
+              "Slot": "Reach",
+              "Mode": "Crossing",
+              "FirstEndMs": 19078,
+              "FirstOrderMs": 15628
+            },
+            "arrow": false,
+            "notice": "Bridge down · cargo held at Iris crossing",
+            "clipped": "",
+            "actions": "MendRoad UsePort Iris Boundary Region Patrol",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "LogCart": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Granary": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Mist": true,
+              "Wharf": true,
+              "SunwardGuard": true,
+              "Bore1": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "WreckMarket": true,
+              "Haven2": true,
+              "Torrent": true,
+              "Mesa": true,
+              "Market": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Granary": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "SunwardGuard_Focus": true,
+              "LogCart": true,
+              "SunwardGuard": true,
+              "Wharf": true,
+              "WreckMarket": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Torrent": true,
+              "Forestbank": true,
+              "Bore1": true,
+              "Haven2": true,
+              "Rushes": true,
+              "Mesa": true,
+              "Mist": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 28.117,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 28.096,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0.7200000286102295,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Crossing",
+            "counts": {
+              "SmoothPlastic": 62,
+              "Glass": 6,
+              "Slate": 112,
+              "Cobblestone": 10
+            },
+            "turn": "Iris → Saffron · T5"
+          }
+        },
+        {
+          "id": "Port25",
+          "rev": 22,
+          "ui": {
+            "title": "Iris → Saffron · T5",
+            "line": "Iris 6/12 · Home 6/24 wood. #2 · 6 wood · Port 3 turns",
+            "info": {
+              "FirstChoiceMs": 10213,
+              "Revision": 22,
+              "LastWorldFX": 22,
+              "Save": "Studio",
+              "ControlReady": 3433,
+              "Slot": "Reach",
+              "Mode": "Crossing",
+              "FirstEndMs": 19078,
+              "FirstOrderMs": 15628
+            },
+            "arrow": false,
+            "notice": "Port booked · arrival on turn 8",
+            "clipped": "",
+            "actions": "MendRoad Port Iris Boundary Region Patrol",
+            "size": "838, 812"
+          },
+          "scene": {
+            "models": {
+              "MintHall": true,
+              "LogCart": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Granary": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "Mist": true,
+              "Wharf": true,
+              "SunwardGuard": true,
+              "Bore1": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Rushes": true,
+              "Forestbank": true,
+              "WreckMarket": true,
+              "Haven2": true,
+              "Torrent": true,
+              "Mesa": true,
+              "Market": true,
+              "Waylight": true
+            },
+            "surface": {
+              "MintHall": true,
+              "Market": true,
+              "Aurum1": true,
+              "Alpine": true,
+              "Granary": true,
+              "Goldgrass": true,
+              "TerraceFarm": true,
+              "Meadow": true,
+              "SunwardGuard_Focus": true,
+              "LogCart": true,
+              "SunwardGuard": true,
+              "Wharf": true,
+              "WreckMarket": true,
+              "Aureole": true,
+              "Fen": true,
+              "TimberMill": true,
+              "Torrent": true,
+              "Forestbank": true,
+              "Bore1": true,
+              "Haven2": true,
+              "Rushes": true,
+              "Mesa": true,
+              "Mist": true,
+              "Waylight": true
+            },
+            "audio": {
+              "Step": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Sky": {
+                "gain": 0.3100000023841858,
+                "playing": true,
+                "time": 32.619,
+                "ready": true
+              },
+              "Reveal": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Bloom": {
+                "gain": 0,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "March": {
+                "gain": 0.20640000700950623,
+                "playing": true,
+                "time": 32.619,
+                "ready": true
+              },
+              "Latch": {
+                "gain": 0.5099999904632568,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              },
+              "Impact": {
+                "gain": 0.7200000286102295,
+                "playing": false,
+                "time": 0,
+                "ready": true
+              }
+            },
+            "labels": {
+              "diamonds": true
+            },
+            "mode": "Crossing",
+            "counts": {
+              "SmoothPlastic": 62,
+              "Glass": 6,
+              "Slate": 112,
+              "Cobblestone": 10
+            },
+            "turn": "Iris → Saffron · T5"
+          }
+        }
+      ]
+    }
+  ],
+  "finalReload": {
+    "state": {
+      "stone": 0,
+      "study": "",
+      "hp": 14,
+      "turn": 5,
+      "gold": 7,
+      "mythos": 2,
+      "era": 1,
+      "result": "",
+      "attempts": 0,
+      "revision": 22,
+      "route": {
+        "cart": {
+          "port": true,
+          "to": "Home",
+          "from": "Iris",
+          "due": 8,
+          "material": "wood",
+          "id": 2,
+          "qty": 6
+        },
+        "stock": 6,
+        "region": {
+          "last": "Iris #1 · +6 wood · turn 2",
+          "patrol": {
+            "y": -3,
+            "x": 0
+          },
+          "halt": "",
+          "consumed": 10,
+          "port": true,
+          "bank": {
+            "mythos": 0,
+            "diamonds": 0,
+            "gold": 1
+          },
+          "arrived": 1,
+          "auto": true,
+          "scout": {
+            "y": -2,
+            "x": 2,
+            "id": "Dawn",
+            "moves": 2,
+            "hp": 8,
+            "attack": true
+          },
+          "find": true,
+          "iris": {
+            "stone": 2,
+            "diamonds": 0,
+            "pop": 2,
+            "gold": 0,
+            "work": "Timber",
+            "level": 2,
+            "mythos": 0,
+            "food": 4
+          },
+          "size": 64,
+          "version": 1,
+          "gate": true,
+          "seen": {
+            "-2,0": 5,
+            "-2,-1": 5,
+            "-2,-2": 5,
+            "-3,2": 5,
+            "-1,2": 5,
+            "-2,1": 5,
+            "0,-2": 5,
+            "1,-2": 5,
+            "0,-1": 5,
+            "0,-4": 5,
+            "2,-2": 5,
+            "3,-2": 5,
+            "3,-1": 5,
+            "2,-1": 5,
+            "1,-4": 5,
+            "-2,2": 5,
+            "4,-2": 5,
+            "3,-3": 5,
+            "4,-3": 5,
+            "2,-4": 5,
+            "2,-3": 5,
+            "1,-3": 5,
+            "1,-1": 5,
+            "-3,0": 5,
+            "2,1": 5,
+            "-1,0": 5,
+            "1,2": 5,
+            "0,2": 5,
+            "3,2": 5,
+            "2,2": 5,
+            "0,-3": 5,
+            "-3,-2": 5,
+            "3,-4": 5,
+            "-1,-2": 5,
+            "-3,1": 5,
+            "3,1": 5,
+            "-1,1": 5,
+            "1,1": 5,
+            "4,-1": 5,
+            "0,1": 5,
+            "4,1": 3,
+            "4,-4": 5,
+            "3,0": 5,
+            "2,0": 5,
+            "1,0": 5,
+            "0,0": 5,
+            "-1,-1": 5,
+            "4,2": 2,
+            "-3,-1": 5,
+            "4,0": 5
+          },
+          "seed": 9,
+          "reserve": 6,
+          "lines": {
+            "wood": true
+          }
+        },
+        "id": 2,
+        "open": false
+      },
+      "pit": 12,
+      "tech": {
+        "Forestry": true,
+        "Power": true,
+        "Automatic": true,
+        "Mining": true,
+        "Mechanization": true,
+        "Trade": true,
+        "Tools": true,
+        "Dispatch": true,
+        "Metallurgy": true,
+        "Banking": true
+      },
+      "food": 0,
+      "units": 3,
+      "wood": 6,
+      "found": false,
+      "crowns": 0,
+      "diamonds": 3,
+      "standard": false,
+      "queues": [],
+      "store": true,
+      "field": {
+        "crop": 15,
+        "reserved": {
+          "2": true,
+          "18": true
+        },
+        "sites": {
+          "3": 2078,
+          "5": 2209
+        },
+        "uses": [],
+        "walls": [],
+        "targets": {
+          "3": 2142,
+          "5": 2144
+        },
+        "crew": {
+          "3": {
+            "used": false,
+            "i": 2142,
+            "worked": false
+          },
+          "5": {
+            "used": false,
+            "i": 2145,
+            "worked": false
+          }
+        }
+      }
+    },
+    "bank": {
+      "title": "Bank · diamond",
+      "line": "Home 3 · Iris 0 · Bank 0. Transfer from Home.",
+      "info": {
+        "FirstChoiceMs": 8821,
+        "Revision": 22,
+        "Slot": "Reach",
+        "Mode": "Vaults",
+        "Save": "Studio",
+        "ControlReady": 3438
+      },
+      "arrow": false,
+      "notice": "Rivals approaching",
+      "clipped": "",
+      "actions": "Currency Branch Deposit_diamonds_Home Withdraw_diamonds_Home",
+      "size": "838, 812"
+    },
+    "scene": {
+      "models": {
+        "MintHall": true,
+        "LogCart": true,
+        "Aurum1": true,
+        "Alpine": true,
+        "Granary": true,
+        "Goldgrass": true,
+        "TerraceFarm": true,
+        "Meadow": true,
+        "Mist": true,
+        "Wharf": true,
+        "SunwardGuard": true,
+        "Bore1": true,
+        "Aureole": true,
+        "Fen": true,
+        "TimberMill": true,
+        "Rushes": true,
+        "Forestbank": true,
+        "WreckMarket": true,
+        "Haven2": true,
+        "Torrent": true,
+        "Mesa": true,
+        "Market": true,
+        "Waylight": true
+      },
+      "surface": {
+        "MintHall": true,
+        "Market": true,
+        "Aurum1": true,
+        "Alpine": true,
+        "Granary": true,
+        "Goldgrass": true,
+        "TerraceFarm": true,
+        "Meadow": true,
+        "SunwardGuard_Focus": true,
+        "LogCart": true,
+        "SunwardGuard": true,
+        "Wharf": true,
+        "WreckMarket": true,
+        "Aureole": true,
+        "Fen": true,
+        "TimberMill": true,
+        "Torrent": true,
+        "Forestbank": true,
+        "Bore1": true,
+        "Haven2": true,
+        "Rushes": true,
+        "Mesa": true,
+        "Mist": true,
+        "Waylight": true
+      },
+      "audio": {
+        "Step": {
+          "gain": 0,
+          "playing": false,
+          "time": 0,
+          "ready": true
+        },
+        "Sky": {
+          "gain": 0.3100000023841858,
+          "playing": true,
+          "time": 20.885,
+          "ready": true
+        },
+        "Reveal": {
+          "gain": 0,
+          "playing": false,
+          "time": 0,
+          "ready": true
+        },
+        "Bloom": {
+          "gain": 0,
+          "playing": false,
+          "time": 0,
+          "ready": true
+        },
+        "March": {
+          "gain": 0.20640000700950623,
+          "playing": true,
+          "time": 20.885,
+          "ready": true
+        },
+        "Latch": {
+          "gain": 0,
+          "playing": false,
+          "time": 0,
+          "ready": true
+        },
+        "Impact": {
+          "gain": 0,
+          "playing": false,
+          "time": 0,
+          "ready": true
+        }
+      },
+      "labels": {
+        "diamonds": true
+      },
+      "mode": "Vaults",
+      "counts": {
+        "SmoothPlastic": 62,
+        "Glass": 6,
+        "Slate": 112,
+        "Cobblestone": 10
+      },
+      "turn": "Bank · diamond"
+    },
+    "errors": ""
+  }
+}

@@ -4,15 +4,25 @@
 
 [M2 rendering specification](LookDev/M2.md) · [Blender light rig](LookDev/FirstLight.blend) · [Studio test record](QA/Ridge/studio.json)
 
-## E3 opening · The Iris crossing
+## E3 · Linked maps and trade
 
-Finish Mira’s opening, then go to **Orders → Trade routes**. Start a Storehouse for 4 gold and 6 wood and finish its turn. Connect Iris. Its timber yard holds 12 wood, protects six for local use and replenishes one per world turn. Ship up to six spare wood to your Palace. The cart carries the smaller of the surplus, requested load and free storage after refunds.
+![Iris and Saffron in the Studio playtest](QA/Ridge/Screens/Road21.jpg)
 
-To try a disruption, select **Simulate raid** before arrival. The road closes and the cart waits. Repair for two stone, or use the port for a two-turn detour. If storage fills while the cart is away, free enough space and select **Unload cart**. The shipment travels under one ID. The map uses the world turn, while the battlefield counter shows progress within the current island.
+Complete Mira’s opening. In **Orders → Trade routes**, build a Storehouse for 4 gold and 6 wood, end the turn and connect Iris. The crossing shares a turn with Saffron. Incoming cargo becomes spendable only when it arrives. Set the Iris crew to timber, stone, farming or gold. Feed the village to add a resident. Open **Economy** for the treasury, production lines, delivery receipts and automatic dispatch.
 
-[Before repair](QA/Ridge/Screens/Reloaded.jpg) · [After repair](QA/Ridge/Screens/Delivered.jpg) · [Blender route study](LookDev/Passage.blend) · [Local Figma layout](Interface/Crossing.svg)
+* **Road and port.** Send timber, then use Simulate raid before it arrives. The cart waits for a bridge repair costing 2 stone. A port detour adds two turns to a delayed trip. The same cart keeps its shipment number. The east gate can consume 10 delivered wood for a one-time repair.
+* **Exploration.** Move Dawn from the crossing. Roads cost 1 movement and trails cost 2. Explore north of home for ruins and south of Iris for the light. Grey tiles show the last observation. The server sends a limited view of a seeded 64 × 64 region.
+* **Banking.** The bank accepts gold, diamonds and Mythos. Iris spends local funds before drawing on the treasury. Wood, stone and food are physical shipments.
+* **Production.** Connect the mill, quarry and forge after unlocking their technologies. Allow room for outputs and switch on power. Check the pause reason in Machines if a line stops.
+* **Scope.** Iris is a second economic settlement with a dedicated crew and local stores. Military play remains on the home battlefield. Simulate raid exercises a route disruption. The connected Studio build uses an isolated test store for QA. The downloaded place runs in session mode.
 
-This first route uses a fixed chart. Iris supplies timber. A full second settlement economy, seeded regional terrain, fog of war, banking and standing orders remain in E3. The road raid is a player-triggered exercise. The port handles diverted timber only. Music shifts between the existing March and Sky stems. The crossing reuses the original Latch, Impact and Bloom cues.
+[Studio report](QA/Ridge/E3-Region.json) · [Bank](QA/Ridge/Screens/Diamonds26.jpg) · [Local Figma layouts](Interface/README.md) · [Blender models](E2/Ridge/PassageModels.blend)
+
+### Visual rules for subsequent maps
+
+Use the [battlefield](QA/Ridge/Screens/After21.jpg) and [regional crossing](QA/Ridge/Screens/Unloaded22.jpg) as the paired references. Build maps in CloudmarchWorld with the shared RangeStage camera, ocean, light and surface pass. Keep raised tile edges, alpine silhouettes, broken cloud banks and different ground cover across elevation bands. Use baked face variation and modeled details on roofs, fields, foundations and yards. Reserve ViewportFrames for isolated portraits and previews. Map-sized opaque previews and rows of white spheres fail the release check.
+
+The currency is **Diamonds**. Keep legacy spelling confined to the read-time conversion, its regression test and historical records. The local Figma importer and runtime HUD use the same currency labels. Music blends the existing Sky and March tracks. Latch, Impact and Bloom provide transaction and action feedback.
 
 ![Mira explains an early End turn](QA/Ridge/Screens/MissTurn.jpg)
 
@@ -40,7 +50,7 @@ A wrong lesson action is rejected before it can change selection, spend resource
 |---|---|---|---|
 | Forestry | Woodcutters | Lumberjack | 4 wood |
 | Mining | Quarry | Stonecutter | 3 stone |
-| Geology | Gem mine | Gem miner | 1 gem |
+| Geology | Diamond mine | Diamond miner | 1 diamond |
 | Hunting | Hunting lodge | Hunter | Spend 2 stars for 1 citizen and 5 food |
 | Prospecting | Gold works | Prospector | 4 gold |
 
@@ -48,7 +58,7 @@ Raw deposits yield up to three times, subject to storage. A hunt clears a herd i
 
 ## Defense
 
-**Orders → Defense** opens the army and defenses. A military base costs 3 gold and brings the living troop limit to three. Each troop takes one slot. Tap a portrait for free slots, health, range and damage. A full roster needs outpost capacity. When an exit is blocked, move the unit standing on an open edge next to the base. Train immediately for 4 gold. When gold is short, the confirmation offers 1 gem instead. New island victories unlock more troop types.
+**Orders → Defense** opens the army and defenses. A military base costs 3 gold and brings the living troop limit to three. Each troop takes one slot. Tap a portrait for free slots, health, range and damage. A full roster needs outpost capacity. When an exit is blocked, move the unit standing on an open edge next to the base. Train immediately for 4 gold. When gold is short, the confirmation offers 1 diamond instead. New island victories unlock more troop types.
 
 Each friendly army outpost adds two spaces. A friendly soldier on the post or on any of its eight neighboring squares gets +3 damage against visible targets with a clear shot. It heals up to 4 HP at turn end. Bonuses do not stack. Take back a lost post to restore the benefit. Select a post for the living roster.
 

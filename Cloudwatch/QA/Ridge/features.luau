@@ -128,7 +128,7 @@ for i=2,5 do
  init.seam=2 init.ore=10
  for level=1,3 do
   assert(B.tier(init,i)==level)
-  if i==2 then assert(cmd(init,"End").gemBin==level)
+  if i==2 then assert(cmd(init,"End").diamondBin==level)
   elseif i==3 then assert(cmd(init,"Gather").tasks.wood.qty==3+level)
   elseif i==4 then assert(cmd(init,"Smelt").tasks.metal.qty==2*level)
   else assert(cmd(init,"Quarry").tasks.stone.qty==2+level) end
@@ -219,7 +219,7 @@ assert(hp==0 and state=="Destroyed")
 summary.sites=8 summary.reclaim="Move and order" summary.keep="Destroyed"
 local ready=fresh()
 for _,i in {0,1,2,3,4,5} do assert(not W.offer(ready,i),"False alert on spawn") end
-ready.seam=2 ready.gemBin=2 ready.pit=9 ready.worker="Lumberjack" ready.stonekeeper=true
+ready.seam=2 ready.diamondBin=2 ready.pit=9 ready.worker="Lumberjack" ready.stonekeeper=true
 for j,expected in {[1]=4,[2]=2,[3]=4,[5]=3} do
  local q=assert(W.offer(ready,j))
  assert(q.amount==expected and q.turns==1 and W.offer(Reach.public(ready),j).amount==expected)
@@ -232,12 +232,12 @@ for j,expected in {[1]=4,[2]=2,[3]=4,[5]=3} do
   ready.battle.posts=nil
  end
 end
-assert(ready.pit==9 and ready.gemBin==2 and not next(ready.tasks) and #ready.queues==0)
+assert(ready.pit==9 and ready.diamondBin==2 and not next(ready.tasks) and #ready.queues==0)
 ready.era=4 assert(W.offer(ready,5).turns==2)
 ready.wood=8 ready.stone=8 assert(not W.offer(ready,3) and not W.offer(ready,5))
 ready.battle.result="Victory"
 for _,i in {1,2,3,5} do assert(not W.offer(ready,i)) end
-summary.ready="Gold, wood, stone, gems. Queue, stock, siege, frost and end state."
+summary.ready="Gold, wood, stone, diamonds. Queue, stock, siege, frost and end state."
 local f=fresh()
 local ids=Reach.lots(f.battle)
 assert(#ids==20 and ids[13]==f.battle.keep)

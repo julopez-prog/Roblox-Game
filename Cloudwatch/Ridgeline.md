@@ -63,7 +63,7 @@ Open **Orders → Develop → Production**. Select a trade to inspect its curren
 | Structure | Level 1 | Level 2 | Level 3 | Active cue and transition |
 |---|---|---|---|---|
 | Aurum • gold | Timber lintel, ore cart, lantern, 4 gold per shift | Masonry, brass hoist, 6 gold | Twin tracks and hot stacks, 9 gold | Aurum1–3, gold burst and 530 ms spring |
-| Facet • diamond | Basalt, ladder and blue crystals, 1 gem after excavation | Steel lift and cylinders, 2 gems | Faceted canopy, spire and second cart, 3 gems | Facet1–3, crystalline pulse and ring |
+| Facet • diamond | Basalt, ladder and blue crystals, 1 diamond after excavation | Steel lift and cylinders, 2 diamonds | Faceted canopy, spire and second cart, 3 diamonds | Facet1–3, crystalline pulse and ring |
 | Timber • wood | Lean-to, logs and axe, 4 wood | Red roof, wheel and crane, 5 wood | Braced mill and tall stacks, 6 wood | Timber1–3, wood impact, dust and spring |
 | Arc • metal | Furnace, anvil and awning, 2 metal | Steel roof, gantry and cylinders, 4 metal | Twin exhausts and foundry detail, 6 metal | Arc1–3, hiss and gold burst |
 | Bore • stone | Open cut, wedges and cart, 3 stone | Hoist and steel supports, 4 stone | Twin rails and mechanized rig, 5 stone | Bore1–3, impact and perimeter pulse |

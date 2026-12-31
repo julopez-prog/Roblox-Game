@@ -1,3 +1,20 @@
+## E3 regional build
+
+The [test record](E3-Region.json) contains five consecutive Studio playtests and one extra readback. The Studio fixture starts with a charter, enough materials and the technologies needed to exercise the systems in isolation. The fixture lives only in a dedicated Studio QA store. No live account is required to reproduce the server-side rule tests. Play in an API-enabled Studio test place for persistence checks.
+
+| Session | Exercise | Observed result |
+| --- | --- | --- |
+| 21 | Send six, break bridge, end turn | 4 available, 6 waiting |
+| 22 | Rejoin, repair, deposit and upgrade | 10 available, cart empty, same turn, 1 bank gold |
+| 23 | Restore gate, move Dawn | 10 spent exactly once |
+| 24 | Reach ruins and start powered mill | 3 gold from ruins, 3 wood from mill |
+| 25 | Automate, interrupt second load, divert | Second cart scheduled for turn 8 |
+| 26 | Reopen and inspect treasury, zoom both ways | Revision 22 and cart 2 persist |
+
+Each of the five sessions ran field-tests, features, guidance, route, [regional rules](regions.luau) and [terrain checks](regional-seeds.luau). The last suite tests 500 seeds at both 64 and 128. Use [regional-readback](regional-readback.luau) on the Studio server with the matching trial attribute and [regional-visual](regional-visual.luau) on its client. Test attributes are cleared in the saved place. The visual probe checks the current currency spelling, model names, material counts and music transport. Audio samples establish playback at the checked moments. No physical mobile-device performance test was run.
+
+Rebuild the model sheet with Blender in background mode using E2/Ridge/passage.py. Repack with E2/Ridge/pack.py and rebuild Interface/build.py with NumPy. Run node Cloudwatch/Interface/check.cjs for the local Figma import mock. Run verify.py for source parity against the saved place, art, audio, release assertions and prior regression records. The previous sessions below document their respective builds.
+
 ## E2 close and E3 opening
 
 [E2](E2-Prospecting.json) covers sessions 1–5 on the E2 commit. Sessions 1 and 2 fund Forestry and cancel a Storehouse. Sessions 3–5 force high rolls in an isolated Studio trial. The first two miss, the third awards one Mythos. [E3](E3-Passage.json) covers sessions 6–14 on the same isolated key. Each start checks the saved revision and each exit reads DataStore with the cache disabled. No live player save was used.

@@ -38,7 +38,7 @@ return function(board,marks,view,ui,bounds)
   local small=size.X<490 or size.Y<300
   local str=t.text
   if small and board.full then
-   if t.health then str=str:gsub(" · Ruins "," "):gsub("Gem mine","Gems"):gsub("Gold mine","Pit") end
+   if t.health then str=str:gsub(" · Ruins "," "):gsub("Diamond mine","Diamonds"):gsub("Gold mine","Pit") end
    str=str:gsub("Warrior · ","W  "):gsub("Archer · ","A  "):gsub(" · Acted","  ✓"):gsub("Rainvale · ","Rain  "):gsub("Rosethorn · ","Rose  ")
   end
   local w=str=="" and 19 or math.clamp(13+utf8.len(str)*(small and 6.1 or 7.45),34,214)

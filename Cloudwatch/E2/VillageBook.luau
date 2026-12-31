@@ -30,7 +30,7 @@ B.studies={
  {"Ballista","Ballista",{gold=7},"Drill","Adds 1 damage to every strike."},
  {"Bulwark","Bulwark",{gold=6},"Engineering","New defenses begin with 3 extra keep HP."},
  {"Mining","Mining",{gold=2},"","Place a quarry. Send a stonecutter to an outcrop."},
- {"Geology","Geology",{gold=2},"","Place a gem mine. Send a miner to a crystal."},
+ {"Geology","Geology",{gold=2},"","Place a diamond mine. Send a miner to a crystal."},
  {"Hunting","Hunting",{gold=2},"","Hunt a forest herd for 2 stars. Gain 1 citizen and 5 food."},
  {"Forestry","Forestry",{gold=2},"","Build woodcutters, hire a lumberjack and cut trees."},
  {"Riding","Riding",{gold=5},"","Unlocks Crosswinds for ranged troops."}
@@ -67,7 +67,7 @@ function B.project(k)
  if B.plan[k] then return B.plan[k][2] end
  if k:match("^Hall%d") then return "Palace "..k:sub(-1) end
  if k:match("^Mine%d") then return "Gold mine "..k:sub(-1) end
- return ({Collect="Gold cart",Gems="Gem cart",Search="Mythos search",Excavate="Excavation",Scout="Ridge survey",Stabilize="Vein supports",Extract="Logiae",Rail="Rail assembly"})[k] or k
+ return ({Collect="Gold cart",Diamonds="Diamond cart",Search="Mythos search",Excavate="Excavation",Scout="Ridge survey",Stabilize="Vein supports",Extract="Logiae",Rail="Rail assembly"})[k] or k
 end
 function B.time(n)
  return n==1 and "1 turn" or n.." turns"
@@ -75,7 +75,7 @@ end
 function B.short(s,price)
  local t={}
  for _,k in B.resources do
-  if (price[k] or 0)>s[k] then table.insert(t,(price[k]-s[k]).." "..(k=="diamonds" and "gems" or k)) end
+  if (price[k] or 0)>s[k] then table.insert(t,(price[k]-s[k]).." "..(k=="diamonds" and "diamonds" or k)) end
  end
  if #t>0 then return "Short "..table.concat(t,", ") end
 end
@@ -144,7 +144,7 @@ B.works={"Aurum","Facet","Timber","Arc","Bore"}
 B.trade={"Gold mine","Diamond mine","Woodcutter","Welder","Quarry"}
 B.islands={"Saffron","Larkspur","Vesper","Highwater","Sunfell","Cloudbreak"}
 B.sky={"Clear wind · stock timber","Embers · empty the pit before turn 5","Rain · +1 food each turn","Frost · stone trips take 1 extra turn","Aurora · shield also restores 1 HP"}
-B.yields={"More gold each turn","Extract +1 gem per shift","Deliver +1 wood per trip","Smelt one extra pair of ore","Deliver +1 stone per trip"}
+B.yields={"More gold each turn","Extract +1 diamond per shift","Deliver +1 wood per trip","Smelt one extra pair of ore","Deliver +1 stone per trip"}
 function B.tier(s,i)
  if i==1 then return math.min(3,s.mine) end
  return (s.works and s.works[B.works[i]]) or 1

@@ -49,7 +49,7 @@ def end():
 
 # Opal glass buttresses, gilded observatory, split deck and three skyline profiles.
 aqua='60F4F2'; blue='116DA1'; indigo='443890'; pink='FF74C4'; brass='D18A38'
-def gem(x,y,z,w,h,c,edge,tilt=0):
+def diamond(x,y,z,w,h,c,edge,tilt=0):
  b('Prism',c,x,y,z+h*.31,w,w,h*.62,tilt,5,.83)
  b('Facet',edge,x+math.sin(tilt)*h*.5,y,z+h*.805,w*.83,w*.83,h*.39,tilt,5,.01)
  b('Glint','CCFFFF',x-w*.17,y-w*.45,z+h*.4,.046,.027,h*.39,tilt)
@@ -86,7 +86,7 @@ for elite,roster in enumerate([allies,bosses]):
   if elite:
    for d in [-1,1]:
     b('Antler',trim,.54*d,0,2.064,.256,.28,.749,d*(.89-j*.082),6,.27)
-    gem(.752*d,0,2.219,.226,.392,cloth,light,d*.33)
+    diamond(.752*d,0,2.219,.226,.392,cloth,light,d*.33)
   if j in (2,4) and not elite or elite and j==4:
    for d in [-1,1]:
     for i in range(3):
@@ -103,7 +103,7 @@ for elite,roster in enumerate([allies,bosses]):
     for d in [-1,1]:b('Band',light,.77+d*.392,-.302,1.971,.102,.649,.668)
    else:
     b('Hilt',trim,.772,-.302,1.917,.43,.224,.106)
-    gem(.772,-.302,1.982,.298,.678,cloth,light)
+    diamond(.772,-.302,1.982,.298,.678,cloth,light)
   if j in (1,2) or elite and j==0:
    for y,w,col in [(-.465,1.02,trim),(-.556,.858,cloth),(-.61,.412,light)]:
     b('Shield',col,-.546,y,.933,w,.12,w,.785)
@@ -116,7 +116,7 @@ for j,col in enumerate(['49DEB6','F9974D','56DFFF','C1D4FF','E9A8FF']):
  for i in [-1,0,1]:
   spire(.552*i,0,.63 if i else .955)
  for i in [-1,1]:
-  gem(i*.82,-.477,1.056,.433,.71+.104*j,indigo,col,i*.26)
+  diamond(i*.82,-.477,1.056,.433,.71+.104*j,indigo,col,i*.26)
  end()
  for obj in collection.objects:
   obj.location.y+=7.28

@@ -2,6 +2,7 @@
 local rs=script.Parent
 local V=require(rs.Highlands)
 local T=require(rs.Reach)
+local Stage=require(rs.RangeStage)
 local S={}
 local v,cf,ang=Vector3.new,CFrame.new,CFrame.Angles
 local function box(p,pos,w,h,d,col)
@@ -10,7 +11,7 @@ end
 local function put(p,key,pos,size,angle,k)
  local m=V.place(p,key,pos,T.colors[k or 1],angle or 0,"Focus")
  m:ScaleTo(size)
- return m
+ return Stage.finish(m,key)
 end
 local function shadow(p,pos,d,col)
  local a=box(p,pos,.052,d,d,col or "32654C")
@@ -29,14 +30,12 @@ local function ground(p,b,i,cell,lite,slot)
  local n=cell[3]+1 local key=(i*73+math.floor(i/64)*5)%17
  local stale=cell[4]>0 local wet=cell[5]==1
  local piece=put(p,wet and "Torrent" or ({"Meadow","Mesa","Fen"})[n],pos,1,(key%4)*math.pi*.5)
- for _,part in piece:GetChildren() do
-  if part:IsA("BasePart") then
-   part.Material=wet and Enum.Material.Glass or Enum.Material.Slate
-   if wet then part.Reflectance=.04 part.Transparency=.04 end
-   if stale then part.Color=Color3.fromRGB(139,151,168) end
+ if stale then
+  for _,part in piece:GetChildren() do
+   if part:IsA("BasePart") then part.Color=Color3.fromRGB(139,151,168) end
   end
+  return
  end
- if stale then return end
  if wet then
   if cell[1]==2 then put(p,"Starbridge",pos+v(0,.29,0),1,b.rot%2*math.pi*.5)
   elseif cell[1]==3 then box(p,pos+v(0,.31,0),2.8,.38,.38,"C46A45")
@@ -146,7 +145,7 @@ function S.render(self,s,opts,tag)
  for j,name in T.facilities do
   local id=T.site(b,j)
   if not id then continue end
-  local key=j>=9 and T.tools[j] or ({[4]="Market",[6]="Croft",[7]="Palisade",[8]="Palisade"})[j] or B.works[j]..B.tier(s,j)
+  local key=j>=9 and T.tools[j] or ({[4]="Market",[6]="TerraceFarm",[7]="Palisade",[8]="Palisade"})[j] or B.works[j]..B.tier(s,j)
   self:structure(b,j,key,point(id)+v(0,.13,0),j>=7 and .98 or j==1 and .9 or .74,opts.focus==id)
   if (j==7 or j==8) and b.rot%2==0 then
    local wall=fx["Works"..j]

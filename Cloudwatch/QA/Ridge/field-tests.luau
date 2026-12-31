@@ -32,7 +32,7 @@ for _,d in B.studies do
  s=order(s,"End") assert(s.tech[d[1]])
  order(s,"Study:"..d[1],true) report.studies+=1
 end
-for _,op in {"Hire","Mason","Gather","Quarry","Saw","Salvage","Distant","Survey","Excavate","Gems","Levy:1","Recruit","Train:6:Gold","Train:1:Gems","Place:7:1951:0","Wall:1952:2017","Wall:0:1","HireJob:2:3","Walk:3:2081","Reap","Harvest:9999"} do order(fresh(),op,true) end
+for _,op in {"Hire","Mason","Gather","Quarry","Saw","Salvage","Distant","Survey","Excavate","Diamonds","Levy:1","Recruit","Train:6:Gold","Train:1:Diamonds","Place:7:1951:0","Wall:1952:2017","Wall:0:1","HireJob:2:3","Walk:3:2081","Reap","Harvest:9999"} do order(fresh(),op,true) end
 for j,d in T.jobs do
  local s=fresh() local id=T.lots(s.battle)[d[4]]
  local pad=T.pads(s,j,id)[1]
@@ -87,13 +87,13 @@ assert(s.food==10) s=order(s,"TradeFood") assert(s.food==8)
 for j=1,6 do
  local a=fresh() a.era=5 a.tech.Mail=true
  a=place(a,10) a.diamonds=2
- order(a,"Train:"..j..":Gems",true)
+ order(a,"Train:"..j..":Diamonds",true)
  a=order(a,"Train:"..j..":Gold")
  assert(a.gold==5 and a.battle.army[4].hp==T.health[j]+3 and not a.battle.army[4].used)
  a.gold=0
  order(a,"Train:"..j..":Gold",true)
- a=order(a,"Train:"..j..":Gems") assert(a.diamonds==1)
- order(a,"Train:"..j..":Gems",true)
+ a=order(a,"Train:"..j..":Diamonds") assert(a.diamonds==1)
+ order(a,"Train:"..j..":Diamonds",true)
  report.troops+=1
 end
 local a=place(fresh(),10)
