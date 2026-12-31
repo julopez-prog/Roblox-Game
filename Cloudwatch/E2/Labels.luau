@@ -4,6 +4,17 @@ return function(board,marks,view,ui,bounds)
  board:layout()
  local size=view.AbsoluteSize
  local seen,sorted={},{}
+ local guide=ui.step and ui.mapCue
+ local goal=guide and board.targets[guide]
+ if goal then
+  local anchor=board:screen(goal.point)
+  if anchor.X<48 or anchor.Y<75 or anchor.X>size.X-48 or anchor.Y>size.Y-78 then
+   local point=goal.point
+   board.center=Vector2.new(point.X,point.Z)
+   board.zoom=math.min(board.zoom,1)
+   board:layout()
+  end
+ end
  if board.full then seen={{0,0,size.X,48},{0,size.Y-54,size.X,size.Y}} end
  -- Reserve the wreck itself, including the flame above it. Adjacent unit
  -- labels would otherwise sit across the keep when an attacker gets close.
@@ -20,6 +31,7 @@ return function(board,marks,view,ui,bounds)
   if not t.raw then table.insert(sorted,{key,t}) end
  end
  local function rank(t)
+  if goal==t then return -1 end
   if t.style=="friend" or t.style=="move" or t.style=="red" then return 0 end
   if t.offer or t.style=="lost" then return .5 end
   if t.style then return 1 end
@@ -46,14 +58,17 @@ return function(board,marks,view,ui,bounds)
   if t.offer then str="" w=57 h=30 end
   o.Text=str o.TextSize=small and 10 or 12
   o.Visible=false
-  if p.X<0 or p.Y<0 or p.X>size.X or p.Y>size.Y then continue end
+  if t==goal then
+   w=math.min(w,math.max(1,size.X-4))
+   p=Vector2.new(math.clamp(p.X,0,size.X),math.clamp(p.Y,math.min(72,size.Y*.5),math.max(size.Y-72,size.Y*.5)))
+  elseif p.X<0 or p.Y<0 or p.X>size.X or p.Y>size.Y then continue end
   local l=math.clamp(p.X-w/2,1,math.max(1,size.X-w-1))
   for _,dy in (str=="" and not t.offer and {0} or t.below and {1,2,-2,3,-3,-1,0,4,-4} or t.health and {-1,1,-2,2,0,-3,3,-4,4} or {-1,1,-2,2,0,-3,3}) do
    local top=p.Y-h/2+dy*(h+(t.offer and 6 or 3))
    if top<0 or top+h>size.Y then continue end
    local ok=true
    for _,rect in seen do
-    if l<rect[3]+2 and l+w+2>rect[1] and top<rect[4]+2 and top+h+2>rect[2] then ok=false break end
+    if not (t==goal and dy==0) and l<rect[3]+2 and l+w+2>rect[1] and top<rect[4]+2 and top+h+2>rect[2] then ok=false break end
    end
    if ok then
     bounds(o,l,top,w,h)

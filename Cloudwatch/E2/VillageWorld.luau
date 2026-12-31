@@ -2,6 +2,7 @@ local B=require(script.Parent.VillageBook)
 local Reach=require(script.Parent.Reach)
 local Old=require(script.Parent.Settlement)
 local M=require(script.Parent.Marchlands)
+local G=require(script.Parent.Watershed)
 local W={}
 function W.public(s) return M.public(s,Reach.public(s)) end
 local function copy(t)
@@ -48,6 +49,10 @@ function W.open(record,mini,seed)
    end
   end
   assert(record.mini==mini and W.valid(record),"Unsupported save")
+  if record.battle and record.battle.keep then
+   local board=assert(G.upgrade(record.battle),"World version mismatch")
+   if board~=record.battle then record=table.clone(record) record.battle=board end
+  end
   if record.era and not record.battle.field then
    record=copy(record) Reach.init(record,true)
   end

@@ -107,9 +107,44 @@ for k,(count,parts) in atlas.items():
 assert len(report['captures'])>=5
 qa=json.loads(Path(__file__).with_name('studio.json').read_bytes())
 latest=json.loads(Path(__file__).with_name('current.json').read_bytes())['release']
+if latest=='Mira':
+ # Keep the historical regional tests separate from this guided campaign.
+ qa.update(json.loads(Path(__file__).with_name('E3-Region.json').read_bytes()))
+ guide=json.loads(Path(__file__).with_name('Mira.json').read_bytes())
+ sessions=guide['guideRuns']
+ assert len(sessions)==5 and sessions[0]['start']['info']['Revision']==0
+ for idx,session in enumerate(sessions):
+  assert session['run']==idx+1 and not any(session['err'])
+  assert session['avatar']['absent'] and not session['avatar']['auto']
+  assert session['check']['revision']==session['end']['info']['Revision']
+  if idx:
+   prev=sessions[idx-1]['end']
+   assert (prev['info']['Revision'],prev['path'])==(session['start']['info']['Revision'],session['start']['path'])
+ assert sessions[-1]['check']['era']==3 and sessions[-1]['check']['crowns']==2
+ assert not sessions[-1]['end']['arrow']
+ local_turn=guide['localTurn3']
+ assert local_turn['turn']=='3/8' and local_turn['arrow'] and local_turn['available']
+ assert local_turn['info']['LessonIsland']==1 and local_turn['path']=='Card.End'
+ assert [s['check']['revision'] for s in sessions]==[3,8,21,23,36]
+ assert len(guide['interactions'])==76
+ assert {row['revision'] for row in guide['interactions']}==set(range(36))
+ seen=set()
+ for row in guide['interactions']:
+  assert row['arrow'] and row['available'] and row['path'] and not row['clipped']
+  seen.add((row['island'],row['phase']))
+ for phase in (1,2,3,4,5,6,7,8,9,10,11,17,18):assert (1,phase) in seen
+ for phase in (1,2,11,12,13,15,17,18):assert (2,phase) in seen
+ assert guide['simulation']['seeds']==100 and guide['simulation']['victories']==200
+ assert guide['migration']['rejected']==2 and guide['migration']['migrated']
+ assert not guide['navigation']['paused']['arrow'] and guide['navigation']['resumed']['arrow']
+ for name,idx in [('earlyEnd',0),('wrongOrders',1),('wrongArmy',3)]:
+  record=guide['navigation'][name]
+  assert record['info']['Correction'] and record['arrow']
+  start=sessions[idx]['start']
+  assert (record['info']['Revision'],record['path'])==(start['info']['Revision'],start['path'])
 qa.update(json.loads(Path(__file__).with_name(latest+'.json').read_bytes()))
 assert len(qa['tests'])>=5
-if latest=='E3-Region':
+if latest in ('E3-Region','Mira'):
  first,second,third,fourth,fifth=qa['tests']
  assert first['save']['wood']==4 and first['save']['route']['cart']['qty']==6
  assert not first['save']['route']['open'] and second['before']['route']['cart']==first['save']['route']['cart']
@@ -172,7 +207,9 @@ for name,step,rev in [('MissTurn',1,0),('MissBeacon',2,0),('MissResearch',4,1),(
  assert cue['Revision']==rev and cue['LessonStep']==step and cue['Correction'] and d[name]['arrow']
 assert t['save1']['study']=='Forestry' and t['play2']['info']['LessonStep']==5
 assert t['save2']['field']['crew']['3']['i']==2142 and t['play3']['info']['LessonStep']==9
+# The archived test ended at the cart. Mira now continues to food and defense.
 assert d['InstantGold']['info']['Revision']==7 and not d['InstantGold']['arrow']
+if latest=='Mira':assert guide['interactions'][16]['phase']==11 and guide['interactions'][16]['revision']==7
 assert 'Storehouse' in d['NeedStore']['line'] and 'stone' in d['NeedStore']['line']
 assert t['save3']['queues']['1']['kind']=='Store' and t['save4']['store']
 assert t['save5']['stone']==5 and t['save8']['stone']==8 and t['save8']['wood']==8

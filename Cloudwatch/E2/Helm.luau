@@ -21,18 +21,29 @@ return function(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
  end
  local function first()
   if ui.page=="Research" then return gui.Observatory:FindFirstChild("Study_"..(ui.studyFocus or "Forestry"),true) or gui.Observatory:FindFirstChild("Close",true) end
+  if ui.step then
+   if ui.step.id=="End" then return gui.Card.End end
+   if ui.step.id=="Back" then return gui.Card.Back end
+   if not ui.step.id and ui.step.tile then return nil end
+  end
   if grid.Visible==false then return gui.World end
   return grid:FindFirstChild(ui.cue or "") or grid:GetChildren()[1] or gui.Card.End
  end
  local function focus()
   tile=nil marker.Visible=false
+  if ui.step and not ui.step.id and ui.step.tile then gs.SelectedObject=nil return end
   if not ui.busy and input.PreferredInput==Enum.PreferredInput.Gamepad then pick(first()) end
  end
  bind(gui:GetAttributeChangedSignal("Mode"),function() task.defer(focus) end)
+ bind(gui:GetAttributeChangedSignal("LessonTarget"),function() task.defer(focus) end)
  bind(input:GetPropertyChangedSignal("PreferredInput"),focus)
  local function cycle()
   if not ui.s.battle or ui.s.battle.result~="" then return end
-  if ui.step and ui.step.n~=1 then ui:mistake("Changing troops would skip a step.") return end
+  if ui.step then
+   if ui.step.kind=="troop" and ui.page=="Lesson" then ui:select(ui.step.tile)
+   else ui:mistake("Changing troops would skip a step.") end
+   return
+  end
   local army=ui.s.battle.army
   for j=1,#army do
    local n=((ui.actor or 0)+j-1)%#army+1 local u=army[n]
@@ -64,6 +75,7 @@ return function(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
    local i=tile tile=nil marker.Visible=false
    if board.targets[i] then ui:select(i) end
   else
+   if ui.step and ui.step.tile and not ui.step.id and not gs.SelectedObject then ui:select(ui.step.tile) return end
    local o=gs.SelectedObject
    if not o then pick(first()) return end
    if o:IsDescendantOf(gui) and (o.Parent~=grid or grid.Visible) and o.Visible and ui.handlers[o] then ui.handlers[o]() end

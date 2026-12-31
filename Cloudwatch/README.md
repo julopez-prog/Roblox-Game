@@ -8,7 +8,7 @@
 
 ![Iris and Saffron in the Studio playtest](QA/Ridge/Screens/Road21.jpg)
 
-Complete Mira’s opening. In **Orders → Trade routes**, build a Storehouse for 4 gold and 6 wood, end the turn and connect Iris. The crossing shares a turn with Saffron. Incoming cargo becomes spendable only when it arrives. Set the Iris crew to timber, stone, farming or gold. Feed the village to add a resident. Open **Economy** for the treasury, production lines, delivery receipts and automatic dispatch.
+Finish both guided islands or choose **Tasks → Pause guide**. In **Orders → Trade routes**, build a Storehouse for 4 gold and 6 wood, end the turn and connect Iris. The crossing shares a turn with Saffron. Incoming cargo becomes spendable only when it arrives. Set the Iris crew to timber, stone, farming or gold. Feed the village to add a resident. Open **Economy** for the treasury, production lines, delivery receipts and automatic dispatch.
 
 * **Road and port.** Send timber, then use Simulate raid before it arrives. The cart waits for a bridge repair costing 2 stone. A port detour adds two turns to a delayed trip. The same cart keeps its shipment number. The east gate can consume 10 delivered wood for a one-time repair.
 * **Exploration.** Move Dawn from the crossing. Roads cost 1 movement and trails cost 2. Explore north of home for ruins and south of Iris for the light. Grey tiles show the last observation. The server sends a limited view of a seeded 64 × 64 region.
@@ -28,9 +28,16 @@ The currency is **Diamonds**. Keep legacy spelling confined to the read-time con
 
 ## Choose a next action
 
-**Tasks** sits immediately below **Orders**. During Mira’s ten-step opening, use Tasks to resume or pause the guide. In free play the first card opens **Work queue**. The other suggestions come from available claims, ready troops, research, buildings and workers in your current save. Use Next to see more suggestions. A task opens the relevant choice. A free claim pays immediately.
+**Tasks** sits immediately below **Orders**. For Islands 1 and 2, **Resume lesson** goes straight to the next marked target. **Pause guide** opens free play. Use **Tasks → Resume Mira** to turn the lesson back on from the latest confirmed order. During free play, **Work queue** shows pending jobs. The other suggestions come from available claims, ready troops, research, buildings and workers in your current save. Use Next to see more suggestions. A task opens the relevant choice. A free claim pays immediately.
 
-A wrong lesson action is rejected before it can change selection, spend resources or end a turn. Read Mira’s correction and use the single pointer. Back returns to the previous choice. Menu → Settings → Guidance controls pausing and skipping. The opening is limited to the first two turns of the first island and ends with the first gold claim. It resumes from saved campaign progress.
+Follow one gold arrow. A wrong tap keeps your current order, turn and supplies intact. Mira explains the mistake and repeats the next action. **Back** returns to the previous choice. For settings during a lesson, open **Menu → Pause guide**.
+
+* **Island 1** teaches the beacon, Forestry, woodcutters, hiring, harvesting and the gold and food claims. Follow the arrow through combat and Palace defense, then select **Next island** and confirm.
+* **Island 2** adds a military base, archer training and ranged attacks. When a wounded ally can heal, Mira directs you to food and healing. Orders adapt to the troops, supplies and opponents in your save.
+* **Island 3** begins free play. In a connected game you can rejoin after an order. If you left a confirmation open, the lesson restarts at the target for that order. Local session play lasts until you stop the test.
+
+![Mira continues on turn three](QA/Ridge/Screens/MiraTurn3.jpg)
+![Island 2 military training](QA/Ridge/Screens/MiraTraining.jpg)
 
 **Work queue** lists unoccupied construction crews, jobs and remaining turns. Select a job to see the refund. Confirm cancellation to release the crew. A completed stage stays built. Research and worker deliveries have their own timers. If the Palace needs more wood than the starting limit of 8, build a Storehouse for 4 gold and 6 wood, end the turn and refill. Wood capacity becomes 24, stone becomes 20.
 

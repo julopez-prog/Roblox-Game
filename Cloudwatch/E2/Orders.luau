@@ -14,64 +14,162 @@ local function nextThreat(s)
  for _,u in s.battle.army do if u.hp>0 and u.k~=1 then d=math.min(d,T.distance(s.battle,u.i,T.home(s.battle))) end end
  return d
 end
--- Reconstruct the current instruction from acknowledged actions, including
--- when the player reconnects between a job, a move and a harvest.
-function M.timeline(ui)
- local s,p=ui.s,ui.page
+-- Rebuild a single legal objective from the last server acknowledgement.
+-- Opening a card changes the instruction, never the objective or the save.
+function M.goal(s)
  local b=s.battle
- if ui.pref.skip or ui.pref.paused or s.era~=1 or (s.ascents or 0)>0 or not b or not b.field
-  or b.result~="" or T.round(s)>2 or (s.progress and s.progress.cart) then return end
+ if not b or not b.field or (s.era~=1 and s.era~=2) then return end
+ local round=T.round(s)
+ local function goal(n,op,kind,tile,tip,detail,actor)
+  return {n=n,op=op,kind=kind,tile=tile,tip=tip,detail=detail,actor=actor}
+ end
+ if b.result~="" then
+  return goal(18,"Restart","result",nil,b.result=="Defeat" and "Rebuild the defense and try this island again."
+   or s.era==1 and "Island 1 secured. Start Island 2 to train an archer."
+   or "Both islands secured! Continue to Island 3 for free play.")
+ end
+ local function legal(op) return W.preview(s,op)~=nil end
+ local function claim(j,n)
+  local q=W.offer(s,j)
+  local tile=T.site(b,j)
+  if q and tile and not T.at(b,tile) and not T.worker(b,tile) then
+   return goal(n,q.op,"claim",tile,j==1 and "Tap the gold cart to collect "..q.amount.." gold." or "Tap the farm to collect "..q.amount.." food for healing.")
+  end
+ end
+ local function troop(i,target,beacon)
+  local u=b.army[i]
+  local op="Act:"..i..":"..target
+  local foe=T.at(b,target)
+  return goal(beacon and 1 or 15,op,"troop",u.i,
+   "Select your "..u.unit..(beacon and " to secure the beacon." or " to attack."),
+   beacon and (s.beaconPaid and "Move onto the beacon to block siege fire." or "Move onto the beacon for 4 gold.")
+   or "Strike "..(foe.rank or T.names[foe.k]).." for "..T.hit(s,u).." damage.",i)
+ end
+ if not b.standard then
+  for i,u in b.army do
+   if u.k==1 and u.hp>0 and not u.used and not T.at(b,b.flag) and legal("Act:"..i..":"..b.flag) then
+    return troop(i,b.flag,true)
+   end
+  end
+ end
+ local progress=s.progress or {}
  local timber=T.lots(b)[7]
  local depot=T.site(b,3)
  local worker=b.field.crew["3"]
- local function step(n,id,msg,op,tile)
-  if op and not W.preview(s,op) then return end
-  if p=="Confirm" then
-   if not ui.quote or ui.quote.op~=op then return end
-   return {n=n,id="Confirm",msg="Confirm "..ui.quote.label.." to continue.",op=op}
+ if s.era==1 and b.standard and not progress.delivery and not progress.cart then
+  if s.study=="Forestry" then return goal(5,"End","end",nil,"End turn to finish Forestry.") end
+  if not s.tech.Forestry and T.land(s,timber)=="Timber" and not T.at(b,timber) and legal("Study:Forestry") then
+   return goal(3,"Study:Forestry","study",timber,"Tap Timber to open research.","Choose Forestry to unlock woodcutters.")
   end
-  return {n=n,id=id,msg=msg,op=op,tile=tile}
- end
- if not b.standard then
-  if b.army[1].used or b.army[1].hp<=0 or not W.preview(s,"Act:1:"..T.beacon(b)) then return end
-  if p=="Tactics" or p=="Confirm" then
-   return step(2,"Act_1_"..T.beacon(b),"Move to the beacon for 4 gold.","Act:1:"..T.beacon(b),T.beacon(b))
+  if s.tech.Forestry and not depot and T.land(s,timber)=="Timber" and not T.at(b,timber) and s.gold>=T.price(3)+2 then
+   local pad=T.pads(s,3,timber)[1]
+   if pad then
+    local op="Place:3:"..pad..":"..timber
+    if legal(op) then return goal(6,op,"place",timber,"Tap Timber to plan woodcutters.","Build beside the timber for 2 gold.") end
+   end
   end
-  return step(1,nil,"Select the Warrior to guard the beacon.",nil,b.army[1].i)
- end
- if s.study=="Forestry" then return step(5,"End","End turn to finish Forestry.","End") end
- if not s.tech.Forestry then
-  if T.land(s,timber)~="Timber" or not W.preview(s,"Study:Forestry") then return end
-  if p=="Research" or p=="Confirm" then
-   return step(4,"Study_Forestry","Choose Forestry to unlock woodcutters.","Study:Forestry")
+  if depot and T.available(b,3) and not worker and not T.at(b,depot) and legal("HireJob:3") then
+   return goal(8,"HireJob:3","hire",depot,"Select Woodcutters to hire a worker.","Hire a lumberjack for 2 gold.")
   end
-  return step(3,nil,"Tap Timber to open Forestry research.",nil,timber)
- end
- if not depot then
-  if T.land(s,timber)~="Timber" or s.gold<T.price(3)+2 then return end
-  local pad=T.pads(s,3,timber)[1] if not pad then return end
-  if p=="SitePlan" or p=="Confirm" then
-   local op="Place:3:"..pad..":"..timber
-   return step(7,op:gsub(":","_"),"Build here, next to the timber.",op,pad)
+  if worker and not worker.worked and T.available(b,3) and not T.at(b,worker.i) then
+   local op="Harvest:"..worker.i
+   if legal(op) then return goal(9,op,"work",worker.i,"Select your lumberjack.","Cut wood. Working costs no movement.") end
+   for _,id in T.steps(s,3) do
+    if T.land(s,id)=="Timber" and legal("Walk:3:"..id) and s.wood<B.limit(s,"wood") then
+     return goal(9,"Walk:3:"..id,"work",worker.i,"Select your lumberjack.","Move onto Timber before cutting.")
+    end
+   end
   end
-  return step(6,nil,"Tap Timber again to place woodcutters.",nil,timber)
  end
- if not T.available(b,3) then return end
- if not worker then
-  if not W.preview(s,"HireJob:3") then return end
-  if p=="Inspect" or p=="Confirm" then return step(8,"HireJob_3","Hire a lumberjack for 2 gold.","HireJob:3") end
-  return step(8,nil,"Select Woodcutters to hire a lumberjack.",nil,depot)
+ local gold=claim(1,10)
+ if gold and (not progress.cart or s.gold<7) then return gold end
+ local farm=claim(6,11)
+ if farm and round==2 then return farm end
+ if s.era==2 and b.standard then
+  local base=T.site(b,10)
+  if not base and s.gold>=3 then
+   local pad=T.pads(s,10)[1]
+   local op=pad and "Place:10:"..pad..":0"
+   if op and legal(op) then return goal(12,op,"base",b.keep,"Tap the Palace to organize your defense.") end
+  elseif base and not T.at(b,base) and #b.army==3 and s.gold>=4 and legal("Train:1:Gold") then
+   return goal(13,"Train:1:Gold","train",base,"Select your military base to train an archer.")
+  end
  end
- if not (s.progress and s.progress.delivery) then
-  if worker.worked then return end
-  local op="Harvest:"..worker.i
-  if not W.preview(s,op) then
-   if not table.find(T.steps(s,3),timber) then return end
-   if p=="Crew" or p=="Confirm" then return step(9,"Walk_3_"..timber,"Move onto Timber before cutting.","Walk:3:"..timber,timber) end
-  elseif p=="Crew" then return step(9,"Harvest_"..worker.i,"Cut wood now. Working is free.",op) end
-  return step(9,nil,"Select your lumberjack to gather wood.",nil,worker.i)
+ -- A damaged, ready ally can heal and still attack. Never spend diamonds.
+ for i,u in b.army do
+  if u.k==1 and u.hp>0 and not u.used and u.maxHp and u.hp<=u.maxHp-2 then
+   if s.food<2 and farm then return farm end
+   if legal("Ration:"..i) then
+    return goal(14,"Ration:"..i,"heal",u.i,"Select your wounded "..u.unit..".","Heal for 2 food. You can still strike.",i)
+   end
+  end
  end
- if W.offer(s,1) then return step(10,"ClaimGold","Tap the gold cart to collect now.","Collect",T.site(b,1)) end
+ local best,priority
+ for i,u in b.army do
+  if u.k==1 and u.hp>0 and not u.used then
+   for _,enemy in b.army do
+    if enemy.k~=1 and enemy.hp>0 and T.canHit(b,u,enemy.i) and legal("Act:"..i..":"..enemy.i) then
+     local score=T.distance(b,enemy.i,b.keep)*10+enemy.hp
+     if not priority or score<priority then priority=score best=troop(i,enemy.i,false) end
+    end
+   end
+  end
+ end
+ if best then return best end
+ if not b.shield and nextThreat(s)<=2 and legal("Shield") then
+  return goal(16,"Shield","shield",b.keep,"Tap the Palace. A rival is close enough to raid.")
+ end
+ return goal(17,"End","end",nil,round>=8 and "End turn to resolve the final defense."
+  or b.shield and "Shield raised. End turn to block the raid."
+  or b.kills>=2 and "Both rivals are down. End turn to secure the island."
+  or nextThreat(s)>2 and "No rivals in range. End turn to let them approach."
+   or "End turn to ready your troops for the next strike.")
+end
+
+function M.timeline(ui)
+ if ui.pref.skip or ui.pref.paused then return end
+ local g=M.goal(ui.s)
+ if not g then return end
+ local p,kind=ui.page,g.kind
+ local function instruction(id,msg,tile,n)
+  return {n=n or g.n,id=id,msg=msg,op=g.op,tile=tile,kind=kind,
+   target=tile and "Pin"..tile or id}
+ end
+ local key=g.op:gsub(":","_")
+ if p=="Menu" then return instruction("Back","Back returns to Mira. Pause the guide for other options.") end
+ if p=="Tasks" then return instruction("Resume","Resume the marked step or pause for free play.") end
+ if p=="Confirm" then
+  if ui.quote and ui.quote.op==g.op then return instruction("Confirm","Confirm "..ui.quote.label.." to continue.") end
+  return instruction("Back","Go back to the marked action.")
+ end
+ if p=="Lesson" then
+  if kind=="result" then return instruction("Restart",g.tip) end
+  if kind=="end" then return instruction("End",g.tip) end
+  return instruction(nil,g.tip,g.tile)
+ end
+ if p=="Research" and kind=="study" then return instruction(key,g.detail,nil,4) end
+ if p=="SitePlan" and (kind=="place" or kind=="base") then
+  return instruction(key,g.detail or "Build the base here for 3 gold.",nil,kind=="place" and 7 or 12)
+ end
+ if p=="Inspect" then
+  if kind=="hire" then return instruction(key,g.detail) end
+  if kind=="base" or kind=="shield" then return instruction("Defense","Open Defense at the Palace.") end
+  if kind=="train" then return instruction("Train","Open troop training.") end
+ end
+ if p=="Defense" then
+  if kind=="base" then return instruction("Base","Choose Build base to place it.") end
+  if kind=="shield" then return instruction("Shield","Spend 2 wood to block this raid.") end
+ end
+ if kind=="train" then
+  if p=="Train" then return instruction("Troop1","Choose the Archer. It needs one slot.") end
+  if p=="Troop" then return instruction(key,"Train for 4 gold. The Archer can act now.") end
+ end
+ if p=="Crew" and kind=="work" then return instruction(key,g.detail) end
+ if p=="Tactics" and kind=="heal" then return instruction(key,g.detail) end
+ if p=="Tactics" and kind=="troop" and ui.actor==g.actor then
+  return instruction(key,g.detail,tonumber(g.op:match(":(%d+)$")),g.n==1 and 2 or g.n)
+ end
+ return instruction("Back","Return to the battlefield for Mira’s next step.")
 end
 function M.show(ui)
  ui.cue=nil ui.blocked=nil
@@ -391,8 +489,8 @@ function M.show(ui)
   -- A task is a shortcut, never another queue of paid commands.
   local step=M.timeline(ui)
   if step then
-   advice("Mira · "..step.n.."/10",step.msg.." Finish the lesson or pause it to choose your own tasks.")
-   add("Resume","Resume lesson","Go to target",function() ui:back() end) icon("Mira")
+   advice("Mira · Island "..s.era,step.msg)
+   add("Resume","Resume lesson","Go to target",function() ui:root("Lesson") end) icon("Mira")
    add("Pause","Pause guide","Free play",function() ui.pref.paused=true ui:settings() ui:root("Tasks") end)
   else
    local ready=0
@@ -440,7 +538,14 @@ function M.show(ui)
    advice("Tasks · "..ready.." ready",ready>0 and "Pick a suggestion. The list updates after each order." or "End turn to refresh workers and troops and collect new output.")
    nav("Queue","Work queue",busy==0 and "No pending jobs" or busy.." in progress")
    table.insert(items,1,table.remove(items))
-   if ui.pref.paused or ui.pref.skip then nav("Guidance","Mira","Guide settings") end
+   if ui.pref.paused or ui.pref.skip then
+    if M.goal(s) then
+     add("Resume","Resume Mira","Continue lesson",function()
+      ui.pref.skip=false ui.pref.paused=false ui:settings() ui:root("Lesson")
+     end) icon("Mira")
+     table.insert(items,1,table.remove(items))
+    else nav("Guidance","Mira","Guide settings") end
+   end
   end
  elseif p=="More" or p=="Village" then
   advice("Orders","Unlock a trade, build its site, then hire a worker.")
@@ -848,9 +953,13 @@ function M.show(ui)
   end
 
  elseif p=="Menu" then
-  advice("Cloudmarch","Save mode   /   "..ui.save.."    •    Revision "..s.revision)
-  nav("Access","Settings","Display & guide") nav("Sound","Sound","Mix & effects")
-  nav("Guide","Field manual","How to play") nav("Title","Main menu","Save & legacy")
+  if M.timeline(ui) then
+   add("Pause","Pause guide","Open full menu",function() ui.pref.paused=true ui:settings() ui:draw() end)
+  else
+   advice("Cloudmarch","Save mode   /   "..ui.save.."    •    Revision "..s.revision)
+   nav("Access","Settings","Display & guide") nav("Sound","Sound","Mix & effects")
+   nav("Guide","Field manual","How to play") nav("Title","Main menu","Save & legacy")
+  end
  elseif p=="Sound" then
   advice("Sound and music","Set your preferred mix.")
   for _,key in {"Music","SFX","Ambience"} do

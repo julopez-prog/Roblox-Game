@@ -63,7 +63,8 @@ return function(ui,gui,view,board,zoom,refresh,bind,controls,audioStart)
    if board.mode=="Battle" and t.point.Y>1 then d=math.min(d,(tap-board:screen(t.point-Vector3.new(0,1.53,0))).Magnitude) end
    if d<=math.max(25,t.rad*board.unit) and d<bestD then best=k bestD=d end
   end
-  if best then audioStart() Audio.cue("Select") ui:select(best,onPin) end
+  if best then audioStart() Audio.cue("Select") ui:select(best,onPin)
+  elseif ui.step then ui:mistake("That square is empty.") end
  end)
  return function() return pointer~=nil or scale~=nil end
 end

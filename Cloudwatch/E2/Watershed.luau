@@ -68,7 +68,7 @@ function G.district(b)
  end
  return lots
 end
-local function build(seed,attempt)
+local function build(seed,attempt,legacy)
  local base=1300002+seed+attempt*100003
  local geo,wet,layout,sites=stream(base+151),stream(base+809),stream(base+1201),stream(base+3701)
  local a,h,biome,water={},{},{},{}
@@ -136,9 +136,11 @@ local function build(seed,attempt)
    for x=3,19 do a[P(side*x,-17)]=0 end
   end
  end
- for _,row in stores do
-  for _,id in G.district({keep=row[1],sites=row,flag=row[1]+P(0,-2)-P(0,0)}) do
-   a[id]=0 h[id]=1 water[id]=nil
+ if not legacy then
+  for _,row in stores do
+   for _,id in G.district({keep=row[1],sites=row,flag=row[1]+P(0,-2)-P(0,0)}) do
+    a[id]=0 h[id]=1 water[id]=nil
+   end
   end
  end
  local signature=1
@@ -163,6 +165,21 @@ function G.get(seed)
  if #keys>=12 then cache[table.remove(keys,1)]=nil end
  cache[seed]=m table.insert(keys,seed)
  return m
+end
+-- Earlier profile 2 saves predate levelling the twenty building plots.
+-- Accept only that generator's exact signature and identical tactical anchors.
+function G.upgrade(b)
+ local m=G.get(b.seed)
+ if b.signature==m.signature then return b end
+ if type(b.sites)~="table" or type(b.bridges)~="table" then return end
+ if b.profile~=G.version or b.attempt~=m.attempt or b.keep~=m.keep or b.flag~=m.flag
+  or b.rot~=m.rot or b.theme~=m.theme then return end
+ for j,id in m.stores[1] do if b.sites[j]~=id then return end end
+ for j,id in m.bridges do if b.bridges[j]~=id then return end end
+ if build(b.seed,b.attempt,true).signature~=b.signature then return end
+ local nextBoard=table.clone(b)
+ nextBoard.signature=m.signature
+ return nextBoard
 end
 function G.visible(b)
  local cells={}

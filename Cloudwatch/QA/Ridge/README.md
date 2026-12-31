@@ -1,3 +1,19 @@
+## Mira on Islands 1 and 2
+
+[Current evidence](Mira.json) follows one campaign across five Studio Play sessions in the dedicated Cloudmarch_E2_Checks store. Each session ends with a cache-disabled read, including the final handoff to Island 3. Each subsequent start checks the saved revision and compares the visible target with the previous session. All test attributes were cleared before saving the release.
+
+| Session | Verified handoff | Revision |
+| --- | --- | --- |
+| 1 | Beacon and Forestry lead to the turn-two woodcutter site | 3 |
+| 2 | Worker, timber, gold cart and food lead to End turn | 8 |
+| 3 | Palace defense, first victory and second beacon lead to the base | 21 |
+| 4 | Military base and archer lead to End turn | 23 |
+| 5 | Ranged strikes and the second victory lead to Island 3 free play | 36 |
+
+The [client probe](mira-client.luau) reads the highlighted target, arrow visibility and guidance text. The interaction list records the 76 targets clicked in these sessions. The number of actions varies with the battle. The phase identifies the lesson type and can repeat, for example when an enemy comes within range again. [Early turn](Screens/MiraWrongTap.jpg) and [Orders](Mira.json) checks left the save revision unchanged. [Shield](Screens/MiraShield.jpg) and [archer training](Screens/MiraTraining.jpg) show later instructions.
+
+Run [mira-campaigns](mira-campaigns.luau) in the Studio server to test the planner with 100 deterministic seeds. This exercise uses the ordinary order rules in memory. [mira-migration](mira-migration.luau) checks the old terrain signature and two invalid variants. Run `uv run --with zstandard --with pillow python Cloudwatch/QA/Ridge/verify.py` at the repository root to check the binary, interaction evidence and archived tests.
+
 ## E3 regional build
 
 The [test record](E3-Region.json) contains five consecutive Studio playtests and one extra readback. The Studio fixture starts with a charter, enough materials and the technologies needed to exercise the systems in isolation. The fixture lives only in a dedicated Studio QA store. No live account is required to reproduce the server-side rule tests. Play in an API-enabled Studio test place for persistence checks.

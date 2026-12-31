@@ -46,13 +46,17 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
   local z=input.PreferredInput==Enum.PreferredInput.Gamepad and 1.3 or input.TouchEnabled and 1.13 or 1
   scale.Scale=z
   local left=p.X>=52
-  arrow.Rotation=left and 0 or 90
+  local right=not left and p.Y<52
+  arrow.Rotation=left and 0 or right and 180 or 90
   local x=left and (p.X-10-31*z+amp) or (p.X+size.X*.5-14*z)
   local y=left and (p.Y+size.Y*.5-15*z) or (p.Y-11-30*z+amp)
+  if right then x=p.X+size.X+8-amp y=p.Y+size.Y*.5-15*z end
+  x=math.clamp(x,1,math.max(1,gui.AbsoluteSize.X-30*z))
+  y=math.clamp(y,1,math.max(1,gui.AbsoluteSize.Y-32*z))
   arrow.Position=off(x,y) arrow.Visible=true
   if idle>=10 and o:FindFirstChild("Edge") then o.Edge.Thickness=2 end
   if idle>=15 and not self.reminded and ui.page=="Lesson" then
-   self.reminded=true if ui.step then gui.Receipt.Text="Mira · "..(ui.correction or ui.step.msg).."  Tasks pauses the guide." end
+   self.reminded=true if ui.step then gui.Receipt.Text="Mira · "..(ui.correction or ui.step.msg) end
   end
  end
  local function plate(parent,id,x,y,w,h,c,r,border)
@@ -169,6 +173,7 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
    title(cap,s.tech[key] and "Known" or s.study==key and "Studying" or locked and "Locked" or price,0,14,92,15,11,c)
    if selected then fx,fy=(W-D*scale)/2+x*scale,(H-D*scale)/2+y*scale end
   end
+  pane.ScrollingEnabled=not ui.step
   pane.CanvasPosition=Vector2.new(math.clamp(fx-w/2,0,W-w),math.clamp(fy-(h-44)/2,0,H-h+44))
   local strip=plate(host,"Ribbon",0,0,w,43,ink,5,"528999")
   local back=button(strip,"Close","‹ Back",function() ui:back() end,mid)
