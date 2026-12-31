@@ -11,12 +11,23 @@ T.eras={
  {"Glacier Run","Iron ram","Keep strikes deal 6 damage."},
  {"Crownfall","Storm lord","Ranged attacks and siege damage combine."},
 }
-T.allies={"Archer","Pikeman","Warden","Falconer","Seraph","Warrior"}
-T.models={"Longbow","Pikeman","Warden","Falconer","Seraph","SunwardGuard"}
+T.allies={"Archer","Pikeman","Warden","Falconer","Seraph","Guard","Rider"}
+T.models={"Longbow","Pikeman","Warden","Falconer","Seraph","SunwardGuard","Lancer"}
 T.bosses={"Harrier","Cinder","Reef","Rime","Tempest"}
-T.ranges={Archer=3,Pikeman=2,Warden=1,Falconer=4,Seraph=3}
-T.health={7,10,15,6,12,12}
-T.bonus={Pikeman=1,Warden=2,Seraph=2}
+T.ranges={Guard=1,Rider=1,Archer=3,Pikeman=2,Warden=1,Falconer=4,Seraph=3}
+T.health={7,10,15,6,12,10,8}
+T.baseTier={1,2,2,3,3,1,2}
+function T.level(b,j)
+ local levels=b and b.field and b.field.levels
+ return levels and levels[tostring(j)] or 1
+end
+function T.improvement(b,j)
+ local level=T.level(b,j)
+ local need=({[4]="Trade",[6]="Granary",[9]="Hunting",[10]="Drill",[11]="Drill",[12]="Drill",[13]="Drill",[14]="Prospect"})[j]
+ if not need then return end
+ return level==2 and (j==10 and "Engineering" or "Masonry") or need,level,level*4
+end
+T.bonus={Guard=1,Rider=1,Pikeman=2,Warden=3,Falconer=1,Seraph=3}
 function T.round(s) return s.turn-(s.battle.offset or 0) end
 function T.setup(s,seed)
  local b=s.battle
@@ -257,7 +268,7 @@ end
 function T.capacity(b)
  local n,max=0,T.available(b,10) and 3 or 1
  for _,u in b.army do if u.k==1 and u.hp>0 then n+=1 end end
- for j=11,13 do if T.available(b,j) then max+=2 end end
+ for j=11,13 do if T.available(b,j) then max+=1+T.level(b,j) end end
  return n,max
 end
 function T.support(b,u)
@@ -288,7 +299,7 @@ function T.sight(b,i,j)
  return true
 end
 function T.canHit(b,u,id)
- return T.distance(b,u.i,id)<=T.range(u) and T.sight(b,u.i,id)
+ return not u.attacked and T.distance(b,u.i,id)<=T.range(u) and T.sight(b,u.i,id)
 end
 function T.price(j) return j==10 and 3 or 2 end
 -- A free bed and a walkable deployment square are different requirements.
@@ -296,7 +307,7 @@ function T.training(s,j)
  local b=s.battle
  if not T.available(b,10) then return "Build or restore your military base.","Base" end
  if not T.allies[j] then return "Choose a troop.","Train" end
- if j~=6 and j>s.era then return "Unlock on island "..j..". You are on island "..s.era..".","Island" end
+ if T.level(b,10)<T.baseTier[j] then return "Upgrade military base to level "..T.baseTier[j]..".","Upgrade" end
  local n,cap=T.capacity(b)
  if n>=cap then
   for p=11,13 do
@@ -306,7 +317,7 @@ function T.training(s,j)
   end
   return "All three posts active. Army at full capacity.","Roster"
  end
- for _,id in T.moves(b,T.site(b,10)) do
+ for _,id in T.moves(b,T.site(b,10),false,true) do
   if not T.address(b,id) then
    if s.gold<4 and s.diamonds<1 then return "Need "..(4-s.gold).." more gold or 1 diamond.","Funds" end
    return nil,nil,id
@@ -322,7 +333,15 @@ function T.fieldOrder(s,op,a,x,y)
   local n=f.crop s.food+=n f.crop=0 return "Farm · +"..n.." food"
  end
  if not j or tostring(j)~=a or j%1~=0 then return nil,"Choose a valid target" end
- if op=="Place" then
+ if op=="Improve" then
+  local tech,level,price=T.improvement(b,j)
+  if not tech or not T.available(b,j) then return nil,"Select a working structure" end
+  if level>=3 then return nil,"Maximum level reached" end
+  if not s.tech[tech] then return nil,"Research "..tech.." first" end
+  if s.gold<price then return nil,"Short "..(price-s.gold).." gold" end
+  s.gold-=price f.levels=f.levels or {} f.levels[a]=level+1
+  return T.facilities[j].." · Level "..(level+1)
+ elseif op=="Place" then
   local job=T.jobs[j]
   if not (job or j>=10 and j<=13) or T.site(b,j) then return nil,"Choose an unbuilt site" end
   if job and not s.tech[job[1]] then return nil,"Research "..job[1].." first" end
@@ -356,8 +375,8 @@ function T.fieldOrder(s,op,a,x,y)
   elseif x=="Diamonds" and s.gold<4 and s.diamonds>=1 then s.diamonds-=1
   else return nil,"Train for 4 gold or use 1 diamond if short" end
   local hp=T.health[j]+(s.tech.Mail and 3 or 0)
-  table.insert(b.army,{i=spawn,hp=hp,maxHp=hp,k=1,unit=T.allies[j],wind=s.tech.Wind and (j==1 or j==4),used=false})
-  return T.allies[j].." ready · "..(n+1).."/"..cap
+  table.insert(b.army,{i=spawn,hp=hp,maxHp=hp,k=1,unit=T.allies[j],fresh=true,wind=s.tech.Wind and (j==1 or j==4),used=false})
+  return T.allies[j].." · Move + attack · "..(n+1).."/"..cap
  end
  local job=T.jobs[j]
  if not job or not s.tech[job[1]] or not T.available(b,j) then return nil,"Research and build a working site" end
@@ -392,12 +411,14 @@ local function siege(b,log)
   if hp>0 and besieged(b,j) then
    b.posts=b.posts or {}
    b.posts[tostring(j)]=hp-3
-   log(name..(hp==6 and " captured · 3/6 HP" or " destroyed · 0/6 HP"),"Battle")
+   log("Enemy hit your "..name.." (−3 HP)"..(hp==6 and " captured · 3/6 HP" or " destroyed · 0/6 HP"),"Battle")
   end
  end
 end
-function T.moves(b,i,enemy)
+function T.moves(b,i,enemy,deploy)
  local list={}
+ local occupant=T.at(b,i)
+ if not deploy and not enemy and occupant and occupant.k==1 and occupant.moved then return list end
  local w=b.keep and 64 or 7
  for _,j in {i+w,i-1,i+1,i-w} do
   if j>0 and j~=T.home(b) and T.distance(b,i,j)==1 and pass(b,j) and not T.at(b,j) and (enemy or not T.worker(b,j) and not T.wall(b,i,j)) then table.insert(list,j) end
@@ -449,11 +470,12 @@ function T.action(s,op,a,c)
  local enemy=T.at(b,to)
  local msg
  if enemy and enemy.k~=1 and T.canHit(b,u,to) then
-  enemy.hp=math.max(0,enemy.hp-T.hit(s,u))
-  if enemy.hp==0 then b.kills+=1 s.gold+=2 msg="Rival defeated  /  +2 gold"
-  else msg=T.names[enemy.k].." hit for "..T.hit(s,u) end
+  local damage=math.min(enemy.hp,T.hit(s,u))
+  enemy.hp-=damage u.attacked=true
+  if enemy.hp==0 then b.kills+=1 s.gold+=2 msg="Rival defeated  /  +2 gold" end
+  msg="Your "..u.unit.." hit "..T.names[enemy.k].." (−"..damage.." HP)"..(msg and " · "..msg or "")
  elseif table.find(T.moves(b,u.i),to) then
-  u.i=to msg="Advanced one tile"
+  u.moved=true u.i=to msg="Advanced one tile"
   if b.posts then
    for j,name in T.facilities do
     if T.site(b,j)==to and not T.available(b,j) then
@@ -466,7 +488,7 @@ function T.action(s,op,a,c)
   if to==T.beacon(b) and not b.standard then b.standard=true local prize=not s.beaconPaid and 4 or 0
    s.gold+=prize s.beaconPaid=true msg="Beacon captured  /  +"..prize.." gold" end
  else return nil,"Move one tile or attack in range" end
- u.used=true
+ u.used=not u.fresh or (u.moved and u.attacked) or false
  return msg
 end
 -- Shortest unoccupied path. Seek an adjacent soldier before damaging the keep.
@@ -519,7 +541,7 @@ function T.advance(s,log)
   log("Unclaimed beacon · siege fire −5 HP","Battle")
  end
  for _,u in b.army do
-  if u.k==1 then u.used=false
+  if u.k==1 then u.used=false u.fresh=nil u.attacked=nil u.moved=nil
   elseif u.hp>0 and not attack(u) then
    local step=nextStep(b,u)
    if step and breach(u.i,step) then continue end

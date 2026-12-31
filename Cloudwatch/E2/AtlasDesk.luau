@@ -10,11 +10,13 @@ local gold,mint,white="FFD689","88F1D7","FFF7E0"
 return function(c,initial,returnHome)
  local box,label,btn,plate=c.box,c.label,c.btn,c.plate
  local a={} local state=initial local base=c.base
+ local hud=require(rs.FieldHUD)(c,a)
  local cam=workspace.CurrentCamera
  local light=game:GetService("Lighting")
  local oldNear,oldFar=light.FogStart,light.FogEnd
  light.FogStart=510 light.FogEnd=800
  local pool={}
+ local fog
  local root=Instance.new("Model",workspace) root.Name="Frontier"
  local o=v(-460,0,0)
  local selected,cx,cy=nil,nil,nil
@@ -64,6 +66,8 @@ return function(c,initial,returnHome)
   center(i) selected=i
  end
  local function done()
+  c.guard=nil a.disconnect()
+  if fog then fog.destroy() end
   if drift then drift:Disconnect() end
   light.FogStart=oldNear light.FogEnd=oldFar
   for _,bucket in pool do for _,m in bucket do m:Destroy() end end
@@ -72,6 +76,7 @@ return function(c,initial,returnHome)
   returnHome()
  end
  local function send(kind,order)
+  if sending and kind~="Poll" then repeat task.wait() until closed or not sending end
   if sending or closed then return end
   sending=true
   local r=c.request(kind,order)
@@ -85,19 +90,23 @@ return function(c,initial,returnHome)
   if r.waiting and state.waiting then return end
   if state.winner and state.receipt==r.receipt then return end
   local prev=state state=r
+  if prev.active~=state.active or prev.turn~=state.turn then hud.message=nil end
   notice=r.problem or ""
   if state.winner then
    ui="Result"
    if not prev.winner then Audio.cue(state.winner==state.k and "Reward" or "Ruin") end
   elseif kind=="Order" and not r.problem then
+   hud.record(state,order.op)
    if order.op=="March" then
-    local attack=prev.units[key(order.j)]
+    local attack=prev.options[key(order.i)][key(order.j)]~="Move"
     Audio.cue(attack and "Impact" or "Hoof")
-    if not attack then selected=order.j center(selected) end
+    if not attack then selected=order.j if not hud.isGuided() then center(selected) end end
+   elseif order.op=="Recruit" then
+    selected=state.spawn center(selected) Audio.cue("Reward")
    elseif order.op=="End" then selected=nil Audio.cue("Latch")
    else Audio.cue("Reward") end
   elseif prev.active~=r.active and state.k==r.active then
-   if not cx then ready() end
+   if not cx then center(state.home) end
    Audio.cue("Reveal")
   end
   a.draw()
@@ -109,7 +118,8 @@ return function(c,initial,returnHome)
   if state.waiting or state.winner then send("Leave") else ui="Leave" a.draw() end
  end
  function a.back()
-  if ui=="Study" or ui=="Leave" or ui=="Map" then ui="Board" a.draw() else leave() end
+  if hud.isGuided() then hud.close() return end
+  if ui~="Board" then ui="Board" a.draw() elseif not hud.close() then leave() end
  end
  local function panel(w,h,name)
   local w0,h0=c.w,c.h
@@ -118,9 +128,19 @@ return function(c,initial,returnHome)
   return b
  end
  local function square(i)
+  if hud.placing then
+   local pad=state.pads[key(i)]
+   if pad and pad[hud.placing] then selected=i act("Place",i,hud.placing)
+   else notice="Use a gold square for "..hud.placing a.draw() end
+   return
+  end
   local moves=selected and state.options[key(selected)]
   if moves and moves[key(i)] then act("March",selected,i) return end
-  selected=i notice="" a.draw()
+  selected=i notice="" hud.message=nil
+  if hud.pendingDrill() then hud.drill=hud.origin hud.page=""
+  elseif hud.isGuided() and state.units[key(i)] then hud.page=""
+  else hud.page="Inspect" end
+  Audio.cue("Select",.6) a.draw()
  end
  -- Region-sized working set. Return the busiest scatter meshes to a capped pool.
  local function release(model)
@@ -148,19 +168,8 @@ return function(c,initial,returnHome)
   local i=tonumber(id)
   local terrain,h,b,bank,n,blend=F.cell(snapshot,i)
   if not terrain then
-   local nCells=snapshot.r.Size
    local x,y=F.xy(snapshot,i)
-   local zone=snapshot.chart:byte(1+x//2+(y//2)*(nCells//2))-48
-   local form=({"Scree","Fen","Meadow","Mesa","Dune","Basalt","Shoal"})[zone] or "Torrent"
-   local q=prop(parent,form,place-v(0,.48,0),1,i%4*90)
-   for _,p in q:GetChildren() do if p:IsA("BasePart") then
-    p.Color=hex(zone==0 and "51718B" or "466081") p.CastShadow=false
-   end end
-   local mist=zone==0 or zone==7 or math.noise(x*.27,y*.22,2.8)>.025
-   if mist and (x*5+y*3)%7<2 then
-    local fog=prop(parent,"Mist",place+v(math.sin(i),-1.86+.41*math.sin(i*.33),math.cos(i)),1.26+.28*math.cos(i*.78),i%360)
-    for _,p in fog:GetChildren() do if p:IsA("BasePart") then p.Transparency=.29 p.Color=hex("BDD5ED") end end
-   elseif zone==1 then prop(parent,"Alpine",place-v(0,.63,0),.87,17*i) end
+   fog.cell(parent,place,x,y)
    return
   end
   local iso=snapshot.sites[id]
@@ -180,11 +189,11 @@ return function(c,initial,returnHome)
   local u=snapshot.units[id]
   local model
   if owner then
-   model=Sky.place(parent,"Aureole",place+v(0,0,-.27),u and .69 or 1.06)
+   model=Sky.place(parent,"Aureole",place+v(0,0,-.27),u and .74 or 1.25)
   elseif iso then
    local k=F.yards[iso.kind][2]
    local isYard=table.find({"Aurum","Facet","Bore","Arc","Timber"},k)
-   model=Sky.place(parent,isYard and k..iso.level or k,place,u and .62 or .92)
+   model=Sky.place(parent,isYard and k..iso.level or k,place,u and .72 or 1.06)
    owner=iso.owner
   elseif terrain=="Bridge" then Sky.place(parent,"StoneSpan",place,.99)
   elseif not u and not water then
@@ -200,46 +209,99 @@ return function(c,initial,returnHome)
     prop(parent,(b==4 or b==5) and "Goldgrass" or "Rushes",place+v(.43*math.sin(n),.04,.53*math.cos(n)),.74+n%4*.09,n*46)
    end
   end
-  if model and owner and owner>0 then
+  if model and iso and iso.hp==0 then
+   local pivot=model:GetPivot()
+   for j,p in model:GetDescendants() do
+    if p:IsA("BasePart") then
+     local offset=p.Position-pivot.Position
+     p.CFrame=CFrame.new(place+v(offset.X,.15+math.abs(offset.Y)*.28,offset.Z))*CFrame.Angles(.35*math.sin(j),0,.32*math.cos(j))*p.CFrame.Rotation
+     p.Size*=v(1,.55,1) p.Color=p.Color:Lerp(hex("332627"),.73)
+    end
+   end
+   if not c.pref.simple then
+    local ember=V.box(parent,place+v(0,.4,0),v(.28,.18,.28),"F27834")
+    local fire=Instance.new("Fire",ember) fire.Size=2.4 fire.Heat=2
+   end
+   owner=-1
+  end
+  if model and owner and owner~=0 then
    local hl=Instance.new("Highlight",model) hl.Adornee=model hl.DepthMode=Enum.HighlightDepthMode.Occluded
    hl.FillColor=hex(owner==side and "248BFF" or "C42D4B") hl.FillTransparency=.89
    hl.OutlineColor=hex(owner==side and "51B4FF" or "FF5356")
   end
   if u then
    local q=place+v(0,.17,(owner or iso) and 1.19 or 0)
-   V.box(parent,q,v(2.32,.15,2.32),u.k==side and "128EEA" or "E23051")
-   Sky.place(parent,F.types[u.kind][6],q,.94,side==u.k and 16 or 167)
+   for j,color in {u.k==side and "FFE196" or "FF657F",u.k==side and "153957" or "681E31"} do
+    local d=j==1 and 2.54 or 2.31
+    local basePart=V.box(parent,q+v(0,(j-1)*.05,0),v(.1,d,d),color)
+    basePart.Shape=Enum.PartType.Cylinder basePart.CFrame*=CFrame.Angles(0,0,math.pi/2)
+   end
+   Sky.place(parent,F.types[u.kind][6],q,(owner or iso) and .89 or 1.19,side==u.k and 16 or 167,u.k==side and 1 or 2)
   end
  end
  local zoom=0
+ a.act=act a.leave=leave
+ function a.clearSelection() selected=nil end
+ function a.pick(i) selected=i center(i) notice="" a.draw() end
+ function a.ready() ready() hud.page="Inspect" a.draw() end
+ function a.build(i) selected=nil center(i) notice="" a.draw() end
+ function a.tech(focus) hud.topic=focus ui="Study" hud.page="" notice="" a.draw() end
+ function a.map() ui="Map" hud.page="" a.draw() end
+ function a.zoom(j) zoom=math.clamp(zoom+(j==1 and 1 or -1),-1,c.pref.simple and 1 or 3) a.draw() end
+ c.guard=function(b) return hud.guard(b) end
+ local tick=run.Heartbeat:Connect(hud.tick)
+ local input=game:GetService("UserInputService")
+ local start,ax,ay,pitch
+ local drag={
+  input.InputBegan:Connect(function(obj)
+   if obj.UserInputType==Enum.UserInputType.MouseButton2 and ui=="Board" and cx and not hud.isGuided() then
+    start=input:GetMouseLocation() ax=cx ay=cy
+   end
+  end),
+  input.InputEnded:Connect(function(obj) if obj.UserInputType==Enum.UserInputType.MouseButton2 then start=nil end end),
+  input.WindowFocusReleased:Connect(function() start=nil end),
+  run.RenderStepped:Connect(function()
+   if not start or ui~="Board" or not pitch then return end
+   local d=(input:GetMouseLocation()-start)/pitch
+   local limit=math.clamp(4+zoom,3,c.pref.simple and 5 or 7)
+   local function cap(z) return math.clamp(math.round(z),limit,state.r.Size-1-limit) end
+   local x,y=cap(ax-.922*d.X-.487*d.Y),cap(ay+.388*d.X-1.16*d.Y)
+   if x~=cx or y~=cy then cx=x cy=y a.draw() end
+  end),
+ }
+ a.disconnect=function() tick:Disconnect() for _,cn in drag do cn:Disconnect() end end
  local function board(w,h)
-  if not cx then ready() end
+  if not cx then center(state.home) end
+  hud.setup(state)
   local n=state.r.Size
   local half=math.clamp(4+zoom,3,c.pref.simple and 5 or 7)
   local span=half*2+1
   cx=math.clamp(cx,half,n-1-half) cy=math.clamp(cy,half,n-1-half)
-  local viewHeight=math.min(h-185,w*.9)
+  local viewHeight=math.min(h-132,w*1.04)
   local unit=math.floor(viewHeight/span*.94)
-  local to=base.AbsolutePosition+game.GuiService:GetGuiInset()+Vector2.new(w*.5,(h-65)*.5)*base.UIScale.Scale
-  local pix=unit*base.UIScale.Scale
+  local to=base.AbsolutePosition+game.GuiService:GetGuiInset()+Vector2.new(w*.5,(h+57)*.5)*base.UIScale.Scale
+  local pix=unit*base.UIScale.Scale pitch=math.max(1,pix)
+  c.gui:SetAttribute("MapCenter",cx..","..cy)
   local scr=cam.ViewportSize
   local focus=o+v(cx*4,0,cy*4)
   local d=scr.Y*2/(math.tan(math.rad(10))*pix)
   local pose=CFrame.lookAt(focus+v(d*.235,d*.795,d*.559),focus)
   local delta=to-scr/2
   cam.FieldOfView=20 cam.CFrame=pose*CFrame.new(-delta.X*4/pix,delta.Y*4/pix,0) cam.Focus=CFrame.new(focus)
+  if not fog then fog=require(rs.GreyMist).new(root,c.pref) end
   currents={}
   local pending={} local keep={} local moves=selected and state.options[key(selected)] or {}
   -- Request one continuous neighborhood around the camera, with a coarse
   -- fogged relief skirt. Never wrap a village in a fake coastline.
-  local outer=half+math.clamp(math.ceil((w/unit-span)*.43),2,c.pref.simple and 2 or 5)
+  local outer=half+math.clamp(math.ceil((w/unit-span)*.48),2,c.pref.simple and 2 or 5)
+  fog.window(state,o,cx,cy,outer)
   for x=math.max(0,cx-outer),math.min(n-1,cx+outer) do for y=math.max(0,cy-outer),math.min(n-1,cy+outer) do
    local i=1+x+y*n local id=key(i) local pos=o+v(x*4,0,y*4)
    local u=state.units[id] local town=state.cities[id] local terrain,height=F.cell(state,i)
    pos+=v(0,altitude(terrain,height),0)
    if terrain=="River" or terrain=="Shallow" then table.insert(currents,{pos,select(7,F.cell(state,i))}) end
    local building=state.sites[id]
-   local tag=table.concat({terrain or "?",tostring(town),u and u.k..u.kind or "",building and building.owner..building.level or ""},"/")
+   local tag=table.concat({terrain or "?",tostring(town),u and u.k..u.kind or "",building and building.kind..building.owner..building.level..tostring(building.hp==0) or ""},"/")
    local part=parts[i]
    if not part or part.tag~=tag then
     if part then release(part.root) end
@@ -251,21 +313,20 @@ return function(c,initial,returnHome)
    if not terrain then continue end
    local p=cam:WorldToScreenPoint(pos)
    local mid=(Vector2.new(p.X,p.Y)-base.AbsolutePosition)/base.UIScale.Scale
-   if mid.X<0 or mid.X>w or mid.Y<62 or mid.Y>h-138 then continue end
+   if mid.X<0 or mid.X>w or mid.Y<65 or mid.Y>h-60 then continue end
    local width=unit*.77*d/p.Z
    local b=box(base,"Tile"..i,mid.X-width/2,mid.Y-width*.45,width,width*.9,nil,4,"TextButton")
    b.Text="" b.AutoButtonColor=false
-   if moves[id] or selected==i then
-    local col=selected==i and gold or moves[id]=="Move" and mint or "FF687B"
-    c.edge(b,col,2) b.BackgroundColor3=hex(col) b.BackgroundTransparency=.79
+   local pad=hud.placing and state.pads[id] and state.pads[id][hud.placing]
+   if moves[id] or selected==i or pad then
+    local col=(selected==i or pad) and gold or moves[id]=="Move" and "60C9FF" or "258AFF"
+    local attack=moves[id] and moves[id]~="Move"
+    c.edge(b,col,attack and 3 or 2) b.BackgroundColor3=hex(col) b.BackgroundTransparency=attack and .58 or .79
+    if attack then
+     for _,angle in {-45,45} do box(b,"Strike",width*.5-10,width*.46,20,3,"DAF5FF",1).Rotation=angle end
+    end
    end
-   b.Activated:Connect(function() if ui=="Board" then square(i) end end)
-   if u or town or building and building.stock>0 and half<=5 and (building.kind=="Aurum" or building.kind=="Bore" or building.kind=="Timber" or building.kind=="Facet" or building.kind=="Farm" or building.kind=="Arc") then
-    local owner=u and u.k or town or building.owner
-    local txt=u and u.kind.." "..u.hp or building and "+"..building.stock.." "..(({diamonds="◆",stars="★"})[F.yards[building.kind][3]] or F.yards[building.kind][3]) or owner==0 and "Neutral" or owner==state.k and "Palace" or "Rival"
-    local info=label(b,"Unit",txt,-6,building and -7 or -15,width+12,15,12,building and gold or white)
-    info.BackgroundTransparency=.07 info.BackgroundColor3=hex(owner==0 and "514831" or owner==state.k and "07548C" or "9A2E43")
-   end
+   hud.tile(b,i,state,u,town,building,half,width,square)
   end end
   for i,p in parts do if not keep[i] then release(p.root) end end parts=keep
   table.sort(currents,function(a,b) return (a[1]-focus).Magnitude<(b[1]-focus).Magnitude end)
@@ -284,52 +345,12 @@ return function(c,initial,returnHome)
     end
    end
   end)
-  local header=plate(base,"Turn",8,3,w-16,54)
-  local mine=state.active==state.k
-  label(header,"Round",state.r.mode.."  ·  "..state.turn.."/"..state.r.Turns.."  ·  "..state.count.."/12 villages  ·  "..n.."×"..n,9,2,w-99,25,16,gold)
-  label(header,"Balance",state.gold.." gold   "..state.wood.." wood   "..state.stone.." stone   "..state.diamonds.." ◆   "..state.metal.." metal   "..state.food.." food   "..state.stars.." ★",9,25,w-99,23,15,mint)
-  clock=label(header,"Timer",mine and "Ready" or "Rivals",w-92,7,68,38,15,white)
-  for _,t in {{"West","‹",7,h/2-33,-1,0},{"East","›",w-52,h/2-33,1,0},{"North","↑",w/2-22,61,0,-1},{"South","↓",w/2-22,h-179,0,1}} do
-   btn(base,t[1],t[2],t[3],t[4],45,40,function() cx+=t[5]*half cy+=t[6]*half a.draw(t[1]) end)
-  end
-  for j,s in {"−","+"} do btn(base,"Zoom"..j,s,w-110+(j-1)*51,65,46,42,function() zoom=math.clamp(zoom+(j==1 and 1 or -1),-1,c.pref.simple and 1 or 3) a.draw() end) end
-  local b=plate(base,"Orders",7,h-136,w-14,132)
-  local ww=w-34
-  local desc=state.r.Objective=="Defend" and (state.k==1 and "Hold your first keep" or "Seize the defender’s first keep") or "Capture every keep or lead at the limit"
-  local id=key(selected) local u=state.units[id] local site=state.sites[id]
-  if u then
-   local stats=F.types[u.kind]
-   desc=u.kind.." · "..u.hp.." HP · "..stats[2].." ATK · "..stats[3].." range · "..(u.k~=state.k and "Rival" or u.spent and "Acted" or "Ready")
-  elseif state.cities[id] then desc=state.cities[id]==state.k and "Recruit here · ready next turn" or "Occupy with a troop to claim"
-  elseif site then
-   local output,amt=F.yield(site)
-   desc=F.yards[site.kind][1].." · "..(site.owner~=state.k and "Take the palace first" or output and "Lv "..site.level.." · +"..amt.." "..output.."/turn" or site.kind=="Barracks" and "Train a troop" or "Heals adjacent troops +4")
-  elseif selected then desc=F.cell(state,selected) or "Cloud cover · move closer" end
-  label(b,"Info",notice~="" and notice or desc,12,3,ww,24,16,gold)
-  label(b,"Report",mine and state.log or state.rival.." is moving",12,27,ww,19,13,mint)
-  local function action(j,name,str,fn,hot)
-   btn(b,name,str,10+ww*(j-1)/4,49,ww/4-5,36,fn,hot)
-  end
-  if mine and not u and site and site.owner==state.k and F.yards[site.kind][3] then
-   action(1,"Collect",site.stock>0 and "Get "..site.stock.." "..F.yards[site.kind][3] or "Empty",site.stock>0 and function() act("Collect",selected) end or nil,site.stock>0)
-   local yard=table.find({"Aurum","Bore","Timber","Facet","Arc"},site.kind)
-   if yard and site.level<3 then
-    local g,wood,stone=F.cost(site.level)
-    action(2,"Upgrade","Upgrade "..g.." g",function() act("Upgrade",selected) end)
-    if notice=="" then b.Report.Text="Upgrade · "..g.." gold, "..wood.." wood, "..stone.." stone"..(site.level==2 and ", 1 metal + 1 diamond" or "") end
+  for _,t in {{"West","‹",9,h*.58,-1,0},{"East","›",w-51,h*.58,1,0},{"North","↑",w/2-21,w<555 and 149 or 115,0,-1},{"South","↓",w/2-21,h-110,0,1}} do
+   if not hud.isGuided() and hud.page=="" then
+    btn(base,t[1],t[2],t[3],t[4],42,40,function() cx+=t[5]*half cy+=t[6]*half a.draw(t[1]) end,false,nil,true)
    end
-   action(3,"Ready","Troops",function() ready() a.draw() end)
-  elseif mine and not u and (state.cities[id]==state.k or site and site.owner==state.k and site.kind=="Barracks") then
-   for j,kind in {"Guard","Archer","Rider"} do action(j,kind,kind.." · "..F.types[kind][5],function() act("Recruit",selected,kind) end,true) end
-  else
-   action(1,"Ready","Next troop",function() ready() a.draw() end,true)
-   action(2,"Home","Keep",function() center(state.home) selected=state.home a.draw() end)
-   action(3,"Shelter",state.food>0 and "Heal · 1 food" or "Heal · 1 wood",mine and u and u.hp<F.types[u.kind][1] and u.k==state.k and not u.spent and function() act("Fortify",selected) end or nil)
   end
-  action(4,"Map","World",function() ui="Map" a.draw() end)
-  for i,t in {{"Leave","Exit",leave},{"Tech","Research",function() ui="Study" a.draw() end},{"End","End turn",mine and function() act("End") end or nil}} do
-   btn(b,t[1],t[2],10+ww*(i-1)/3,90,ww/3-5,35,t[3],i==3 and mine)
-  end
+  clock=hud.draw(state,selected,notice)
  end
  function a.draw(item)
   if closed then return end
@@ -348,24 +369,15 @@ return function(c,initial,returnHome)
   c.gui:SetAttribute("MapSize",state.r.Size)
   if ui=="Board" then
    board(w,h) c.gui:SetAttribute("Selected",selected)
-   c.focus(item or "Ready") return
+   hud.focus() c.focus(c.gui:GetAttribute("Guide") or item or "Orders") return
   end
   local width=math.min(490,w-16)
   if ui=="Map" then
    local d=math.min(h-163,width-22)
-   local p=panel(width,d+140,"12 villages  ·  "..state.r.Size.."×"..state.r.Size.."  ·  Tap to travel")
-   local grid=box(p,"Grid",(width-d)/2,54,d,d,"10293C",nil,"TextButton") grid.Text=""
+   local p=panel(width,d+140,#state.villages.." villages  ·  "..state.r.Size.."×"..state.r.Size.."  ·  Tap to travel")
+   local grid=box(p,"Grid",(width-d)/2,54,d,d,"687481",nil,"TextButton") grid.Text=""
    local size=state.r.Size local cell=d/size
-   -- A coarse relief chart is public. Unit positions, production and owners are private.
-   local palette={"8798A6","284F4B","405C47","746249","8D795B","4C455E","235575"}
-   for y=0,size/2-1 do
-    local x=0
-    while x<size/2 do
-     local start=x local j=y*size/2+x+1 local b=state.chart:byte(j)
-     repeat x+=1 until x>=size/2 or state.chart:byte(j+x-start)~=b
-     if b~=48 then box(grid,"Relief",start*2*cell,y*2*cell,(x-start)*2*cell+.5,cell*2+.5,palette[b-48]) end
-    end
-   end
+   -- Only revealed details are drawn over the grey shroud.
    for i=1,size*size do
     local tile=F.cell(state,i)
     if not tile then continue end
@@ -389,14 +401,46 @@ return function(c,initial,returnHome)
    end)
    btn(p,"Back","Back",20,d+72,width-40,48,a.back)
   elseif ui=="Study" then
-   local p=panel(width,384,"Research · "..state.stars.." stars")
-   for i,t in {"Survey","Archery","Riding","Masonry"} do
-    local hint=({"Vision +2","Train archers","Train riders","Guard keeps"})[i]
-    btn(p,t,t.." · "..hint.."   /   "..(state.tech[t] and "Learned" or F.tech[t].." stars"),16,55+(i-1)*53,width-32,46,
-     not state.tech[t] and state.k==state.active and function() act("Study",nil,t) end or nil)
+   local p=box(base,"Panel",0,0,w,h)
+   local function make(par,kind,id,col,radius) return box(par,id,0,0,1,1,col,radius,kind) end
+   local function bounds(b,x,y,d,e) b.Position=off(x,y) b.Size=off(d,e) end
+   local function frame(par,id,x,y,d,e,col,rad,border)
+    local q=box(par,id,x,y,d,e,col,rad)
+    if border then c.edge(q,border).Name="Edge" end
+    return q
    end
-   label(p,"Need",notice~="" and notice or "Each keep earns a star each round.",10,272,width-20,26,15,gold)
-   btn(p,"Back","Back",17,315,width-34,49,a.back)
+   local function title(par,str,...) return label(par,"Text",str,...) end
+   local function gradient(q,x,y)
+    local g=Instance.new("UIGradient",q) g.Rotation=90 g.Color=ColorSequence.new(hex(x),hex(y))
+   end
+   local function button(par,id,str,fn,col)
+    local b=make(par,"TextButton",id,col,6) b.Text=str b.TextSize=14 b.Font=Enum.Font.GothamBold b.TextColor3=hex(white)
+    c.edge(b,gold).Name="Edge"
+    b.Activated:Connect(function() if hud.guard(b) then Audio.cue("Select",.5) fn() end end)
+    return b
+   end
+   local function medal(par,model,x,y,d,tint)
+    local rim=frame(par,"Medal",x-d/2,y-d/2,d,d,"12253D",999,tint)
+    require(rs.Wayfinder).portrait(rim,model,0,0,d)
+   end
+   local items={}
+   local function back() ui="Board" hud.page=selected and not hud.isGuided() and "Inspect" or "" a.draw() end
+   for _,def in F.studies do
+    local id=def[1] local price=F.price(state,id)
+    table.insert(items,{id="Study_"..id,t=def[2],price=price.gold.." G"..(price.diamonds>0 and " + "..price.diamonds.." D" or ""),fn=function()
+     local cost,why,parent=F.research(state,id)
+     local confirmed=hud.topic==id
+     hud.topic=parent or id
+     if not cost then notice=why.." · "..F.effects[id] a.draw()
+     elseif not confirmed then notice=def[2].." · "..F.effects[id].." · Tap again to learn" a.draw()
+     elseif state.k==state.active then act("Study",nil,id)
+     else notice="Wait for your turn" a.draw() end
+    end})
+   end
+   local t=hud.topic
+   local msg=notice~="" and notice or t and (F.tech[t][2].." · "..F.effects[t]..(state.tech[t] and " · Learned" or " · Tap to learn"))
+   require(rs.Astrolabe).wheel(p,w,h,items,{s=state,match=true,studyFocus=t,back=back,message=msg},frame,make,title,gradient,button,bounds,medal)
+   if hud.isGuided() then btn(base,"SkipGuide","Skip",w-100,0,90,42,function() hud.skip() ui="Board" a.draw() end) end
   elseif ui=="Leave" then
    local p=panel(width,228,"Leave this match?")
    label(p,"Info",state.r.ranked and "Leaving a duel counts as a defeat." or "Your island save stays safe. This match ends.",10,55,width-20,36,16,white)
@@ -407,7 +451,7 @@ return function(c,initial,returnHome)
    label(p,"Score",state.receipt or "Unranked match",10,76,width-20,35,16,mint)
    btn(p,"Return","Main menu",17,148,width-34,49,leave,true)
   end
-  c.focus()
+  hud.focus() c.focus(c.gui:GetAttribute("Guide"))
  end
  a.draw()
  task.spawn(function()

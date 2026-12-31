@@ -23,7 +23,7 @@ local function place(s,j,target)
 end
 for _,d in B.studies do
  local s=fresh()
- s.store=true s.gold=99 s.metal=10 s.diamonds=10 s.mythos=3
+ s.store=true s.gold=99 s.diamonds=10 s.mythos=3
  if d[4]~="" then order(s,"Study:"..d[1],true) s.tech[d[4]]=true end
  if d[1]=="Mechanization" then table.insert(s.plots,{slot=1,kind="Forge",rot=0}) end
  if d[1]=="Dispatch" then s.tech.Mechanization=true end
@@ -51,10 +51,11 @@ for j,d in T.jobs do
  if i~=id then s=order(s,"Walk:"..j..":"..id) end
  assert(W.preview(T.public(s),op))
  assert(W.offer(s,j).amount>0)
+ local before=s.gold
  s=order(s,op) order(s,op,true)
  assert(not W.offer(s,j))
  if j==9 then
-  assert(s.population==6 and s.food==5 and s.stars==1 and T.land(s,id)=="Land")
+  assert(s.population==6 and s.food==5 and s.gold==before-2 and T.land(s,id)=="Land")
   order(s,"Build:Hut:6:0",true)
   s=order(order(s,"Study:Forestry"),"End")
   s=order(order(s,"Build:Hut:6:0"),"End")
@@ -72,6 +73,12 @@ local walk="Walk:3:2014"
 assert(T.distance(s.battle,s.battle.field.crew["3"].i,2014)==2)
 order(s,"Walk:3:1824",true)
 s=order(s,walk)
+local auto=table.clone(s) auto.era=3
+local payday=order(auto,"End")
+assert(payday.wood==6 and payday.food>=5 and payday.pit==0 and payday.gold>auto.gold)
+assert(payday.battle.field.crop==0 and not payday.battle.field.crew["3"].worked)
+local filled=table.clone(auto) filled.wood=8
+assert(order(filled,"End").wood==8)
 order(s,"Walk:3:2142",true)
 s=order(s,"Harvest:2014") assert(s.wood==6)
 s=order(s,"End")
@@ -84,9 +91,15 @@ s=order(s,"Harvest:2142")
 assert(W.offer(s,6).amount==10)
 s=order(s,"Reap") order(s,"Reap",true)
 assert(s.food==10) s=order(s,"TradeFood") assert(s.food==8)
-for j=1,6 do
+for j=1,#T.allies do
  local a=fresh() a.era=5 a.tech.Mail=true
  a=place(a,10) a.diamonds=2
+ if T.baseTier[j]>1 then order(a,"Train:"..j..":Gold",true) end
+ order(a,"Improve:10",true)
+ a.tech.Drill=true a.tech.Engineering=true a.gold=21
+ a=order(a,"Improve:10")
+ if T.baseTier[j]==3 then order(a,"Train:"..j..":Gold",true) end
+ a=order(a,"Improve:10")
  order(a,"Train:"..j..":Diamonds",true)
  a=order(a,"Train:"..j..":Gold")
  assert(a.gold==5 and a.battle.army[4].hp==T.health[j]+3 and not a.battle.army[4].used)

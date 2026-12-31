@@ -1,8 +1,8 @@
 -- E2 price book. The server and every preview use the same quotes.
 local B={}
-B.resources={"gold","wood","stone","ore","metal","diamonds","mythos","logiae"}
+B.resources={"gold","wood","stone","ore","diamonds","mythos","logiae"}
 B.output={4,6,9,13}
-B.caps={wood={8,24},stone={8,20},metal={4,12},logiae={0,2},ore={12,30}}
+B.caps={wood={8,24},stone={8,20},logiae={0,2},ore={12,30}}
 B.studies={
  {"Tools","Tools",{gold=6},"","Unlocks Trade and Mechanization."},
  {"Trade","Trade",{gold=8},"Tools","Opens the Banking study."},
@@ -11,12 +11,12 @@ B.studies={
  {"Bond","Bond",{gold=6,diamonds=1},"Lore","Unlocks Deep resonance."},
  {"Resonance","Deep resonance",{diamonds=2,mythos=1},"Bond","A rare discovery. Spend the first Mythos or save it."},
  {"Prospect","Prospecting",{gold=4},"","Place gold works, hire a prospector and scout for Logiae."},
- {"Metallurgy","Metallurgy",{gold=6},"Tools","Opens Power grid."},
- {"Power","Power grid",{gold=8,metal=2},"Metallurgy","Powers an industrial workshop."},
+ {"Metallurgy","Minting",{gold=6},"Tools","Opens Power grid."},
+ {"Power","Power grid",{gold=10},"Metallurgy","Powers an industrial workshop."},
  {"Drill","Drill",{gold=6},"","Adds 2 attack in Lantern Reach."},
  {"Engineering","Engineering",{gold=8},"Drill","Unlocks the Air defense study."},
- {"Air","Air defense",{gold=12,metal=2},"Engineering","Completes the defensive branch."},
- {"Mechanization","Mechanization",{gold=10,metal=2},"Tools","Requires a forge. Unlocks automation."},
+ {"Air","Air defense",{gold=14},"Engineering","Completes the defensive branch."},
+ {"Mechanization","Mechanization",{gold=12},"Tools","Requires a forge. Unlocks automation."},
  {"Automatic","Automatic mill",{gold=10},"Mechanization","Powered mills produce 3 wood."},
  {"Dispatch","Dispatch",{gold=8},"Banking","Also requires Mechanization. Larger 8-gold carts."},
  {"Coppice","Coppicing",{gold=4},"Tools","Adds 1 wood to each gathering trip."},
@@ -31,13 +31,13 @@ B.studies={
  {"Bulwark","Bulwark",{gold=6},"Engineering","New defenses begin with 3 extra keep HP."},
  {"Mining","Mining",{gold=2},"","Place a quarry. Send a stonecutter to an outcrop."},
  {"Geology","Geology",{gold=2},"","Place a diamond mine. Send a miner to a crystal."},
- {"Hunting","Hunting",{gold=2},"","Hunt a forest herd for 2 stars. Gain 1 citizen and 5 food."},
+ {"Hunting","Hunting",{gold=2},"","Hunt a forest herd for 2 gold. Gain 1 citizen and 5 food."},
  {"Forestry","Forestry",{gold=2},"","Build woodcutters, hire a lumberjack and cut trees."},
  {"Riding","Riding",{gold=5},"","Unlocks Crosswinds for ranged troops."}
 }
 B.buildings={
- {"Store","Storehouse",{gold=4,wood=6},"Wood 24, stone 20, metal 12 and 2 secure Logiae slots."},
- {"Forge","Forge",{wood=4,stone=3},"Hire a smith to convert ore into metal."},
+ {"Store","Storehouse",{gold=4,wood=6},"Wood 24, stone 20 and 2 secure Logiae slots."},
+ {"Forge","Forge",{wood=4,stone=3},"Hire a smith to convert ore into gold."},
  {"Ore","Ore mine",{wood=3,stone=2},"Mines 3 ore per turn. Build up to two."},
  {"Farm","Farm",{wood=2},"Fertile plots yield 2 food each."},
  {"Windmill","Windmill",{wood=4,stone=2},"Adds 1 food per adjacent farm, up to two."},
@@ -47,16 +47,18 @@ B.buildings={
  {"Skyglass","Observatory",{diamonds=3,stone=4},"See an era warning one turn sooner."}
 }
 B.prices={
- Mine2={gold=8,wood=4},Mine3={gold=18,stone=4},Mine4={gold=32,metal=4},
- Hall2={wood=12,stone=6},Hall3={stone=12,metal=6},Hall4={gold=20,metal=12,diamonds=3},
+ Mine2={gold=8,wood=4},Mine3={gold=18,stone=4},Mine4={gold=36},
+ Hall2={wood=12,stone=6},Hall3={stone=12,gold=6},Hall4={gold=32,diamonds=3},
  Hire={gold=4},Mason={gold=4},Smith={gold=6},Search={gold=2},Excavate={stone=6},
- Stabilize={stone=6,metal=2},Rail={logiae=2,metal=8},Recruit={gold=4},Shield={wood=2}
+ Stabilize={stone=6,gold=2},Rail={logiae=2,gold=8},Recruit={gold=4},Shield={wood=2}
 }
 B.tech={} B.plan={}
 for _,r in B.studies do B.tech[r[1]]=r end
 for _,r in B.buildings do B.plan[r[1]]=r end
 function B.limit(s,k)
- return B.caps[k] and B.caps[k][s.store and 2 or 1] or math.huge
+ if not B.caps[k] then return math.huge end
+ local extra=s.store and (s.storageLevel or 1)-1 or 0
+ return B.caps[k][s.store and 2 or 1]+extra*B.caps[k][1]
 end
 function B.words(price)
  local out={}
@@ -75,7 +77,7 @@ end
 function B.short(s,price)
  local t={}
  for _,k in B.resources do
-  if (price[k] or 0)>s[k] then table.insert(t,(price[k]-s[k]).." "..(k=="diamonds" and "diamonds" or k)) end
+  if (price[k] or 0)>(s[k] or 0) then table.insert(t,(price[k]-s[k]).." "..(k=="diamonds" and "diamonds" or k)) end
  end
  if #t>0 then return "Short "..table.concat(t,", ") end
 end

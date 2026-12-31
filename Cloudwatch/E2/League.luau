@@ -4,7 +4,7 @@ L.tiers={
  {"Driftwood",0,"D9AA72","Island pennant · no rating loss"},
  {"Bronze",400,"DE905B","+5% gold and wood at victory"},
  {"Slate",800,"B3CBD6","District and Harbor trim"},
- {"Sunbrass",1400,"FFCE63","+10% stars · gilded keep"},
+ {"Sunbrass",1400,"FFCE63","+10% gold · gilded keep"},
  {"Prism",2000,"C597FF","Crystal beam and double trail"},
  {"Vanguard",2600,"92E3F0","Outpost crest · season crate"},
  {"Sovereign",3200,"FF8866","Global honors · animated banner"},
@@ -19,10 +19,15 @@ function L.rank(score,rank)
 end
 function L.season() return math.floor(os.time()/7776000) end
 function L.fresh(season)
- return {season=season,score=0,peak=1,wins=0,games=0,crates=0,laurels=0,gold=0,wood=0,stars=0,ledger={}}
+ return {season=season,score=0,peak=1,wins=0,games=0,crates=0,laurels=0,gold=0,wood=0,ledger={}}
 end
 function L.refresh(old,season)
  if not old then return L.fresh(season) end
+ -- Upgrade the retired balance exactly once in UpdateAsync.
+ if old.stars~=nil then
+  old.gold+=old.stars
+  old.stars=nil
+ end
  if old.season<season then
   if old.peak==8 then old.laurels+=1 end
   old.score=math.min(3200,math.floor(old.score*.75))
@@ -43,9 +48,9 @@ function L.settle(old,season,id,won,draw,loot)
  if p.peak>=6 and not p.crated then p.crates+=1 p.crated=true end
  if won then
   p.wins+=1
-  for _,k in {"gold","wood","stars"} do
+  for _,k in {"gold","wood"} do
    local n=loot[k]
-   local bonus=k=="stars" and (tier>=4 and .1 or 0) or (tier>=2 and .05 or 0)
+   local bonus=k=="gold" and tier>=4 and .1 or (tier>=2 and .05 or 0)
    p[k]+=n+math.floor(n*bonus+.5)
   end
  end

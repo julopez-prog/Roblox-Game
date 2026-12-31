@@ -1,12 +1,12 @@
-# Cloudmarch • Twelve villages
+# Cloudmarch • World sizes
 
 ## Play and scope
 
-Choose **Play → Dominion → Opponents → PvP** for the fixed 60 × 60 ranked duel. Both players join the same Roblox server. **Play → Sandbox** starts at 72 × 72. Cycle Size to reach 84 × 84 and use the three rules pages to choose conquest or defense, AI or a second player, and the simulation settings. Sandbox PvP pairs players who chose identical rules. A coin flip assigns the first side, which defends its original palace in Defend. A rating duel uses fixed rules. Only Dominion PvP changes league rating.
+Choose **New game → Dominion** for AI or ranked PvP, or **New game → Sandbox** to set custom rules. Tap **Size** to cycle Tiny (15 × 15), Small (20 × 20), Medium (25 × 25) and Large (60 × 60). Match the same size on the same server to play PvP. Sandbox pairs identical custom rules. A coin flip assigns the first side, which defends its original Palace in Defend. Only Dominion PvP changes the league rating.
 
-A world has twelve palace sites. A duel starts with two occupied and ten neutral. AI games support up to four other tribes. The twelve villages are settlement sites, not twelve player slots. The same terrain continues beyond the camera. **World** shows all sites over a coarse relief survey. Select a region to pan. A gold marker can mean neutral or unscouted. Blue is yours. Red is a discovered rival. Capture by marching a troop onto the palace after clearing defenders. An eliminated faction loses its army. At the conquest turn limit the most palaces wins, with a draw for a tie. Island campaign saves remain independent. A skirmish ends on exit or disconnect.
+Tiny contains five villages, Small six and the two larger maps twelve each. A duel occupies two at the start. The others begin neutral. AI games support up to four other tribes. The same terrain continues beyond the camera. **Map** shows palace markers over explored terrain. Select a region to pan. A gold marker can mean neutral or unscouted. Blue is yours. Red is a discovered rival. Attack from an adjacent tile until the palace falls, then march a troop onto the ruins. An eliminated faction loses its army. At the conquest turn limit the most palaces wins, with a draw for a tie. Island campaign saves remain independent. A skirmish ends on exit or disconnect.
 
-![Sandbox, 84 by 84](../QA/Ridge/Screens/Continental.jpg)
+![Tiny Dominion](../QA/Ridge/Screens/GreyEdge.jpg)
 ![World survey](../QA/Ridge/Screens/WorldAtlas.jpg)
 
 ## Generator contract
@@ -17,7 +17,7 @@ A world has twelve palace sites. A duel starts with two occupied and ten neutral
 local terrain = require(game.ReplicatedStorage.SkyTerrain)
 -- Full unsigned 64-bit seed. Preserve leading zeroes when writing JSON.
 local world = terrain.generateWorld("c1017ede12345678", {
-    mapSize = 72, islandShapeFalloff = 2.8, seaLevel = 0.32,
+    mapSize = 25, islandShapeFalloff = 2.8, seaLevel = 0.32,
     elevationOctaves = 5, domainWarpStrength = 0.136,
     erosionIterations = 3, moistureBias = 0.04, tempGradient = 0.48,
     mineralRichness = 1, biomeContrast = 1.3,
@@ -34,7 +34,7 @@ print(reachable, #world.villages)
 | Field | Default | Supported input and meaning |
 |---|---:|---|
 | worldSeed | 0000000000000001 | 16 hex characters representing 0 through 2⁶⁴−1. Integer shorthand below 2⁵³. The menu offers five presets and a random seed. |
-| mapSize | 60 | Generator 48–84. The client offers 48, 60, 72, 84. The relief chart samples even map sizes. |
+| mapSize | 15 | Supports 15, 20, 25 and 60. |
 | islandShapeFalloff | 2.8 | 2–5. Higher values widen the land shelf. |
 | seaLevel | 0.32 | 0.22–0.41. Deep ocean starts 0.085 below sea level. |
 | elevationOctaves | 5 | 2–7 whole layers, frequency ×2.07 and amplitude ×0.51 per octave |
@@ -49,7 +49,7 @@ The two exact 32-bit halves feed the noise domain, with a rotated high word mixe
 
 ## Pipeline
 
-1. Warp the two normalized coordinates independently with Perlin noise. Subtract 0.44 times warped radius raised to the shape exponent. The outermost ring stays submerged. Classify deep water, shelf and land at separate thresholds.
+1. Warp the two normalized coordinates independently with Perlin noise. Subtract 0.44 times warped radius raised to the shape exponent. The initial border is submerged before the settlement pass. Classify deep water, shelf and land at separate thresholds.
 2. Add fBm plus a squared ridge contribution. Route 22% of excess slope above 0.073 to the steepest neighbor per pass. Deposit 82% of the displaced height. Apply each pass as a delta buffer to avoid scan-direction erosion.
 3. Flood from sea outlets through 513 height buckets. The first assigned receiver was already drained. Accumulate contributing tiles in reverse order. Carve channels above floor(0.42 × width), up to 0.095 deep. A pool of up to 22 glints follows visible water currents at a capped update rate. Low graphics and reduced motion disable the drift. River direction is a signed slot delta, ±1 or ±width. Zero denotes no outgoing modeled channel. A local village canal uses a southward delta. These are authored crossings superimposed on the drainage field. The runoff model approximates erosion and does not simulate fluid mass.
 4. Derive moisture from 0.46 + bias + 0.65 × contrast × rainfall. Reduce by 0.74 times the positive obstruction four cells upwind. Add 0.24 near drainage. Cool by latitude and 1.47 times elevation above 0.44. Clamp to [0,1].
@@ -72,7 +72,7 @@ Use the first matching row. H is elevation, S the sea level, M moisture, T tempe
 
 ## Starter guarantees and structures
 
-The twelve pads use a jittered 4 × 3 layout, with opposite corners assigned first. Each pad reserves a flat 3 × 3 core. Local coordinates below face inward. The three key supplies are facilities on top of reserved resource cells. Terrain generation does not place a mountain over a mine. Dark contours leave room for campaign arrows. The strict Island 1 and 2 guide remains in the separate campaign.
+Opposite corners become the first two capitals. Tiny uses four corners and a central valley. Small uses a 3 × 2 layout. Medium and Large use 4 × 3. Compact pads occupy 5 × 5 squares. Large uses 7 × 7. Each pad reserves a flat 3 × 3 core. Local coordinates below face inward. The three key supplies are facilities on top of reserved resource cells. Terrain generation does not place a mountain over a mine. Dark contours leave room for campaign arrows. The strict Island 1 and 2 guide remains in the separate campaign.
 
 | Offset from palace | Asset | Behavior |
 |---|---|---|
@@ -80,18 +80,18 @@ The twelve pads use a jittered 4 × 3 layout, with opposite corners assigned fir
 | 0,−2 | Bore1–3 | 2 stone × level |
 | 0,+2 | Aurum1–3 | 2 gold × level |
 | −2,−2 | Facet1–3 | 1 diamond × level |
-| −2,+2 | Arc1–3 | 1 metal × level |
+| −2,+2 | Arc1–3 | Mint, 1 gold × level |
 | +2,0 | StoneSpan | Walkable crossing, separate from river cells |
 | −1,+2 and +1,+2 | Market and TerraceFarm | 1 gold and 2 food |
 | −1,−2 and +1,−2 | Granary and Barracks | 1 food and a recruitment point |
-| +3,+1 and −3,+1 | Outpost and Haven2 | +4 adjacent healing and 1 star |
-| +1,+3 | Wharf | 1 gold |
+| −2,+1 and −2,−1 (Large +3,+1 and −3,+1) | Outpost and Haven2 | +4 adjacent healing and access to research |
+| +2,+2 (Large +1,+3) | Wharf | 1 gold |
 
-Production stores up to four turns. Tap the site, then collect. Level 2 costs 4 gold, 2 wood and 2 stone. Level 3 costs 8 gold, 4 wood, 4 stone, 1 metal and 1 diamond. Capture transfers the village and its facilities. This ruleset reuses the island meshes with a streamlined economy. Campaign worker routes and manual wall building remain campaign mechanics.
+Automatic collection fills stores at round start and refills them after spending. A red background indicates full storage. Producers hold up to four turns of surplus. Level 2 costs 4 gold, 2 wood and 2 stone. Tools opens Masonry, which enables a second farm, an additional outpost and most level 3 upgrades. Military bases require Drill then Engineering. Level 3 costs 8 gold, 4 wood, 4 stone and 1 diamond. Capture transfers the village and its facilities. This ruleset reuses the island meshes with a streamlined economy. Campaign worker routes and manual wall building remain campaign mechanics.
 
 ## Runtime and acceptance
 
-- Stream by tile window. Retain overlapping tiles. Queue nearest cells first, yield every 16 creations and cap cached scatter at 16 clones per model. The coarse public survey contains biome classes only. The server omits undiscovered troops, owners and stock. A terrain update uses four printable bytes per square. At 84² that is 28,224 bytes plus entity data. Idle polling returns a revision acknowledgement.
-- Target 16.67 ms per frame. The 84² clear-weather desktop Studio sample measured 240 frames with 60.04 FPS mean and 18.01 ms p95. This sample excludes initial mesh creation. Mobile and console hardware remain unmeasured. Low graphics limits zoom and scatter.
-- [Generation sweep](../QA/Ridge/harbour-sweep6.luau) ran 1,000 seeds across four sizes, 4,536,000 cells. Check all 12 seats for reachability, a flat unoccupied 3 × 3 core, the three supplies and a bridge within two orthogonal steps. Every fiftieth seed also regenerated and compared all tile fields. All seven biomes appeared in the aggregate.
-- [Rule checks](../QA/Ridge/harbour-rules6.luau) cover 367 assertions, including 40 upgrades, village transfer, hidden information, defense and ranking boundaries. See [Studio evidence](../QA/Ridge/Harbour.json) for the results, isolated DataStore probe and two-client duel.
+- Stream by tile window. Retain overlapping tiles. Queue nearest cells first, yield every 16 creations and cap cached scatter at 16 clones per model. The coarse public survey contains biome classes only. The server omits undiscovered troops, owners and stock. A terrain update uses four printable bytes per square. At 60² that is 14,400 bytes plus entity data. Idle polling returns a revision acknowledgement.
+- Target 16.67 ms per frame. The previous build’s 84² clear-weather desktop Studio sample measured 240 frames with 60.04 FPS mean and 18.01 ms p95. This sample excludes initial mesh creation. Mobile and console hardware remain unmeasured. Low graphics limits zoom and scatter.
+- [Generation sweep](../QA/Ridge/harbour-sweep6.luau) ran 1,000 seeds across four sizes, 1,212,500 cells. Check all village sites for reachability, a flat unoccupied 3 × 3 core, the three supplies and a bridge within two orthogonal steps. Four seeds per fifty also regenerated and compared all tile fields. All seven biomes appeared in the aggregate.
+- [Rule checks](../QA/Ridge/harbour-rules6.luau) cover 396 assertions, including 40 upgrades, village transfer, hidden information, defense and ranking boundaries. See [Studio evidence](../QA/Ridge/Guide.json) for the tests and isolated DataStore probe. [Prior build](../QA/Ridge/Harbour.json) includes a two-client duel.

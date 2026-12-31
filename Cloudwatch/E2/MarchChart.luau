@@ -83,7 +83,7 @@ function C.menu(ui,advice,nav,cmd,add,icon)
  elseif p=="Lines" then
   advice("Production lines",g.halt and g.halt~="" and "Last turn · "..g.halt:match("^[^/]+") or "One cycle per site. Manual work takes priority. Lines pause if storage fills.")
   act("SwitchGrid",s.auto and "Power off" or "Power on","Workshop","Power affects connected machines only. Workers remain available when stopped.","Arc2")
-  for j,key in {"wood","stone","metal"} do
+  for j,key in {"wood","stone","gold"} do
    local d=M.lines[key] local why=M.reason(s,key)
    act("Machine:"..key,d[1]..(g.lines[key] and " · on" or " · off"),why or "+"..d[2].." "..key,(g.lines[key] and "Return to manual. " or "Connect to power. ")..(why or "Yield "..d[2].." "..key.." per turn."),({"Timber2","Bore2","Arc2"})[j])
   end

@@ -1,6 +1,6 @@
 -- Run from Studio Edit. Fresh module copies isolate these tests from the require cache.
 local folder=Instance.new("Folder")
-for _,n in {"Settlement","Reach","VillageBook","VillageWorld"} do
+for _,n in {"Settlement","Reach","VillageBook","VillageWorld","Watershed","Marchlands","FieldArmy","Siege"} do
  game.ReplicatedStorage[n]:Clone().Parent=folder
 end
 local B=require(folder.VillageBook)
@@ -85,10 +85,14 @@ steps("End End End")
 assert(s.population==6)
 steps("Build:Ore:6:0 End Build:Forge:7:0 End")
 assert(s.ore==3)
-steps("Smith Smelt End")
-assert(s.metal==2 and s.ore==4)
-steps("Build:Ore:8:0 End Smelt End")
-assert(s.metal==6)
+steps("Smith")
+local priorGold=s.gold
+steps("Smelt End")
+assert(s.gold==priorGold+2 and s.ore==4)
+steps("Build:Ore:8:0 End")
+priorGold=s.gold
+steps("Smelt End")
+assert(s.gold==priorGold+4)
 steps("Survey End Excavate End End End End Diamonds End")
 assert(s.diamonds==3)
 steps("Study:Tools End Study:Trade End Study:Banking End")
@@ -121,9 +125,13 @@ assert(s.battle.hp==6)
 send("End")
 assert(s.battle.result=="Defeat")
 blocked("End")
-steps("Restart Hire Gather End Collect End Study:Drill End End End End Shield End Shield End")
-assert(s.battle.result=="Victory" and s.battle.hp==6)
-steps("Restart Study:Drill End End End End End End Act:1:31")
+send("Restart")
+send("Act:1:"..s.battle.flag)
+steps("Hire Gather End Collect End Study:Drill End End End End Shield End Shield End")
+assert(s.battle.result=="Victory" and s.battle.hp==14)
+-- Exercise the original fixed 7-by-5 board independently of seeded restarts.
+open(true)
+steps("Study:Drill End End End End End End Act:1:31")
 assert(s.battle.kills==1)
 steps("Recruit Act:4:33 End Act:1:33 End")
 assert(s.battle.result=="Victory" and s.battle.kills==2)

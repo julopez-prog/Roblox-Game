@@ -15,7 +15,7 @@ function M.init(s)
  r.region={version=1,seed=seed,size=64,iris={gold=3,diamonds=0,mythos=0,stone=2,food=4,pop=2,work="Timber",level=1},
   bank={gold=0,diamonds=0,mythos=0},gate=true,port=true,auto=false,reserve=6,
   scout={x=2,y=0,hp=8,id="Dawn",moves=2,attack=true},seen={},consumed=0,lines={},last="No arrivals"}
- if s.auto then r.region.lines.metal=true end
+ if s.auto then r.region.lines.gold=true end
  M.observe(s)
 end
 -- Geology, resources and visual detail use independent streams. A downhill river
@@ -147,7 +147,7 @@ local function launch(s,k,n,sea)
  r.cart={id=r.id,from="Iris",to="Home",material=k,qty=n,due=s.turn+(sea and 3 or 1),port=sea}
  return "Cart #"..r.id.." · "..n.." "..k.." · due T"..r.cart.due
 end
-M.lines={wood={"Mill",3,3},stone={"Lift",2,5},metal={"Forge",2}}
+M.lines={wood={"Mill",3,3},stone={"Lift",2,5},gold={"Forge",2}}
 function M.reason(s,k)
  local d=M.lines[k]
  if not s.tech.Mechanization then return "Research Mechanization" end
@@ -155,7 +155,7 @@ function M.reason(s,k)
  if k=="wood" and not s.tech.Automatic then return "Research Automatic" end
  if B.count(s,"Workshop")==0 then return "Build a workshop" end
  if k=="wood" and B.count(s,"Mill")==0 then return "Build a Mill" end
- if k=="metal" and B.count(s,"Forge")==0 then return "Build a Forge" end
+ if k=="gold" and B.count(s,"Forge")==0 then return "Build a Forge" end
  if d[3] and not T.available(s.battle,d[3]) then return k=="wood" and "Build or reclaim woodcutters" or "Build or reclaim the quarry" end
  if not s.auto then return "Power off" end
  if s.tasks[k] then return "Crew busy" end
@@ -163,7 +163,7 @@ function M.reason(s,k)
  local w=d[3] and f and f.crew[tostring(d[3])]
  if w and w.worked then return "Crew worked this turn" end
  if M.room(s,k)<d[2] or (s.cargo[k] or 0)>0 then return "Free "..d[2].." "..k.." slots" end
- if k=="metal" and s.ore<2 then return "Supply 2 ore" end
+ if k=="gold" and s.ore<2 then return "Supply 2 ore" end
 end
 -- The field has a single market. Each cardinal neighbor pays once.
 function M.market(s)
@@ -188,12 +188,12 @@ function M.produce(s,log)
  if bonus>0 then s.gold+=bonus log("Market links · +"..bonus.." gold","District") end
  local g=s.route.region
  local stopped={}
- for _,k in {"wood","stone","metal"} do
+ for _,k in {"wood","stone","gold"} do
   if g.lines[k] then
    local why=M.reason(s,k)
    if why then table.insert(stopped,M.lines[k][1].." · "..why)
    else
-    if k=="metal" then s.ore-=2 end
+    if k=="gold" then s.ore-=2 end
     s[k]+=M.lines[k][2]
     log(M.lines[k][1].." +"..M.lines[k][2].." "..k,"District")
    end

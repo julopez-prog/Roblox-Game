@@ -22,6 +22,7 @@ local function make(p,k,id,bg,r)
  end
  o.Parent=p return o
 end
+local WIcons=require(rs.Wayfinder)
 local FieldArmy=require(rs.FieldArmy)
 local Siege=require(rs.Siege)
 local Region=require(rs.Marchlands)
@@ -105,7 +106,7 @@ local function start()
  function ui:allow(id)
   local step=self.step
   if not step then return true end
-  if id==step.id or id=="Plus" or id=="Minus" or id=="Back" or id=="Close" or id=="Menu" or id=="Tasks" or ((self.page=="Tasks" or self.page=="Menu") and id=="Pause") then
+  if id=="SkipGuide" or id==step.id or id=="Plus" or id=="Minus" or id=="Back" or id=="Close" or id=="Menu" or id=="Tasks" or ((self.page=="Tasks" or self.page=="Menu") and id=="Pause") then
    self.correction=nil return true
   end
   local wrong=id:match("^Study_(.+)")
@@ -171,6 +172,17 @@ local function start()
  local tasks=button(gui,"Tasks","Tasks",function()
   if ui.page=="Tasks" then ui:back() else ui.pages.Tasks=1 ui:go("Tasks") end
  end)
+ local automation=button(gui,"Automation","Auto",function()
+  if ui.page=="Automation" then ui:back() else ui:go("Automation") end
+ end)
+ local skipButton=button(gui,"SkipGuide","Skip",function()
+  ui.pref.skip=true ui.correction=nil ui:settings() ui:root("Lesson")
+ end)
+ skipButton.Visible=false skipButton.ZIndex=9
+ local count=text(tasks,"Count","",12,ink)
+ count.BackgroundColor3=hex(mint) count.BackgroundTransparency=0 count.ZIndex=6
+ make(count,"UICorner","Radius").CornerRadius=UDim.new(0,10)
+ bounds(count,69,-4,23,21)
  local overview=button(gui,"Overview","Map",function() if ui.page=="Overview" then ui:back() else ui:go("Overview") end end)
  local journal=button(gui,"Journal","Journal",function() ui.pref.last=ui.s.revision ui:settings() ui:go("Log") end)
  local objective=text(gui,"Objective","",14,gold)
@@ -194,7 +206,7 @@ local function start()
    if not ui:allow(o.Name) then return end
    ui.folded=false ui.notice=nil
    audioStart() Audio.cue("Select")
-   offerOrder(ui.shortcuts[i])
+   if o:GetAttribute("Full") then ui:go("Ledger") else offerOrder(ui.shortcuts[i]) end
   end
   o.Activated:Connect(open) ui.handlers[o]=open
  end
@@ -244,7 +256,7 @@ local function start()
   local dh=short and 35 or math.ceil((ui.blocked and 74 or 52)*large)
   local row=math.ceil(54*(short and math.min(large,1.1) or large))
   local primary=ui.page=="Lesson" and ui.s.battle and ui.s.battle.result==""
-  local cols=(#items==1 or ui.page=="Confirm" or ui.page=="Log" or ui.pref.large) and 1 or 2
+  local cols=(ui.page=="Tasks" or #items==1 or ui.page=="Confirm" or ui.page=="Log" or ui.pref.large) and 1 or 2
   local rows=math.ceil(#items/cols)
   if primary and #items==3 and cols==2 then rows=2 end
   local target=headerH+dh+f+rows*(row+7)+10
@@ -276,6 +288,8 @@ local function start()
   bounds(quick,pad,boardY,86,compact and 39 or 48)
   bounds(tasks,pad,boardY+(compact and 42 or 54),86,compact and 39 or 48)
   tasks.Visible=quick.Visible and ui.s.battle and ui.s.battle.field~=nil and vh>=138
+  bounds(automation,pad,boardY+(compact and 84 or 108),86,compact and 39 or 48)
+  automation.Visible=tasks.Visible and not ui.step
   local width=vw-pad
   bounds(plus,width-48,boardY,48,48) bounds(minus,width-101,boardY,48,48)
   bounds(overview,width-158,boardY,52,48)
@@ -328,6 +342,12 @@ local function start()
    bounds(o.Label,shift,no and 0 or 1,bw-shift-4,no and row or row*.54)
    bounds(o.Detail,shift,row*.5,bw-shift-4,row*.48)
    o.Label.TextSize=(bw<145 and 13 or 15)*large o.Detail.TextSize=(bw<145 and 11 or 12)*large
+   if ui.page=="Tasks" then
+    local px=shift+9
+    bounds(o.Label,px,3,bw-px-24,row*.48)
+    bounds(o.Detail,px,row*.49,bw-px-24,row*.45)
+    o.Label.TextXAlignment=Enum.TextXAlignment.Left o.Detail.TextXAlignment=Enum.TextXAlignment.Left
+   end
    fit(o.Label,10) fit(o.Detail,9)
    last=y+row+4
   end
@@ -352,10 +372,13 @@ local function start()
    bounds(help,pad,h-56,math.min(184,w-pad*2-ew-8),50)
   end
   if ui.step then status.Visible=false end
+  skipButton.Visible=ui.step~=nil and not ui.busy
+  if ui.page=="Research" then bounds(skipButton,pad,boardY,75,39)
+  else bounds(skipButton,pad,boardY+(tasks.Visible and (compact and 84 or 108) or (compact and 42 or 54)),75,39) end
   refresh()
   lens:overlay(view,allItems)
   if travel(ui.page) or ui.page=="Codex" or ui.page=="Research" or ui.page=="Invest" or ui.page=="Stats" or ui.page=="Overview" then
-   for _,o in {marks,plus,minus,overview,quick,tasks,status,journal,objective,note} do o.Visible=false end
+   for _,o in {marks,plus,minus,overview,quick,tasks,automation,status,journal,objective,note} do o.Visible=false end
   else
    marks.Visible=true plus.Visible=true minus.Visible=true status.Visible=not primary
    if Region.views[ui.page] then overview.Visible=false end
@@ -431,7 +454,15 @@ local function start()
   local inPath=({Lesson=true,Tactics=true,Inspect=true,SitePlan=true,Crew=true,Research=true,Confirm=true,Tasks=true,Menu=true,Defense=true,Train=true,Troop=true})[p]
   self.step=inPath and Actions.timeline(self) or nil
   if field then self.cue=nil self.mapCue=nil end
+  if field and not self.step and p~="Tasks" then
+   local previewUI=setmetatable({page="Tasks"},{__index=self})
+   Actions.show(previewUI)
+   self.readyCount=previewUI.readyCount
+  end
+  count.Visible=not self.step and (self.readyCount or 0)>0
+  count.Text=tostring(self.readyCount or 0)
   if self.step then
+   if self.correction then lens:remind() end
    self.folded=false
    local step=self.step
    self.cue=step.id
@@ -454,7 +485,7 @@ local function start()
   allItems=items
   -- The overlays keep the complete list when the tray is paged.
   if p=="Research" then items={}
-  elseif #allItems>6 then
+  elseif #allItems>6 and p~="Tasks" then
    self.pages=self.pages or {}
    local count=math.ceil(#allItems/4)
    local page=math.clamp(self.pages[p] or 1,1,count)
@@ -483,7 +514,15 @@ local function start()
   eyebrow.Text=regional and ("WORLD TURN   /   "..s.turn) or label
   eyebrow.TextColor3=hex(alert and "FFA595" or mint)
   local values={s.mini and math.min(8,T.round(s)).."/8" or s.turn,s.gold,s.wood.."/"..B.limit(s,"wood"),s.stone.."/"..B.limit(s,"stone"),s.diamonds,s.mythos,s.food}
-  for i,value in values do header[i].Text=tostring(value) end
+  for i,value in values do
+   local cell=header[i]
+   cell.Text=tostring(value)
+   local resource=i==3 and "wood" or i==4 and "stone"
+   if resource then
+    cell.BackgroundColor3=hex("962438")
+    cell.BackgroundTransparency=s[resource]>=B.limit(s,resource) and .05 or 1
+   end
+  end
   self.offers={} self.shortcuts={}
   if ({Inspect=true,Lesson=true,More=true,Village=true,Supplies=true,Labor=true,Mine=true,Seam=true,Works=true,Ledger=true})[p] then
    for _,siteId in {1,2,3,5,6,9,14} do
@@ -493,7 +532,10 @@ local function start()
   end
   for i,hit in shortcuts do
    local q=self.shortcuts[i]
-   hit.Visible=q~=nil header[i].Ready.Visible=q~=nil
+   local res=i==3 and "wood" or i==4 and "stone"
+   local full=res and not self.step and p~="Confirm" and s[res]>=B.limit(s,res)
+   hit:SetAttribute("Full",full or false)
+   hit.Visible=q~=nil or full==true header[i].Ready.Visible=q~=nil
    hit:SetAttribute("Amount",q and q.amount or nil)
   end
   local done=s.mini and s.battle.result~=""
@@ -527,7 +569,12 @@ local function start()
   for i,a in items do
    local bright=(p=="More" and a.id=="Research") or cue==a.id or (p=="Confirm" and a.id=="Confirm")
    local o=button(grid,a.id,"",a.fn,bright and gold or tile)
-   if a.icon then lens:portrait(o,a.icon,a.locked) end
+   if a.icon then lens:portrait(o,a.icon,a.locked) else WIcons.small(o,a.id) end
+   if p=="Tasks" then
+    o:FindFirstChildOfClass("UICorner").CornerRadius=UDim.new(0,11)
+    o.Edge.Color=hex("658893")
+    local dot=make(o,"Frame","Available",mint,4) dot.Position=UDim2.new(1,-16,.5,-3) dot.Size=off(6,6)
+   end
    text(o,"Label",a.t,15,bright and ink or white)
    text(o,"Detail",a.sub,12,bright and "67421D" or muted,false,true)
   end
@@ -585,9 +632,8 @@ local function start()
   for name,t in board.targets do
    if self.chartZoom then break end
    if t.raw then continue end
-   if t.facility and t.facility>0 and t.style=="owned" and not t.offer and name~=guideId and focus~=name then continue end
    local o=text(marks,"Pin"..name,t.text,12,t.style=="gold" and ink or white)
-   o.BackgroundColor3=hex(({owned="103868",lost="87272C",gold=gold,friend="185457",iris="603579",rose="923A55",red="D34230",move=mint})[t.style] or ink)
+   o.BackgroundColor3=hex(({owned="103868",lost="87272C",gold=gold,friend="185457",iris="603579",rose="923A55",red="165EAE",move="4BB6FF"})[t.style] or ink)
    o.BackgroundTransparency=.06 make(o,"UICorner","Radius").CornerRadius=UDim.new(0,t.style=="move" and 20 or 3)
    if t.offer then o.BackgroundColor3=hex("15283C") o.Radius.CornerRadius=UDim.new(0,9) end
    hardware.pin(o,t)
@@ -719,12 +765,27 @@ local function start()
    self.notice="Delivery · "..old.wood.." → "..s.wood.." wood  ·  "..s.pit.." at pit"
   end
   if op=="End" and old.attempts<s.attempts then self.notice="Search "..s.attempts.."   /   "..s.searchResult end
+  if op=="End" and s.battle and not self.step then
+   for _,entry in s.log do
+    if type(entry)~="table" or not entry.turn or not entry.text or entry.turn<old.turn then break end
+    if entry.text:find("hit your") then self.notice=entry.text break end
+   end
+   for _,resource in {"wood","stone"} do
+    if s[resource]>=B.limit(s,resource) and old[resource]<B.limit(old,resource) then
+     self.notice="Storage full · Tap "..resource.." to expand"
+     break
+    end
+   end
+  end
   if op=="End" and s.battle and s.battle.result~="" then self.notice=s.battle.result.."  ·  "..s.village.."  ·  "..s.crowns..(s.crowns==1 and " crown" or " crowns") end
   local siteId=tonumber(op:match("^Place:(%d+):"))
   local jid=tonumber(op:match("^HireJob:(%d+)") or op:match("^Walk:(%d+):"))
   if self.step and not self.pref.skip and not self.pref.paused then
    -- Reenter at the next legal target after every accepted order.
    self:root("Lesson")
+  elseif op=="AssistCollect" or op=="AssistStudy" then self:draw()
+  elseif op:match("^Train:") then
+   self.actor=#s.battle.army self.history={"Lesson"} self.page="Tactics" self:draw()
   elseif siteId then
    self.history={"Lesson"} self.page="Inspect" self.focusId=T.site(s.battle,siteId) self.pinSite=true self:draw()
   elseif jid then self.history={"Lesson"} self.job=jid self.page="Crew" self:draw()
@@ -883,7 +944,7 @@ local function start()
    end
   else self:go(({Palace="Labor",Quarry="Labor",Seam="Seam",Grove="Labor",Worker="Labor",Yard="Build",Gate="Research",Mine="Mine"})[k] or "Village") end
  end
- local pointer=require(rs.Gestures)(ui,gui,view,board,zoom,refresh,bind,{plus,minus,quick,tasks,overview,journal,help,drawer,panel,note,objective},audioStart)
+ local pointer=require(rs.Gestures)(ui,gui,view,board,zoom,refresh,bind,{plus,minus,quick,tasks,automation,skipButton,overview,journal,help,drawer,panel,note,objective},audioStart)
  local elapsed,t=0,0
  bind(game:GetService("RunService").Heartbeat,function(dt)
   if ui.harbour then return end

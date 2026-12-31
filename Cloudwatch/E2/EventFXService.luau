@@ -129,7 +129,7 @@ function F.bind(gui,ui,board,bind,refresh)
   elseif op=="Collect" or op=="Reap" then
    local at=Star.point(b,require(rs.Reach).site(b,op=="Collect" and 1 or 6))
    burst(at,op=="Collect" and "FFD57A" or "BFE294",false,8)
-  elseif op=="End" and s.metal>old.metal then
+  elseif op=="End" and s.ore<old.ore then
    burst(keep,"FFBC78",true,10)
   end
   if op=="Restart" or op=="Ascend" then springPopStructure(board.fx:FindFirstChild("Fort")) return end

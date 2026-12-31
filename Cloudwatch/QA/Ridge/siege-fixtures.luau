@@ -7,7 +7,7 @@ local W=require(rs.VillageWorld)
 local T=require(rs.Reach)
 local function fixture()
  local s=W.campaign(nil,nil,9)
- s.week=9 s.era=3 s.crowns=2 s.store=true s.gold=160 s.wood=20 s.stone=20 s.metal=12
+ s.week=9 s.era=3 s.crowns=2 s.store=true s.gold=160 s.wood=20 s.stone=20
  s.tech.Drill=true s.tech.Riding=true s.tech.Air=true s.tech.Power=true s.tech.Engineering=true s.tech.Mail=true s.tech.Metallurgy=true
  s.auto=true s.rail=true
  T.setup(s,9)
@@ -30,7 +30,7 @@ local function squad()
 end
 local function cut()
  local a=fixture() a.siege=S.new()
- a.store=false a.wood=0 a.gold=0 a.stone=0 a.metal=0 a.auto=false a.rail=false
+ a.store=false a.wood=0 a.gold=0 a.stone=0 a.auto=false a.rail=false
  a.route.open=false a.route.region.port=false
  a.siege.hp=0 a.siege.rubble=true a.siege.trail=false
  a.siege.outcome="Gate breached"

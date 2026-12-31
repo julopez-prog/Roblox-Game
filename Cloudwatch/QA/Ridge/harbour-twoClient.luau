@@ -5,7 +5,7 @@ local function call(...)
  return remote:InvokeServer(...)
 end
 local ok,out=pcall(function()
- local v=call("Start",{mode="Dominion",Opponents="PvP"})
+ local v=call("Start",{mode="Dominion",Opponents="PvP",Size=60})
  while v.waiting do v=call("Poll") end
  assert(v.k and v.r.ranked and v.r.Size==60 and #v.villages==12,"Missing match")
  local id=v.match
@@ -20,7 +20,7 @@ local ok,out=pcall(function()
  local nextTile=next(v.options[first])
  assert(first and nextTile)
  order("March",tonumber(first),tonumber(nextTile))
- order("Collect",home+v.r.Size*2)
+ assert(v.autoCollect and v.autoResearch and v.sites[tostring(home+v.r.Size*2)].stock==0 and v.gold>=10,"Missing initial auto-collection")
  order("Upgrade",home+v.r.Size*2)
  assert(v.sites[tostring(home+v.r.Size*2)].level==2)
  order("End")

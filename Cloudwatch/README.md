@@ -4,9 +4,32 @@
 
 [M2 rendering specification](LookDev/M2.md) · [Blender light rig](LookDev/FirstLight.blend) · [Studio test record](QA/Ridge/E5.json)
 
-## Sky Harbor and the twelve villages
+## Mist and automatic collection
 
-After Island 2, use **Play → Dominion** for a 60 × 60 ranked PvP duel or **Play → Sandbox** for a configurable map up to 84 × 84. The **World** chart shows all twelve village sites. Players need to be in the same server to pair. **Continue** resumes the saved island. Skirmishes are temporary.
+Unexplored squares in Dominion and Sandbox use grey mist that fades over land and sea. The client draws a four-sample scattering approximation with noise, dither and drifting wisps. A layered effect takes over if Roblox cannot allocate the image. Hidden structures and units stay out of the streamed scene.
+
+* **Dominion and Sandbox** collect production automatically on entry, at turn changes and when you make space by spending. Each village holds 60 gold, 12 wood, 12 stone, 8 diamonds and 18 food. Red means full. Producers can hold up to four turns of surplus. The optional Dominion lesson keeps the first claims interactive until you skip or end the first turn.
+* **Tasks** lists affordable upgrades and unlocked construction first, followed by research, training and other ready orders. Learn Tools, then Masonry, to unlock most level 3 upgrades and one extra farm and outpost per village. Choose a placement card, then tap a gold square.
+* **Campaign** keeps manual collection on the two teaching islands. From Island 3, free worker actions on eligible deposits resolve at turn end, followed by automatic gold carts and farm collection. Paid hunts and orders requiring travel stay manual. Older currency balances convert to gold once when a save is upgraded.
+
+* **Upgrade** stays on every owned structure. A locked upgrade opens the same 30-study research wheel you use on the islands. Learn Drill to raise a military base to level 2 (Pikeman, Rider, Warden) and Engineering for level 3 (Falconer, Seraph). Guard and Archer need only the base. In matches, learn Tools to expand storage. A higher-level Study reduces gold costs.
+* **Auto** sits below Tasks. Collection and research start enabled. Automatic research leaves at least 4 gold and spends no diamonds or Mythos. Guided islands keep their manual objectives through Island 2. Campaign preferences persist with the save. Match toggles apply to your side in that match.
+* **Right-drag** pans the battlefield. Tap a blue square to move or a crossed blue target to strike. A new recruit can move and attack once each, in either order. On later turns, choose one. Only adjacent troops can attack structures. Destroy a palace and then occupy it to take the village. Repair captured support buildings for 3 gold. Look in Journal for combat reports.
+
+[Studio results](QA/Ridge/Guide.json) · [Mist preview](QA/Ridge/Screens/GreyEdge.jpg) · [Task cards](Interface/Tasks.svg)
+
+## World sizes
+
+After Island 2 open **New game**, choose **Dominion** or **Sandbox** and tap **Size** to cycle through the maps. In PvP, both players must select the same size in the same server. Sandbox also matches all custom rules. **Continue** resumes the saved island.
+
+| Map | Grid | Villages |
+|---|---|---|
+| Tiny (default) | 15 × 15 | 5 |
+| Small | 20 × 20 | 6 |
+| Medium | 25 × 25 | 12 |
+| Large | 60 × 60 | 12 |
+
+Each village starts with a Palace, twelve structures and a clear 3 × 3 troop area. Tap the map icon to travel. Only Dominion PvP affects league rating.
 
 [Sky Harbor controls, motion and rankings](LookDev/SkyHarbor.md) · [World generation and balance](LookDev/TwelveVillages.md) · [Studio evidence](QA/Ridge/Harbour.json)
 
@@ -66,7 +89,7 @@ The currency is **Diamonds**. Keep legacy spelling confined to the read-time con
 
 ## Choose a next action
 
-**Tasks** sits immediately below **Orders**. For Islands 1 and 2, **Resume lesson** goes straight to the next marked target. **Pause guide** opens free play. Use **Tasks → Resume Mira** to turn the lesson back on from the latest confirmed order. During free play, **Work queue** shows pending jobs. The other suggestions come from available claims, ready troops, research, buildings and workers in your current save. Use Next to see more suggestions. A task opens the relevant choice. A free claim pays immediately.
+**Tasks** sits immediately below **Orders**. For Islands 1 and 2, **Resume lesson** goes straight to the next marked target. **Pause guide** opens free play. Use **Tasks → Resume Mira** to turn the lesson back on from the latest confirmed order. During free play, **Work queue** shows pending jobs. Scroll through affordable construction and upgrades, research, training and other actions. A task opens the relevant choice. A free claim pays immediately.
 
 Follow one gold arrow. A wrong tap keeps your current order, turn and supplies intact. Mira explains the mistake and repeats the next action. **Back** returns to the previous choice. For settings during a lesson, open **Menu → Pause guide**.
 
@@ -96,14 +119,14 @@ Follow one gold arrow. A wrong tap keeps your current order, turn and supplies i
 | Forestry | Woodcutters | Lumberjack | 4 wood |
 | Mining | Quarry | Stonecutter | 3 stone |
 | Geology | Diamond mine | Diamond miner | 1 diamond |
-| Hunting | Hunting lodge | Hunter | Spend 2 stars for 1 citizen and 5 food |
+| Hunting | Hunting lodge | Hunter | Spend 2 gold for 1 citizen and 5 food |
 | Prospecting | Gold works | Prospector | 4 gold |
 
 Raw deposits yield up to three times, subject to storage. A hunt clears a herd in one action. Research Forestry to build a lumber hut on cleared woodland. The starting gold mine and farm keep producing while held. The farm stores up to 15 food. Each citizen uses one food at settlement. Four surplus food adds a citizen. Trade two food for two gold at the market, or spend two food treating a wounded soldier.
 
 ## Defense
 
-**Orders → Defense** opens the army and defenses. A military base costs 3 gold and brings the living troop limit to three. Each troop takes one slot. Tap a portrait for free slots, health, range and damage. A full roster needs outpost capacity. When an exit is blocked, move the unit standing on an open edge next to the base. Train immediately for 4 gold. When gold is short, the confirmation offers 1 diamond instead. New island victories unlock more troop types.
+**Orders → Defense** opens the army and defenses. A military base costs 3 gold and brings the living troop limit to three. Each troop takes one slot. Tap a portrait for free slots, health, range and damage. A full roster needs outpost capacity. When an exit is blocked, move the unit standing on an open edge next to the base. Train immediately for 4 gold. When gold is short, the confirmation offers 1 diamond instead. Drill unlocks the second base level. Engineering unlocks the third.
 
 Each friendly army outpost adds two spaces. A friendly soldier on the post or on any of its eight neighboring squares gets +3 damage against visible targets with a clear shot. It heals up to 4 HP at turn end. Bonuses do not stack. Take back a lost post to restore the benefit. Select a post for the living roster.
 
@@ -165,7 +188,7 @@ Local audio uses the bundled original Ogg files through CloudAudio. If Studio up
 1. Open **Cloudwatch.rbxl** from this folder. Saffron, the Phoenix and an electric Rider stand above the clouds in Edit mode. Press **F5** to start a player session. Studio's **Run** command skips the player.
 2. Select **Menu → Main menu → Classic R4** and choose **New Game**. The name below the diorama cycles through four previews. You always command Sunward against Rainvale, Nightfin and Rosethorn.
 3. Select the Warrior to the right of Saffron. Pick the blue destination one tile east. Five newly discovered tiles raise your score from 545 to 570. Drag empty space to pan. Use **Map** to change scale.
-4. Open **Tech Tree** and research Riding for five stars. Use **Next Turn** to let your rivals act. Tap Saffron to train a Rider when you can afford it and the city tile is free. Tap an enemy in range to check the forecast before choosing whether to attack.
+4. Open **Tech Tree** and research Riding for five gold. Use **Next Turn** to let your rivals act. Tap Saffron to train a Rider when you can afford it and the city tile is free. Tap an enemy in range to check the forecast before choosing whether to attack.
 5. **Menu → Settings** controls motion, music, ambience and effects independently. **Resume Game** returns to the current server's match. Stopping Studio resets it.
 
 ## Local audio

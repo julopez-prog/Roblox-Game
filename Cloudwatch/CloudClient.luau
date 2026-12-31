@@ -322,7 +322,7 @@ local function float(event)
  if kind=="contact" or kind=="reward" then toast(msg) end
  if not fx then return end
  local x,y=project(pos(i))
- local t=label(marks,msg,x-100,y-30,200,28,17,kind=="hit" and white or msg:find("Stars") and gold or lime)
+ local t=label(marks,msg,x-100,y-30,200,28,17,kind=="hit" and white or msg:find("Gold") and gold or lime)
  stroke(t,navy,1.5).ApplyStrokeMode=Enum.ApplyStrokeMode.Contextual
  tween:Create(t,TweenInfo.new(1.6),{Position=off(x-100,y-104),TextTransparency=1}):Play()
  game:GetService("Debris"):AddItem(t,1.63)
@@ -349,8 +349,8 @@ local function actionBar()
    for _,name in ipairs({"Warrior","Defender","Archer","Rider","Swordsman","Knight"}) do
     local a=R.Units[name] local locked=a[7] and not p.tech[a[7]]
     if not locked or name=="Defender" then
-     local cost=count>=cap and "MAX" or locked and a[7] or a[6].." ★"
-     table.insert(actions,{name,cost,count<cap and not locked and p.stars>=a[6] and function() order("Train",name) end})
+     local cost=count>=cap and "MAX" or locked and a[7] or a[6].." gold"
+     table.insert(actions,{name,cost,count<cap and not locked and p.gold>=a[6] and function() order("Train",name) end})
     end
    end
   end
@@ -358,7 +358,7 @@ local function actionBar()
   for _,name in ipairs({"Farm","Sawmill","Mine","Lumber Hut","Windmill"}) do
    if R.canBuild(s,selected,name) then
     local a=R.Improvements[name]
-    table.insert(actions,{name,p.tech[a[2]] and a[3].." ★" or a[2],p.tech[a[2]] and p.stars>=a[3] and function() order("Build",selected,name) end})
+    table.insert(actions,{name,p.tech[a[2]] and a[3].." gold" or a[2],p.tech[a[2]] and p.gold>=a[3] and function() order("Build",selected,name) end})
    end
   end
  end
@@ -395,7 +395,7 @@ draw=function()
  local p=s.teams[1] local g,f=R.income(s,1)
  local w=math.min(585,W-16) local h=small and 44 or 60
  local strip=rect(hud,"Stats",(W-w)/2,small and 58 or 60,w,h,navy,12) strip.BackgroundTransparency=0
- for j,r in ipairs({{"Score",p.score},{"Stars (+"..g..")",p.stars,gold},{"Food (+"..f..")",p.food,lime},{"Turn",s.turn.."/30"},{"Time",""}}) do
+ for j,r in ipairs({{"Score",p.score},{"Gold (+"..g..")",p.gold,gold},{"Food (+"..f..")",p.food,lime},{"Turn",s.turn.."/30"},{"Time",""}}) do
   local x=(j-1)*w/5
   if j>1 then rect(strip,"Divider",x,9,1,h-18,"394364") end
   label(strip,r[1],x,2,w/5,h*.4,portrait and 10 or small and 11 or 14,r[3] or muted)
@@ -447,23 +447,23 @@ local function graph(box)
   local line=rect(box,"Branch",(x+a-len)/2,(y+b)/2-3,len,6,p.tech[row[1]] and "34C454" or "515E83",3)
   line.Rotation=math.deg(math.atan2(y-b,x-a))
  end
- button(box,"Hub","★",cx-24,cy-24,48,48,"34C454",function() tech=nil overlay() end,24,22)
+ button(box,"Hub","G",cx-24,cy-24,48,48,"34C454",function() tech=nil overlay() end,24,22)
  for id,row in ipairs(R.Techs) do
   local x,y=point(math.floor((id-1)/3),(id-1)%3+1)
-  local cost=R.cost(p,id) local owned=p.tech[row[1]] local locked=R.needs(p,id) or p.stars<cost
+  local cost=R.cost(p,id) local owned=p.tech[row[1]] local locked=R.needs(p,id) or p.gold<cost
   local b=button(box,row[1],row[3],x-24,y-24,48,48,owned and "34C454" or id==tech and "364D78" or navy,function() tech=id overlay() end,22,22)
   stroke(b,id==tech and white or owned and lime or locked and "495578" or blue,id==tech and 3 or 2)
   if locked and not owned then b.TextColor3=hex(muted) end
   if owned then pill(b,"Check","✓",29,-5,18,18,13,green) end
   if compact then
    local short={"Hunt","Bow","Math","Ride","Tactics","Knight","Plant","Farm","Build","Fish","Sail","Nav","Climb","Mine","Forge"}
-   b.Text=short[id].."\n"..cost.." ★" b.TextSize=11
+   b.Text=short[id].."\n"..cost.." gold" b.TextSize=11
    if owned then b.TextColor3=hex(T.Ink) elseif id==tech then b.TextColor3=hex(white) end
    continue
   end
   local tag=rect(box,"Name",x-39,y+21,78,27,panel,4)
   label(tag,row[1],0,0,78,14,11,locked and not owned and muted or white)
-  label(tag,cost.." ★",0,13,78,14,11,gold)
+  label(tag,cost.." gold",0,13,78,14,11,gold)
  end
 end
 overlay=function()
@@ -497,13 +497,13 @@ overlay=function()
   local d=rect(box,"Detail",portrait and 10 or small and 371 or 560,portrait and 373 or small and 64 or 106,w,portrait and 225 or small and 299 or 350,card,15)
   local row=R.Techs[tech] local p=s.teams[1]
   label(d,row and row[1] or "Pick a technology",8,portrait and 6 or 32,w-16,43,22)
-  label(d,row and row[2] or "Spend stars to unlock units, improvements and new terrain.",18,portrait and 47 or 84,w-36,portrait and 48 or 100,17,muted)
+  label(d,row and row[2] or "Spend gold to unlock units, improvements and new terrain.",18,portrait and 47 or 84,w-36,portrait and 48 or 100,17,muted)
   if row then
    local cost=R.cost(p,tech) local need=R.needs(p,tech)
-   local reason=p.tech[row[1]] and "Researched" or need and "Needs "..need or cost>p.stars and "Need "..cost.." ★"
-   button(d,"Research",reason or "Research  "..cost.." ★",17,portrait and 101 or small and 186 or 208,w-34,58,reason and navy or green,not reason and function() order("Research",tech) end,19)
+   local reason=p.tech[row[1]] and "Researched" or need and "Needs "..need or cost>p.gold and "Need "..cost.." gold"
+   button(d,"Research",reason or "Research  "..cost.." gold",17,portrait and 101 or small and 186 or 208,w-34,58,reason and navy or green,not reason and function() order("Research",tech) end,19)
   end
-  label(d,"★ "..p.stars.."   •   Costs increase with each city.",12,portrait and 164 or small and 246 or 271,w-24,51,14,gold)
+  label(d,"Gold "..p.gold.."   •   Costs increase with each city.",12,portrait and 164 or small and 246 or 271,w-24,51,14,gold)
  elseif modal=="Mythology" then
   local box=modalBox("Emberwing",362,314)
   local city=s.tiles[s.teams[1].home].city
@@ -522,7 +522,7 @@ overlay=function()
    local line=stroke(b,color,3)
    b.MouseEnter:Connect(function() line.Thickness=5 end) b.MouseLeave:Connect(function() line.Thickness=3 end)
    local coin=rect(b,"Coin",75,15,68,68,color,35)
-   label(coin,j==1 and (r[1]=="Guard" and "◆" or "★") or "+"..r[2],0,0,68,68,35,navy)
+   label(coin,j==1 and (r[1]=="Guard" and "◆" or "G") or "+"..r[2],0,0,68,68,35,navy)
    label(b,"+"..r[2].." "..R.Labels[r[1]],0,89,218,34,22,color)
    label(b,r[1]=="food" and r[2]==5 and "Add five food to your reserve" or r[3],14,126,190,52,14,muted)
   end
@@ -536,7 +536,7 @@ overlay=function()
    if k==1 then stroke(row,orange,2) end
    pill(row,"Number","#"..rank,13,15,42,42,16,k==1 and orange or navy)
    label(row,t.name,66,8,225,29,18,hex(t.color):Lerp(hex(white),.40):ToHex()).TextXAlignment=Enum.TextXAlignment.Left
-   label(row,(k==1 or p.met[k] or done) and "1 city" or "Not met yet • First contact gives +15 ★",66,37,310,24,13,muted).TextXAlignment=Enum.TextXAlignment.Left
+   label(row,(k==1 or p.met[k] or done) and "1 city" or "Not met yet • First contact gives +15 gold",66,37,310,24,13,muted).TextXAlignment=Enum.TextXAlignment.Left
    label(row,tostring(t.score),381,9,94,54,21)
    if k~=1 and p.met[k] and p.tech.Strategy and not done then
     local active=p.peace[k]>=s.turn
@@ -551,7 +551,7 @@ overlay=function()
   end
  else
   local box=modalBox(modal,modal=="Settings" and 356 or 412,modal=="Settings" and 321 or 275)
-  local copy={["How to play"]="Pick an orange Warrior and tap a blue dot. Tap a red target to fight. Drag the map to pan.\n\nSpend stars on the Tech Tree. Tap a field to build or a city plate to train. Food grows cities. Earn the highest score in 30 turns.",
+  local copy={["How to play"]="Pick an orange Warrior and tap a blue dot. Tap a red target to fight. Drag the map to pan.\n\nSpend gold on the Tech Tree. Tap a field to build or a city plate to train. Food grows cities. Earn the highest score in 30 turns.",
    Multiplayer="Cloudmarch is a solo campaign against three rival tribes. Online play is unavailable.",
    ["High Score"]="Best campaign this session\n\n"..best.." points",About="CLOUDMARCH\n\nCloudmarch R4  •  Highland campaign\nFour tribes. Thirty turns. One sky.",
    Resume="No campaign in progress. Choose New Game to begin."}
@@ -708,7 +708,7 @@ listen(input.InputChanged,function(io)
  for _,name in ipairs({"Sawmill","Farm","Windmill","Mine","Lumber Hut"}) do
   if R.canBuild(s,i,name) then
    local b=R.Improvements[name]
-   hint=pill(hud,"Tip","Build "..name.." / "..(s.teams[1].tech[b[2]] and b[3].." ★" or "Needs "..b[2]),math.clamp(p.X-128,0,W-256),p.Y-43,256,30,12).Parent break
+   hint=pill(hud,"Tip","Build "..name.." / "..(s.teams[1].tech[b[2]] and b[3].." gold" or "Needs "..b[2]),math.clamp(p.X-128,0,W-256),p.Y-43,256,30,12).Parent break
   end
  end
 end)

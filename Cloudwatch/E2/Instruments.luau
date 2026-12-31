@@ -64,6 +64,7 @@ local function icon(p,i)
  end
  return root
 end
+M.icon=icon
 function M.setup(top,panel,objective,head)
  for _,p in {top,panel} do
   p.Edge.Thickness=2.6

@@ -8,10 +8,10 @@ Mira owns Islands 1 and 2. The acknowledged Island 2 victory opens Sky Harbor. T
 
 | Screen | Entry | Primary action | Return |
 |---|---|---|---|
-| Harbor | Campaign victory or main menu | Play selects the mode. Continue immediately resumes the island. | Back skips arrival |
+| Harbor | Campaign victory or main menu | New game selects the mode. Continue immediately resumes the island. | Back skips arrival |
 | Campaign | Harbor rail | Island orders, overview, research or island route | Campaign Menu → Main menu |
-| Play | Harbor rail | Islands, Dominion or Sandbox | Back to harbor |
-| Rules | Dominion or Sandbox | Cycle values and start match or join queue | Back to Play |
+| New game | Harbor rail | Dominion, Sandbox or Dominion practice | Back to harbor |
+| Rules | Dominion or Sandbox | Cycle values and start match or join queue | Back to New game |
 | World | Skirmish orders | Choose a region. Use Next troop or Keep to return. | Back to battlefield |
 | Leagues | Crest and rating | Ranks, top ten or rewards | Back to harbor |
 | Settings | Harbor rail | Motion, static scenery, quality, type, music and effects | Saves independently from combat |
@@ -24,7 +24,7 @@ Use the existing live camera. The reference pose is a 39° lens with elevation 0
 |---:|---|---|
 | 0–2250 ms | Approach from 23 studs through mist. Settle at max(65,109/aspect) studs on wide screens. | Remaining distance (1−t)³ |
 | 120 ms | Masthead and divider | Start −28 px, 440 ms Quint Out. Text opacity 0→1 in 320 ms. |
-| 383, 476, 569 ms | Play, Continue, Campaign | Same translation and opacity, 93 ms stagger |
+| 383, 476, 569 ms | Continue, New game, Campaign | Same translation and opacity, 93 ms stagger |
 | 680, 770 ms | Settings and Credits | Same easing |
 | 860 ms | Location badge | Same easing. Rating uses live data as soon as available. |
 | 0–12 s | Yaw ±0.089 rad over 12 s and pitch ±0.013 rad over 6 s | Sine with cursor follow 1−exp(−4Δt) |
@@ -58,7 +58,7 @@ CloudAudio preloads AudioPlayers asynchronously and keeps the same playheads as 
 ```luau
 -- Server receives just the selected preset and options.
 local rules = require(game.ReplicatedStorage.Fronts)
-local r = assert(rules.rules("Dominion", {Opponents="PvP"}))
+local r = assert(rules.rules("Dominion", {Opponents="PvP",Size=60}))
 local model = rules.new(r, 371)
 local playerOne = rules.view(model, 1)
 -- Only the server holds the unrevealed map. Pass the individual view over the remote.
@@ -78,7 +78,7 @@ The [controller](../E2/Compass.luau) owns one Skyport ScreenGui per session. Whi
 | 0–399 | Driftwood | III → II → I, pennant and protection |
 | 400–799 | Bronze | III → II → I, +5% gold and wood |
 | 800–1,399 | Slate | III → II → I, market and harbor trim |
-| 1,400–1,999 | Sunbrass | III → II → I, +10% stars and gilt roof |
+| 1,400–1,999 | Sunbrass | III → II → I, +10% gold and gilt roof |
 | 2,000–2,599 | Prism | III → II → I, crystal beam and extra motes |
 | 2,600–3,199 | Vanguard | III → II → I, outpost crest and seasonal crate counter |
 | 3,200–3,999 | Sovereign | III → II → I, animated banner and global honors |

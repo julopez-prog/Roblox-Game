@@ -16,9 +16,9 @@ end
 local function fresh(mini)
  local s=Old.new()
  s.schema=2 s.seed=1755 s.mini=mini
- s.ore=0 s.metal=0 s.diamonds=0 s.mythos=0 s.logiae=0
+ s.ore=0 s.diamonds=0 s.mythos=0 s.logiae=0
  s.stonekeeper=false s.smith=false s.hall=1 s.plots={} s.queues={} s.frame=0
- s.population=5 s.food=0 s.stars=2 s.shortage=0 s.cargo={} s.tasks={} s.tech={} s.study=""
+ s.population=5 s.food=0 s.shortage=0 s.cargo={} s.tasks={} s.tech={} s.study=""
  s.seam=0 s.diamondBin=0 s.attempts=0 s.found=false s.ridge=0 s.remaining=4 s.rail=false
  s.auto=false s.log={} s.searchResult=""
  if mini then s.battle=Reach.start() s.village="Lantern Reach" s.seed=3883 end
@@ -50,7 +50,31 @@ function W.open(record,mini,seed)
     end
    end
   end
+  -- Convert old inventory, pending deliveries and refunds once, without mutating the save.
+  if record.metal~=nil then
+   record=copy(record)
+   local function exchange(wallet)
+    if wallet and wallet.metal~=nil then
+     wallet.gold=(wallet.gold or 0)+wallet.metal
+     wallet.metal=nil
+    end
+   end
+   exchange(record) exchange(record.cargo)
+   for _,row in record.queues do exchange(row.cost) end
+   local pending=record.tasks.metal
+   if pending then record.gold+=pending.qty record.tasks.metal=nil end
+   if record.route and record.route.region then
+    local lines=record.route.region.lines
+    lines.gold=lines.metal or lines.gold lines.metal=nil
+   end
+  end
   assert(record.mini==mini and W.valid(record),"Unsupported save")
+  if record.stars~=nil then
+   -- Convert a private copy, including on retries against the same old value.
+   record=table.clone(record)
+   record.gold+=record.stars
+   record.stars=nil
+  end
   if record.battle and record.battle.keep then
    local board=assert(G.upgrade(record.battle),"World version mismatch")
    if board~=record.battle then record=table.clone(record) record.battle=board end
@@ -138,7 +162,8 @@ function W.valid(s)
  if s.study~="" and not B.tech[s.study] then return false end
  if type(s.village)~="string" or type(s.searchResult)~="string" or not whole(s.shortage) then return false end
  for _,t in s.tasks do if not whole(t.left) or t.left==0 or not whole(t.qty) then return false end end
- for _,b in s.plots do if not B.plan[b.kind] or not whole(b.slot) or b.slot<1 or b.slot>20 or not whole(b.rot) or b.rot>3 then return false end end
+ if s.storageLevel and (not whole(s.storageLevel) or s.storageLevel<1 or s.storageLevel>3) then return false end
+ for _,b in s.plots do if b.level and (not whole(b.level) or b.level<1 or b.level>3) or not B.plan[b.kind] or not whole(b.slot) or b.slot<1 or b.slot>20 or not whole(b.rot) or b.rot>3 then return false end end
  if s.ascents~=nil and not whole(s.ascents) then return false end
  if s.crest~=nil and (not whole(s.crest) or s.crest<1 or s.crest>3) then return false end
  if s.book~=nil and type(s.book)~="table" then return false end
@@ -161,6 +186,12 @@ function W.valid(s)
   if b.field then
    local f=b.field
    if type(f)~="table" or not whole(f.crop) or f.crop>15 then return false end
+   if f.levels then
+    if type(f.levels)~="table" then return false end
+    for key,lv in f.levels do
+     if not Reach.improvement(b,tonumber(key)) or not whole(lv) or lv<1 or lv>3 then return false end
+    end
+   end
    for _,k in {"sites","crew","walls","targets","reserved","uses"} do if type(f[k])~="table" then return false end end
    local function tile(i) return whole(i) and i>0 and i<=4096 end
    local occupied={}
@@ -243,10 +274,9 @@ local function settle(s,roll,away)
  if s.battle and s.battle.sites then
   if Reach.available(s.battle,6) then
    if s.battle.field then
-    local f=s.battle.field f.crop=math.min(15,f.crop+5+food) food=0
+    local f=s.battle.field f.crop=math.min(15,f.crop+5+food+(Reach.level(s.battle,6)-1)*2) food=0
    else food+=5 end
   end
-  s.stars=math.min(8,(s.stars or 2)+1)
  end
  if s.era==3 then food+=1 end
  if not away and s.era==2 and Reach.round(s)==5 and s.pit>0 then
@@ -255,6 +285,12 @@ local function settle(s,roll,away)
  s.shortage=math.max(0,s.population-s.food-food)
  s.food=math.max(0,s.food+food-s.population)
  if s.food>=4 then s.food-=4 s.population+=1 log("Population grew to "..s.population,"District") end
+ local income=0
+ for _,lot in s.plots do
+  if lot.kind~="Store" then income+=(lot.level or 1)-1 end
+ end
+ if s.battle and Reach.available(s.battle,4) then income+=Reach.level(s.battle,4)-1 end
+ if income>0 then s.gold+=income log("District · +"..income.." gold","Market") end
  local ore=B.count(s,"Ore")*(s.tech.Kiln and 4 or 3)
  if ore>0 then s.ore+=math.min(ore,B.limit(s,"ore")-s.ore) end
  if s.route and not away then
@@ -262,7 +298,7 @@ local function settle(s,roll,away)
   if received then log(received,"Palace") end
   M.produce(s,log)
  end
- for _,k in {"wood","stone","metal"} do
+ for _,k in {"wood","stone","gold"} do
   local t=s.tasks[k]
   if t then
    t.left-=1
@@ -270,10 +306,10 @@ local function settle(s,roll,away)
     local n=deliver(s,k,t.qty)
     s.tasks[k]=nil log("Delivered "..n.." "..k,k=="wood" and "Grove" or "District")
    end
-  elseif s.auto and not s.route and (not s.era or k=="metal") and not ((s.cargo[k] or 0)>0) then
+  elseif s.auto and not s.route and (not s.era or k=="gold") and not ((s.cargo[k] or 0)>0) then
    if k=="wood" and B.count(s,"Mill")>0 and s.wood<B.limit(s,k) then deliver(s,k,3)
    elseif k=="stone" and s.stonekeeper and s.stone<B.limit(s,k) then deliver(s,k,2)
-   elseif k=="metal" and B.count(s,"Forge")>0 and s.ore>=2 and s.metal<B.limit(s,k) then s.ore-=2 deliver(s,k,2) end
+   elseif k=="gold" and B.count(s,"Forge")>0 and s.ore>=2 and s.gold<B.limit(s,k) then s.ore-=2 deliver(s,k,2) end
   end
  end
  local keep={}
@@ -345,7 +381,7 @@ function W.caravan(old,now,roll)
  if old.study~="" and s.study=="" then table.insert(done,old.study) end
  if #s.plots>#old.plots then table.insert(done,s.plots[#s.plots].kind) end
  if s.mine>old.mine then table.insert(done,"Mine "..s.mine) end
- for _,name in {"wood","gold","stone","metal","diamonds"} do
+ for _,name in {"wood","gold","stone","diamonds"} do
   if s[name]~=old[name] then table.insert(done,string.format("%+d %s",s[name]-old[name],name)) end
  end
  s.caravan="Caravan · "..count..(count==1 and " shift" or " shifts").." · "..(#done>0 and table.concat(done," · ") or "See Journal")
@@ -360,11 +396,30 @@ end
 local function apply(s,op,roll)
  local fields=op:split(":")
  local k,a,x,y=table.unpack(fields)
- local arity=S.ops[k] and S.ops[k][1] or A.ops[k] and A.ops[k][1] or ({Deposit=3,Withdraw=3,CrewIris=2,MoveScout=2,Machine=2,Place=4,HireJob=2,Train=3,Wall=3,Walk=3,Harvest=2,Ration=2,Reclaim=2,Raise=2,Name=2,Levy=2,Crest=2,Build=4,Study=2,Act=3,Cancel=2})[k] or 1
+ local arity=S.ops[k] and S.ops[k][1] or A.ops[k] and A.ops[k][1] or ({Deposit=3,Withdraw=3,CrewIris=2,MoveScout=2,Improve=2,Renovate=2,Machine=2,Place=4,HireJob=2,Train=3,Wall=3,Walk=3,Harvest=2,Ration=2,Reclaim=2,Raise=2,Name=2,Levy=2,Crest=2,Build=4,Study=2,Act=3,Cancel=2})[k] or 1
  if #fields~=arity or op:find("::") or op:sub(-1)==":" then return nil,"Malformed order" end
  local price=B.prices[k] or {}
  local function paid()
   B.change(s,price,-1)
+ end
+ if k=="AssistStudy" or k=="AssistCollect" then
+  local flag=k=="AssistStudy" and "studyOff" or "gatherOff"
+  s[flag]=not s[flag]
+  return (flag=="studyOff" and "Auto-research" or "Auto-collect")..(s[flag] and " off" or " on")
+ end
+ if k=="Renovate" then
+  for _,lot in s.plots do
+   if tostring(lot.slot)~=a or lot.frame then continue end
+   local level=lot.level or 1
+   if level>=3 then return nil,"Maximum level reached" end
+   local key=level==1 and "Tools" or "Masonry"
+   if not s.tech[key] then return nil,"Research "..key.." first" end
+   if s.gold<level*4 then return nil,"Short "..(level*4-s.gold).." gold" end
+   s.gold-=level*4 lot.level=level+1
+   if lot.kind=="Store" then s.storageLevel=lot.level end
+   return B.plan[lot.kind][2].." · Level "..lot.level
+  end
+  return nil,"Choose a finished building"
  end
  if k=="Name" and s.era then
   local i=tonumber(a)
@@ -422,12 +477,12 @@ local function apply(s,op,roll)
   if not s.store then return nil,"Build a Storehouse at the Palace first" end
   s.route={stock=12,open=true,id=0}
   M.init(s)
-  if s.auto then s.route.region.lines.metal=true end
+  if s.auto then s.route.region.lines.gold=true end
   return "Iris joined · 6 of 12 wood reserved locally"
  end
  if M.pages[k] then return M.apply(s,k,a,x) end
  local f=s.battle and s.battle.field
- if k=="Place" or k=="Train" or k=="HireJob" or k=="Walk" or k=="Wall" or k=="Reap" then
+ if k=="Improve" or k=="Place" or k=="Train" or k=="HireJob" or k=="Walk" or k=="Wall" or k=="Reap" then
   if not f then return nil,"Enter a campaign first" end
   return Reach.fieldOrder(s,k,a,x,y)
  end
@@ -457,6 +512,7 @@ local function apply(s,op,roll)
    if w.worked then return nil,"Work again next turn" end
    if j==3 then n=B.load(s) elseif j==5 then n=2+B.tier(s,5)+(s.tech.Masonry and 1 or 0) elseif j==2 then n=B.tier(s,2) end
    if kind~="Herd" then uses=3 end
+   if j==9 or j==14 then n+=Reach.level(s.battle,j)-1 end
    w.worked=true
    local reserved=W.reserved(s)[key] or 0
    n=math.min(n,B.limit(s,key)-s[key]-reserved)
@@ -467,8 +523,8 @@ local function apply(s,op,roll)
   end
   if kind=="Herd" then
    if not s.tech.Hunting then return nil,"Research Hunting first" end
-   if (s.stars or 2)<2 then return nil,"Need 2 stars. Earn 1 each turn." end
-   s.stars=(s.stars or 2)-2 s.population+=1
+   if s.gold<2 then return nil,"Hunt costs 2 gold. Collect "..(2-s.gold).." more from the mine." end
+   s.gold-=2 s.population+=1
   end
   if s[key]+n>B.limit(s,key) then return nil,"Make room for "..n.." "..key end
   s[key]+=n
@@ -502,10 +558,10 @@ local function apply(s,op,roll)
   local i=tonumber(a)
   if not i or i<2 or not B.works[i] then return nil,"Unknown trade" end
   if B.tier(s,i)>=3 then return nil,"Masterwork complete" end
-  if i==2 and s.seam<2 then return nil,"Excavate the seam first" end
-  if i==3 and s.worker=="" then return nil,"Hire a lumberjack" end
+  if i==2 and s.seam<2 and not (f and f.crew["2"]) then return nil,"Excavate the seam first" end
+  if i==3 and s.worker=="" and not (f and f.crew["3"]) then return nil,"Hire a lumberjack" end
   if i==4 and (not s.smith or B.count(s,"Forge")==0) then return nil,"Build a forge and hire a smith" end
-  if i==5 and not s.stonekeeper then return nil,"Hire a stonekeeper" end
+  if i==5 and not s.stonekeeper and not (f and f.crew["5"]) then return nil,"Hire a stonekeeper" end
   price=B.price(s,i)
   if B.short(s,price) then return nil,B.short(s,price) end
   paid() s.works=s.works or {} s.works[B.works[i]]=B.tier(s,i)+1
@@ -534,7 +590,7 @@ local function apply(s,op,roll)
   return ({Hire="Lumberjack",Mason="Stonekeeper",Smith="Blacksmith"})[k].." hired / "..price.gold.." gold"
  end
  if k=="Gather" or k=="Quarry" or k=="Distant" or k=="Smelt" or k=="Saw" then
-  local resource=({Gather="wood",Quarry="stone",Distant="stone",Smelt="metal",Saw="wood"})[k]
+  local resource=({Gather="wood",Quarry="stone",Distant="stone",Smelt="gold",Saw="wood"})[k]
   if s.route and s.auto and s.route.region.lines[resource] and not M.reason(s,resource) then return nil,"Switch to manual in Trade routes" end
   if s.tasks[resource] then return nil,"Worker already assigned" end
   if (s.cargo[resource] or 0)>0 or s[resource]>=B.limit(s,resource) then return nil,"Make space for "..resource end
@@ -724,8 +780,47 @@ function W.order(old,q,roll)
  if old.revision~=q.rev then return nil,"Village changed. Open the action again for its new price." end
  local s=copy(old)
  M.init(s)
+ -- Resolve unused, free worker actions before the turn resets. Paid hunts
+ -- and orders that need travel always remain the player's choice.
+ local function gather(site)
+  local offer=W.offer(s,site)
+  if not offer or not W.instant(s,offer.op) then return end
+  local reward=apply(s,offer.op,roll)
+  if reward then
+   -- Each cart still uses its normal capacity. Empty the remaining carts
+   -- in the same transaction so higher mine levels never require extra taps.
+   if site==1 then
+    local total=offer.amount
+    while s.pit>0 do
+     local before=s.pit
+     if not apply(s,"Collect",roll) or s.pit>=before then break end
+     total+=before-s.pit
+    end
+    reward="Mine · +"..total.." gold"
+   end
+   note(s,reward,Reach.facilities[site])
+   s.progress=s.progress or {}
+   if site==3 then s.progress.delivery=true elseif site==1 then s.progress.cart=true end
+  end
+ end
+ if q.op=="End" and not s.gatherOff and (s.era or 0)>=3 and s.battle and s.battle.field then
+  for _,site in {3,5,2,14} do gather(site) end
+ end
  local msg,err=apply(s,q.op,roll)
  if not msg then return nil,err end
+ if not s.gatherOff and (q.op=="End" or q.op=="Restart" or q.op=="AssistCollect") and (s.era or 0)>=3 and s.battle and s.battle.field then
+  gather(1) gather(6)
+ end
+ -- Scripted Island 1/2 interactions own their resources. Never auto-spend rare currency.
+ if q.op=="End" and (s.era or 0)>=3 and s.battle.field and not s.studyOff and old.study=="" and s.battle.result=="" then
+  for _,def in B.studies do
+   local price=def[3]
+   if not s.tech[def[1]] and price.gold and not price.diamonds and s.gold>=price.gold+4 and apply(s,"Study:"..def[1],roll) then
+    local notice="Auto-research · "..def[2].." · "..price.gold.." gold"
+    note(s,notice,"Study") msg=msg.." · "..notice break
+   end
+  end
+ end
  s.revision+=1
  recordFinds(s)
  Reach.update(s)

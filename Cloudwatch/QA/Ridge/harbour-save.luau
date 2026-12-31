@@ -6,7 +6,7 @@ local scope="Probe"..p
 local season=L.season()
 local profile=ds:GetDataStore("SkyLedger_1",scope)
 local order=ds:GetOrderedDataStore("SkyRatings_1",scope.."_"..season)
-local function settle(t) return L.settle(t,season,"TestWin",true,false,{gold=20,wood=20,stars=10}) end
+local function settle(t) return L.settle(t,season,"TestWin",true,false,{gold=20,wood=20}) end
 profile:UpdateAsync("1",settle)
 local saved=profile:UpdateAsync("1",settle)
 order:SetAsync("1",saved.score)

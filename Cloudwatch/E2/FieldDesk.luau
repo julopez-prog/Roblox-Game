@@ -58,8 +58,8 @@ function D.menu(ui,advice,nav,cmd,add,icon)
  elseif p=="Airpower" then
   local q=c.charge
   advice("Air & rail",q and ("Rail → "..q.x..","..q.y..(s.auto and " · move by T"..(q.due-1) or " · power off")) or "A working grid powers the field, tower and rail.")
-  if not c.air then order("Airstrip","Airfield","16 stone · 12 metal","Enables jet sorties while powered.","Kestrel") end
-  if not c.tower then order("Tower","Air tower","4 stone · 2 metal","Enables interceptors while powered.","SignalTower") end
+  if not c.air then order("Airstrip","Airfield","16 stone · 12 gold","Enables jet sorties while powered.","Kestrel") end
+  if not c.tower then order("Tower","Air tower","4 stone · 2 gold","Enables interceptors while powered.","SignalTower") end
   if not q then order("AimRail","Mark line","8 damage","Requires assembled rail. The enemy can move before discharge.","RailBattery") end
   tab("Lines","Power grid",s.auto and "On" or "Off","Arc2")
   tab("Enlist","Recruit","Air crews","Kestrel")
@@ -73,7 +73,7 @@ function D.menu(ui,advice,nav,cmd,add,icon)
  elseif p=="Dossier" then
   local name=ui.class or "Warrior" local r=A.roles[name]
   local _,why=W.preview(s,"Book:"..name)
-  local price=r[7].." gold"..(r[10] and " + "..r[10].." metal" or "")
+  local price=(r[7]+(r[10] or 0)).." gold"
   advice(name.." · "..r[6].." slots",r[1].." HP · ATK "..r[2].." / DEF "..r[3].." · Move "..r[4].." · Range "..r[5]..". "..(why or "Ready T"..(s.turn+1).." · acts T"..(s.turn+2)))
   if name~="Guard" then order("Book:"..name,"Book "..name,price,"Reserve "..r[6].." of "..free.." free slots. Train one turn. Cancel before End turn for a full refund.",r[9]) end
   tab("Fortify","Outpost",free.." slots free","Outpost")

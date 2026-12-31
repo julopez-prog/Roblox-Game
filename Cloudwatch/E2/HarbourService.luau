@@ -61,7 +61,7 @@ function H.start(trial,offline)
    profiles[p]=a
   end
   return {score=a.score,peak=a.peak,tier=tier,division=div,rank=rank,top=list and list.rows,season=season,
-   games=a.games,wins=a.wins,gold=a.gold,wood=a.wood,stars=a.stars,crates=a.crates,laurels=a.laurels,offline=not ds}
+   games=a.games,wins=a.wins,gold=a.gold,wood=a.wood,crates=a.crates,laurels=a.laurels,offline=not ds}
  end
  local saving=0
  local function settle(gameState)
@@ -71,7 +71,7 @@ function H.start(trial,offline)
   if not m.r.ranked then return end
   for k,p in gameState.humans do
    local key=tostring(p.UserId)
-   local loot={gold=20,wood=20,stars=10}
+   local loot={gold=20,wood=20}
    local season=gameState.season
    gameState.receipts[p]="Saving result…"
    saving+=1
@@ -100,8 +100,8 @@ function H.start(trial,offline)
   m.due=m.r.Clock>0 and now()+m.r.Clock or nil
   if m.r.Bots>0 and m.k~=1 then m.due=now()+(m.r.Speed=="Fast" and .08 or .64) end
  end
- local function start(r,a,b)
-  local m=F.new(r,math.random(1,1000000))
+ local function start(r,a,b,lesson)
+  local m=F.new(r,math.random(1,1000000),lesson)
   local g={model=m,humans={a,b},season=L.season(),id=game:GetService("HttpService"):GenerateGUID(false),receipts={}}
   matches[a]=g
   if b then matches[b]=g end
@@ -133,7 +133,7 @@ function H.start(trial,offline)
      clear(other)
      if math.random(2)==1 then start(r,other,p) else start(r,p,other) end
     else queue[key]=p queueKeys[p]=key end
-   else start(r,p) end
+   else start(r,p,nil,a.lesson==true) end
   end
   local g=matches[p]
   if not g then return queueKeys[p] and {waiting=true} or {closed=true} end

@@ -972,7 +972,7 @@
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21" fill="#FFD487" x="460" y="322.35" text-anchor="middle">Port detour</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#FFF2D6" x="460" y="351.6" text-anchor="middle">2 extra turns</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="21" fill="#FFD487" x="740" y="322.35" text-anchor="middle">Forge</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#FFF2D6" x="740" y="351.6" text-anchor="middle">2 ore → 2 metal</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#FFF2D6" x="740" y="351.6" text-anchor="middle">2 ore → 2 gold</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#FFD487" x="460" y="426.3" text-anchor="middle">Dispatch   /   6 wood held for Iris</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="#95E6CF" x="460" y="454.6" text-anchor="middle">Automatic orders pause at a closed bridge or a full Storehouse.</text>
 </svg>

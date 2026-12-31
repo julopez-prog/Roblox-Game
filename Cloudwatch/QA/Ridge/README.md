@@ -1,10 +1,19 @@
+# Field guide · Studio checks
+
+[Current test record](Guide.json) · [Research wheel](Screens/StudyGuide.jpg) · [Military base](Screens/Base8.jpg) · [Movement](Screens/Move8.jpg)
+
+* The five interactive runs cover Dominion, Sandbox and an Island save. A second series of five starts ran the rule tests on the final build. The server used an isolated Studio DataStore and uncached reads. Check `preferences` for the before and after save, and `finalSuites` for the five loads of revision 7.
+* In a local test copy, run [the terrain sweep](harbour-sweep6.luau) and expect 1,212,500 tiles across 1,000 seeds. Run [match rules](harbour-rules6.luau), [campaign features](features.luau), [siege checks](siege-rules.luau) and [the island regression tests](../../E2/StudioChecks.luau) in Studio. Keep trial attributes unset in the release.
+* The [two-client harness](harbour-twoClient.luau) uses the [test server](harbour-twoServer.luau) in an offline copy. The default test is 60 × 60. To repeat on a smaller board set both Size values and the expected village count to 15 and 5, 20 and 6, or 25 and 12. Each client checks auto-collection, moves a Guard and upgrades the mine. The second side concedes. The clients check a protected loss and a 40-point win.
+* Run `uv run --with zstandard --with pillow python Cloudwatch/QA/Ridge/verify.py` from the repository with FFmpeg installed. It decodes the saved place and checks scripts against source files and Studio fingerprints. Earlier records below describe older builds.
+
 ## E5 · Defense and reconstruction
 
 ## Twelve villages and Sky Harbor
 
 - [Test record](Harbour.json) lists five Studio runs on the connected test place, one two-player local Studio test, an uncached save probe and 1,000 generation checks. The campaign fixture starts at the end of Island 2. Each server test uses a separate test scope from production. Keep `Trial` and `TestSeed` unset for normal use.
-- In an isolated copy, run [the terrain sweep](harbour-sweep6.luau) in Edit and read the attributes on ServerStorage.BiomeCheck. The sweep should report PASS, 1,000 seeds, all seven classes and 4,536,000 cells. The [rules exercise](harbour-rules6.luau) runs on the test server and keeps fixtures in memory.
-- For the multiplayer exercise use the offline Studio place. Temporarily install [the server harness](harbour-twoServer.luau) and [the client harness](harbour-twoClient.luau) as Script and LocalScript under ServerScriptService and StarterPlayerScripts respectively. Drive StudioTestService with ExecuteMultiplayerTestAsync(2, "Cloudmarch QA") from plugin context. Remove both before saving. The test pairs two simulated clients, moves both guards, collects and upgrades both mines and verifies the win and protected loss. The [rating probe](harbour-save.luau) separately checks duplicate-safe settlement against test DataStores.
+- In an isolated copy, run [the terrain sweep](harbour-sweep6.luau) in Edit and read the attributes on ServerStorage.BiomeCheck. The earlier release tested 4,536,000 cells. The [rules exercise](harbour-rules6.luau) runs on the test server and keeps fixtures in memory.
+- For the multiplayer exercise use the offline Studio place. Temporarily install [the server harness](harbour-twoServer.luau) and [the client harness](harbour-twoClient.luau) as Script and LocalScript under ServerScriptService and StarterPlayerScripts respectively. Drive StudioTestService with ExecuteMultiplayerTestAsync(2, "Cloudmarch QA") from plugin context. Remove both before saving. The test pairs two simulated clients, moves both guards, checks automatic collection and upgrades both mines and verifies the win and protected loss. The [rating probe](harbour-save.luau) separately checks duplicate-safe settlement against test DataStores.
 - [Source and place verifier](verify.py) decodes the saved binary before comparing scripts, model archives and historical evidence. Archived E5 and earlier sessions are retained separately from the new test runs. The local Figma import is exercised by Interface/check.cjs against a mock document.
 
 

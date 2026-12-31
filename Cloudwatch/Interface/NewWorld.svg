@@ -1204,15 +1204,15 @@
 </g>
 <rect x="92" y="409" width="344" height="66" rx="10" fill="#344C53" stroke="#B99259" stroke-width="1.8"/>
 <rect x="484" y="409" width="344" height="66" rx="10" fill="#FFD487" stroke="#B99259" stroke-width="1.8"/>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" fill="#FFD487" x="460" y="58.4" text-anchor="middle">WORLD   /   12 VILLAGES</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="17" fill="#95E6CF" x="460" y="101.95" text-anchor="middle">72 × 72   /   12 villages   /   100 turns</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" fill="#FFD487" x="460" y="58.4" text-anchor="middle">WORLD   /   TINY</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="17" fill="#95E6CF" x="460" y="101.95" text-anchor="middle">Tiny   /   15 × 15   /   5 villages   /   100 turns</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#FFD487" x="181" y="292.3" text-anchor="middle">Gold mine · Lv 2</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="181" y="321.25" text-anchor="middle">4 gold per turn</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#FFD487" x="460" y="292.3" text-anchor="middle">Crossing</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="460" y="321.25" text-anchor="middle">Reach the east bank</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#FFD487" x="739" y="292.3" text-anchor="middle">Rock extractor</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="739" y="321.25" text-anchor="middle">2 stone per turn</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="460" y="379.25" text-anchor="middle">Move a troop onto a palace to capture its village and workshops.</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="460" y="379.25" text-anchor="middle">Break the palace, then occupy the ruins to claim the village.</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#95E6CF" x="264" y="448.3" text-anchor="middle">World</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#14222C" x="656" y="448.3" text-anchor="middle">End turn</text>
 </svg>

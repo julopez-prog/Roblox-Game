@@ -160,7 +160,7 @@ function S.render(self,s,opts,tag)
   if slot==13 then continue end
   local kind,_,lot=T.land(s,id)
   local pos=point(id)+v(0,.1,0)
-  if kind=="Building" then self:lot(lot,pos)
+  if kind=="Building" then self:lot(lot,pos) if not chosen then tag(id,pos+v(0,1.65,0),B.plan[lot.kind][2],"owned",1.32) end
   elseif kind=="Work" then self:lot({slot=slot,frame=true},pos)
   elseif opts.kind and slot==opts.slot then self:lot({slot=slot,kind=opts.kind,rot=opts.rot,preview=true},pos)
   elseif kind=="Herd" then
@@ -266,16 +266,19 @@ function S.render(self,s,opts,tag)
  end
  for _,i in moves do
   local p=point(i)
-  shadow(fx,p+v(0,.47,0),1.17,"184255") shadow(fx,p+v(0,.514,0),.79,"95FFDC")
+  shadow(fx,p+v(0,.47,0),1.17,"193866") shadow(fx,p+v(0,.514,0),.79,"68CFFF")
   tag(i,p+v(0,.52,0),i==b.flag and not b.standard and (s.beaconPaid and "Secure" or "Beacon +4") or "",i==b.flag and not b.standard and "friend" or "move",1.69)
  end
  for n,u in b.army do
   if u.hp<=0 then continue end
   local p=point(u.i) local own=u.k==1
   local hit=not own and chosen and T.canHit(b,chosen,u.i)
+  if hit then
+   shadow(fx,p+v(0,.17,0),3.55,"218DFF")
+  end
   local band=own and (u.used and "93ABA9" or ({"FFD076","7AF2DF","DBABFF"})[s.crest or 1]) or T.colors[u.k]
   shadow(fx,p+v(0,.214,0),2.67,band) shadow(fx,p+v(0,.255,0),2.34,"244365")
-  local kind=own and (u.unit=="Warrior" and "SunwardGuard" or u.unit=="Archer" and "Longbow" or u.unit) or n==2 and T.bosses[s.era or 1] or u.unit
+  local kind=own and (T.models[table.find(T.allies,u.unit)] or "SunwardGuard") or n==2 and T.bosses[s.era or 1] or u.unit
   local unit=put(fx,kind,p+v(0,.39,0),u.used and .85 or own and .97 or 1.04,own and .18 or -.36,u.k)
   unit:SetAttribute("ArmyIndex",n)
   if own and n==1 then

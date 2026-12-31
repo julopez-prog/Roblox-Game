@@ -1,107 +1,12 @@
 -- Aster design tokens and live overlays. Components never hold game state.
 local M={}
 M.design=game:GetService("HttpService"):JSONDecode([==[{"name":"Crown Passage","palette":{"ink":"14222C","card":"223741","tile":"344C53","gold":"FFD487","mint":"95E6CF","paper":"FFF2D6","line":"B99259","faint":"CBD6C9"},"waypoints":[[0.126,0.61],[0.311,0.392],[0.5,0.61],[0.689,0.392],[0.874,0.61]],"names":["Fir Gate","Ember Steps","Reed Mirror","Glacier Run","Crownfall"],"bosses":["Watch captain","Firebrand","Marsh archer","Iron ram","Storm lord"],"trim":["FFD076","7AF2DF","DBABFF"],"standards":["Sun gold","Seaglass","Orchid"],"panels":[["Eras","THE SKY ROUTE","Secure five keeps"],["Crests","HOUSE STANDARDS","Choose your colours"],["Record","THE CAMPAIGN","Saffron"]],"instruments":{"bezel":"E3BD7C","shade":"644934","glass":"162731","key":"F6BF65","gauges":["TURN","GOLD","WOOD","STONE","DIAMONDS","MYTHOS","FOOD"],"ready":["FFCF55","E9A36B","BCCFE3","56EBED","BD246E","E17456"]}}]==])
+local Audio=require(script.Parent.CloudAudio)
 local V=require(script.Parent.Highlands)
 local B=require(script.Parent.VillageBook)
 local hex,off=Color3.fromHex,UDim2.fromOffset
 local gold,sky,pale,mid,ink="FFD477","87EFFF","FFF6DC","193651","102137"
-function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
- local self={}
- local layer=make(gui,"Frame","Observatory") layer.Visible=false
- local arrow=make(gui,"Frame","MiraPointer") arrow.ZIndex=12 arrow.Active=false
- local function edge(p,color,width)
-  outline(p,color) p.Edge.Thickness=width or 1
- end
- for i,col in {"FFF7CB","102137","FFD447"} do
-  local d=({4,3,0})[i]
-  for j=0,12 do
-   local seg=make(arrow,"Frame","Wing",col)
-   seg.ZIndex=i
-   bounds(seg,j*2-d,math.abs(j-6)*.12+j*1.12-d,3+2*d,29-2*j*1.12+2*d)
-   if i==3 and j<4 then
-    local cut=make(arrow,"Frame","Notch","102137")
-    cut.ZIndex=4 bounds(cut,j*2,8+j*1.6,2,14-j*3.2)
-   end
-  end
- end
- arrow.Size=off(28,30) arrow.Visible=false
- local scale=make(arrow,"UIScale","Device")
- local gs=game:GetService("GuiService")
- local input=game:GetService("UserInputService")
- local key,elapsed,idle=nil,0,0
- function self:aim(o)
-  self.owner=o
-  local name=o and (o.Name..ui.page..ui.s.revision)
-  if key~=name then key=name elapsed=0 idle=0 self.reminded=false end
-  arrow.Visible=false
- end
- function self:tick(dt,blocked)
-  local o=self.owner
-  if blocked or ui.busy or not o or not o.Parent or not o.Visible or ui.pref.paused or ui.pref.skip or (layer.Visible and ui.page~="Research") then arrow.Visible=false return end
-  local p=o.AbsolutePosition-gui.AbsolutePosition
-  local size=o.AbsoluteSize
-  if o.Parent:IsA("ScrollingFrame") and (p.Y<o.Parent.AbsolutePosition.Y-gui.AbsolutePosition.Y-1 or p.Y+size.Y>o.Parent.AbsolutePosition.Y-gui.AbsolutePosition.Y+o.Parent.AbsoluteSize.Y+1) then arrow.Visible=false return end
-  elapsed+=dt idle+=dt
-  local amp=not ui.pref.still and elapsed<1.8 and 2*(1-math.cos(elapsed*math.pi/.45)) or 0
-  local z=input.PreferredInput==Enum.PreferredInput.Gamepad and 1.3 or input.TouchEnabled and 1.13 or 1
-  scale.Scale=z
-  local left=p.X>=52
-  local right=not left and p.Y<52
-  arrow.Rotation=left and 0 or right and 180 or 90
-  local x=left and (p.X-10-31*z+amp) or (p.X+size.X*.5-14*z)
-  local y=left and (p.Y+size.Y*.5-15*z) or (p.Y-11-30*z+amp)
-  if right then x=p.X+size.X+8-amp y=p.Y+size.Y*.5-15*z end
-  x=math.clamp(x,1,math.max(1,gui.AbsoluteSize.X-30*z))
-  y=math.clamp(y,1,math.max(1,gui.AbsoluteSize.Y-32*z))
-  arrow.Position=off(x,y) arrow.Visible=true
-  if idle>=10 and o:FindFirstChild("Edge") then o.Edge.Thickness=2 end
-  if idle>=15 and not self.reminded and ui.page=="Lesson" then
-   self.reminded=true if ui.step then gui.Receipt.Text="Mira · "..(ui.correction or ui.step.msg) end
-  end
- end
- local function plate(parent,id,x,y,w,h,c,r,border)
-  local p=make(parent,"Frame",id,c,r) bounds(p,x,y,w,h)
-  if border then edge(p,border,1.5) end return p
- end
- local function title(parent,str,x,y,w,h,size,color)
-  local t=text(parent,"Text",str,size,color or pale)
-  bounds(t,x,y,w,h) return t
- end
- local function starfield()
-  local skybox=gui.Sky
-  local rand=Random.new(335)
-  for i=1,126 do
-   local n=i%11==0 and 4 or i%5==0 and 2 or 1
-   local a=make(skybox,"Frame","Star",i%7==0 and "C1A3FD" or "A5D6FA")
-   a.Size=off(n,n) a.Rotation=45 a.Position=UDim2.fromScale(rand:NextNumber(),rand:NextNumber())
-   a.BackgroundTransparency=rand:NextNumber(.07,.62)
-  end
-  for i=1,4 do
-   local a=make(skybox,"Frame","Orbit",nil,1000)
-   a.Size=UDim2.fromScale(.49,.19) a.Rotation=i%2==0 and 34 or -27
-   a.Position=UDim2.fromScale(i<=2 and -.2 or .72,i%2==0 and .22 or .68)
-   edge(a,i%2==0 and "9B66CC" or "69DCE8") a.Edge.Transparency=.67
-  end
- end
- starfield()
- local function medallion(host,key,x,y,d,tint,hidden)
-  local rim=plate(host,"Medal",x-d/2,y-d/2,d,d,"12253D",999,tint)
-  gradient(rim,"E4FFFF","5F749E")
-  local a=make(rim,"ViewportFrame","Miniature") a.Size=UDim2.fromScale(1,1)
-  local cam=Instance.new("Camera",a) cam.FieldOfView=33 a.CurrentCamera=cam
-  a.Ambient=hex("B7C6DD") a.LightColor=hex("FFF8DE") a.LightDirection=Vector3.new(-.54,-.88,-.51)
-  local m=V.place(a,key,Vector3.zero,"FF813A",.04,"Focus")
-  if hidden then
-   a.Ambient=hex("14222C") a.LightColor=hex("0C1821")
-   for _,o in m:GetDescendants() do if o:IsA("BasePart") then o.Color=hex("788695") o.Material=Enum.Material.Slate end end
-  end
-  local r,sz=m:GetBoundingBox()
-  cam.CFrame=CFrame.lookAt(r.Position+Vector3.new(.48,.59,1).Unit*math.max(sz.X,sz.Y,sz.Z)*2.48,r.Position)
- end
- function self:portrait(o,key,locked)
-  medallion(o,key,21,26,34,locked and "708095" or gold,locked)
- end
- local function showWheel(host,w,h,items)
+ function M.wheel(host,w,h,items,ui,plate,make,title,gradient,button,bounds,medallion,self)
   local s=ui.s
   local branches={
    {"Hunting","Riding","Drill","Wind","Mail","Ballista"},
@@ -169,22 +74,123 @@ function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
    local cap=plate(o,"Caption",0,42,92,30,selected and "815220" or "122539",6,c)
    local label=title(cap,({Mechanization="Machinery",Resonance="Resonance",Automatic="Auto mill"})[key] or it.t,0,0,92,15,12,pale)
    label.TextWrapped=false
-   local price=def[3].gold and def[3].gold.." G"..(def[3].metal and " + metal" or def[3].diamonds and " + diamond" or "") or "Diamonds + ruby"
+   local price=it.price or def[3].gold and def[3].gold.." G"..(def[3].diamonds and " + diamond" or "") or "Diamonds + ruby"
    title(cap,s.tech[key] and "Known" or s.study==key and "Studying" or locked and "Locked" or price,0,14,92,15,11,c)
    if selected then fx,fy=(W-D*scale)/2+x*scale,(H-D*scale)/2+y*scale end
   end
   pane.ScrollingEnabled=not ui.step
   pane.CanvasPosition=Vector2.new(math.clamp(fx-w/2,0,W-w),math.clamp(fy-(h-44)/2,0,H-h+44))
   local strip=plate(host,"Ribbon",0,0,w,43,ink,5,"528999")
-  local back=button(strip,"Close","‹ Back",function() ui:back() end,mid)
+  local back=button(strip,ui.match and "Back" or "Close","‹ Back",function() ui:back() end,mid)
   bounds(back,5,3,78,36)
   local line=ui.studyFocus and B.tech[ui.studyFocus]
-  local prompt=ui.step and ("Mira · "..(ui.correction or ui.step.msg))
+  local prompt=ui.message or ui.step and ("Mira · "..(ui.correction or ui.step.msg))
   local ribbon=title(strip,prompt or line and "RESEARCH   /   "..line[2] or "RESEARCH   /   30 studies",84,0,w-88,43,w<470 and 13 or 17,gold)
   if prompt then
    ribbon.TextWrapped=true ribbon.TextScaled=true
    local constraint=Instance.new("UITextSizeConstraint",ribbon) constraint.MaxTextSize=15
   end
+ end
+function M.bind(gui,make,text,button,outline,bounds,gradient,ui)
+ local self={}
+ local layer=make(gui,"Frame","Observatory") layer.Visible=false
+ local arrow=make(gui,"Frame","MiraPointer") arrow.ZIndex=12 arrow.Active=false
+ local function edge(p,color,width)
+  outline(p,color) p.Edge.Thickness=width or 1
+ end
+ for i,col in {"FFF7CB","102137","FFD447"} do
+  local d=({4,3,0})[i]
+  for j=0,12 do
+   local seg=make(arrow,"Frame","Wing",col)
+   seg.ZIndex=i
+   bounds(seg,j*2-d,math.abs(j-6)*.12+j*1.12-d,3+2*d,29-2*j*1.12+2*d)
+   if i==3 and j<4 then
+    local cut=make(arrow,"Frame","Notch","102137")
+    cut.ZIndex=4 bounds(cut,j*2,8+j*1.6,2,14-j*3.2)
+   end
+  end
+ end
+ arrow.Size=off(28,30) arrow.Visible=false
+ local scale=make(arrow,"UIScale","Device")
+ local gs=game:GetService("GuiService")
+ local input=game:GetService("UserInputService")
+ local key,elapsed,idle=nil,0,0
+ function self:remind() elapsed=0 idle=0 self.reminded=false end
+ function self:aim(o)
+  self.owner=o
+  local name=o and (o.Name..ui.page..ui.s.revision)
+  if key~=name then key=name elapsed=0 idle=0 self.reminded=false end
+  arrow.Visible=false
+ end
+ function self:tick(dt,blocked)
+  local o=self.owner
+  if blocked or ui.busy or not o or not o.Parent or not o.Visible or ui.pref.paused or ui.pref.skip or (layer.Visible and ui.page~="Research") then arrow.Visible=false return end
+  local p=o.AbsolutePosition-gui.AbsolutePosition
+  local size=o.AbsoluteSize
+  if o.Parent:IsA("ScrollingFrame") and (p.Y<o.Parent.AbsolutePosition.Y-gui.AbsolutePosition.Y-1 or p.Y+size.Y>o.Parent.AbsolutePosition.Y-gui.AbsolutePosition.Y+o.Parent.AbsoluteSize.Y+1) then arrow.Visible=false return end
+  elapsed+=dt idle+=dt
+  local amp=not ui.pref.still and elapsed<1.8 and 2*(1-math.cos(elapsed*math.pi/.45)) or 0
+  local z=input.PreferredInput==Enum.PreferredInput.Gamepad and 1.3 or input.TouchEnabled and 1.13 or 1
+  scale.Scale=z
+  local left=p.X>=52
+  local right=not left and p.Y<52
+  arrow.Rotation=left and 0 or right and 180 or 90
+  local x=left and (p.X-10-31*z+amp) or (p.X+size.X*.5-14*z)
+  local y=left and (p.Y+size.Y*.5-15*z) or (p.Y-11-30*z+amp)
+  if right then x=p.X+size.X+8-amp y=p.Y+size.Y*.5-15*z end
+  x=math.clamp(x,1,math.max(1,gui.AbsoluteSize.X-30*z))
+  y=math.clamp(y,1,math.max(1,gui.AbsoluteSize.Y-32*z))
+  arrow.Position=off(x,y) arrow.Visible=true
+  if idle>=9 and o:FindFirstChild("Edge") then o.Edge.Thickness=2 end
+  if idle>=9 and not self.reminded and ui.step then
+   elapsed=0 Audio.cue("Reveal",.28)
+   self.reminded=true if ui.step then gui.Receipt.Text="Mira · "..(ui.correction or ui.step.msg) end
+  end
+ end
+ local function plate(parent,id,x,y,w,h,c,r,border)
+  local p=make(parent,"Frame",id,c,r) bounds(p,x,y,w,h)
+  if border then edge(p,border,1.5) end return p
+ end
+ local function title(parent,str,x,y,w,h,size,color)
+  local t=text(parent,"Text",str,size,color or pale)
+  bounds(t,x,y,w,h) return t
+ end
+ local function starfield()
+  local skybox=gui.Sky
+  local rand=Random.new(335)
+  for i=1,126 do
+   local n=i%11==0 and 4 or i%5==0 and 2 or 1
+   local a=make(skybox,"Frame","Star",i%7==0 and "C1A3FD" or "A5D6FA")
+   a.Size=off(n,n) a.Rotation=45 a.Position=UDim2.fromScale(rand:NextNumber(),rand:NextNumber())
+   a.BackgroundTransparency=rand:NextNumber(.07,.62)
+  end
+  for i=1,4 do
+   local a=make(skybox,"Frame","Orbit",nil,1000)
+   a.Size=UDim2.fromScale(.49,.19) a.Rotation=i%2==0 and 34 or -27
+   a.Position=UDim2.fromScale(i<=2 and -.2 or .72,i%2==0 and .22 or .68)
+   edge(a,i%2==0 and "9B66CC" or "69DCE8") a.Edge.Transparency=.67
+  end
+ end
+ starfield()
+ local function medallion(host,key,x,y,d,tint,hidden)
+  local rim=plate(host,"Medal",x-d/2,y-d/2,d,d,"12253D",999,tint)
+  gradient(rim,"E4FFFF","5F749E")
+  local a=make(rim,"ViewportFrame","Miniature") a.Size=UDim2.fromScale(1,1)
+  local cam=Instance.new("Camera",a) cam.FieldOfView=33 a.CurrentCamera=cam
+  a.Ambient=hex("B7C6DD") a.LightColor=hex("FFF8DE") a.LightDirection=Vector3.new(-.54,-.88,-.51)
+  local m=V.place(a,key,Vector3.zero,"FF813A",.04,"Focus")
+  if hidden then
+   a.Ambient=hex("14222C") a.LightColor=hex("0C1821")
+   for _,o in m:GetDescendants() do if o:IsA("BasePart") then o.Color=hex("788695") o.Material=Enum.Material.Slate end end
+  end
+  local r,sz=m:GetBoundingBox()
+  cam.CFrame=CFrame.lookAt(r.Position+Vector3.new(.48,.59,1).Unit*math.max(sz.X,sz.Y,sz.Z)*2.48,r.Position)
+ end
+ function self:portrait(o,key,locked)
+  medallion(o,key,21,26,34,locked and "708095" or gold,locked)
+ end
+ local function showWheel(host,w,h,items)
+  M.wheel(host,w,h,items,ui,plate,make,title,gradient,button,bounds,medallion,self)
  end
  local function cards(host,w,h,items,p)
   if h<186 or w<286 then return end

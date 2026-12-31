@@ -1,0 +1,837 @@
+{
+  "localPlaceSHA256": "1b61368c10425e2c8cb9723b4c1e67b41cd1e5b65ab9d8de1879a6127b493dba",
+  "localSources": {
+    "FieldHUD": "24552.1772854171",
+    "RangeStage": "4275.3532229791",
+    "WreckAtlas": "125836.290536349",
+    "Marchlands": "17613.3600756763",
+    "AtlasDesk": "21319.3897843796",
+    "RealmTests": "4106.97825470",
+    "Instruments": "6905.569032100",
+    "EventFXService": "12461.1762576500",
+    "Compass": "19937.1769767573",
+    "FieldArmy": "20353.538675194",
+    "GreyMist": "7835.3212637647",
+    "Fronts": "22673.1719764970",
+    "Expedition": "52590.834980898",
+    "MarchChart": "19605.3952105328",
+    "Labels": "3300.3757928427",
+    "VillageWorld": "40581.2980748865",
+    "Reach": "23042.3859222941",
+    "Orders": "65741.3887196398",
+    "Astrolabe": "17015.922765430",
+    "Starfield": "13617.1413377790",
+    "Islands": "14420.1444645112",
+    "VillageBook": "9328.3426496612",
+    "Gestures": "3775.1081494488",
+    "Siege": "14577.1508324338",
+    "SkyTerrain": "11918.1927582197",
+    "CloudAudio": "6581.1915045220",
+    "League": "2135.612918206",
+    "FrontierAtlas": "149024.1968624057",
+    "Helm": "5755.1977468494",
+    "Wayfinder": "5471.1396341343",
+    "CloudClient": "35973.93698840",
+    "HarbourService": "6851.4266246202",
+    "Realm": "12783.4022857170",
+    "AsterAtlas": "190532.2313362854",
+    "Bastion": "13188.2600746607",
+    "E2Server": "9076.2654996411",
+    "Skyline": "8457.739850700",
+    "FieldDesk": "10093.4188183160",
+    "Watershed": "7764.3017227235"
+  },
+  "connectedSources": {
+    "FieldHUD": "24552.1772854171",
+    "RangeStage": "4275.3532229791",
+    "WreckAtlas": "125836.290536349",
+    "Marchlands": "17613.3600756763",
+    "AtlasDesk": "21319.3897843796",
+    "RealmTests": "4106.97825470",
+    "Instruments": "6905.569032100",
+    "EventFXService": "12461.1762576500",
+    "Compass": "19937.1769767573",
+    "FieldArmy": "20353.538675194",
+    "GreyMist": "7835.3212637647",
+    "Fronts": "22673.1719764970",
+    "Expedition": "52590.834980898",
+    "MarchChart": "19605.3952105328",
+    "Labels": "3300.3757928427",
+    "VillageWorld": "40581.2980748865",
+    "Reach": "23042.3859222941",
+    "Orders": "65741.3887196398",
+    "Astrolabe": "17015.922765430",
+    "Starfield": "13617.1413377790",
+    "Islands": "14420.1444645112",
+    "VillageBook": "9328.3426496612",
+    "Gestures": "3775.1081494488",
+    "Siege": "14577.1508324338",
+    "SkyTerrain": "11918.1927582197",
+    "CloudAudio": "6581.1915045220",
+    "League": "2135.612918206",
+    "FrontierAtlas": "149024.1968624057",
+    "Helm": "5755.1977468494",
+    "Wayfinder": "5471.1396341343",
+    "CloudClient": "35973.93698840",
+    "HarbourService": "6851.4266246202",
+    "Realm": "12783.4022857170",
+    "AsterAtlas": "190532.2313362854",
+    "Bastion": "13188.2600746607",
+    "E2Server": "9076.2654996411",
+    "Skyline": "8457.739850700",
+    "FieldDesk": "10093.4188183160",
+    "Watershed": "7764.3017227235"
+  },
+  "afterTesting": {
+    "FieldHUD": "24552.1772854171",
+    "RangeStage": "4275.3532229791",
+    "WreckAtlas": "125836.290536349",
+    "Marchlands": "17613.3600756763",
+    "AtlasDesk": "21319.3897843796",
+    "RealmTests": "4106.97825470",
+    "Instruments": "6905.569032100",
+    "EventFXService": "12461.1762576500",
+    "Compass": "19937.1769767573",
+    "FieldArmy": "20353.538675194",
+    "GreyMist": "7835.3212637647",
+    "Fronts": "22673.1719764970",
+    "Expedition": "52590.834980898",
+    "MarchChart": "19605.3952105328",
+    "Labels": "3300.3757928427",
+    "VillageWorld": "40581.2980748865",
+    "Reach": "23042.3859222941",
+    "Orders": "65741.3887196398",
+    "Astrolabe": "17015.922765430",
+    "Starfield": "13617.1413377790",
+    "Islands": "14420.1444645112",
+    "VillageBook": "9328.3426496612",
+    "Gestures": "3775.1081494488",
+    "Siege": "14577.1508324338",
+    "SkyTerrain": "11918.1927582197",
+    "CloudAudio": "6581.1915045220",
+    "League": "2135.612918206",
+    "FrontierAtlas": "149024.1968624057",
+    "Helm": "5755.1977468494",
+    "Wayfinder": "5471.1396341343",
+    "CloudClient": "35973.93698840",
+    "HarbourService": "6851.4266246202",
+    "Realm": "12783.4022857170",
+    "AsterAtlas": "190532.2313362854",
+    "Bastion": "13188.2600746607",
+    "E2Server": "9076.2654996411",
+    "Skyline": "8457.739850700",
+    "FieldDesk": "10093.4188183160",
+    "Watershed": "7764.3017227235"
+  },
+  "terrain": {
+    "Seeds": 1000,
+    "Biomes": "68546,266779,191200,44494,28412,84358,528711",
+    "Worst": 0.028043500002240762,
+    "Time": 9.440573400002904,
+    "Outcome": "PASS",
+    "Tiles": 1212500
+  },
+  "rules": {
+    "upgrades": 40,
+    "sizes": {
+      "1": 15,
+      "2": 20,
+      "3": 25,
+      "4": 60
+    },
+    "captures": 4,
+    "invader": 3,
+    "invasionTurn": 11,
+    "actions": 273,
+    "checks": 738
+  },
+  "classic": 80,
+  "campaign": {
+    "trades": 5,
+    "studies": 30,
+    "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+    "sites": 12,
+    "recovery": "All economic and military sites captured, ruined and restored",
+    "troops": 7,
+    "checks": 363,
+    "walls": 3
+  },
+  "legacy": {
+    "ready": "Gold, wood, stone, diamonds. Queue, stock, siege, frost and end state.",
+    "cabinet": "16 entries, ascent multiplier + leaderboard",
+    "foraging": "Hunt, growth, gold, trade, healing, forestry, hut, crystal, stone, wood",
+    "activeWins": 5,
+    "ascend": "standard kept, +1 starting gold",
+    "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+    "effects": "Production, travel, first conquest, siege timers and damage",
+    "caravan": "queued work only, no siege, no duplicate",
+    "islands": 5,
+    "keep": "Destroyed",
+    "reclaim": "Move and order",
+    "sites": 8,
+    "collection": "pity on third search, name validation",
+    "weather": "Frost, rain, embers, aurora",
+    "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+    "studies": 15
+  },
+  "wrongTarget": {
+    "mist": "Integrated",
+    "total": 196,
+    "info": {
+      "Active": 1,
+      "MapSize": 15,
+      "Guide": "Claim78",
+      "Page": "Battle",
+      "Match": "Dominion",
+      "Goal": "Conquer",
+      "Available": 10,
+      "MapCenter": "4,4",
+      "GuideStep": 1,
+      "Turn": 1
+    },
+    "arrow": true,
+    "gold": "6/60",
+    "step": "Tile78.Claim78",
+    "hidden": 160,
+    "receipt": "Follow the gold arrow"
+  },
+  "farm": {
+    "mist": "Integrated",
+    "total": 196,
+    "info": {
+      "Active": 1,
+      "MapSize": 20,
+      "Page": "Battle",
+      "Match": "Sandbox",
+      "Goal": "Conquer",
+      "Available": 13,
+      "Selected": 63,
+      "MapCenter": "4,4",
+      "Turn": 2
+    },
+    "arrow": false,
+    "gold": "4/60",
+    "hidden": 140,
+    "receipt": "Farm built"
+  },
+  "taskOrder": [
+    "raise",
+    "raise",
+    "raise",
+    "raise",
+    "raise",
+    "raise",
+    "build",
+    "build",
+    "research",
+    "research",
+    "research",
+    "train",
+    "train",
+    "unit"
+  ],
+  "storage": [
+    {
+      "Key6": "FOOD",
+      "Key2": "GOLD",
+      "Key1": "TURN",
+      "turn": "1/100",
+      "food": "3/18",
+      "diamonds": "1/8",
+      "stone": "7/12",
+      "gold": "11/60",
+      "Key5": "DIAMONDS",
+      "Key3": "WOOD",
+      "Key4": "STONE",
+      "wood": "4/12"
+    },
+    {
+      "Key6": "FOOD",
+      "Key2": "GOLD",
+      "Key1": "TURN",
+      "turn": "2/100",
+      "food": "6/18",
+      "diamonds": "2/8",
+      "stone": "9/12",
+      "gold": "11/60",
+      "Key5": "DIAMONDS",
+      "Key3": "WOOD",
+      "Key4": "STONE",
+      "wood": "6/12"
+    },
+    {
+      "Key6": "FOOD",
+      "Key2": "GOLD",
+      "Key1": "TURN",
+      "turn": "3/100",
+      "food": "9/18",
+      "diamonds": "3/8",
+      "stone": "11/12",
+      "gold": "9/60",
+      "Key5": "DIAMONDS",
+      "Key3": "WOOD",
+      "Key4": "STONE",
+      "wood": "8/12"
+    },
+    {
+      "wood": "10/12",
+      "food": "12/18",
+      "Key1": "TURN",
+      "stone": "12/12",
+      "Full_stone": "962438",
+      "Key2": "GOLD",
+      "diamonds": "4/8",
+      "Key5": "DIAMONDS",
+      "gold": "11/60",
+      "Key6": "FOOD",
+      "Key3": "WOOD",
+      "Key4": "STONE",
+      "turn": "4/100"
+    }
+  ],
+  "ratingProbe": {
+    "games": 1,
+    "verified": 40,
+    "wins": 1,
+    "rankScore": 40
+  },
+  "runs": [
+    {
+      "name": "GreyEdge",
+      "client": {
+        "notes": "",
+        "rev": 1,
+        "prev": false,
+        "mode": "Lesson",
+        "info": {
+          "Match": "Dominion",
+          "MapCenter": "4,4",
+          "Goal": "Conquer",
+          "Active": 1,
+          "MapSize": 15,
+          "Available": 11,
+          "Page": "Battle",
+          "Turn": 2
+        }
+      },
+      "server": "",
+      "save": {
+        "games": 0,
+        "revision": 1,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      },
+      "audio": {
+        "March": {
+          "1": true,
+          "2": 1
+        },
+        "Sky": {
+          "1": true,
+          "2": 1
+        },
+        "Tension": {
+          "1": true,
+          "2": 1
+        }
+      },
+      "shot": "GreyEdge"
+    },
+    {
+      "name": "SmallOrders",
+      "client": {
+        "notes": "",
+        "rev": 1,
+        "prev": false,
+        "mode": "Lesson",
+        "info": {
+          "Match": "Sandbox",
+          "MapCenter": "4,4",
+          "Goal": "Conquer",
+          "Active": 1,
+          "MapSize": 20,
+          "Available": 14,
+          "Page": "Battle",
+          "Turn": 2
+        }
+      },
+      "server": "",
+      "save": {
+        "games": 0,
+        "revision": 1,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      },
+      "audio": {
+        "March": {
+          "1": true,
+          "2": 1
+        },
+        "Sky": {
+          "1": true,
+          "2": 1
+        },
+        "Tension": {
+          "1": true,
+          "2": 1
+        }
+      },
+      "shot": "SmallOrders"
+    },
+    {
+      "name": "MediumFull",
+      "client": {
+        "notes": "",
+        "rev": 1,
+        "prev": false,
+        "mode": "Lesson",
+        "info": {
+          "Match": "Sandbox",
+          "MapCenter": "4,6",
+          "Goal": "Conquer",
+          "Active": 1,
+          "MapSize": 25,
+          "Available": 15,
+          "Page": "Battle",
+          "Turn": 4
+        }
+      },
+      "server": "",
+      "save": {
+        "games": 0,
+        "revision": 1,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      },
+      "audio": {
+        "March": {
+          "1": true,
+          "2": 1
+        },
+        "Sky": {
+          "1": true,
+          "2": 1
+        },
+        "Tension": {
+          "1": true,
+          "2": 1
+        }
+      },
+      "shot": "MediumFull"
+    },
+    {
+      "name": "LargeWorld",
+      "client": {
+        "notes": "",
+        "rev": 1,
+        "prev": false,
+        "mode": "Lesson",
+        "info": {
+          "Match": "Dominion",
+          "MapCenter": "15,15",
+          "Goal": "Conquer",
+          "Active": 1,
+          "MapSize": 60,
+          "Available": 10,
+          "Page": "Battle",
+          "Turn": 1
+        }
+      },
+      "server": "",
+      "save": {
+        "games": 0,
+        "revision": 1,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      },
+      "audio": {
+        "March": {
+          "1": true,
+          "2": 1
+        },
+        "Sky": {
+          "1": true,
+          "2": 1
+        },
+        "Tension": {
+          "1": true,
+          "2": 1
+        }
+      },
+      "shot": "LargeWorld"
+    },
+    {
+      "name": "CampaignReturn",
+      "client": {
+        "mode": "Lesson",
+        "notes": "",
+        "rev": 7,
+        "prev": true
+      },
+      "server": "",
+      "save": {
+        "games": 0,
+        "revision": 7,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      },
+      "audio": {
+        "March": {
+          "1": true,
+          "2": 1
+        },
+        "Sky": {
+          "1": true,
+          "2": 1
+        },
+        "Tension": {
+          "1": true,
+          "2": 1
+        }
+      },
+      "shot": "CampaignReturn"
+    }
+  ],
+  "credits": "UNKN0WN_7964",
+  "rejoined": {
+    "games": 0,
+    "revision": 7,
+    "score": 0,
+    "avatar": false,
+    "era": 3,
+    "result": "",
+    "valid": true
+  },
+  "tutorial": [
+    [
+      1,
+      "Tile78.Claim78",
+      "Follow the gold arrow",
+      "6/60"
+    ],
+    [
+      2,
+      "Tile49",
+      "Select your guard",
+      "8/60"
+    ],
+    [
+      3,
+      "Tile64",
+      "Move to the marker",
+      "8/60"
+    ],
+    [
+      4,
+      "Tile46.Claim46",
+      "Collect the cut wood",
+      "8/60"
+    ],
+    [
+      5,
+      "Tile18.Claim18",
+      "Collect the mined stone",
+      "8/60"
+    ],
+    [
+      6,
+      "Tile78",
+      "Select the gold mine",
+      "8/60"
+    ],
+    [
+      7,
+      "Card.Feed.Upgrade",
+      "Upgrade the gold mine",
+      "8/60"
+    ],
+    [
+      8,
+      "End",
+      "End turn for income",
+      "4/60"
+    ],
+    [
+      9,
+      "Tile64",
+      "Select your guard again",
+      "7/60"
+    ],
+    [
+      10,
+      "Tile49",
+      "Strike the practice dummy",
+      "7/60"
+    ],
+    [
+      11,
+      "Orders",
+      "Open your orders",
+      "10/60"
+    ],
+    [
+      12,
+      "Card.Feed.Tech",
+      "Explore the research tree",
+      "10/60"
+    ],
+    [
+      13,
+      "Panel.Ribbon.Back",
+      null,
+      null
+    ],
+    [
+      14,
+      "Tasks",
+      "See your next tasks",
+      "10/60"
+    ],
+    [
+      15,
+      "Card.Close",
+      "Close tasks and explore",
+      "10/60"
+    ]
+  ],
+  "research": "Drill · Base level 2, +1 attack · Tap to learn",
+  "locked": {
+    "Wood": "Tile46",
+    "Upgrade": "Research Drill ›",
+    "Study": "Tile31",
+    "Harbor": "Tile80",
+    "Pikeman": "Locked · Upgrade base to Lv. 2",
+    "Base": "Tile19",
+    "Gold mine": "Tile78",
+    "Falconer": "Locked · Upgrade base to Lv. 3",
+    "District": "Tile77",
+    "Seraph": "Locked · Upgrade base to Lv. 3",
+    "Warden": "Locked · Upgrade base to Lv. 2",
+    "Mint": "Tile76",
+    "Rider": "Locked · Upgrade base to Lv. 2",
+    "Quarry": "Tile18",
+    "Outpost": "Tile61",
+    "Farm": "Tile79",
+    "Archer": "4 gold",
+    "Diamonds": "Tile81",
+    "Storage": "Tile17",
+    "Guard": "4 gold"
+  },
+  "unlocked": {
+    "Wood": "Tile46",
+    "Upgrade": "Research Engineering ›",
+    "Study": "Tile31",
+    "Harbor": "Tile80",
+    "Pikeman": "1 diamond",
+    "Base": "Tile19",
+    "Gold mine": "Tile78",
+    "Falconer": "Locked · Upgrade base to Lv. 3",
+    "District": "Tile77",
+    "Seraph": "Locked · Upgrade base to Lv. 3",
+    "Warden": "1 diamond",
+    "Mint": "Tile76",
+    "Rider": "1 diamond",
+    "Quarry": "Tile18",
+    "Outpost": "Tile61",
+    "Farm": "Tile79",
+    "Archer": "1 diamond",
+    "Diamonds": "Tile81",
+    "Storage": "Tile17",
+    "Guard": "1 diamond"
+  },
+  "trained": {
+    "mist": "Integrated",
+    "total": 196,
+    "info": {
+      "Active": 1,
+      "MapSize": 15,
+      "Page": "Battle",
+      "Match": "Dominion",
+      "Goal": "Conquer",
+      "Available": 2,
+      "Selected": 34,
+      "MapCenter": "4,4",
+      "Turn": 2
+    },
+    "arrow": false,
+    "gold": "0/60",
+    "hidden": 153,
+    "receipt": "Pikeman trained · move AND attack"
+  },
+  "expanded": {
+    "Key6": "FOOD",
+    "Key2": "GOLD",
+    "Key1": "TURN",
+    "turn": "4/100",
+    "food": "12/36",
+    "diamonds": "4/16",
+    "stone": "11/24",
+    "gold": "7/120",
+    "Key5": "DIAMONDS",
+    "Key3": "WOOD",
+    "Key4": "STONE",
+    "wood": "8/24"
+  },
+  "preferences": [
+    {
+      "valid": true,
+      "revision": 4,
+      "score": 0,
+      "avatar": false,
+      "study": "Tools",
+      "turn": 2,
+      "games": 0,
+      "clean": true,
+      "gold": 12,
+      "collectOff": true,
+      "era": 3,
+      "result": "",
+      "studyOff": true
+    },
+    {
+      "valid": true,
+      "revision": 4,
+      "score": 0,
+      "avatar": false,
+      "study": "Tools",
+      "turn": 2,
+      "games": 0,
+      "clean": true,
+      "gold": 12,
+      "collectOff": true,
+      "era": 3,
+      "result": "",
+      "studyOff": true
+    }
+  ],
+  "finalSuites": [
+    {
+      "rules6": 738,
+      "features": 363,
+      "legacy": 5,
+      "RealmTests": 80,
+      "checks8": 146,
+      "breachtest": 418,
+      "save": {
+        "games": 0,
+        "revision": 7,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      }
+    },
+    {
+      "rules6": 738,
+      "features": 363,
+      "legacy": 5,
+      "RealmTests": 80,
+      "checks8": 146,
+      "breachtest": 418,
+      "save": {
+        "games": 0,
+        "revision": 7,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      }
+    },
+    {
+      "rules6": 738,
+      "features": 363,
+      "legacy": 5,
+      "RealmTests": 80,
+      "checks8": 146,
+      "breachtest": 418,
+      "save": {
+        "games": 0,
+        "revision": 7,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      }
+    },
+    {
+      "rules6": 738,
+      "features": 363,
+      "legacy": 5,
+      "RealmTests": 80,
+      "checks8": 146,
+      "breachtest": 418,
+      "save": {
+        "games": 0,
+        "revision": 7,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      }
+    },
+    {
+      "rules6": 738,
+      "features": 363,
+      "legacy": 5,
+      "RealmTests": 80,
+      "checks8": 146,
+      "breachtest": 418,
+      "save": {
+        "games": 0,
+        "revision": 7,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      }
+    }
+  ],
+  "studioVersion": 86,
+  "multiplayer": [
+    {
+      "size": 60,
+      "Report": "Player1 true 2 played, upgraded, conceded, verified protection / Player2 true 1 played, upgraded and won +40",
+      "Finished": true
+    },
+    {
+      "size": 15,
+      "Report": "Player2 true 2 played, upgraded, conceded, verified protection / Player1 true 1 played, upgraded and won +40",
+      "Finished": true
+    },
+    {
+      "size": 20,
+      "Report": "Player2 true 2 played, upgraded, conceded, verified protection / Player1 true 1 played, upgraded and won +40",
+      "Finished": true
+    },
+    {
+      "size": 25,
+      "Report": "Player1 true 2 played, upgraded, conceded, verified protection / Player2 true 1 played, upgraded and won +40",
+      "Finished": true
+    },
+    {
+      "size": 60,
+      "Report": "Player2 true 2 played, upgraded, conceded, verified protection / Player1 true 1 played, upgraded and won +40",
+      "Finished": true
+    }
+  ]
+}

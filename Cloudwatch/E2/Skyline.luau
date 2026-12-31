@@ -54,6 +54,7 @@ function S.open(ui)
  local extras=Instance.new("Model",root) extras.Name="Court"
  local decorations=Instance.new("Model",root) decorations.Name="Standards"
  local lights,cloudPuffs={},{}
+ local ripples,pines={},{}
  local function place(key,x,y,h,size,rot,parent)
   return S.place(parent or root,key,o+v(x*4,h or 0,y*4),size,rot)
  end
@@ -79,12 +80,16 @@ function S.open(ui)
   if river then
    for j=1,4 do
     local line=V.box(extras,o+v(x*4+math.sin(j*3+y),height+.114,y*4-1.94+.79*j),v(.55,.018,.046),"AFE6DC")
+    table.insert(ripples,{line,line.CFrame})
     line.Material=Enum.Material.Glass line.Reflectance=.2
    end
   else place(key=="Mesa" and "Goldgrass" or "Rushes",x,y,height+.04,.95,90*x,extras) end
   if item then place(item[1],x,y,height,item[2],item[3] or 0)
   elseif y==-3 or x==-4 and y<=0 then place("Alpine",x,y,height-.35,1.3+.19*math.cos(x*7+y),x*65)
-  elseif not river and (x*y%3==0 or x==-3) and x~=-1 then place("Forestbank",x,y,height,.84,47*x) end
+  elseif not river and (x*y%3==0 or x==-3) and x~=-1 then
+    local m=place("Forestbank",x,y,height,.84,47*x)
+    table.insert(pines,{m,m:GetPivot()})
+   end
  end end
  for j=1,38 do
   local r=j*math.pi/19
@@ -162,7 +167,12 @@ function S.open(ui)
   for j,p in lights do p.Transparency=.18+.16*math.sin(6*t+j) end
   if a.peak and a.peak>=7 and a.flag.Parent then a.flag.CFrame=cf(a.flag.Position)*CFrame.Angles(0,.24*math.sin(t*2.5),0) end
   lean+=dt
-  if lean>=.05 then lean=0 clouds:PivotTo(origin+v(.58*math.sin(t*math.pi/6),.16*math.cos(t*math.pi/3),0)) end
+  if lean>=.05 then
+   for j,p in pines do p[1]:PivotTo(p[2]*CFrame.Angles(0,0,.021*math.sin(t*1.46+j*.46))) end
+   for j,p in ripples do
+    local k=(t*.27+j*.29)%1 p[1].CFrame=p[2]+v(0,0,k-.5) p[1].Transparency=1-.71*math.sin(k*math.pi)
+   end
+   lean=0 clouds:PivotTo(origin+v(.58*math.sin(t*math.pi/6),.16*math.cos(t*math.pi/3),0)) end
  end))
  function a.destroy()
   for _,c in a.links do c:Disconnect() end

@@ -130,7 +130,7 @@ for i=2,5 do
   assert(B.tier(init,i)==level)
   if i==2 then assert(cmd(init,"End").diamondBin==level)
   elseif i==3 then assert(cmd(init,"Gather").tasks.wood.qty==3+level)
-  elseif i==4 then assert(cmd(init,"Smelt").tasks.metal.qty==2*level)
+  elseif i==4 then assert(cmd(init,"Smelt").tasks.gold.qty==2*level)
   else assert(cmd(init,"Quarry").tasks.stone.qty==2+level) end
   if level<3 then init=cmd(init,"Raise:"..i) end
  end
@@ -249,10 +249,13 @@ cmd(f,"Build:Hut:6:0",true)
 cmd(f,"Harvest:9999",true)
 f=cmd(cmd(f,"Study:Hunting"),"End")
 assert(W.preview(Reach.public(f),op))
+local beforeHunt=f.gold
 f=cmd(f,op)
-assert(f.food==5 and f.population==6 and f.stars==1)
+assert(f.food==5 and f.population==6 and f.gold==beforeHunt-2)
 cmd(f,op,true)
-cmd(f,"Harvest:"..ids[10],true)
+local poor=table.clone(f) poor.gold=1
+cmd(poor,"Harvest:"..ids[10],true)
+assert(cmd(f,"Harvest:"..ids[10]).gold==f.gold-2)
 cmd(f,"Build:Hut:6:0",true)
 f=cmd(f,"TradeFood") cmd(f,"TradeFood",true)
 f.battle.army[1].hp=8
@@ -265,5 +268,5 @@ end
 assert(f.stone==5 and f.wood==5 and f.diamonds==1)
 f=cmd(cmd(f,"Build:Hut:6:0"),"End")
 assert(B.at(f,6).kind=="Hut" and W.valid(f))
-summary.foraging="Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood"
+summary.foraging="Hunt, growth, gold, trade, healing, forestry, hut, crystal, stone, wood"
 return summary

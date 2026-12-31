@@ -1,6 +1,14 @@
--- World v1. Seed is a 16-digit hexadecimal string, never a lossy Lua double.
+-- World v2. Seed is a 16-digit hexadecimal string, never a lossy Lua double.
 local G={}
-G.defaults={worldSeed="0000000000000001",mapSize=60,islandShapeFalloff=2.8,seaLevel=.32,
+-- All generators, match validation and the rules selector share these presets.
+G.sizes={15,20,25,60}
+G.presets={
+ [15]={name="Tiny",villages=5,sight=4},
+ [20]={name="Small",villages=6,sight=5},
+ [25]={name="Medium",villages=12,sight=6},
+ [60]={name="Large",villages=12,sight=7},
+}
+G.defaults={worldSeed="0000000000000001",mapSize=15,islandShapeFalloff=2.8,seaLevel=.32,
  elevationOctaves=5,domainWarpStrength=.136,erosionIterations=3,
  moistureBias=.04,tempGradient=.48,mineralRichness=1,biomeContrast=1.3}
 G.biomes={"Alpine","Pine","Grassland","Highland","Dunes","Basalt","Estuary"}
@@ -18,7 +26,7 @@ function G.config(seed,options)
   c.worldSeed=string.format("%016x",c.worldSeed)
  end
  assert(#c.worldSeed==16 and c.worldSeed:match("^%x+$"),"Use 16 hex digits")
- assert(c.mapSize>=48 and c.mapSize<=84 and c.mapSize%1==0)
+ assert(G.presets[c.mapSize],"Unsupported map size")
  assert(c.seaLevel>=.22 and c.seaLevel<=.41 and c.islandShapeFalloff>=2 and c.islandShapeFalloff<=5)
  assert(c.elevationOctaves>=2 and c.elevationOctaves<=7 and c.erosionIterations>=0 and c.erosionIterations<=6)
  assert(c.domainWarpStrength>=0 and c.domainWarpStrength<=.24 and c.mineralRichness>=0 and c.mineralRichness<=2)
@@ -75,6 +83,32 @@ local function rivers(world,adj,sea)
   end
  end
 end
+-- Compact towns occupy 5x5. The central nine cells stay open for troops,
+-- the outer sixteen hold twelve structures and four channel tiles.
+local function townCenters(n,rng)
+ local locations={}
+ local function place(x,y) table.insert(locations,{x,y}) end
+ -- First two locations are always opposite starting capitals.
+ if n==15 then
+  local y=rng:NextInteger(3,4)
+  place(2,y) place(12,14-y) place(2,14-y) place(12,y) place(7,7)
+ elseif n==20 then
+  local x,y=rng:NextInteger(3,4),rng:NextInteger(4,6)
+  place(x,y) place(19-x,19-y) place(x,19-y) place(19-x,y)
+  place(rng:NextInteger(9,10),y) place(rng:NextInteger(9,10),19-y)
+ else
+  local spots={{0,0},{3,2},{0,2},{3,0},{1,1},{2,1},{1,0},{2,2},{0,1},{3,1},{2,0},{1,2}}
+  for _,xy in spots do
+   if n==25 then
+    place(3+xy[1]*6,5+xy[2]*7+rng:NextInteger(-1,1))
+   else
+    place(math.round((.2+xy[1]*.2)*(n-1))+rng:NextInteger(-1,1),
+     math.round((.236+xy[2]*.264)*(n-1))+rng:NextInteger(-2,2))
+   end
+  end
+ end
+ return locations
+end
 local function buildSettlements(world,rng)
  local a,n,sea=world.tiles,world.config.mapSize,world.config.seaLevel
  local list=world.villages
@@ -85,11 +119,10 @@ local function buildSettlements(world,rng)
   end
   t.road=true
  end
- -- Four columns, three rows. First two are opposite starting capitals.
- local spots={{0,0},{3,2},{0,2},{3,0},{1,1},{2,1},{1,0},{2,2},{0,1},{3,1},{2,0},{1,2}}
- for k,xy in spots do
-  local x=math.round((.2+xy[1]*.2)*(n-1))+rng:NextInteger(-1,1)
-  local y=math.round((.236+xy[2]*.264)*(n-1))+rng:NextInteger(-2,2)
+ local compact=n<60
+ local radius=compact and 2 or 3
+ for k,xy in townCenters(n,rng) do
+  local x,y=xy[1],xy[2]
   local i=1+y*n+x
   list[k]=i
   if k>1 then
@@ -110,8 +143,10 @@ local function buildSettlements(world,rng)
  for k,i in list do
   local base=clamp(a[i].elevation,sea+.11,.61)
   local sign=(i-1)%n<n/2 and 1 or -1
-  for dx=-3,3 do for dy=-3,3 do
+  for dx=-radius,radius do for dy=-radius,radius do
    local t=a[i+n*dy+dx]
+   assert(t and not t.village,"Settlement overlap")
+   if compact and t.road then t.crossing=true end
    t.kind="Field" t.isBuildable=true t.elevation=base t.slope=0
    t.biomeId=t.moisture>.54 and 2 or 3
    t.resourceNode=nil t.riverFlowDir=0 t.flow=nil t.road=nil t.bank=nil
@@ -119,15 +154,16 @@ local function buildSettlements(world,rng)
    if abs(dx)<=1 and abs(dy)<=1 then t.clear=true t.biomeId=3 end
   end end
   -- Cross the local channel in the direction of the other villages.
-  for dy=-3,3 do
+  for dy=-radius,(compact and 1 or radius) do
    local q=a[i+2*sign+n*dy]
-   q.kind=(dy==0 or dy==-3 or dy==3) and "Bridge" or "River"
+   q.kind=(dy==0 or dy==-3 or dy==3 or q.crossing) and "Bridge" or "River"
    q.flow=true q.biomeId=7 q.isBuildable=false q.riverFlowDir=n
    q.elevation=base-.035 q.bank=true
   end
   for _,d in {{-sign*2,"Wood","Forest"},{-2*n,"Stone","Ridge"},{2*n,"Gold","Vein"},{-sign*2-2*n,"Diamond","Crystal"}} do
    local t=a[i+d[1]] t.resourceNode=d[2] t.kind=d[3] t.isBuildable=false
   end
+  if not compact then
   -- Dress the upper shoulder without blocking the flat arrival zone.
   for _,dx in {-3,-2,-1,0,1,3} do
    local peak=a[i+dx*sign-3*n]
@@ -139,15 +175,21 @@ local function buildSettlements(world,rng)
    local t=a[i+d[1]*sign+d[2]*n]
    t.kind="Forest" t.resourceNode="Wood" t.isBuildable=false
   end
+  end
   a[i].isBuildable=false a[i].capital=true
   local function yard(dx,dy,key)
    local j=i+dx*sign+dy*n
+   assert(not world.sites[j] and G.walkable(a[j].kind),"Invalid structure site")
    a[j].isBuildable=false
    world.sites[j]={town=i,kind=key,level=1}
   end
   yard(-2,0,"Timber") yard(0,-2,"Bore") yard(0,2,"Aurum") yard(-2,-2,"Facet") yard(-2,2,"Arc")
   yard(-1,2,"Market") yard(1,2,"Farm") yard(-1,-2,"Granary") yard(1,-2,"Barracks")
-  yard(3,1,"Outpost") yard(-3,1,"Study") yard(1,3,"Wharf")
+  if compact then
+   yard(-2,1,"Outpost") yard(-2,-1,"Study") yard(2,2,"Wharf")
+  else
+   yard(3,1,"Outpost") yard(-3,1,"Study") yard(1,3,"Wharf")
+  end
  end
 end
 function G.validate(w)
@@ -160,9 +202,14 @@ function G.validate(w)
    if j~=0 and not visited[j] and G.walkable(a[j].kind) then visited[j]=true table.insert(queue,j) end
   end
  end
- assert(#w.villages>=12)
+ assert(#w.villages==G.presets[n].villages)
+ local yards={}
+ for id,site in w.sites do
+  assert(visited[id] and w.villages[a[id].village]==site.town,"Unreachable structure")
+  yards[site.town]=(yards[site.town] or 0)+1
+ end
  for k,i in w.villages do
-  assert(visited[i],"Isolated village "..k)
+  assert(visited[i] and yards[i]==12,"Incomplete village "..k)
   local found={}
   for dx=-2,2 do for dy=-2,2 do
    local j=i+dx+n*dy local t=a[j]

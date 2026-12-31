@@ -327,9 +327,9 @@ function A.apply(s,k,a,b,d,roll)
   s.gold-=3 s.corps=A.new() return "Field base built · add an outpost"
  end
  local c=s.corps if not c then return nil,"Commission the field base for 3 gold" end
- local function buy(gold,wood,stone,metal)
-  local cost={gold=gold or 0,wood=wood or 0,stone=stone or 0,metal=metal or 0}
-  for _,name in {"gold","wood","stone","metal"} do
+ local function buy(gold,wood,stone,surcharge)
+  local cost={gold=(gold or 0)+(surcharge or 0),wood=wood or 0,stone=stone or 0}
+  for _,name in {"gold","wood","stone"} do
    if s[name]<cost[name] then return "Need "..cost[name].." "..name.." · short "..(cost[name]-s[name]) end
   end
   for name,n in cost do s[name]-=n end
@@ -356,10 +356,9 @@ function A.apply(s,k,a,b,d,roll)
  elseif k=="WithdrawOrder" then
   if not u or u.state~="booked" then return nil,"Training already complete" end
   local r=A.roles[u.role]
-  s.gold+=r[7] local m=r[10] or 0 local B=require(script.Parent.VillageBook)
-  local fit=math.min(m,B.limit(s,"metal")-s.metal)
-  s.metal+=fit if m>fit then s.cargo.metal=(s.cargo.metal or 0)+m-fit end
-  c.men[a]=nil return record(c,"Booking cancelled · +"..r[7].." gold · "..r[6]..(r[6]==1 and " space freed" or " spaces freed")..(m>0 and " · +"..m.." metal" or ""))
+  local refund=r[7]+(r[10] or 0)
+  s.gold+=refund
+  c.men[a]=nil return record(c,"Booking cancelled · +"..refund.." gold · "..r[6]..(r[6]==1 and " space freed" or " spaces freed"))
  elseif k=="Recall" then
   if not u or u.state~="reserve" then return nil,"Requires a recovered soldier" end
   local err=room(u.role) if err then return nil,err end

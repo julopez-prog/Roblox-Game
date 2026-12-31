@@ -1597,13 +1597,13 @@
 <rect x="484" y="409" width="344" height="66" rx="10" fill="#FFD487" stroke="#B99259" stroke-width="1.8"/>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" fill="#FFD487" x="460" y="58.4" text-anchor="middle">CLOUDMARCH   /   PLAY</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="17" fill="#95E6CF" x="460" y="101.95" text-anchor="middle">Islands 1 + 2 secured</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#FFD487" x="181" y="292.3" text-anchor="middle">Islands</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="181" y="321.25" text-anchor="middle">Continue to Island 3</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#FFD487" x="460" y="292.3" text-anchor="middle">Dominion</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="460" y="321.25" text-anchor="middle">Ranked duels or AI</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#FFD487" x="739" y="292.3" text-anchor="middle">Sandbox</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="739" y="321.25" text-anchor="middle">Conquer or defend</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="460" y="379.25" text-anchor="middle">Select a mode. Only Dominion duels affect your rating.</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#FFD487" x="181" y="292.3" text-anchor="middle">Continue · Island 3</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="181" y="321.25" text-anchor="middle">Turn 17</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#FFD487" x="460" y="292.3" text-anchor="middle">New game</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="460" y="321.25" text-anchor="middle">Dominion or Sandbox</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#FFD487" x="739" y="292.3" text-anchor="middle">Campaign</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="739" y="321.25" text-anchor="middle">See the five islands</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#FFF2D6" x="460" y="379.25" text-anchor="middle">Your campaign stays saved during a skirmish.</text>
 <text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#95E6CF" x="264" y="448.3" text-anchor="middle">Settings</text>
-<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#14222C" x="656" y="448.3" text-anchor="middle">Play</text>
+<text font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#14222C" x="656" y="448.3" text-anchor="middle">Continue · Island 3</text>
 </svg>

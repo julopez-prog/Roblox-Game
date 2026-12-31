@@ -16,15 +16,16 @@ return function(ui,gui,view,board,zoom,refresh,bind,controls,audioStart)
   end
   return true
  end
+ local right=Enum.UserInputType.MouseButton2
  local touch,mouse=Enum.UserInputType.Touch,Enum.UserInputType.MouseButton1
  bind(input.InputBegan,function(o)
-  if ui.busy or (o.UserInputType~=touch and o.UserInputType~=mouse) or not inside(point(o)) then return end
+  if ui.busy or (o.UserInputType~=touch and o.UserInputType~=mouse and o.UserInputType~=right) or not inside(point(o)) then return end
   if pointer then moved=true return end
   pointer=o origin=point(o) last=origin moved=false
  end)
  bind(input.InputChanged,function(o)
   if o.UserInputType==Enum.UserInputType.MouseWheel and inside(point(o)) then zoom(1.12^o.Position.Z) return end
-  if not pointer or scale or not (o==pointer or pointer.UserInputType==mouse and o.UserInputType==Enum.UserInputType.MouseMovement) then return end
+  if not pointer or scale or not (o==pointer or pointer.UserInputType~=touch and o.UserInputType==Enum.UserInputType.MouseMovement) then return end
   local z=point(o)
   if (z-origin).Magnitude>8 then moved=true end
   if moved then
@@ -53,7 +54,7 @@ return function(ui,gui,view,board,zoom,refresh,bind,controls,audioStart)
   if pointer~=o then return end
   pointer=nil
   if moved then ui:settings() end
-  if ui.busy or moved or (point(o)-origin).Magnitude>8 or not inside(point(o)) then return end
+  if o.UserInputType==right or ui.busy or moved or (point(o)-origin).Magnitude>8 or not inside(point(o)) then return end
   local tap=point(o)-view.AbsolutePosition
   local best,bestD,onPin=nil,math.huge,false
   for k,t in board.targets do
