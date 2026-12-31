@@ -1,0 +1,3489 @@
+{
+  "localPlaceSHA256": "fdbed5f040233ba964b3fca494a398e57163bcf506b393fc9e8f551a75007be3",
+  "localSources": {
+    "VillageWorld": "36347.2982741263",
+    "RangeStage": "4252.1478629597",
+    "WreckAtlas": "125836.290536349",
+    "Marchlands": "17619.1144198695",
+    "CloudAudio": "6489.3627112408",
+    "Orders": "60090.2680532777",
+    "Islands": "14420.1444645112",
+    "Starfield": "13501.2356987444",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Gestures": "3639.2884721520",
+    "Siege": "14577.1508324338",
+    "Labels": "3300.3757928427",
+    "FieldDesk": "10122.2025471292",
+    "Bastion": "13188.2600746607",
+    "Helm": "5690.468752157",
+    "MarchChart": "19606.3151880235",
+    "Reach": "21653.663339059",
+    "Astrolabe": "16680.459501412",
+    "FrontierAtlas": "114460.3857544829",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "48545.2920685173",
+    "E2Server": "9003.3960996417",
+    "FieldArmy": "20543.1279299319",
+    "VillageBook": "9310.1312532391",
+    "Watershed": "7764.3017227235"
+  },
+  "connectedSources": {
+    "VillageWorld": "36347.2982741263",
+    "RangeStage": "4252.1478629597",
+    "WreckAtlas": "125836.290536349",
+    "Marchlands": "17619.1144198695",
+    "CloudAudio": "6489.3627112408",
+    "Orders": "60090.2680532777",
+    "Islands": "14420.1444645112",
+    "Starfield": "13501.2356987444",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Gestures": "3639.2884721520",
+    "Siege": "14577.1508324338",
+    "Labels": "3300.3757928427",
+    "FieldDesk": "10122.2025471292",
+    "Bastion": "13188.2600746607",
+    "Helm": "5690.468752157",
+    "MarchChart": "19606.3151880235",
+    "Reach": "21653.663339059",
+    "Astrolabe": "16680.459501412",
+    "FrontierAtlas": "114460.3857544829",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "48545.2920685173",
+    "E2Server": "9003.3960996417",
+    "FieldArmy": "20543.1279299319",
+    "VillageBook": "9310.1312532391",
+    "Watershed": "7764.3017227235"
+  },
+  "afterTesting": {
+    "VillageWorld": "36347.2982741263",
+    "RangeStage": "4252.1478629597",
+    "WreckAtlas": "125836.290536349",
+    "Marchlands": "17619.1144198695",
+    "CloudAudio": "6489.3627112408",
+    "Orders": "60090.2680532777",
+    "Islands": "14420.1444645112",
+    "Starfield": "13501.2356987444",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Gestures": "3639.2884721520",
+    "Siege": "14577.1508324338",
+    "Labels": "3300.3757928427",
+    "FieldDesk": "10122.2025471292",
+    "Bastion": "13188.2600746607",
+    "Helm": "5690.468752157",
+    "MarchChart": "19606.3151880235",
+    "Reach": "21653.663339059",
+    "Astrolabe": "16680.459501412",
+    "FrontierAtlas": "114460.3857544829",
+    "AsterAtlas": "190532.2313362854",
+    "Expedition": "48545.2920685173",
+    "E2Server": "9003.3960996417",
+    "FieldArmy": "20543.1279299319",
+    "VillageBook": "9310.1312532391",
+    "Watershed": "7764.3017227235"
+  },
+  "teamCreateVersion": 71,
+  "siegeSessions": [
+    {
+      "before": {
+        "wood": 20,
+        "revision": 1,
+        "latest": {
+          "id": "Fixture",
+          "msg": "Iris joined · 6 of 12 wood reserved locally",
+          "rev": 0,
+          "op": "CharterIris"
+        },
+        "gold": 160,
+        "open": true,
+        "stone": 20,
+        "army": {
+          "1": {
+            "move": 1,
+            "id": 1,
+            "hp": 10,
+            "state": "active",
+            "x": 1,
+            "xp": 1,
+            "y": 0,
+            "role": "Warrior",
+            "ready": true
+          },
+          "2": {
+            "move": 1,
+            "id": 2,
+            "hp": 10,
+            "state": "active",
+            "x": 1,
+            "xp": 1,
+            "y": 1,
+            "role": "Warrior",
+            "ready": true
+          },
+          "3": {
+            "move": 1,
+            "id": 3,
+            "hp": 10,
+            "state": "active",
+            "x": 2,
+            "xp": 1,
+            "y": 1,
+            "role": "Warrior",
+            "ready": true
+          },
+          "4": {
+            "move": 1,
+            "id": 4,
+            "hp": 10,
+            "state": "active",
+            "x": 2,
+            "xp": 1,
+            "y": -1,
+            "role": "Warrior",
+            "ready": true
+          },
+          "5": {
+            "move": 1,
+            "id": 5,
+            "hp": 10,
+            "state": "active",
+            "x": 3,
+            "xp": 1,
+            "y": 0,
+            "role": "Warrior",
+            "ready": true
+          }
+        },
+        "turn": 1
+      },
+      "info": {
+        "Revision": 1,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3851
+      },
+      "slot": "A",
+      "run": 1,
+      "sha": "fdbed5f040233ba964b3fca494a398e57163bcf506b393fc9e8f551a75007be3",
+      "after": {
+        "stone": 20,
+        "revision": 7,
+        "open": false,
+        "turn": 3,
+        "gold": 160,
+        "wall": {
+          "raiders": {
+            "1": {
+              "air": false,
+              "dist": 1,
+              "id": 1,
+              "hp": 10,
+              "stop": false,
+              "cover": false,
+              "seen": true,
+              "kind": "Ram",
+              "power": 5,
+              "group": false
+            }
+          },
+          "shield": "None",
+          "hp": 0,
+          "scree": true,
+          "outcome": "1 attacker remains",
+          "lanes": [],
+          "round": 2,
+          "guard": [],
+          "ready": {
+            "1": 0,
+            "2": 0
+          },
+          "trail": false,
+          "spent": [],
+          "max": 8,
+          "last": 3,
+          "wave": 1,
+          "rubble": true,
+          "fused": false,
+          "history": {
+            "1": {
+              "away": "Approach east wall",
+              "home": "Rainvale ram approaching",
+              "phase": "Plan",
+              "round": 0,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 28,
+                  "dist": 2
+                }
+              }
+            },
+            "2": {
+              "home": "4 at gate · 1 at ward",
+              "wall": 8,
+              "round": 1,
+              "phase": "Orders",
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 28,
+                  "dist": 2
+                }
+              }
+            },
+            "3": {
+              "away": "#1 took 2",
+              "home": "Warrior #2 hit #1 for 2",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 26,
+                  "dist": 1
+                }
+              }
+            },
+            "4": {
+              "away": "#1 took 2",
+              "home": "Warrior #3 hit #1 for 2",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 24,
+                  "dist": 1
+                }
+              }
+            },
+            "5": {
+              "away": "#1 took 2",
+              "home": "Warrior #4 hit #1 for 2",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 22,
+                  "dist": 1
+                }
+              }
+            },
+            "6": {
+              "away": "#1 took 2",
+              "home": "Warrior #5 hit #1 for 2",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 20,
+                  "dist": 1
+                }
+              }
+            },
+            "7": {
+              "away": "Wall · 3 HP",
+              "home": "Wall −5 · 3 HP",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 20,
+                  "dist": 1
+                }
+              }
+            },
+            "8": {
+              "away": "1 attacker remains",
+              "home": "1 attacker remains",
+              "phase": "Aftermath",
+              "round": 1,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 20,
+                  "dist": 1
+                }
+              }
+            },
+            "9": {
+              "home": "5 at gate · 0 at ward",
+              "wall": 3,
+              "round": 2,
+              "phase": "Orders",
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 20,
+                  "dist": 1
+                }
+              }
+            },
+            "10": {
+              "away": "#1 took 2",
+              "home": "Warrior #1 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 18,
+                  "dist": 1
+                }
+              }
+            },
+            "11": {
+              "away": "#1 took 2",
+              "home": "Warrior #2 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 16,
+                  "dist": 1
+                }
+              }
+            },
+            "12": {
+              "away": "#1 took 2",
+              "home": "Warrior #3 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 14,
+                  "dist": 1
+                }
+              }
+            },
+            "13": {
+              "away": "#1 took 2",
+              "home": "Warrior #4 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 12,
+                  "dist": 1
+                }
+              }
+            },
+            "14": {
+              "away": "#1 took 2",
+              "home": "Warrior #5 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 10,
+                  "dist": 1
+                }
+              }
+            },
+            "15": {
+              "away": "East gate breached · enter next turn",
+              "home": "East gate open · trail and bridge cut",
+              "phase": "Breach",
+              "round": 2,
+              "wall": 0,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 10,
+                  "dist": 1
+                }
+              }
+            },
+            "16": {
+              "away": "1 attacker remains",
+              "home": "1 attacker remains",
+              "phase": "Aftermath",
+              "round": 2,
+              "wall": 0,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 10,
+                  "dist": 1
+                }
+              }
+            }
+          },
+          "version": 1,
+          "impact": true,
+          "pads": [],
+          "offline": false,
+          "pair": false,
+          "live": "Ram"
+        },
+        "latest": {
+          "id": "fddb8741-6fdf-4232-8883-3d14ba9db58a",
+          "msg": "Turn 2 complete",
+          "rev": 6,
+          "op": "End"
+        },
+        "wood": 20,
+        "army": {
+          "1": {
+            "move": 1,
+            "id": 1,
+            "hp": 10,
+            "state": "active",
+            "x": 1,
+            "xp": 2,
+            "y": 0,
+            "role": "Warrior",
+            "ready": true
+          },
+          "2": {
+            "move": 1,
+            "id": 2,
+            "hp": 10,
+            "state": "active",
+            "x": 1,
+            "xp": 3,
+            "y": 1,
+            "role": "Warrior",
+            "ready": true
+          },
+          "3": {
+            "move": 1,
+            "id": 3,
+            "hp": 10,
+            "state": "active",
+            "x": 2,
+            "xp": 3,
+            "y": 1,
+            "role": "Warrior",
+            "ready": true
+          },
+          "4": {
+            "move": 1,
+            "id": 4,
+            "hp": 10,
+            "state": "active",
+            "x": 2,
+            "xp": 3,
+            "y": -1,
+            "role": "Warrior",
+            "ready": true
+          },
+          "5": {
+            "move": 1,
+            "id": 5,
+            "hp": 10,
+            "state": "active",
+            "x": 3,
+            "xp": 3,
+            "y": 0,
+            "role": "Warrior",
+            "ready": true
+          }
+        }
+      },
+      "shots": [
+        {
+          "id": "Approach",
+          "title": "East gate · 8/8 HP",
+          "line": "5 hold · 0 guard ward · No shield · Round 1/3",
+          "rev": 2,
+          "actions": "Watch ReviewWall WallPlan Repairs NextPage",
+          "scene": [
+            "RailBattery",
+            "Ram",
+            "Market",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Starbridge",
+            "Haven1",
+            "SunwardGuard",
+            "BastionGate",
+            "WallTurn",
+            "MintHall",
+            "Rushes",
+            "Barracks",
+            "Aureole",
+            "Infirmary",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "WallSpan",
+            "Granary",
+            "Mesa",
+            "Mist",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Tension": true,
+            "Cistern": true,
+            "March": true,
+            "Hoof": true,
+            "Court": true,
+            "Sky": true,
+            "Heartbeat": true,
+            "Rain": true,
+            "Quay": true
+          },
+          "notice": "Rainvale ram approaching",
+          "clipped": ""
+        },
+        {
+          "id": "WardDuty",
+          "title": "Garrison",
+          "line": "4 hold · 1 guard ward. Choose a soldier to switch duty. Each acts once.",
+          "rev": 3,
+          "actions": "HoldGate ReviewWall GuardBay_2 GuardBay_3 NextPage",
+          "scene": [
+            "RailBattery",
+            "Ram",
+            "Market",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Starbridge",
+            "Haven1",
+            "SunwardGuard",
+            "BastionGate",
+            "WallTurn",
+            "MintHall",
+            "Rushes",
+            "Barracks",
+            "Aureole",
+            "Infirmary",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "WallSpan",
+            "Granary",
+            "Mesa",
+            "Mist",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "Warrior #1 guarding ward",
+          "clipped": ""
+        },
+        {
+          "id": "WallOrders",
+          "title": "Round 1 of 3",
+          "line": "4 hold · 1 guard ward. No shield. Resolve ends the turn.",
+          "rev": 5,
+          "actions": "Watch FireLine Screen_Gate Screen_Ward",
+          "scene": [
+            "RailBattery",
+            "Ram",
+            "Market",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Starbridge",
+            "Haven1",
+            "SunwardGuard",
+            "BastionGate",
+            "WallTurn",
+            "MintHall",
+            "Rushes",
+            "Barracks",
+            "Aureole",
+            "Infirmary",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "WallSpan",
+            "Granary",
+            "Mesa",
+            "Mist",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "Rivals approaching",
+          "clipped": ""
+        },
+        {
+          "id": "FirstHit",
+          "title": "East gate · 3/8 HP",
+          "line": "5 hold · 0 guard ward · No shield · Round 2/3",
+          "rev": 6,
+          "actions": "Watch ReviewWall WallPlan Repairs NextPage",
+          "scene": [
+            "RailBattery",
+            "Ram",
+            "Market",
+            "Alpine",
+            "Starbridge",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Wharf",
+            "BastionGate",
+            "SunwardGuard",
+            "Haven1",
+            "Granary",
+            "WallTurn",
+            "Infirmary",
+            "Rushes",
+            "Barracks",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "WallSpan",
+            "MintHall",
+            "Mesa",
+            "Mist",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Stream": true,
+            "Sky": true,
+            "Rain": true,
+            "Tension": true,
+            "Court": true
+          },
+          "notice": "1 attacker remains · 3 gate HP",
+          "clipped": ""
+        },
+        {
+          "id": "GateBreach",
+          "title": "East gate · 0/8 HP",
+          "line": "5 hold · 0 guard ward · No shield · Round 3/3",
+          "rev": 7,
+          "actions": "Watch ReviewWall WallPlan Repairs NextPage",
+          "scene": [
+            "RailBattery",
+            "Ram",
+            "Market",
+            "Alpine",
+            "Granary",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Mist",
+            "Haven1",
+            "SunwardGuard",
+            "GateGap",
+            "WallTurn",
+            "Infirmary",
+            "Rushes",
+            "Barracks",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "WallSpan",
+            "Wharf",
+            "Mesa",
+            "MintHall",
+            "Waylight"
+          ],
+          "playing": {
+            "March": true,
+            "Glass": true,
+            "Sky": true,
+            "Tension": true,
+            "Cistern": true,
+            "Rain": true,
+            "Court": true,
+            "Quay": true
+          },
+          "notice": "1 attacker remains · 0 gate HP",
+          "clipped": ""
+        }
+      ],
+      "errors": [
+        "",
+        ""
+      ],
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 40,
+        "model": false
+      }
+    },
+    {
+      "before": {
+        "stone": 20,
+        "revision": 7,
+        "open": false,
+        "turn": 3,
+        "gold": 160,
+        "wall": {
+          "raiders": {
+            "1": {
+              "air": false,
+              "dist": 1,
+              "id": 1,
+              "hp": 10,
+              "stop": false,
+              "cover": false,
+              "seen": true,
+              "kind": "Ram",
+              "power": 5,
+              "group": false
+            }
+          },
+          "shield": "None",
+          "hp": 0,
+          "scree": true,
+          "outcome": "1 attacker remains",
+          "lanes": [],
+          "round": 2,
+          "guard": [],
+          "ready": {
+            "1": 0,
+            "2": 0
+          },
+          "trail": false,
+          "spent": [],
+          "max": 8,
+          "last": 3,
+          "wave": 1,
+          "rubble": true,
+          "fused": false,
+          "history": {
+            "1": {
+              "away": "Approach east wall",
+              "home": "Rainvale ram approaching",
+              "phase": "Plan",
+              "round": 0,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 28,
+                  "dist": 2
+                }
+              }
+            },
+            "2": {
+              "home": "4 at gate · 1 at ward",
+              "wall": 8,
+              "round": 1,
+              "phase": "Orders",
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 28,
+                  "dist": 2
+                }
+              }
+            },
+            "3": {
+              "away": "#1 took 2",
+              "home": "Warrior #2 hit #1 for 2",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 26,
+                  "dist": 1
+                }
+              }
+            },
+            "4": {
+              "away": "#1 took 2",
+              "home": "Warrior #3 hit #1 for 2",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 24,
+                  "dist": 1
+                }
+              }
+            },
+            "5": {
+              "away": "#1 took 2",
+              "home": "Warrior #4 hit #1 for 2",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 22,
+                  "dist": 1
+                }
+              }
+            },
+            "6": {
+              "away": "#1 took 2",
+              "home": "Warrior #5 hit #1 for 2",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 20,
+                  "dist": 1
+                }
+              }
+            },
+            "7": {
+              "away": "Wall · 3 HP",
+              "home": "Wall −5 · 3 HP",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 20,
+                  "dist": 1
+                }
+              }
+            },
+            "8": {
+              "away": "1 attacker remains",
+              "home": "1 attacker remains",
+              "phase": "Aftermath",
+              "round": 1,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 20,
+                  "dist": 1
+                }
+              }
+            },
+            "9": {
+              "home": "5 at gate · 0 at ward",
+              "wall": 3,
+              "round": 2,
+              "phase": "Orders",
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 20,
+                  "dist": 1
+                }
+              }
+            },
+            "10": {
+              "away": "#1 took 2",
+              "home": "Warrior #1 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 18,
+                  "dist": 1
+                }
+              }
+            },
+            "11": {
+              "away": "#1 took 2",
+              "home": "Warrior #2 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 16,
+                  "dist": 1
+                }
+              }
+            },
+            "12": {
+              "away": "#1 took 2",
+              "home": "Warrior #3 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 14,
+                  "dist": 1
+                }
+              }
+            },
+            "13": {
+              "away": "#1 took 2",
+              "home": "Warrior #4 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 12,
+                  "dist": 1
+                }
+              }
+            },
+            "14": {
+              "away": "#1 took 2",
+              "home": "Warrior #5 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 10,
+                  "dist": 1
+                }
+              }
+            },
+            "15": {
+              "away": "East gate breached · enter next turn",
+              "home": "East gate open · trail and bridge cut",
+              "phase": "Breach",
+              "round": 2,
+              "wall": 0,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 10,
+                  "dist": 1
+                }
+              }
+            },
+            "16": {
+              "away": "1 attacker remains",
+              "home": "1 attacker remains",
+              "phase": "Aftermath",
+              "round": 2,
+              "wall": 0,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 10,
+                  "dist": 1
+                }
+              }
+            }
+          },
+          "version": 1,
+          "impact": true,
+          "pads": [],
+          "offline": false,
+          "pair": false,
+          "live": "Ram"
+        },
+        "latest": {
+          "id": "fddb8741-6fdf-4232-8883-3d14ba9db58a",
+          "msg": "Turn 2 complete",
+          "rev": 6,
+          "op": "End"
+        },
+        "wood": 20,
+        "army": {
+          "1": {
+            "move": 1,
+            "id": 1,
+            "hp": 10,
+            "state": "active",
+            "x": 1,
+            "xp": 2,
+            "y": 0,
+            "role": "Warrior",
+            "ready": true
+          },
+          "2": {
+            "move": 1,
+            "id": 2,
+            "hp": 10,
+            "state": "active",
+            "x": 1,
+            "xp": 3,
+            "y": 1,
+            "role": "Warrior",
+            "ready": true
+          },
+          "3": {
+            "move": 1,
+            "id": 3,
+            "hp": 10,
+            "state": "active",
+            "x": 2,
+            "xp": 3,
+            "y": 1,
+            "role": "Warrior",
+            "ready": true
+          },
+          "4": {
+            "move": 1,
+            "id": 4,
+            "hp": 10,
+            "state": "active",
+            "x": 2,
+            "xp": 3,
+            "y": -1,
+            "role": "Warrior",
+            "ready": true
+          },
+          "5": {
+            "move": 1,
+            "id": 5,
+            "hp": 10,
+            "state": "active",
+            "x": 3,
+            "xp": 3,
+            "y": 0,
+            "role": "Warrior",
+            "ready": true
+          }
+        }
+      },
+      "info": {
+        "Revision": 7,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3589
+      },
+      "slot": "A",
+      "run": 2,
+      "sha": "fdbed5f040233ba964b3fca494a398e57163bcf506b393fc9e8f551a75007be3",
+      "after": {
+        "stone": 20,
+        "revision": 11,
+        "open": false,
+        "turn": 5,
+        "gold": 160,
+        "wall": {
+          "raiders": {
+            "1": {
+              "air": false,
+              "dist": 0,
+              "id": 1,
+              "hp": 2,
+              "stop": false,
+              "cover": false,
+              "seen": true,
+              "kind": "Ram",
+              "power": 5,
+              "group": false
+            }
+          },
+          "shield": "None",
+          "hp": 8,
+          "scree": true,
+          "outcome": "Gate rebuilt",
+          "lanes": [],
+          "round": 3,
+          "guard": [],
+          "ready": {
+            "1": 0,
+            "2": 0
+          },
+          "trail": false,
+          "spent": [],
+          "last": 4,
+          "max": 8,
+          "receipt": "Gate rebuilt · 8 HP",
+          "history": {
+            "1": {
+              "away": "Approach east wall",
+              "home": "Rainvale ram approaching",
+              "phase": "Plan",
+              "round": 0,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 28,
+                  "dist": 2
+                }
+              }
+            },
+            "2": {
+              "home": "4 at gate · 1 at ward",
+              "wall": 8,
+              "round": 1,
+              "phase": "Orders",
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 28,
+                  "dist": 2
+                }
+              }
+            },
+            "3": {
+              "away": "#1 took 2",
+              "home": "Warrior #2 hit #1 for 2",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 26,
+                  "dist": 1
+                }
+              }
+            },
+            "4": {
+              "away": "#1 took 2",
+              "home": "Warrior #3 hit #1 for 2",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 24,
+                  "dist": 1
+                }
+              }
+            },
+            "5": {
+              "away": "#1 took 2",
+              "home": "Warrior #4 hit #1 for 2",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 22,
+                  "dist": 1
+                }
+              }
+            },
+            "6": {
+              "away": "#1 took 2",
+              "home": "Warrior #5 hit #1 for 2",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 20,
+                  "dist": 1
+                }
+              }
+            },
+            "7": {
+              "away": "Wall · 3 HP",
+              "home": "Wall −5 · 3 HP",
+              "phase": "Contact",
+              "round": 1,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 20,
+                  "dist": 1
+                }
+              }
+            },
+            "8": {
+              "away": "1 attacker remains",
+              "home": "1 attacker remains",
+              "phase": "Aftermath",
+              "round": 1,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 20,
+                  "dist": 1
+                }
+              }
+            },
+            "9": {
+              "home": "5 at gate · 0 at ward",
+              "wall": 3,
+              "round": 2,
+              "phase": "Orders",
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 20,
+                  "dist": 1
+                }
+              }
+            },
+            "10": {
+              "away": "#1 took 2",
+              "home": "Warrior #1 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 18,
+                  "dist": 1
+                }
+              }
+            },
+            "11": {
+              "away": "#1 took 2",
+              "home": "Warrior #2 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 16,
+                  "dist": 1
+                }
+              }
+            },
+            "12": {
+              "away": "#1 took 2",
+              "home": "Warrior #3 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 14,
+                  "dist": 1
+                }
+              }
+            },
+            "13": {
+              "away": "#1 took 2",
+              "home": "Warrior #4 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 12,
+                  "dist": 1
+                }
+              }
+            },
+            "14": {
+              "away": "#1 took 2",
+              "home": "Warrior #5 hit #1 for 2",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 3,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 10,
+                  "dist": 1
+                }
+              }
+            },
+            "15": {
+              "away": "East gate breached · enter next turn",
+              "home": "East gate open · trail and bridge cut",
+              "phase": "Breach",
+              "round": 2,
+              "wall": 0,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 10,
+                  "dist": 1
+                }
+              }
+            },
+            "16": {
+              "away": "1 attacker remains",
+              "home": "1 attacker remains",
+              "phase": "Aftermath",
+              "round": 2,
+              "wall": 0,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 10,
+                  "dist": 1
+                }
+              }
+            },
+            "17": {
+              "home": "4 at gate · 1 at ward",
+              "wall": 0,
+              "round": 3,
+              "phase": "Orders",
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 10,
+                  "dist": 1
+                }
+              }
+            },
+            "18": {
+              "away": "#1 took 2",
+              "home": "Warrior #2 hit #1 for 2",
+              "phase": "Contact",
+              "round": 3,
+              "wall": 0,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 8,
+                  "dist": 0
+                }
+              }
+            },
+            "19": {
+              "away": "#1 took 2",
+              "home": "Warrior #3 hit #1 for 2",
+              "phase": "Contact",
+              "round": 3,
+              "wall": 0,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 6,
+                  "dist": 0
+                }
+              }
+            },
+            "20": {
+              "away": "#1 took 2",
+              "home": "Warrior #4 hit #1 for 2",
+              "phase": "Contact",
+              "round": 3,
+              "wall": 0,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 4,
+                  "dist": 0
+                }
+              }
+            },
+            "21": {
+              "away": "#1 took 2",
+              "home": "Warrior #5 hit #1 for 2",
+              "phase": "Contact",
+              "round": 3,
+              "wall": 0,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 2,
+                  "dist": 0
+                }
+              }
+            },
+            "22": {
+              "away": "Ward guarded",
+              "home": "Ward guard #1 · 5 HP",
+              "phase": "Contact",
+              "round": 3,
+              "wall": 0,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 2,
+                  "dist": 0
+                }
+              }
+            },
+            "23": {
+              "away": "Gate breached",
+              "home": "Gate breached · 10 wood to rebuild",
+              "phase": "Aftermath",
+              "round": 3,
+              "wall": 0,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Ram",
+                  "hp": 2,
+                  "dist": 0
+                }
+              }
+            }
+          },
+          "pair": false,
+          "fused": false,
+          "wave": 1,
+          "version": 1,
+          "completed": 5,
+          "pads": [],
+          "offline": false,
+          "impact": false,
+          "rubble": true
+        },
+        "latest": {
+          "id": "45e64571-d882-4b06-b0cd-5b9b7e88603d",
+          "msg": "Turn 4 complete",
+          "rev": 10,
+          "op": "End"
+        },
+        "wood": 10,
+        "army": {
+          "1": {
+            "move": 1,
+            "id": 1,
+            "hp": 5,
+            "state": "active",
+            "x": 1,
+            "xp": 3,
+            "y": 0,
+            "role": "Warrior",
+            "ready": true
+          },
+          "2": {
+            "move": 1,
+            "id": 2,
+            "hp": 10,
+            "state": "active",
+            "x": 1,
+            "xp": 4,
+            "y": 1,
+            "role": "Warrior",
+            "ready": true
+          },
+          "3": {
+            "move": 1,
+            "id": 3,
+            "hp": 10,
+            "state": "active",
+            "x": 2,
+            "xp": 4,
+            "y": 1,
+            "role": "Warrior",
+            "ready": true
+          },
+          "4": {
+            "move": 1,
+            "id": 4,
+            "hp": 10,
+            "state": "active",
+            "x": 2,
+            "xp": 4,
+            "y": -1,
+            "role": "Warrior",
+            "ready": true
+          },
+          "5": {
+            "move": 1,
+            "id": 5,
+            "hp": 10,
+            "state": "active",
+            "x": 3,
+            "xp": 4,
+            "y": 0,
+            "role": "Warrior",
+            "ready": true
+          }
+        }
+      },
+      "shots": [
+        {
+          "id": "BreachReload",
+          "title": "East gate · 0/8 HP",
+          "line": "5 hold · 0 guard ward · No shield · Round 3/3",
+          "rev": 7,
+          "actions": "Watch ReviewWall WallPlan Repairs NextPage",
+          "scene": [
+            "RailBattery",
+            "Ram",
+            "Market",
+            "Alpine",
+            "Granary",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Mist",
+            "Haven1",
+            "SunwardGuard",
+            "GateGap",
+            "WallTurn",
+            "Infirmary",
+            "Rushes",
+            "Barracks",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "WallSpan",
+            "Wharf",
+            "Mesa",
+            "MintHall",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "Rivals approaching",
+          "clipped": ""
+        },
+        {
+          "id": "RaidLog",
+          "title": "Rainvale · 14/14",
+          "line": "R2 · Aftermath · 1 attacker remains",
+          "rev": 7,
+          "actions": "Earlier Later ViewSide Bastion",
+          "scene": [
+            "RailBattery",
+            "Ram",
+            "Market",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Mist",
+            "Haven1",
+            "MintHall",
+            "WallTurn",
+            "Infirmary",
+            "Aureole",
+            "Barracks",
+            "WallSpan",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "Rushes",
+            "GateGap",
+            "Mesa",
+            "Granary",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Stream": true,
+            "Sky": true,
+            "Tension": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Court": true
+          },
+          "notice": "Rivals approaching",
+          "clipped": ""
+        },
+        {
+          "id": "GuardHit",
+          "title": "East gate · 0/8 HP",
+          "line": "Gate breached · Need 10 wood",
+          "rev": 9,
+          "actions": "Invasion WallPlan Repairs Chronicle Sweep Hospital",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Alpine",
+            "Mist",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "WallTurn",
+            "GateGap",
+            "SunwardGuard",
+            "Haven1",
+            "Infirmary",
+            "Aureole",
+            "Barracks",
+            "WallSpan",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "Rushes",
+            "Wharf",
+            "Mesa",
+            "Granary",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Tension": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Bloom": true,
+            "Heartbeat": true,
+            "Rain": true,
+            "Quay": true
+          },
+          "notice": "Gate breached · 0 gate HP",
+          "clipped": ""
+        },
+        {
+          "id": "GateBill",
+          "title": "Palace crew",
+          "line": "Rebuild gate · T5",
+          "rev": 10,
+          "actions": "Crossing Bastion",
+          "scene": [
+            "RailBattery",
+            "MintHall",
+            "Market",
+            "Alpine",
+            "Mist",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "WallTurn",
+            "GateGap",
+            "SunwardGuard",
+            "Haven1",
+            "Infirmary",
+            "Aureole",
+            "Barracks",
+            "WallSpan",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "Rushes",
+            "Wharf",
+            "Mesa",
+            "Granary",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Stream": true,
+            "Sky": true,
+            "Tension": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Court": true
+          },
+          "notice": "Rebuild gate · ready T5",
+          "clipped": ""
+        },
+        {
+          "id": "GateFixed",
+          "title": "Palace crew",
+          "line": "Wood 10 · Stone 20. Side path open.",
+          "rev": 11,
+          "actions": "Works_Rubble Works_Scree Works_Trail Works_Coppice NextPage",
+          "scene": [
+            "RailBattery",
+            "GateGap",
+            "Market",
+            "Alpine",
+            "Granary",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Mist",
+            "Haven1",
+            "SunwardGuard",
+            "BastionGate",
+            "WallTurn",
+            "Infirmary",
+            "Rushes",
+            "Barracks",
+            "Aureole",
+            "Fen",
+            "TimberMill",
+            "Torrent",
+            "Forestbank",
+            "Outpost",
+            "WallSpan",
+            "Wharf",
+            "Mesa",
+            "MintHall",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "Gate rebuilt · 8 HP",
+          "clipped": ""
+        }
+      ],
+      "errors": [
+        "",
+        ""
+      ],
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 38,
+        "model": false
+      }
+    },
+    {
+      "before": {
+        "wood": 20,
+        "latest": {
+          "id": "Fixture",
+          "msg": "Iris joined · 6 of 12 wood reserved locally",
+          "rev": 0,
+          "op": "CharterIris"
+        },
+        "gold": 160,
+        "revision": 1,
+        "stone": 20,
+        "open": true,
+        "turn": 1
+      },
+      "info": {
+        "Revision": 1,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3400
+      },
+      "slot": "B",
+      "run": 3,
+      "sha": "fdbed5f040233ba964b3fca494a398e57163bcf506b393fc9e8f551a75007be3",
+      "after": {
+        "wood": 17,
+        "latest": {
+          "id": "89bd1e30-1fca-4de3-8906-65d8d2bb4d54",
+          "msg": "Turn 2 complete",
+          "rev": 7,
+          "op": "End"
+        },
+        "revision": 8,
+        "gold": 160,
+        "wall": {
+          "raiders": {
+            "1": {
+              "air": false,
+              "dist": 1,
+              "id": 1,
+              "hp": 8,
+              "stop": false,
+              "cover": false,
+              "seen": true,
+              "kind": "Rider",
+              "power": 3,
+              "group": true
+            },
+            "2": {
+              "air": false,
+              "dist": 1,
+              "id": 2,
+              "hp": 0,
+              "stop": false,
+              "cover": false,
+              "seen": true,
+              "kind": "Warrior",
+              "power": 2,
+              "group": true
+            },
+            "3": {
+              "air": false,
+              "dist": 1,
+              "id": 3,
+              "hp": 0,
+              "stop": false,
+              "cover": false,
+              "seen": true,
+              "kind": "Rider",
+              "power": 3,
+              "group": true
+            }
+          },
+          "shield": "None",
+          "hp": 5,
+          "scree": true,
+          "outcome": "1 attacker remains",
+          "lanes": [],
+          "round": 2,
+          "guard": [],
+          "ready": {
+            "1": 3,
+            "2": 3
+          },
+          "trail": true,
+          "spent": {
+            "Cable": 1,
+            "Vane": 1,
+            "Bell": 1
+          },
+          "max": 8,
+          "last": 3,
+          "wave": 1,
+          "rubble": false,
+          "fused": false,
+          "history": {
+            "1": {
+              "away": "Approach east wall",
+              "home": "Three riders approaching",
+              "phase": "Plan",
+              "round": 0,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 2
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 5,
+                  "dist": 2
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 6,
+                  "dist": 3
+                }
+              }
+            },
+            "2": {
+              "home": "0 at gate · 0 at ward",
+              "wall": 8,
+              "round": 1,
+              "phase": "Orders",
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 2
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 5,
+                  "dist": 2
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 6,
+                  "dist": 3
+                }
+              }
+            },
+            "3": {
+              "away": "#1 · Dust bell · raised alarm",
+              "home": "Dust bell spent · #1 raised alarm",
+              "phase": "Approach",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 5,
+                  "dist": 2
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 6,
+                  "dist": 3
+                }
+              }
+            },
+            "4": {
+              "away": "#1 · Vortex vane · formation split",
+              "home": "Vortex vane spent · #1 formation split",
+              "phase": "Approach",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 5,
+                  "dist": 2
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 6,
+                  "dist": 3
+                }
+              }
+            },
+            "5": {
+              "away": "#1 · Cable snare · stopped",
+              "home": "Cable snare spent · #1 stopped",
+              "phase": "Approach",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 5,
+                  "dist": 2
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 6,
+                  "dist": 3
+                }
+              }
+            },
+            "6": {
+              "away": "#2 hit for 3 · 2 HP",
+              "home": "Tower 1 · #2 hit for 3 · 2 HP · ready T2",
+              "phase": "Defense",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 2,
+                  "dist": 1
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 6,
+                  "dist": 2
+                }
+              }
+            },
+            "7": {
+              "away": "#2 hit for 3 · 0 HP",
+              "home": "Tower 2 · #2 hit for 3 · 0 HP · ready T2",
+              "phase": "Defense",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 0,
+                  "dist": 1
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 6,
+                  "dist": 2
+                }
+              }
+            },
+            "8": {
+              "away": "2 attackers remain",
+              "home": "2 attackers remain",
+              "phase": "Aftermath",
+              "round": 1,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 0,
+                  "dist": 1
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 6,
+                  "dist": 2
+                }
+              }
+            },
+            "9": {
+              "home": "0 at gate · 0 at ward",
+              "wall": 8,
+              "round": 2,
+              "phase": "Orders",
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 0,
+                  "dist": 1
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 6,
+                  "dist": 2
+                }
+              }
+            },
+            "10": {
+              "away": "#3 hit for 3 · 3 HP",
+              "home": "Tower 1 · #3 hit for 3 · 3 HP · ready T3",
+              "phase": "Defense",
+              "round": 2,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 0,
+                  "dist": 1
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 3,
+                  "dist": 1
+                }
+              }
+            },
+            "11": {
+              "away": "#3 hit for 3 · 0 HP",
+              "home": "Tower 2 · #3 hit for 3 · 0 HP · ready T3",
+              "phase": "Defense",
+              "round": 2,
+              "wall": 8,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 0,
+                  "dist": 1
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 0,
+                  "dist": 1
+                }
+              }
+            },
+            "12": {
+              "away": "Wall · 5 HP",
+              "home": "Wall −3 · 5 HP",
+              "phase": "Contact",
+              "round": 2,
+              "wall": 5,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 0,
+                  "dist": 1
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 0,
+                  "dist": 1
+                }
+              }
+            },
+            "13": {
+              "away": "1 attacker remains",
+              "home": "1 attacker remains",
+              "phase": "Aftermath",
+              "round": 2,
+              "wall": 5,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Warrior",
+                  "hp": 0,
+                  "dist": 1
+                },
+                "3": {
+                  "id": 3,
+                  "kind": "Rider",
+                  "hp": 0,
+                  "dist": 1
+                }
+              }
+            }
+          },
+          "version": 1,
+          "impact": true,
+          "pads": {
+            "Cable": false,
+            "Vane": false,
+            "Bell": false
+          },
+          "offline": false,
+          "pair": true,
+          "live": "Patrol"
+        },
+        "stone": 16,
+        "open": true,
+        "turn": 3
+      },
+      "shots": [
+        {
+          "id": "Tripwire",
+          "title": "East approach",
+          "line": "Each pad costs 1 wood and triggers once in the approach lane.",
+          "rev": 4,
+          "actions": "InspectCable InspectBell Arm_Net InspectVane Bastion",
+          "scene": [
+            "MintHall",
+            "Market",
+            "SnarePad",
+            "Mist",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Starbridge",
+            "Haven1",
+            "WallTurn",
+            "Alpine",
+            "Aureole",
+            "WallSpan",
+            "BastionGate",
+            "TimberMill",
+            "Rushes",
+            "Forestbank",
+            "Outpost",
+            "Torrent",
+            "Granary",
+            "Mesa",
+            "Wharf",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Tension": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Quay": true,
+            "Gust": true
+          },
+          "notice": "Vortex vane armed",
+          "clipped": ""
+        },
+        {
+          "id": "Battery",
+          "title": "Twin sentries",
+          "line": "Ready T1 · No target. Nearest, then weakest.",
+          "rev": 5,
+          "actions": "Fuse Devices Bastion",
+          "scene": [
+            "MintHall",
+            "Market",
+            "SnarePad",
+            "Mist",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Starbridge",
+            "Haven1",
+            "WallTurn",
+            "Vigil",
+            "Alpine",
+            "Aureole",
+            "WallSpan",
+            "BastionGate",
+            "TimberMill",
+            "Rushes",
+            "Forestbank",
+            "Outpost",
+            "Torrent",
+            "Granary",
+            "Mesa",
+            "Wharf",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Stream": true,
+            "Sky": true,
+            "Rain": true,
+            "Tension": true,
+            "Court": true
+          },
+          "notice": "Two towers · 3 damage each",
+          "clipped": ""
+        },
+        {
+          "id": "PatrolFire",
+          "title": "East gate · 8/8 HP",
+          "line": "0 hold · 0 guard ward · No shield · Round 2/3",
+          "rev": 7,
+          "actions": "Watch ReviewWall WallPlan Repairs Chronicle Sweep",
+          "scene": [
+            "MintHall",
+            "Market",
+            "Alpine",
+            "Mist",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Starbridge",
+            "Haven1",
+            "BastionGate",
+            "Vigil",
+            "WallTurn",
+            "Lancer",
+            "WallSpan",
+            "Aureole",
+            "TimberMill",
+            "Rushes",
+            "Forestbank",
+            "Outpost",
+            "Granary",
+            "Torrent",
+            "Mesa",
+            "Wharf",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "2 attackers remain · 8 gate HP",
+          "clipped": ""
+        },
+        {
+          "id": "PatrolAfter",
+          "title": "East gate · 5/8 HP",
+          "line": "0 hold · 0 guard ward · No shield · Round 3/3",
+          "rev": 8,
+          "actions": "Watch ReviewWall WallPlan Repairs Chronicle Sweep",
+          "scene": [
+            "MintHall",
+            "Market",
+            "Alpine",
+            "Mist",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Starbridge",
+            "Haven1",
+            "BastionGate",
+            "Vigil",
+            "WallTurn",
+            "Lancer",
+            "WallSpan",
+            "Aureole",
+            "TimberMill",
+            "Rushes",
+            "Forestbank",
+            "Outpost",
+            "Granary",
+            "Torrent",
+            "Mesa",
+            "Wharf",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "1 attacker remains · 5 gate HP",
+          "clipped": ""
+        }
+      ],
+      "errors": [
+        "",
+        ""
+      ],
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 49,
+        "model": false
+      }
+    },
+    {
+      "before": {
+        "wood": 20,
+        "latest": {
+          "id": "Fixture",
+          "msg": "Iris joined · 6 of 12 wood reserved locally",
+          "rev": 0,
+          "op": "CharterIris"
+        },
+        "gold": 160,
+        "revision": 1,
+        "stone": 20,
+        "open": true,
+        "turn": 1
+      },
+      "info": {
+        "Revision": 1,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3058
+      },
+      "slot": "C",
+      "run": 4,
+      "sha": "fdbed5f040233ba964b3fca494a398e57163bcf506b393fc9e8f551a75007be3",
+      "after": {
+        "wood": 17,
+        "latest": {
+          "id": "d4cbcd75-ed30-4689-be59-0eebb0bd0ab7",
+          "msg": "Turn 1 complete",
+          "rev": 7,
+          "op": "End"
+        },
+        "revision": 8,
+        "gold": 160,
+        "wall": {
+          "raiders": {
+            "1": {
+              "air": true,
+              "dist": 1,
+              "id": 1,
+              "hp": 9,
+              "stop": true,
+              "cover": false,
+              "seen": true,
+              "kind": "Jet",
+              "power": 4,
+              "group": false
+            },
+            "2": {
+              "air": false,
+              "dist": 1,
+              "id": 2,
+              "hp": 0,
+              "stop": false,
+              "cover": false,
+              "seen": true,
+              "kind": "Rider",
+              "power": 3,
+              "group": false
+            }
+          },
+          "shield": "None",
+          "hp": 14,
+          "scree": true,
+          "outcome": "1 attacker remains",
+          "lanes": [],
+          "round": 1,
+          "guard": [],
+          "ready": {
+            "1": 3,
+            "2": 0
+          },
+          "trail": true,
+          "spent": {
+            "Net": 1
+          },
+          "max": 14,
+          "last": 2,
+          "wave": 1,
+          "rubble": false,
+          "fused": true,
+          "history": {
+            "1": {
+              "away": "Approach east wall",
+              "home": "Sky raiders approaching",
+              "phase": "Plan",
+              "round": 0,
+              "wall": 14,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Jet",
+                  "hp": 9,
+                  "dist": 2
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 2
+                }
+              }
+            },
+            "2": {
+              "home": "0 at gate · 0 at ward",
+              "wall": 14,
+              "round": 1,
+              "phase": "Orders",
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Jet",
+                  "hp": 9,
+                  "dist": 2
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 2
+                }
+              }
+            },
+            "3": {
+              "home": "Gate shield · −2 wood",
+              "wall": 14,
+              "round": 1,
+              "phase": "Orders",
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Jet",
+                  "hp": 9,
+                  "dist": 2
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 2
+                }
+              }
+            },
+            "4": {
+              "away": "#1 · Lift net · sortie halted",
+              "home": "Lift net spent · #1 sortie halted",
+              "phase": "Approach",
+              "round": 1,
+              "wall": 14,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Jet",
+                  "hp": 9,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Rider",
+                  "hp": 8,
+                  "dist": 2
+                }
+              }
+            },
+            "5": {
+              "away": "#2 hit for 10 · 0 HP",
+              "home": "Prism · #2 hit for 10 · 0 HP · ready T3",
+              "phase": "Defense",
+              "round": 1,
+              "wall": 14,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Jet",
+                  "hp": 9,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Rider",
+                  "hp": 0,
+                  "dist": 1
+                }
+              }
+            },
+            "6": {
+              "away": "1 attacker remains",
+              "home": "1 attacker remains",
+              "phase": "Aftermath",
+              "round": 1,
+              "wall": 14,
+              "men": {
+                "1": {
+                  "id": 1,
+                  "kind": "Jet",
+                  "hp": 9,
+                  "dist": 1
+                },
+                "2": {
+                  "id": 2,
+                  "kind": "Rider",
+                  "hp": 0,
+                  "dist": 1
+                }
+              }
+            }
+          },
+          "version": 1,
+          "impact": false,
+          "pads": {
+            "Net": false
+          },
+          "offline": false,
+          "pair": true,
+          "live": "Wing"
+        },
+        "stone": 10,
+        "open": true,
+        "turn": 2
+      },
+      "shots": [
+        {
+          "id": "Prism",
+          "title": "Prism",
+          "line": "Ready T1 · No target. Nearest, then weakest.",
+          "rev": 4,
+          "actions": "Divide Devices Bastion",
+          "scene": [
+            "MintHall",
+            "Market",
+            "Alpine",
+            "Starbridge",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Wharf",
+            "Haven1",
+            "WallTurn",
+            "IronGate",
+            "Mist",
+            "WallSpan",
+            "Aureole",
+            "TimberMill",
+            "Rushes",
+            "Forestbank",
+            "Outpost",
+            "Torrent",
+            "Prism",
+            "Mesa",
+            "Granary",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Tension": true,
+            "Reveal": true
+          },
+          "notice": "Prism · south site free",
+          "clipped": ""
+        },
+        {
+          "id": "BlueShield",
+          "title": "East gate · 14/14 HP",
+          "line": "0 hold · 0 guard ward · Gate shield · Round 1/3",
+          "rev": 7,
+          "actions": "Watch ReviewWall WallPlan Repairs Chronicle Sweep",
+          "scene": [
+            "MintHall",
+            "Market",
+            "Alpine",
+            "Wharf",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Starbridge",
+            "SnarePad",
+            "IronGate",
+            "Prism",
+            "WallTurn",
+            "Kestrel",
+            "Haven1",
+            "Lancer",
+            "Aureole",
+            "Torrent",
+            "TimberMill",
+            "Rushes",
+            "Forestbank",
+            "Outpost",
+            "Granary",
+            "WallSpan",
+            "Mesa",
+            "Mist",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Aegis": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "Gate shield queued · pay at turn end",
+          "clipped": ""
+        },
+        {
+          "id": "AirDefense",
+          "title": "East gate · 14/14 HP",
+          "line": "0 hold · 0 guard ward · No shield · Round 2/3",
+          "rev": 8,
+          "actions": "Watch ReviewWall WallPlan Repairs Chronicle Sweep",
+          "scene": [
+            "MintHall",
+            "Market",
+            "Alpine",
+            "Starbridge",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "Wharf",
+            "Haven1",
+            "WallTurn",
+            "Kestrel",
+            "IronGate",
+            "Mist",
+            "WallSpan",
+            "Aureole",
+            "TimberMill",
+            "Rushes",
+            "Forestbank",
+            "Outpost",
+            "Torrent",
+            "Prism",
+            "Mesa",
+            "Granary",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "1 attacker remains · 14 gate HP",
+          "clipped": ""
+        }
+      ],
+      "errors": [
+        "",
+        ""
+      ],
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 41,
+        "model": false
+      }
+    },
+    {
+      "before": {
+        "wood": 0,
+        "latest": {
+          "id": "Fixture",
+          "msg": "Iris joined · 6 of 12 wood reserved locally",
+          "rev": 0,
+          "op": "CharterIris"
+        },
+        "revision": 1,
+        "gold": 0,
+        "wall": {
+          "raiders": [],
+          "shield": "None",
+          "hp": 0,
+          "scree": true,
+          "outcome": "Gate breached",
+          "lanes": [],
+          "round": 0,
+          "guard": [],
+          "ready": {
+            "1": 0,
+            "2": 0
+          },
+          "max": 8,
+          "trail": false,
+          "pair": false,
+          "fused": false,
+          "wave": 0,
+          "version": 1,
+          "spent": [],
+          "pads": [],
+          "offline": false,
+          "history": [],
+          "rubble": true
+        },
+        "stone": 0,
+        "open": false,
+        "turn": 1
+      },
+      "info": {
+        "Revision": 1,
+        "Slot": "Reach",
+        "Save": "Studio",
+        "Mode": "Lesson",
+        "ControlReady": 3447
+      },
+      "slot": "D",
+      "run": 5,
+      "sha": "fdbed5f040233ba964b3fca494a398e57163bcf506b393fc9e8f551a75007be3",
+      "after": {
+        "wood": 2,
+        "latest": {
+          "id": "3936d282-4886-4475-b9af-c993b976d1b1",
+          "msg": "Turn 3 complete",
+          "rev": 6,
+          "op": "End"
+        },
+        "revision": 7,
+        "gold": 0,
+        "wall": {
+          "raiders": [],
+          "shield": "None",
+          "hp": 0,
+          "scree": false,
+          "outcome": "Gate breached",
+          "lanes": [],
+          "round": 0,
+          "guard": [],
+          "ready": {
+            "1": 0,
+            "2": 0
+          },
+          "trail": true,
+          "max": 8,
+          "spent": [],
+          "wave": 0,
+          "pair": false,
+          "fused": false,
+          "history": [],
+          "version": 1,
+          "rubble": false,
+          "pads": [],
+          "offline": false,
+          "completed": 4,
+          "receipt": "Trail open · mine accessible"
+        },
+        "stone": 0,
+        "open": false,
+        "turn": 4
+      },
+      "shots": [
+        {
+          "id": "NoStores",
+          "title": "Palace crew",
+          "line": "Wood 0 · Stone 0. Side path open.",
+          "rev": 1,
+          "actions": "Works_Gate Works_Rubble Works_Scree Works_Trail NextPage",
+          "scene": [
+            "MintHall",
+            "Palisade",
+            "Alpine",
+            "Mist",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "WallTurn",
+            "Granary",
+            "GateGap",
+            "Torrent",
+            "WallSpan",
+            "Market",
+            "TimberMill",
+            "Rushes",
+            "Forestbank",
+            "Outpost",
+            "Aureole",
+            "Haven1",
+            "Mesa",
+            "Wharf",
+            "Waylight"
+          ],
+          "playing": {
+            "March": true,
+            "Glass": true,
+            "Sky": true,
+            "Tension": true,
+            "Cistern": true,
+            "Rain": true,
+            "Court": true,
+            "Quay": true
+          },
+          "notice": "Hold through turn 8",
+          "clipped": ""
+        },
+        {
+          "id": "LocalWood",
+          "title": "Palace crew",
+          "line": "Wood 2 · Stone 0. Side path open.",
+          "rev": 3,
+          "actions": "Works_Gate Works_Scree Works_Trail Works_Coppice NextPage",
+          "scene": [
+            "MintHall",
+            "Palisade",
+            "Alpine",
+            "Mist",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "WallTurn",
+            "Granary",
+            "GateGap",
+            "Torrent",
+            "WallSpan",
+            "Market",
+            "TimberMill",
+            "Rushes",
+            "Forestbank",
+            "Outpost",
+            "Aureole",
+            "Haven1",
+            "Mesa",
+            "Wharf",
+            "Waylight"
+          ],
+          "playing": {
+            "March": true,
+            "Glass": true,
+            "Sky": true,
+            "Tension": true,
+            "Cistern": true,
+            "Rain": true,
+            "Court": true,
+            "Quay": true
+          },
+          "notice": "Salvage complete · +2 wood",
+          "clipped": ""
+        },
+        {
+          "id": "TrailFixed",
+          "title": "Palace crew",
+          "line": "Wood 2 · Stone 0. Side path open.",
+          "rev": 7,
+          "actions": "Works_Gate Works_Coppice Works_Dig Crossing Bastion",
+          "scene": [
+            "MintHall",
+            "Palisade",
+            "Alpine",
+            "Mist",
+            "Goldgrass",
+            "TerraceFarm",
+            "Meadow",
+            "WallTurn",
+            "Granary",
+            "GateGap",
+            "Torrent",
+            "WallSpan",
+            "Market",
+            "TimberMill",
+            "Rushes",
+            "Forestbank",
+            "Outpost",
+            "Aureole",
+            "Haven1",
+            "Mesa",
+            "Wharf",
+            "Waylight"
+          ],
+          "playing": {
+            "Glass": true,
+            "Quay": true,
+            "Cistern": true,
+            "March": true,
+            "Court": true,
+            "Sky": true,
+            "Rain": true,
+            "Heartbeat": true,
+            "Tension": true
+          },
+          "notice": "Trail open · mine accessible",
+          "clipped": ""
+        }
+      ],
+      "errors": [
+        "",
+        ""
+      ],
+      "avatar": {
+        "absent": true,
+        "auto": false,
+        "uptime": 32,
+        "model": false
+      }
+    }
+  ],
+  "siegeRules": {
+    "events": 22,
+    "Ram": {
+      "twin": 0,
+      "prism": 0
+    },
+    "Patrol": {
+      "twin": 2,
+      "prism": 0
+    },
+    "checks": 418
+  },
+  "regression": {
+    "features": {
+      "trades": 5,
+      "studies": 30,
+      "movement": "Two-step move, separate work, next-turn reset, repeat harvest",
+      "sites": 12,
+      "recovery": "All economic and military sites captured, ruined and restored",
+      "troops": 6,
+      "checks": 327,
+      "walls": 3
+    },
+    "legacy": {
+      "ready": "Gold, wood, stone, diamonds. Queue, stock, siege, frost and end state.",
+      "cabinet": "16 entries, ascent multiplier + leaderboard",
+      "foraging": "Hunt, growth, stars, trade, healing, forestry, hut, crystal, stone, wood",
+      "activeWins": 5,
+      "ascend": "standard kept, +1 starting gold",
+      "regressions": "Boss HP, offline discovery, victory seed, vision, yield preview",
+      "effects": "Production, travel, first conquest, siege timers and damage",
+      "caravan": "queued work only, no siege, no duplicate",
+      "islands": 5,
+      "keep": "Destroyed",
+      "reclaim": "Move and order",
+      "sites": 8,
+      "collection": "pity on third search, name validation",
+      "weather": "Frost, rain, embers, aurora",
+      "yards": "15 levels, 4 gated trades, escalating costs, caps and outputs",
+      "studies": 15
+    },
+    "guidance": {
+      "blocks": "materials, storage, crew, research, currency, exit, army cap",
+      "checks": 30,
+      "legacyCart": true,
+      "instant": "gold, Dispatch, wood, stone",
+      "crewRefund": true
+    },
+    "trade": {
+      "partial": 2,
+      "port": 10,
+      "bridge": 10,
+      "checks": 20
+    },
+    "regtest": {
+      "revisit": 15,
+      "checks": 72,
+      "troops": 0,
+      "walls": 0,
+      "migration": true,
+      "balance": 1,
+      "sites": 0,
+      "wood": 24,
+      "scout": 4,
+      "trades": 0,
+      "studies": 0
+    },
+    "surveytest": {
+      "failures": [],
+      "rejected": 0,
+      "river": 1000,
+      "accepted": 1000
+    },
+    "tourTest": {
+      "victories": 200,
+      "seeds": 100,
+      "orders": 3998,
+      "objectives": {
+        "hire": 100,
+        "study": 100,
+        "claim": 560,
+        "shield": 110,
+        "troop": 944,
+        "heal": 372,
+        "base": 100,
+        "end": 1212,
+        "work": 100,
+        "train": 100,
+        "result": 200,
+        "place": 100
+      }
+    },
+    "fieldTest": {
+      "Repair": "care",
+      "replacements8": {
+        "lost": 3,
+        "recovered": 5,
+        "active": 20
+      },
+      "combat": 6,
+      "checks": 260,
+      "replacements0": {
+        "lost": 3,
+        "recovered": 5,
+        "active": 12
+      },
+      "Discharge": "care",
+      "replacements3": {
+        "lost": 3,
+        "recovered": 5,
+        "active": 15
+      },
+      "Expiry": "lost"
+    },
+    "impact5": {
+      "residue": 0,
+      "peak": 36,
+      "impacts": 20
+    }
+  },
+  "steps": [
+    "World Bastion Invasion Assault_Ram Confirm @Approach Watch GuardBay_1 Confirm @WardDuty NextPage Rejoin_1 Confirm GuardBay_1 Confirm End @WallOrders End @FirstHit End End @GateBreach",
+    "World Bastion @BreachReload NextPage Chronicle Earlier ViewSide @RaidLog Bastion PrevPage Watch GuardBay_1 Confirm End End @GuardHit Repairs Works_Gate Confirm @GateBill End @GateFixed",
+    "World Bastion WallPlan Devices Arm_Cable Confirm Arm_Bell Confirm Arm_Vane Confirm @Tripwire Bastion WallPlan FireLine Battery Confirm @Battery Bastion Invasion Assault_Patrol Confirm End End @PatrolFire End End @PatrolAfter",
+    "World Bastion WallPlan StoneWall Confirm FireLine Battery Confirm Fuse Confirm @Prism Devices Arm_Net Confirm Bastion Invasion Assault_Wing Confirm End Screen_Gate Confirm @BlueShield End End @AirDefense",
+    "World Bastion Repairs @NoStores Works_Rubble Confirm End @LocalWood Works_Scree Confirm End Works_Trail Confirm End @TrailFixed"
+  ],
+  "wallProfile": {
+    "shared": {
+      "medianFrameMs": 16.794299706816673,
+      "buildMs": 6.140900000900729,
+      "clientDeltaMB": -0.69140625,
+      "p95FrameMs": 18.43309961259365,
+      "count": 100
+    },
+    "distinct": {
+      "medianFrameMs": 16.73780009150505,
+      "buildMs": 44.73649999999907,
+      "clientDeltaMB": 16.11328125,
+      "p95FrameMs": 17.924699932336807,
+      "count": 100
+    }
+  },
+  "musicObservations": {
+    "patrol": [
+      {
+        "layers": {
+          "March": {
+            "at": 10.24,
+            "level": 0.4300000071525574,
+            "starts": 1,
+            "playing": true
+          },
+          "Sky": {
+            "at": 10.24,
+            "level": 0,
+            "starts": 1,
+            "playing": true
+          },
+          "Tension": {
+            "at": 10.24,
+            "level": 0,
+            "starts": 1,
+            "playing": true
+          }
+        },
+        "revision": 1,
+        "cue": "Select"
+      },
+      {
+        "layers": {
+          "March": {
+            "at": 21.76,
+            "level": 0.20640000700950623,
+            "starts": 1,
+            "playing": true
+          },
+          "Sky": {
+            "at": 21.76,
+            "level": 0.3100000023841858,
+            "starts": 1,
+            "playing": true
+          },
+          "Tension": {
+            "at": 21.76,
+            "level": 0,
+            "starts": 1,
+            "playing": true
+          }
+        },
+        "revision": 3,
+        "cue": "Select"
+      },
+      {
+        "layers": {
+          "March": {
+            "at": 33.152,
+            "level": 0.20640000700950623,
+            "starts": 1,
+            "playing": true
+          },
+          "Sky": {
+            "at": 33.152,
+            "level": 0.3100000023841858,
+            "starts": 1,
+            "playing": true
+          },
+          "Tension": {
+            "at": 33.152,
+            "level": 0,
+            "starts": 1,
+            "playing": true
+          }
+        },
+        "revision": 5,
+        "cue": "Gravel"
+      }
+    ],
+    "airRaid": [
+      {
+        "layers": {
+          "March": {
+            "at": 0.277,
+            "level": 0.28744828701019287,
+            "starts": 1,
+            "playing": true
+          },
+          "Sky": {
+            "at": 0.277,
+            "level": 0,
+            "starts": 1,
+            "playing": true
+          },
+          "Tension": {
+            "at": 0.277,
+            "level": 0,
+            "starts": 1,
+            "playing": true
+          }
+        },
+        "revision": 1,
+        "cue": "Gust"
+      },
+      {
+        "layers": {
+          "March": {
+            "at": 10.901,
+            "level": 0.21254749596118927,
+            "starts": 1,
+            "playing": true
+          },
+          "Sky": {
+            "at": 10.901,
+            "level": 0.3014770746231079,
+            "starts": 1,
+            "playing": true
+          },
+          "Tension": {
+            "at": 10.901,
+            "level": 0,
+            "starts": 1,
+            "playing": true
+          }
+        },
+        "revision": 1,
+        "cue": "Select"
+      },
+      {
+        "layers": {
+          "March": {
+            "at": 16.747,
+            "level": 0.20640000700950623,
+            "starts": 1,
+            "playing": true
+          },
+          "Sky": {
+            "at": 16.747,
+            "level": 0.3100000023841858,
+            "starts": 1,
+            "playing": true
+          },
+          "Tension": {
+            "at": 16.747,
+            "level": 0,
+            "starts": 1,
+            "playing": true
+          }
+        },
+        "revision": 2,
+        "cue": "Select"
+      },
+      {
+        "layers": {
+          "March": {
+            "at": 22.229,
+            "level": 0.20640000700950623,
+            "starts": 1,
+            "playing": true
+          },
+          "Sky": {
+            "at": 22.229,
+            "level": 0.3100000023841858,
+            "starts": 1,
+            "playing": true
+          },
+          "Tension": {
+            "at": 22.229,
+            "level": 0,
+            "starts": 1,
+            "playing": true
+          }
+        },
+        "revision": 4,
+        "cue": "Reveal"
+      },
+      {
+        "layers": {
+          "March": {
+            "at": 30.144,
+            "level": 0.20640000700950623,
+            "starts": 1,
+            "playing": true
+          },
+          "Sky": {
+            "at": 30.144,
+            "level": 0.3100000023841858,
+            "starts": 1,
+            "playing": true
+          },
+          "Tension": {
+            "at": 30.144,
+            "level": 0,
+            "starts": 1,
+            "playing": true
+          }
+        },
+        "revision": 5,
+        "cue": "Select"
+      },
+      {
+        "layers": {
+          "March": {
+            "at": 37.909,
+            "level": 0.20640000700950623,
+            "starts": 1,
+            "playing": true
+          },
+          "Sky": {
+            "at": 37.909,
+            "level": 0.3100000023841858,
+            "starts": 1,
+            "playing": true
+          },
+          "Tension": {
+            "at": 37.909,
+            "level": 0.22999988496303558,
+            "starts": 1,
+            "playing": true
+          }
+        },
+        "revision": 7,
+        "cue": "Heartbeat"
+      }
+    ]
+  }
+}

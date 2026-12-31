@@ -4,6 +4,8 @@ local V=require(script.Parent.Highlands)
 local T=require(script.Parent.Reach)
 local Stage=require(script.Parent.RangeStage)
 local A=require(script.Parent.FieldArmy)
+local S=require(script.Parent.Siege)
+local D=require(script.Parent.Bastion)
 local C={}
 function C.menu(ui,advice,nav,cmd,add,icon)
  local p,s=ui.page,ui.s
@@ -127,9 +129,10 @@ function C.draw(marks,ui,button,board)
  local owned={Aureole=true,Granary=true,MintHall=true,Wharf=true,TerraceFarm=true,Market=true,TimberMill=true,Haven1=true,Haven2=true,Haven3=true,Aurum1=true,Bore1=true}
  local c=s.corps
  local field=A.views[ui.page] or ui.page=="Confirm" and ui.quote and A.ops[ui.quote.op:split(":")[1]]
+ local siege=S.views[ui.page] or ui.page=="Confirm" and ui.quote and S.ops[ui.quote.op:split(":")[1]]
  local selected=c and c.men[ui.soldier or ""]
  local scout=ui.page=="Patrol" or ui.page=="Survey"
- local cx,cy=0,0
+ local cx,cy=siege and 2 or 0,0
  if scout then cx=p.x cy=p.y end
  if field and selected and selected.state=="active" and (ui.page=="Company" or ui.page=="March" or ui.page=="Forecast") then cx=selected.x cy=selected.y end
  local center=v(cx*4,0,cy*4)
@@ -156,6 +159,8 @@ function C.draw(marks,ui,button,board)
  for x=cx-4,cx+4 do for y=cy-3,cy+3 do
   local pos=v(x*4,0,y*4)
   local t=g.map[x..","..y]
+  if siege and y==-3 and x~=0 then t=nil end
+  if siege and x>=3 and math.abs(y)<=2 then t={"Grass",2,0,(x+y+3)%4} end
   if not t then
    local bias=math.noise(x*.63,y*.68)
    if y==cy-3 and x~=0 or x==cx-4 and y<=cy then
@@ -185,9 +190,12 @@ function C.draw(marks,ui,button,board)
   elseif not lite and k~="Road" then
    put((k=="Dunes" or west) and "Goldgrass" or "Rushes",pos+v(0,.032,0),.89,rot*90)
   end
-  if c and y==-2 and x==1 then put("Barracks",pos,.84)
+  if siege and x>=3 then
+   if x==6 or y==-2 and x>=5 then put("Forestbank",pos,.84,rot*90) end
+  elseif c and y==-2 and x==1 then put("Barracks",pos,.84)
   elseif c and y==-2 and x==3 and c.post>0 then put("Outpost",pos,.66+c.post*.1)
-  elseif c and y==2 and x==2 and c.ward>0 then put(c.broken and "BayClosed" or A.beds(c)>0 and "BayActive" or "Infirmary",pos,.88)
+  elseif c and y==2 and x==2 and c.ward>0 then
+   if not (siege and s.siege and s.siege.fused) then put(c.broken and "BayClosed" or A.beds(c)>0 and "BayActive" or "Infirmary",pos,.88) end
   elseif c and y==2 and x==3 and c.air then put("Kestrel",pos,.85)
   elseif c and y==2 and x==-3 and c.tower then put("SignalTower",pos,.85)
   elseif c and y==-2 and x==-1 and s.rail then put("RailBattery",pos,.78,90)
@@ -228,7 +236,7 @@ function C.draw(marks,ui,button,board)
  end
  local unit=p.voyage and v(0,.35,4) or v(p.x*4+.78,.32,p.y*4+1)
  if p.voyage then box(unit-v(0,.22,0),2.2,.48,1.4,"925337") end
- if scout or p.x~=2 or p.y~=0 then put("SunwardGuard",unit,.87) end
+ if not siege and (scout or p.x~=2 or p.y~=0) then put("SunwardGuard",unit,.87) end
  if g.patrol then V.place(m,"SunwardGuard",v(g.patrol.x*4,.35,g.patrol.y*4),T.colors[4],0,"Focus") end
  local pins={}
  local function mark(id,title,page,pos)
@@ -242,7 +250,8 @@ function C.draw(marks,ui,button,board)
   o.BackgroundColor3=color("10365B")
   table.insert(pins,{o,pos}) return o
  end
- if c then
+ if siege then D.draw(ui,put,box,mark)
+ elseif c then
   local function actor(u,enemy)
    if math.abs(cx-u.x)>4 or math.abs(cy-u.y)>3 then return end
    local pos=v(u.x*4,.5,u.y*4)
@@ -274,13 +283,13 @@ function C.draw(marks,ui,button,board)
    mark("WardBadge",w>0 and w.." urgent" or n.."/"..limit.." beds","Hospital",v(8,3.2,8))
   end
  end
- if not field and not scout and ui.page~="Confirm" then
+ if not siege and not field and not scout and ui.page~="Confirm" then
   mark("WestPort","Iris","Iris",v(-8,4.4,-.45))
   mark("EastGate",g.gate and "East gate" or "Shut gate","Boundary",v(8,5.1,-.65))
   if r.cart then mark("Cart","Cart #"..r.cart.id,"Ship",cart+v(1,2.55,-.6)) end
   mark("Harbor","Port","Port",v(-.2,0,8.7))
  end
- local mode=field and "army" or scout and "scout" or "road"
+ local mode=siege and "siege" or field and "army" or scout and "scout" or "road"
  ui.cameras=ui.cameras or {}
  local q=ui.cameras[mode] or {x=0,y=0,zoom=1}
  ui.cameras[mode]=q
@@ -290,7 +299,7 @@ function C.draw(marks,ui,button,board)
   if board.chart~=m then return end
   local size=pane.AbsoluteSize
   if size.Y<1 or size.X<1 then return end
-  local focus=(ui.follow and r.cart and not scout and not field) and cart or center+v(q.x,0,q.y)
+  local focus=(ui.follow and r.cart and not siege and not scout and not field) and cart or center+v(q.x,0,q.y)
   board.chartFocus=origin-center+focus-v(0,1.12,0)
   board.chartScale=q.zoom
   board:layout()
@@ -302,7 +311,13 @@ function C.draw(marks,ui,button,board)
    o.Position=UDim2.fromOffset(x,y)
   end
  end
- fit() pane:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+ fit()
+ if ui.gateHit and siege and not ui.pref.still and not lite then
+  local hit=board:screen(origin-center+v(14,1,0))
+  if hit.X>0 and hit.Y>0 and hit.X<pane.AbsoluteSize.X and hit.Y<pane.AbsoluteSize.Y then D.burst(m,box,false) end
+ end
+ ui.gateHit=nil
+ pane:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
  local drag,last
  pane.InputBegan:Connect(function(o)
   if o.UserInputType==Enum.UserInputType.MouseButton1 or o.UserInputType==Enum.UserInputType.Touch then drag=o last=o.Position end

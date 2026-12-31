@@ -5,6 +5,8 @@ local Audio=require(script.Parent.CloudAudio)
 local Region=require(script.Parent.Marchlands)
 local Chart=require(script.Parent.MarchChart)
 local Field=require(script.Parent.FieldDesk)
+local S=require(script.Parent.Siege)
+local Bastion=require(script.Parent.Bastion)
 local M={}
 local intro="Lantern Reach"
 local names={Hire="Lumberjack",Mason="Stonekeeper",Smith="Blacksmith",Gather="Gather wood",Quarry="Cut stone",Distant="High quarry",Saw="Mill timber",Smelt="Smelt ore",Collect="Collect gold",Salvage="Salvage wood",Search="Seek Mythos",Survey="Survey seam",Excavate="Excavate",Diamonds="Collect diamonds",Recruit="Call archers",Shield="Shield keep",Scout="Scout ridge",Stabilize="Stabilize vein",Extract="Extract Logiae",Rail="Rail assembly",ResumeWork="Finish frame",Scrap="Salvage frame",Auto="Switch power",Restart="New rehearsal"}
@@ -289,6 +291,10 @@ function M.show(ui)
     line=A.warning(s) or busy.."/"..cap.." in care · "..waiting.." waiting. Rescue clocks carry over."
     nav("Hospital","Hospital","Check deadlines") icon("Infirmary")
    end
+   if s.siege then
+    nav("Repairs","Repairs",s.siege.hp==0 and "Gate breached" or "Palace crew") icon("GateGap")
+    if s.siege.wave>0 then nav("Chronicle","Siege report",s.siege.outcome) icon("Vigil") end
+   end
    cmd("Restart",win and s.era<5 and "Next island" or "Try again","Keep "..s.village,"Reset troops and keep. Carry all village supplies forward.")
    if win then nav("Postcard","Victory card","Save a view") end
    nav("Eras","Island route") nav("Record","Campaign record")
@@ -560,12 +566,17 @@ function M.show(ui)
   add("Research","Research",s.study~="" and s.study or "Tech tree",function() research(not s.tech.Forestry and "Forestry" or nil) end)
   icon("Waylight") ui.cue="Research"
   nav("Defense","Defense","Army & walls")
-  if s.route then nav("Command","Field army","Base & care") icon("Pavise") end
+  if s.route then
+   nav("Bastion","East gate",s.siege and s.siege.live and "Under siege" or "Sieges & repairs") icon("BastionGate")
+   nav("Command","Field army","Base & care") icon("Pavise")
+  end
   nav("Supplies","Resources","Workers & stores")
   nav("Develop","Develop","Build & research")
   if b then nav("Record","Campaign","Islands & scores") else nav("Gate","East gate","Forecast") end
   if s.era then nav("Crossing","Trade routes",s.route and (s.route.open and "Iris" or "Bridge down") or "Connect Iris") icon("Starbridge")
   else nav("Reports","Intel","Reports & guide") end
+ elseif s.route and S.views[p] then
+  Bastion.menu(ui,advice,nav,cmd,add,icon)
  elseif s.route and Field.views[p] then
   Field.menu(ui,advice,nav,cmd,add,icon)
  elseif s.route and Region.views[p] then

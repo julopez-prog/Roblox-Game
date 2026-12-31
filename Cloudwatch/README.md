@@ -2,7 +2,19 @@
 
 [Open Cloudwatch](Cloudwatch.rbxl) · [Studio checks](QA/Ridge/README.md) · [Local Figma kit](Interface/README.md) · [Blender source](E2/Ridge/Frontier.blend)
 
-[M2 rendering specification](LookDev/M2.md) · [Blender light rig](LookDev/FirstLight.blend) · [Studio test record](QA/Ridge/E4.json)
+[M2 rendering specification](LookDev/M2.md) · [Blender light rig](LookDev/FirstLight.blend) · [Studio test record](QA/Ridge/E5.json)
+
+## E5 · The east gate
+
+Connect Iris and open **Orders → East gate**. The gate, ward and field army share the regional battlefield. A siege uses the same turns, supplies, soldiers and hospital as the rest of the campaign. Finish Mira’s lessons or pause her guide from Tasks before starting.
+
+1. Use **Fortify** to choose defenses. Timber has 8 HP. Six stone raises the gate to 14 HP. Two sentries fire for 3 damage each. A powered prism trades those independent shots for a 10-point burst every second turn.
+2. Arm traps before inviting a raid. A cable stops the lead ground unit, a bell signals a crossing, a net interrupts a low sortie and a vane breaks formation. Each armed device fires once. Dawn can search either approach from the Palace and disarm a discovered snare.
+3. Choose **Defend gate** and pick the ram, patrol or air raid. In **Garrison**, assign individual soldiers to the ward. Everyone else who is ready and nearby holds the gate. Return a guard to the group before resolving to change that order.
+4. **Review siege** shows the pending formation. Shield the gate or ward for 2 wood if needed. **Resolve turn** commits the orders and advances the whole campaign. Each raid lasts up to three turns. Replay shows the latest assault from either side.
+5. A breach cuts the bridge and the mine trail. **Repairs** works with no money or Storehouse. Use the ward side path, recover two timber from rubble or gather loose stone to patch the trail. Renewable timber and stone take two turns. A full gate costs 10 wood including timber waiting in cargo. Restore the Iris bridge separately from Trade routes.
+
+[Gate and tower sheet](E2/Ridge/Bastion.png) · [Blender scene](E2/Ridge/Bastion.blend) · [Local Figma frames](Interface/README.md) · [Siege tests](QA/Ridge/E5.json)
 
 ## E4 · Armies and treatment
 

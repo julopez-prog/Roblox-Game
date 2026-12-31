@@ -4,8 +4,9 @@ local Old=require(script.Parent.Settlement)
 local M=require(script.Parent.Marchlands)
 local G=require(script.Parent.Watershed)
 local A=require(script.Parent.FieldArmy)
+local S=require(script.Parent.Siege)
 local W={}
-function W.public(s) return M.public(s,Reach.public(s)) end
+function W.public(s) return S.public(M.public(s,Reach.public(s))) end
 local function copy(t)
  if type(t)~="table" then return t end
  local a={}
@@ -132,7 +133,7 @@ function W.valid(s)
   end
   return true
  end
- if not A.valid(s) then return false end
+ if not S.valid(s) or not A.valid(s) then return false end
  if not spent(s.harvests,20) then return false end
  if s.study~="" and not B.tech[s.study] then return false end
  if type(s.village)~="string" or type(s.searchResult)~="string" or not whole(s.shortage) then return false end
@@ -312,6 +313,7 @@ local function settle(s,roll,away)
  end
  s.turn+=1
  if s.route then M.next(s,log) end
+ if s.siege then S.finish(s,deliver,log) end
  if s.corps then A.tick(s,roll,log) end
  return "Turn "..before.." complete"
 end
@@ -358,7 +360,7 @@ end
 local function apply(s,op,roll)
  local fields=op:split(":")
  local k,a,x,y=table.unpack(fields)
- local arity=A.ops[k] and A.ops[k][1] or ({Deposit=3,Withdraw=3,CrewIris=2,MoveScout=2,Machine=2,Place=4,HireJob=2,Train=3,Wall=3,Walk=3,Harvest=2,Ration=2,Reclaim=2,Raise=2,Name=2,Levy=2,Crest=2,Build=4,Study=2,Act=3,Cancel=2})[k] or 1
+ local arity=S.ops[k] and S.ops[k][1] or A.ops[k] and A.ops[k][1] or ({Deposit=3,Withdraw=3,CrewIris=2,MoveScout=2,Machine=2,Place=4,HireJob=2,Train=3,Wall=3,Walk=3,Harvest=2,Ration=2,Reclaim=2,Raise=2,Name=2,Levy=2,Crest=2,Build=4,Study=2,Act=3,Cancel=2})[k] or 1
  if #fields~=arity or op:find("::") or op:sub(-1)==":" then return nil,"Malformed order" end
  local price=B.prices[k] or {}
  local function paid()
@@ -401,6 +403,14 @@ local function apply(s,op,roll)
   for name,v in W.open(nil,true,seed) do s[name]=v end
   s.revision=keep s.receipts=receipts
   return "Lantern Reach restarted"
+ end
+ if S.ops[k] then return S.apply(s,k,a,roll) end
+ if s.siege then
+  local d=s.siege
+  if d.live and (k=="Skirmish" or k=="MarchUnit" or k=="Disband") then return nil,"Finish the siege before leaving the garrison" end
+  if d.job and (k=="Ward" or k=="MendWard" or k=="SalvageBay") then return nil,"Civilian crew occupied until T"..d.job.due end
+  if d.hp==0 and (k=="ToggleGate" or k=="RestoreGate") then return nil,"Breach · use Repairs to rebuild for 10 wood" end
+  if not d.trail and (k=="Collect" or k=="Excavate" or k=="Harvest" and Reach.land(s,tonumber(a) or -1)=="Rock") then return nil,"Mine cut off · patch the trail for 2 stone in Repairs" end
  end
  if A.ops[k] then
   if s.battle.result~="" and not ({Ward=true,MendWard=true,Priority=true,Medicine=true,SalvageBay=true,Recall=true})[k] then return nil,"Start the next island to issue field orders" end
@@ -501,7 +511,11 @@ local function apply(s,op,roll)
   paid() s.works=s.works or {} s.works[B.works[i]]=B.tier(s,i)+1
   return B.trade[i].." · Level "..B.tier(s,i)
  end
- if k=="End" then return settle(s,roll) end
+ if k=="End" then
+  local ok,reason=S.resolve(s,roll)
+  if not ok then return nil,reason end
+  return settle(s,roll)
+ end
  if k=="Reclaim" or k=="Act" or k=="Levy" or k=="Recruit" or k=="Shield" then return Reach.action(s,k,a,x) end
  if k=="Hire" or k=="Mason" or k=="Smith" then
   if B.short(s,price) then return nil,B.short(s,price) end
@@ -634,6 +648,7 @@ local function apply(s,op,roll)
    table.insert(reasons,"Need "..(need-s[key]).." more "..key.." ("..s[key].."/"..need..").")
   end
  end
+ if s.siege and s.siege.job then return nil,"Wall crew busy until T"..s.siege.job.due end
  if s.corps and s.corps.work then return nil,"Crew on hospital duty until T"..s.corps.work.due end
  if #s.queues>=(s.hall>=2 and 2 or 1) then
   local first=s.queues[1]
@@ -666,7 +681,7 @@ function W.offer(s,site)
  local f=s.battle and s.battle.field
  if f and s.battle.result=="" then
   if site==1 then
-   if s.pit<=0 or not Reach.available(s.battle,1) then return end
+   if s.siege and not s.siege.trail or s.pit<=0 or not Reach.available(s.battle,1) then return end
    local n=math.min(s.pit,s.tech.Dispatch and 8 or 4)
    return {op="Collect",label="Claim gold",amount=n,kind="Gold",index=2,turns=0,desc="+"..n.." gold now"}
   end

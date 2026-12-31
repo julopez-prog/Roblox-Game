@@ -1,7 +1,7 @@
 {
   "unchangedFromE1": 41,
-  "place": "949f048446951b655222fd5b20c47b68523b6b2fc44269554ed61f1564685af3",
-  "count": 67,
+  "place": "fdbed5f040233ba964b3fca494a398e57163bcf506b393fc9e8f551a75007be3",
+  "count": 69,
   "matches": {
     "CloudClient": "6397bcf5798692a84263f66d88e7c95d558a7fe8ff99cb1959aa3e3a21ad49d1",
     "TideRules": "8027fbf70f1e6dec19f609f904883ae9baf7ddc3f49025cf4fb8f6efe547cd52",
@@ -13,7 +13,7 @@
     "Realm": "7d268ff0ce71194f9cb6f88c707ea693ea96bd3fa60b7dcf3da8816731029737",
     "CloudKit": "b0271ad05a83dbdd660eab22978eef9f3922b2dc80fc97c7968306c8e7a3d14f",
     "Vista": "472c4c222edaaf7debbd514adefcdf5b19ee449d33207e8c1530b76f6d3f3f26",
-    "CloudAudio": "ed3d4bf7ff49cf280015209d1b5473edfdd6d26389f55845f7e9d0c5fb8547b3",
+    "CloudAudio": "e1a49088b8579c89d62002d281820d8c07c9c80a81472d3a37135775f9fd06be",
     "Atlas": "1c2bcbbe21f105a96bcab3e1bebcec86f77169872e00464b434f384cda32a8b6",
     "Highlands": "c39e22397e1a80cbfc762878cbb37f480223b9b767f321e55c438044deeee9aa",
     "Tokens": "e0862163af1de0467ac530618122b8a59d4ae268d4b8e585d9dc91f19dbb2e19",
@@ -24,10 +24,10 @@
     "LanternAtlas": "66c3817991932aae5ce8fe348fe3876e9caca5cc8befba08082ef53596c076d3",
     "Reach": "d813624608467498f1767f2b5bd46bbb607e94cf697a735099e796cffab351b5",
     "VillageBook": "d71db25187a8eead88f805353904ace886534355f081007d58b93874a841b4b3",
-    "VillageWorld": "d523daae38647b608764658403fdead36c98ff42eb0f82a909b8758e034c4561",
+    "VillageWorld": "c03a56a4eddb877d3b24318a0d4ef55ff8892ddb89831093c459249209fccc4b",
     "Islands": "da40c48c158d305a7170ca0c97f8949f183ee927158c333f724966e5ff0425bb",
-    "Orders": "c883e417c145e539cb32c3c54f48dc597d2601e81b3759bb51e9486165c28370",
-    "Expedition": "ef9ec2e05486063adb8ffa7bfab734e1c6c04853067e22117e438a83f440243d",
+    "Orders": "efd8cad6bfcca84a58efb6635785f284df6d8a9a7860056a1538983c1f73950f",
+    "Expedition": "340289fa2c785c3e1f2d39de8b89b492f8328d09337bcfc5fd331533b8c13f75",
     "Watershed": "b2fc177715c52415b729ecd8832f05202e5bb40eb5dc4c15c2357d978b626098",
     "AsterAtlas": "73f7c9e3efa48c9cf1045c41aa4196134600d3f6cb0b93d579f21b3978313d8f",
     "Starfield": "2506cc3d92da1e41e5edc4448f9b7c76ce00ae5dc69de9ceee8c125931f0d4d0",
@@ -39,11 +39,13 @@
     "Instruments": "68cfdba0773085ae7e6cbc94e9ac84b8f3b88708c204d97dd05801169249266e",
     "EventFXService": "ed0de95cacaafd2622a54ec9b64f4a6490aedbbc71d541c785f013d1f8a72a1e",
     "WreckAtlas": "15a88bb5066e5f64b8347e5f06b430c4425ef232adcb041bb6ac93487b27fe71",
-    "FrontierAtlas": "f8071220747c8e7f9d2e654e8d000bf4bb1c104cb4c790efb296cdd1e1a0f41c",
+    "FrontierAtlas": "8084bafbd05f7480fa148c6c67242e34cf21ea8e3778bbcb1c9060e95cb2e873",
     "Marchlands": "0f9bfcfec7d61a305dac4163ec6c2d83069fe2739edd260cf4818658e2e10ce4",
-    "MarchChart": "3b834e28f1909b8f43818be864bf87e4b5bda027500758c9232b1e4e53ee7e52",
+    "MarchChart": "06bdf761fa1243b52f4620bc521d4f09b4dae0006add33ddaee3503f4719291b",
     "FieldArmy": "2328ce0c87213f98274c6e0bf3393773e94358582ea4e104692e747f4d169914",
     "FieldDesk": "62fd8f11f08c95e98b241a8000e1d46ea2e981e2530b2f91559b2c515d50e41a",
+    "Siege": "955d8a3ba192774048f20479500c7088eb3b7c3a8ef102e3516e00293be72953",
+    "Bastion": "6cc6e332f9b72a2305c66dafae83c1e6c63a6f59b0989e48c74df75ff0495573",
     "TideTests": "254349f0a00a64ef86c1bac9e0bdf6d6b282c8b6c91939494aa414f31057679d",
     "M2Tests": "702d01094f37a5ac2ac9e63580f4029eed44ba3d7c94b87dcd92781eba5185be",
     "RealmTests": "374cfa6f4d3965d1b4fbd8e2a0ec24cddda12aefbe8db5f6e8cbfb6963c35576",
@@ -61,6 +63,14 @@
       838,
       812
     ],
+    "AirDefense.jpg": [
+      838,
+      812
+    ],
+    "Approach.jpg": [
+      838,
+      812
+    ],
     "Archer.jpg": [
       1798,
       812
@@ -73,6 +83,10 @@
       838,
       812
     ],
+    "Battery.jpg": [
+      838,
+      812
+    ],
     "BattleResult.jpg": [
       563,
       812
@@ -81,7 +95,15 @@
       563,
       812
     ],
+    "BlueShield.jpg": [
+      838,
+      812
+    ],
     "Booked.jpg": [
+      838,
+      812
+    ],
+    "BreachReload.jpg": [
       838,
       812
     ],
@@ -125,6 +147,10 @@
       542,
       812
     ],
+    "FirstHit.jpg": [
+      838,
+      812
+    ],
     "Focus26.jpg": [
       838,
       812
@@ -134,6 +160,22 @@
       812
     ],
     "Gate23.jpg": [
+      838,
+      812
+    ],
+    "GateBill.jpg": [
+      838,
+      812
+    ],
+    "GateBreach.jpg": [
+      838,
+      812
+    ],
+    "GateFixed.jpg": [
+      838,
+      812
+    ],
+    "GuardHit.jpg": [
       838,
       812
     ],
@@ -170,6 +212,10 @@
       812
     ],
     "LocalOpening.jpg": [
+      838,
+      812
+    ],
+    "LocalWood.jpg": [
       838,
       812
     ],
@@ -221,6 +267,10 @@
       1798,
       812
     ],
+    "NoStores.jpg": [
+      838,
+      812
+    ],
     "OneField.jpg": [
       1268,
       812
@@ -245,6 +295,14 @@
       1266,
       812
     ],
+    "PatrolAfter.jpg": [
+      838,
+      812
+    ],
+    "PatrolFire.jpg": [
+      838,
+      812
+    ],
     "PausedCart.jpg": [
       1798,
       812
@@ -261,12 +319,20 @@
       838,
       812
     ],
+    "Prism.jpg": [
+      838,
+      812
+    ],
     "ProspectGuarantee.jpg": [
       1798,
       812
     ],
     "QueueOpen.jpg": [
       1798,
+      812
+    ],
+    "RaidLog.jpg": [
+      838,
       812
     ],
     "Refund.jpg": [
@@ -325,6 +391,10 @@
       1798,
       812
     ],
+    "TrailFixed.jpg": [
+      838,
+      812
+    ],
     "TrainCards.jpg": [
       542,
       812
@@ -333,12 +403,24 @@
       838,
       812
     ],
+    "Tripwire.jpg": [
+      838,
+      812
+    ],
     "Unloaded22.jpg": [
+      838,
+      812
+    ],
+    "WallOrders.jpg": [
       838,
       812
     ],
     "WallThree.jpg": [
       542,
+      812
+    ],
+    "WardDuty.jpg": [
+      838,
       812
     ],
     "WideCard.jpg": [
@@ -503,6 +585,15 @@
     "Pavise_Focus": 264,
     "Kestrel_Focus": 84,
     "RailBattery_Focus": 160,
-    "SignalTower_Focus": 152
+    "SignalTower_Focus": 152,
+    "BastionGate_Focus": 740,
+    "IronGate_Focus": 810,
+    "GateGap_Focus": 322,
+    "WallSpan_Focus": 400,
+    "WallTurn_Focus": 416,
+    "Vigil_Focus": 360,
+    "Prism_Focus": 342,
+    "Ram_Focus": 470,
+    "SnarePad_Focus": 162
   }
 }

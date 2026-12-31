@@ -36,7 +36,7 @@ def scan(p):
 
 scripts=scan(place)
 baseline=json.loads((root/'QA'/'E2'/'baseline.json').read_bytes())
-assert {n for n,_ in scripts}==set(baseline)|set('FieldArmy FieldDesk MarchChart Marchlands WreckAtlas FrontierAtlas RangeStage Instruments EventFXService LanternAtlas VillageBook Watershed Reach VillageWorld E2Server AsterAtlas Islands Starfield Astrolabe Orders Helm Expedition CloudAudio Labels Gestures'.split())
+assert {n for n,_ in scripts}==set(baseline)|set('Siege Bastion FieldArmy FieldDesk MarchChart Marchlands WreckAtlas FrontierAtlas RangeStage Instruments EventFXService LanternAtlas VillageBook Watershed Reach VillageWorld E2Server AsterAtlas Islands Starfield Astrolabe Orders Helm Expedition CloudAudio Labels Gestures'.split())
 # Studio has two different Helm modules. StarterPlayerScripts contains
 # the old naval client, while ReplicatedStorage contains Reach input.
 assert sum(n=='Helm' for n,_ in scripts)==2
@@ -56,7 +56,7 @@ for name,source in scripts:
   report['matches'][name]=sha(source)
  else:
   assert name in baseline and name not in ('CloudAudio','CloudClient')
-assert set('FieldArmy FieldDesk MarchChart Marchlands WreckAtlas FrontierAtlas RangeStage Instruments EventFXService LanternAtlas VillageBook Watershed Reach VillageWorld E2Server AsterAtlas Islands Starfield Astrolabe Orders Helm Expedition CloudAudio Labels Gestures CloudClient CloudAudio E1Server E1Atlas SaffronView Settlement'.split())<=report['matches'].keys()
+assert set('Siege Bastion FieldArmy FieldDesk MarchChart Marchlands WreckAtlas FrontierAtlas RangeStage Instruments EventFXService LanternAtlas VillageBook Watershed Reach VillageWorld E2Server AsterAtlas Islands Starfield Astrolabe Orders Helm Expedition CloudAudio Labels Gestures CloudClient CloudAudio E1Server E1Atlas SaffronView Settlement'.split())<=report['matches'].keys()
 for p in sorted(Path(__file__).parent.glob('Screens/*.jpg')):
  with Image.open(p) as im:
   im.load()
@@ -78,6 +78,13 @@ atlas.update(ruins)
 frontier=json.loads((root/'E2'/'Ridge'/'Frontier.json').read_bytes())
 frontier.update(json.loads((root/'E2'/'Ridge'/'PassageModels.json').read_bytes()))
 frontier.update(json.loads((root/'E2'/'Ridge'/'FieldService.json').read_bytes()))
+frontier.update(json.loads((root/'E2'/'Ridge'/'Bastion.json').read_bytes()))
+assert all(k+'_Focus' in frontier for k in ('BastionGate','IronGate','GateGap','WallSpan','WallTurn','Vigil','Prism','Ram','SnarePad'))
+assert (root/'E2'/'Ridge'/'Bastion.blend').stat().st_size>100000
+with Image.open(root/'E2'/'Ridge'/'Bastion.png') as sheet:
+ sheet.load()
+ assert sheet.size==(1500,1170)
+assert all((root/'Interface'/f'{n}.svg').exists() for n in ('EastGate','Garrison','Rebuild'))
 assert all(k+'_Focus' in frontier for k in ('Infirmary','BayActive','BayClosed','RailBattery','Lancer','Pavise','FieldRifle','Kestrel','SignalTower'))
 with Image.open(root/'E2'/'Ridge'/'FieldService.png') as sheet:
  sheet.load()
@@ -86,7 +93,7 @@ assert (root/'E2'/'Ridge'/'FieldService.blend').stat().st_size>100000
 assert all((root/'Interface'/f'{n}.svg').exists() for n in ('Care','Exchange','FieldArmy'))
 packed=re.search(rb'fromstring\("([^"]+)"\)',dict(scripts)['FrontierAtlas'])[1]
 assert json.loads(zstandard.ZstdDecompressor().decompress(base64.b64decode(packed)))==frontier
-assert len(frontier)==29
+assert len(frontier)==38
 assert all(k+'_Focus' in frontier for k in ['Granary','TimberMill','TerraceFarm','Wharf','LogCart','MintHall'])
 # Keep the chart on the three-dimensional battlefield surface path.
 chart=dict(scripts)['MarchChart']
@@ -114,7 +121,7 @@ for k,(count,parts) in atlas.items():
 assert len(report['captures'])>=5
 qa=json.loads(Path(__file__).with_name('studio.json').read_bytes())
 latest=json.loads(Path(__file__).with_name('current.json').read_bytes())['release']
-if latest in ('Mira','E4'):
+if latest in ('Mira','E4','E5'):
  # Keep the historical regional tests separate from this guided campaign.
  qa.update(json.loads(Path(__file__).with_name('E3-Region.json').read_bytes()))
  guide=json.loads(Path(__file__).with_name('Mira.json').read_bytes())
@@ -150,6 +157,42 @@ if latest in ('Mira','E4'):
   start=sessions[idx]['start']
   assert (record['info']['Revision'],record['path'])==(start['info']['Revision'],start['path'])
 qa.update(json.loads(Path(__file__).with_name(latest+'.json').read_bytes()))
+if latest=='E5':
+ runs=qa['siegeSessions']
+ mix=qa['musicObservations']
+ for probes in mix.values():
+  for v in probes:
+   tracks=v['layers']
+   assert all(tracks[k]['playing'] and tracks[k]['starts']==1 for k in ('March','Sky','Tension'))
+   assert max(t['at'] for t in tracks.values())-min(t['at'] for t in tracks.values())<.015
+ assert mix['airRaid'][0]['layers']['Tension']['level']==0 and mix['airRaid'][-1]['layers']['Tension']['level']>0
+ assert len(runs)==len(qa['steps'])==5 and [r['slot'] for r in runs]==list('AABCD')
+ assert qa['siegeRules']['checks']>=418 and qa['regression']['fieldTest']['combat']==6
+ assert qa['regression']['impact5']['residue']==0 and qa['regression']['impact5']['impacts']==20
+ assert qa['regression']['tourTest']['victories']==200 and qa['regression']['surveytest']['accepted']==1000
+ for i,row in enumerate(runs):
+  assert row['run']==i+1 and row['sha']==report['place'] and row['info']['Save']=='Studio'
+  assert row['before']['revision']==row['info']['Revision']<row['after']['revision']
+  assert row['after']['latest']['rev']+1==row['after']['revision']==row['shots'][-1]['rev']
+  assert not any(row['errors']) and row['avatar']['absent'] and not row['avatar']['auto']
+  assert [k[1:] for k in qa['steps'][i].split() if k.startswith('@')]==[v['id'] for v in row['shots']]
+  assert 'secret' not in row['after']['wall']
+  for v in row['shots']:
+   assert v['playing']['Sky'] and v['playing']['March'] and not v['clipped']
+   assert v['id']+'.jpg' in report['captures'] and 'Alpine' in v['scene'] and 'Mist' in v['scene']
+   assert 'WallSpan' in v['scene'] and 'WallTurn' in v['scene']
+ one,two,three,four,five=runs
+ assert one['after']==two['before']
+ assert not one['after']['open'] and one['after']['wall']['hp']==0
+ assert '4 hold' in one['shots'][1]['line'] and '1 guard' in one['shots'][1]['line']
+ assert two['after']['wall']['hp']==8 and two['after']['wood']==two['before']['wood']-10
+ assert two['after']['army']['1']['hp']==5
+ assert two['shots'][-1]['notice']=='Gate rebuilt · 8 HP'
+ assert three['after']['wall']['spent']=={'Bell':1,'Vane':1,'Cable':1}
+ assert four['after']['wall']['spent']=={'Net':1} and four['after']['wall']['fused']
+ assert four['after']['wood']==four['before']['wood']-3 and four['after']['wall']['hp']==14
+ assert five['before']['gold']==five['before']['wood']==five['before']['stone']==0
+ assert five['after']['wall']['trail'] and not five['after']['open'] and five['after']['wood']==2 and five['after']['stone']==0
 if latest=='E4':
  sessions=qa['fieldSessions']
  assert len(sessions)==5 and qa['rules']['combat']==6 and qa['rules']['checks']>=260
@@ -187,7 +230,7 @@ if latest=='E4':
  rider=five['after']['corps']['men']['2']
  assert rider['state']=='active' and rider['xp']==4 and not rider['ready']
 assert len(qa['tests'])>=5
-if latest in ('E3-Region','Mira','E4'):
+if latest in ('E3-Region','Mira','E4','E5'):
  first,second,third,fourth,fifth=qa['tests']
  assert first['save']['wood']==4 and first['save']['route']['cart']['qty']==6
  assert not first['save']['route']['open'] and second['before']['route']['cart']==first['save']['route']['cart']
@@ -252,7 +295,7 @@ assert t['save1']['study']=='Forestry' and t['play2']['info']['LessonStep']==5
 assert t['save2']['field']['crew']['3']['i']==2142 and t['play3']['info']['LessonStep']==9
 # The archived test ended at the cart. Mira now continues to food and defense.
 assert d['InstantGold']['info']['Revision']==7 and not d['InstantGold']['arrow']
-if latest in ('Mira','E4'):assert guide['interactions'][16]['phase']==11 and guide['interactions'][16]['revision']==7
+if latest in ('Mira','E4','E5'):assert guide['interactions'][16]['phase']==11 and guide['interactions'][16]['revision']==7
 assert 'Storehouse' in d['NeedStore']['line'] and 'stone' in d['NeedStore']['line']
 assert t['save3']['queues']['1']['kind']=='Store' and t['save4']['store']
 assert t['save5']['stone']==5 and t['save8']['stone']==8 and t['save8']['wood']==8
@@ -262,7 +305,7 @@ assert t['visual8']['Works10'].endswith('Barracks_Focus') and t['visual8']['Work
 assert t['save12']['result']=='Victory' and t['save13']['era']==2 and t['save13']['crowns']==1
 assert t['save13']['tech']['Forestry'] and not t['save13']['field']['crew']
 assert qa['wrecks']['burning']==21 and qa['wrecks']['raid'] and qa['wrecks']['still']
-assert len(parity[0])==(24 if latest=='E4' else 22)
+assert len(parity[0])==(26 if latest=="E5" else 24 if latest=='E4' else 22)
 with Image.open(root/'LookDev'/'FirstLight.png') as im:
  im.load()
  assert im.size==(1360,864)

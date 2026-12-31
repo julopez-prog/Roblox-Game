@@ -23,6 +23,7 @@ local function make(p,k,id,bg,r)
  o.Parent=p return o
 end
 local FieldArmy=require(rs.FieldArmy)
+local Siege=require(rs.Siege)
 local Region=require(rs.Marchlands)
 local Chart=require(rs.MarchChart)
 local function outline(o,col)
@@ -477,8 +478,8 @@ local function start()
    local biome=T.eras[s.era or 1][1]
    if p=="Lesson" and not self.notice and b.result=="" then self.notice=biome.."  ·  "..(s.worker=="" and "Stock the keep" or "Hold through turn 8") end
   end
-  local alert=T.danger(s) or (s.corps~=nil and s.corps.foe~=nil)
-  local label=p=="Inspect" and "FIELD REPORT" or p=="Confirm" and (self.blocked and "WHAT YOU NEED" or "CONFIRM ACTION") or self.face and (p=="Title" and "E4   /   FIELD ARMY" or (self.pref.skip and "SUNWARD" or "CAPTAIN MIRA")) or (s.mini and "LANTERN REACH" or string.upper(s.village)).."   /   "..string.upper(self.save)
+  local alert=T.danger(s) or (s.siege~=nil and s.siege.live~=nil) or (s.corps~=nil and s.corps.foe~=nil)
+  local label=p=="Inspect" and "FIELD REPORT" or p=="Confirm" and (self.blocked and "WHAT YOU NEED" or "CONFIRM ACTION") or self.face and (p=="Title" and "E5   /   EAST GATE" or (self.pref.skip and "SUNWARD" or "CAPTAIN MIRA")) or (s.mini and "LANTERN REACH" or string.upper(s.village)).."   /   "..string.upper(self.save)
   eyebrow.Text=regional and ("WORLD TURN   /   "..s.turn) or label
   eyebrow.TextColor3=hex(alert and "FFA595" or mint)
   local values={s.mini and math.min(8,T.round(s)).."/8" or s.turn,s.gold,s.wood.."/"..B.limit(s,"wood"),s.stone.."/"..B.limit(s,"stone"),s.diamonds,s.mythos,s.food}
@@ -499,6 +500,8 @@ local function start()
   back.Visible=not titlePage and #self.history>0 and p~="Reconcile"
   endTurn.Visible=p~="Postcard" and not titlePage and not done and p~="Reconcile" and not travel(p) and p~="Scores" and p~="Codex" and p~="Overview" and p~="Access" and p~="Listening" and p~="Display" and p~="Guidance" and p~="Privacy" and p~="Stats" and p~="Invest" and p~="Research" and p~="Confirm" and p~="Sound" and p~="Menu" and p~="Plot" and p~="Guide"
   if p=="Tasks" and Actions.timeline(self) then endTurn.Visible=false end
+  if p=="Chronicle" then endTurn.Visible=false end
+  endTurn.Text=s.siege and s.siege.live and (p=="ReviewWall" and "Resolve turn" or "Review siege") or "End turn"
   back.Text=#self.history>0 and "Back" or "Main menu"
   menu.Visible=not titlePage
   quick.Visible=s.mini and not done and p~="Confirm" and p~="Error"
@@ -555,6 +558,9 @@ local function start()
   elseif p=="Lesson" and not done and not self.pref.skip and not self.pref.paused then
    local hint=({Hire="Tap the woodcutters to hire a worker.",Gather="Tap the log symbol to gather wood.",Collect="Tap the gold cart to bring gold home.",Invest="Tap the palace to compare investments.",Salvage="Tap the palace to salvage wood.",Defense=b.standard and "Select the palace to shield your people." or "Select a soldier and take the beacon.",End=d})[cue]
    note.Text=(self.notice and self.notice:find("·") and "" or self.notice and self.notice.."   " or "").."Mira  ·  "..(hint or d)
+  end
+  if not self.step and s.siege and s.siege.live and p=="Lesson" then
+   note.Text="East gate · "..s.siege.hp.." HP · Review siege before ending turn"
   end
   if not self.step and p=="Lesson" and s.corps and not done then
    local warning=FieldArmy.warning(s)
@@ -637,11 +643,12 @@ local function start()
   end
   self.busy=false
   if not opening then self:settings() end
-  audioStart() Audio.danger(T.danger(self.s) or (self.s.corps~=nil and self.s.corps.foe~=nil))
+  audioStart() Audio.danger(T.danger(self.s) or (self.s.siege~=nil and self.s.siege.live~=nil) or (self.s.corps~=nil and self.s.corps.foe~=nil))
   if not gui:GetAttribute("ControlReady") then gui:SetAttribute("ControlReady",math.floor((os.clock()-boot)*1000)) end
  end
  function ui:send(op,retry)
   if self.busy then return end
+  if not retry and op=="End" and self.s.siege and self.s.siege.live and self.page~="ReviewWall" then self:go("ReviewWall") return end
   if not retry then
    if self.step and (self.step.op~=op or (self.step.id~="Confirm" and not W.instant(self.s,op) and self.step.id~="End")) then self:mistake("That would skip a step.") return end
    if not self.step and Actions.timeline(self) then
@@ -674,6 +681,8 @@ local function start()
     elseif old.battle and (s.battle.hp<old.battle.hp or s.battle.army[1].hp<old.battle.army[1].hp) then event="Impact"
     elseif old.tasks.wood then event="Reward"
     elseif s.mythos>old.mythos then event="Reveal" end
+   elseif Siege.ops[op:split(":")[1]] then
+    event=({Arm="Latch",Battery="Gravel",StoneWall="Gravel",Works="Gravel",Assault="Hoof",Screen="Aegis",Fuse="Reveal"})[op:split(":")[1]] or "Select"
    elseif FieldArmy.ops[op:split(":")[1]] then
     local key=op:split(":")[1]
     event=({Fight="Impact",Sortie="Impact",MarchUnit="Step",Deploy="Hoof",Ward="Gravel",AimRail="Aegis",Medicine="Reveal",Book="Latch"})[key] or "Reward"
@@ -691,7 +700,12 @@ local function start()
    elseif op=="Shield" then event="Aegis"
    elseif op=="Gather" or op=="Collect" then event="Latch"
    elseif op=="Hire" then event="Select" end
-   Audio.cue(event)
+   if op=="End" and old.siege and old.siege.live then
+    self.gateHit=s.siege.impact
+    local urgent=s.corps and FieldArmy.warning(s)
+    event=urgent and "Aegis" or self.gateHit and "Impact" or not s.siege.live and "Bloom" or "Step"
+   end
+   if op=="End" and old.siege and old.siege.live then Audio.siegeCue(event) else Audio.cue(event) end
   end
   self.notice=a.receipt.msg
   if s.corps and old.corps and s.corps.victories>old.corps.victories and not a.duplicate then Audio.cue("Bloom") end
@@ -714,6 +728,17 @@ local function start()
   elseif siteId then
    self.history={"Lesson"} self.page="Inspect" self.focusId=T.site(s.battle,siteId) self.pinSite=true self:draw()
   elseif jid then self.history={"Lesson"} self.job=jid self.page="Crew" self:draw()
+  elseif Siege.ops[op:split(":")[1]] or op=="End" and (Siege.views[self.page] or old.siege and old.siege.live) then
+   local key=op:split(":")[1]
+   self.frame=nil self.awayLog=false
+   self.page=key=="End" and (self.page=="Repairs" and "Repairs" or "Bastion") or Siege.ops[key][2]
+   if key=="End" and s.siege then
+    local d=s.siege
+    self.notice=s.corps and FieldArmy.warning(s) or d.completed==s.turn and d.receipt or d.outcome.." · "..d.hp.." gate HP"
+   end
+   self.pages={} self.history={"Lesson","More"}
+   if self.page~="Bastion" then table.insert(self.history,"Bastion") end
+   if s.battle.result~="" and key=="End" then self:root("Lesson") else self:draw() end
   elseif FieldArmy.ops[op:split(":")[1]] or op=="End" and FieldArmy.views[self.page] then
    local action,id=table.unpack(op:split(":"))
    local page=action=="End" and "Command" or FieldArmy.ops[action][2]

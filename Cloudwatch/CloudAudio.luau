@@ -36,6 +36,13 @@ local active,threat,quiet,started=false,false,false,false
 local desired,zone,since,duck,epoch=nil,nil,0,0,0
 local ceremony=false
 local danger=0
+local priorityUntil=0
+-- A single envelope covers the whole volley, including overlapping medical alerts.
+function Audio.siegeCue(n)
+ if not groups.SFX then return end
+ priorityUntil=os.clock()+.48
+ Audio.cue(n)
+end
 local scoreStart
 local yard,stage,zoom,industrial,lastYard,pulse,weather=0,1,1,0,0,0,0
 function Audio.industry(site,level,depth,scale)
@@ -88,8 +95,13 @@ local link=run.Heartbeat:Connect(function(dt)
   elseif active then
    level=n==zone and 1 or n=="Rain" and danger*.87 or 0
   end
+  local priority=now<priorityUntil
+  if priority then
+   if music and now<duck then level/=.82 end
+   level*=.56234
+  end
   local target=groups[bus(n)] and level*gain[n]*(quiet and .24 or 1) or 0
-  local a=1-math.exp(-dt*(groups[bus(n)] and (music and 2.6 or 1.65) or 32))
+  local a=1-math.exp(-dt*(groups[bus(n)] and (priority and 17 or music and 2.6 or 1.65) or 32))
   p.Volume=math.abs(target-p.Volume)<.0003 and target or p.Volume+(target-p.Volume)*a
  end
 end)

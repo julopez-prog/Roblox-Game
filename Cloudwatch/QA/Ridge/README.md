@@ -1,3 +1,39 @@
+## E5 · Defense and reconstruction
+
+[Recorded saves, visible controls and checks](E5.json) · [Server rules](siege-rules.luau) · [Studio fixtures](siege-fixtures.luau) · [Uncached readback](siege-readback.luau) · [Client observations](field-ui.luau)
+
+The expansion guide sets the E5 gate on page 144. Pages 74–80 describe the attack sequence. Pages 91–92 describe the local repair route. The following five Studio Play sessions exercise the E5 requirements on one saved build. Later campaign and mythical scenarios from page 147 remain outside E5.
+
+| Session | Save | Evidence |
+| --- | --- | --- |
+| 1 | A | Four soldiers held the gate and [one guarded the ward](Screens/WardDuty.jpg). Removing the override restored five. The ram left [3 HP](Screens/FirstHit.jpg) before [breaking through](Screens/GateBreach.jpg). |
+| 2 | A | [Reloaded the breach](Screens/BreachReload.jpg), switched the [replay perspective](Screens/RaidLog.jpg), defended the ward and [rebuilt the gate](Screens/GateFixed.jpg). The bridge still needed its own repair. |
+| 3 | B | Armed the [snare, bell and vane](Screens/Tripwire.jpg). Confirmed all three fired once against a patrol. [Twin towers](Screens/Battery.jpg) selected their targets independently. |
+| 4 | C | Upgraded to stone, [fused the towers](Screens/Prism.jpg), armed the lift net and committed [one shield](Screens/BlueShield.jpg) during an air attack. |
+| 5 | D | Starting with [no treasury or building supplies](Screens/NoStores.jpg), salvaged wood, gathered stone and [restored the mine trail](Screens/TrailFixed.jpg). Both external routes stayed closed. |
+
+### Reference checks
+
+The [server suite](siege-rules.luau) replays the accepted request ID after each valid action. The timber wall falls after two hits of 5 and the upgraded stone wall after three. In the two-turn comparison against the heavy ram, two sentries reduced its health from 28 to 16. The prism reduced it to 18. Against three light troops, the pair left 2 gate HP while the prism allowed a breach. A separate run took the grid down before a charged shot.
+
+The repair test also starts with 4 wood, spends 2 on the bay and adds 6. The preview must identify a shortage of 2 before rebuilding. The next island retains the bay, the broken gate and the exact stock. Salvage stages the remaining timber. Completing the repair leaves both stored and staged wood at zero.
+
+### Reproduction
+
+Use an isolated Studio setup session in a connected test place. Run the server fixture to generate a fresh prefix and seed the `Cloudmarch_E2_Checks` store. It refuses existing keys. A has a ward and five ready field soldiers. B and C have advanced research. D has a Palace, no army or Storehouse and both routes closed. P is a spare practice copy. These advanced fixtures start after the charter and opening tutorials.
+
+Set the E2Server Trial attribute to that prefix plus the letter in the table and TestSeed to 9. Start a new Play session per row with the same Studio test account. Follow the steps in E5.json through the player interface. @ entries mark captures. End opens a review during a siege. Pressing Resolve turn submits the order. Check the visible revision against the cache-disabled readback. Compare the end of A's first session with its next start. Stop Play and clear test attributes before saving. The released file has no test keys enabled.
+
+Run `uv run --with zstandard --with pillow python Cloudwatch/QA/Ridge/verify.py` with FFmpeg and ffprobe available. This compares the saved binary with the Luau sources and model data. The verifier distinguishes the historical build records below from the E5 sessions.
+
+### Debugging and limits
+
+- The first recovery test stalled at 8 wood against a cost of 10. Rebuilding now spends stored timber plus overflow waiting at home, charging exactly 10.
+- Switching to the attacker replay exposed a missing actor ID in a snapshot. Snapshots now contain the ID and the display uses stable row order. The two views filter the same event sequence.
+- A repaired gate still showed an earlier breach message. Crew completion now carries its own receipt and world turn. The UI and rule checks verify the new text.
+- [Twenty impacts](siege-impact.luau) left zero temporary descendants after settling. [Wall profiling](siege-walls.luau) compared 100 clones with 100 separate mesh allocations. The single Studio sample records build time, frame intervals and client memory deltas. Other activity and garbage collection affect the deltas. This sample describes a single desktop run.
+- Play used Studio mouse input and a desktop viewport. The [audio probe](siege-audio.luau) sampled March, Sky and Tension in the patrol and air sessions. Each player started once per session and playback positions agreed at every sampled time. During the air raid Tension rose from 0 to 0.23. This checks player state and file decoding. No physical speaker or headphone test was performed. The Figma importer check ran against a local mock. There was no public release or production player save access.
+
 ## E4 · Armies and treatment
 
 The expansion guide on page 144 defines this milestone. Pages 67–73 cover recruitment and combat, pages 81–86 cover casualty handling, and pages 128 and 142 describe the ward deadline and the repair handoff. The five sessions below exercise E4 on the same build. The siege, mythical ally and campaign routes in the broader test plan on page 147 belong to later milestones.
