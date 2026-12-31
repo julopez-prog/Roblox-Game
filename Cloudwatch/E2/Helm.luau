@@ -30,6 +30,7 @@ return function(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
   return grid:FindFirstChild(ui.cue or "") or grid:GetChildren()[1] or gui.Card.End
  end
  local function focus()
+  if ui.harbour then return end
   tile=nil marker.Visible=false
   if ui.step and not ui.step.id and ui.step.tile then gs.SelectedObject=nil return end
   if not ui.busy and input.PreferredInput==Enum.PreferredInput.Gamepad then pick(first()) end
@@ -82,7 +83,7 @@ return function(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
   end
  end
  bind(input.InputBegan,function(o,processed)
-  if ui.busy or input:GetFocusedTextBox() then return end
+  if ui.harbour or ui.busy or input:GetFocusedTextBox() then return end
   local k=o.KeyCode.Name
   if processed then return end
   if k=="Escape" or k=="ButtonB" or o.UserInputType==Enum.UserInputType.MouseButton2 then back() return end
@@ -110,7 +111,7 @@ return function(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
   elseif k=="Down" or k=="DPadDown" then cursor(0,1) end
  end)
  bind(input.InputChanged,function(o,processed)
-  if not processed and o.KeyCode==Enum.KeyCode.Thumbstick1 and o.Position.Magnitude>.24 and not ui.busy then
+  if not ui.harbour and not processed and o.KeyCode==Enum.KeyCode.Thumbstick1 and o.Position.Magnitude>.24 and not ui.busy then
    local p=board.center+Vector2.new(o.Position.X,-o.Position.Y)
    board.center=Vector2.new(math.clamp(p.X,-20,20),math.clamp(p.Y,-20,20)) refresh()
   end

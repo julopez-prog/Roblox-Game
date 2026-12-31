@@ -4,6 +4,12 @@
 
 [M2 rendering specification](LookDev/M2.md) · [Blender light rig](LookDev/FirstLight.blend) · [Studio test record](QA/Ridge/E5.json)
 
+## Sky Harbor and the twelve villages
+
+After Island 2, use **Play → Dominion** for a 60 × 60 ranked PvP duel or **Play → Sandbox** for a configurable map up to 84 × 84. The **World** chart shows all twelve village sites. Players need to be in the same server to pair. **Continue** resumes the saved island. Skirmishes are temporary.
+
+[Sky Harbor controls, motion and rankings](LookDev/SkyHarbor.md) · [World generation and balance](LookDev/TwelveVillages.md) · [Studio evidence](QA/Ridge/Harbour.json)
+
 ## E5 · The east gate
 
 Connect Iris and open **Orders → East gate**. The gate, ward and field army share the regional battlefield. A siege uses the same turns, supplies, soldiers and hospital as the rest of the campaign. Finish Mira’s lessons or pause her guide from Tasks before starting.

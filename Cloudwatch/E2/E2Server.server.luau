@@ -8,6 +8,7 @@ local studio=game:GetService("RunService"):IsStudio()
 local trial=studio and script:GetAttribute("Trial")
 local mode=studio and "Studio" or "Cloud"
 local offline=studio and game.GameId==0
+require(rs:WaitForChild("HarbourService")).start(trial,offline)
 local ds,legacy
 if offline then mode="Session"
 else
@@ -199,7 +200,7 @@ prefs.OnServerEvent:Connect(function(p,q)
  local t=sessions[p]
  if not t or type(q)~="table" or (q.slot~="Reach" and q.slot~="Home") or not t[q.slot] then return end
  local v={slot=q.slot}
- for _,name in {"ranked","metrics","analytics","quiet","large","still","paused","skip","contrast","musicOff","sfxOff","ambientOff","captionsOff","simple"} do v[name]=q[name]==true end
+ for _,name in {"ranked","metrics","analytics","quiet","large","still","paused","skip","contrast","musicOff","sfxOff","ambientOff","captionsOff","simple","static"} do v[name]=q[name]==true end
  for _,key in {"x","z","zoom","last","actor"} do
   local n=q[key]
   if type(n)=="number" and n==n then v[key]=math.clamp(n,-4096,4096) end

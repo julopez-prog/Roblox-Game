@@ -56,7 +56,7 @@ function Stage.open(self)
  c.CameraType=Enum.CameraType.Scriptable
  self.watch=Run.PreRender:Connect(function()
   local current=workspace.CurrentCamera
-  if current and self.desired then
+  if current and self.desired and not self.inHarbour then
    if current.CameraType~=Enum.CameraType.Scriptable then current.CameraType=Enum.CameraType.Scriptable end
    if current~=self.camera or current.ViewportSize~=self.size then self.camera=current self:layout() end
    if current.CFrame~=self.desired then current.CFrame=self.desired end

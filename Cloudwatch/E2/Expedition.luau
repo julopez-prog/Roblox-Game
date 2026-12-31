@@ -647,9 +647,9 @@ local function start()
   if not gui:GetAttribute("ControlReady") then gui:SetAttribute("ControlReady",math.floor((os.clock()-boot)*1000)) end
  end
  function ui:send(op,retry)
-  if self.busy then return end
+  if self.busy or self.harbour then return end
   if not retry and op=="End" and self.s.siege and self.s.siege.live and self.page~="ReviewWall" then self:go("ReviewWall") return end
-  if not retry then
+  if not retry and not (op=="Restart" and self.s.era==2 and self.s.battle.result=="Victory") then
    if self.step and (self.step.op~=op or (self.step.id~="Confirm" and not W.instant(self.s,op) and self.step.id~="End")) then self:mistake("That would skip a step.") return end
    if not self.step and Actions.timeline(self) then
     self:root("Lesson") self:mistake("Finish this step or pause in Tasks.") return
@@ -806,6 +806,7 @@ local function start()
    end
   end
   self.busy=false self:settings()
+  if s.era==2 and s.battle.result=="Victory" then self:openHarbour() end
  end
  function ui:select(k,onPin)
   if ui.skipIntro then ui.skipIntro() end
@@ -885,6 +886,7 @@ local function start()
  local pointer=require(rs.Gestures)(ui,gui,view,board,zoom,refresh,bind,{plus,minus,quick,tasks,overview,journal,help,drawer,panel,note,objective},audioStart)
  local elapsed,t=0,0
  bind(game:GetService("RunService").Heartbeat,function(dt)
+  if ui.harbour then return end
   elapsed+=dt
   lens:tick(dt,pointer() or ui.folded or ui.skipIntro~=nil)
   if ui.pref.still or not ui.started or elapsed<.062 then return end
@@ -899,8 +901,30 @@ local function start()
  bind(bg:GetPropertyChangedSignal("AbsoluteSize"),layout)
  bind(game:GetService('GuiService'):GetPropertyChangedSignal('TopbarInset'),layout)
  require(rs.Helm)(ui,gui,grid,bind,board,refresh,zoom,home,audioStart)
+ function ui:openHarbour()
+  if self.busy or self.harbour then return end
+  self.harbour=true board.inHarbour=true gui.Enabled=false
+  local function resume(dest)
+   self.harbour=false board.inHarbour=false gui.Enabled=true
+   if dest=="Legacy" then self.exit:Fire() return end
+   if self.s.era==2 and self.s.battle.result=="Victory" then
+    self:send("Restart")
+    if self.page=="Error" or self.page=="Reconcile" or self.s.era==2 then return end
+   end
+   self:root("Lesson")
+   if dest and dest~="Lesson" and not self.step then self:go(dest) end
+   home()
+   Audio.danger(T.danger(self.s) or (self.s.siege~=nil and self.s.siege.live~=nil))
+  end
+  local ok,err=pcall(function() require(rs.Compass)(self,resume) end)
+  if not ok then
+   warn("Harbour could not open",err)
+   self.harbour=false board.inHarbour=false gui.Enabled=true self:root("Menu")
+  end
+ end
  ui:load("Resume")
  events.start()
+ if ui.s and ui.s.era and (ui.s.era>=3 or ui.s.era==2 and ui.s.battle.result=="Victory") then ui:openHarbour() end
  ui.exit.Event:Wait()
  for _,l in links do l:Disconnect() end
  board:destroy() gui:Destroy() ui.exit:Destroy() Audio.board(false)

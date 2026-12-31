@@ -1,5 +1,13 @@
 ## E5 · Defense and reconstruction
 
+## Twelve villages and Sky Harbor
+
+- [Test record](Harbour.json) lists five Studio runs on the connected test place, one two-player local Studio test, an uncached save probe and 1,000 generation checks. The campaign fixture starts at the end of Island 2. Each server test uses a separate test scope from production. Keep `Trial` and `TestSeed` unset for normal use.
+- In an isolated copy, run [the terrain sweep](harbour-sweep6.luau) in Edit and read the attributes on ServerStorage.BiomeCheck. The sweep should report PASS, 1,000 seeds, all seven classes and 4,536,000 cells. The [rules exercise](harbour-rules6.luau) runs on the test server and keeps fixtures in memory.
+- For the multiplayer exercise use the offline Studio place. Temporarily install [the server harness](harbour-twoServer.luau) and [the client harness](harbour-twoClient.luau) as Script and LocalScript under ServerScriptService and StarterPlayerScripts respectively. Drive StudioTestService with ExecuteMultiplayerTestAsync(2, "Cloudmarch QA") from plugin context. Remove both before saving. The test pairs two simulated clients, moves both guards, collects and upgrades both mines and verifies the win and protected loss. The [rating probe](harbour-save.luau) separately checks duplicate-safe settlement against test DataStores.
+- [Source and place verifier](verify.py) decodes the saved binary before comparing scripts, model archives and historical evidence. Archived E5 and earlier sessions are retained separately from the new test runs. The local Figma import is exercised by Interface/check.cjs against a mock document.
+
+
 [Recorded saves, visible controls and checks](E5.json) · [Server rules](siege-rules.luau) · [Studio fixtures](siege-fixtures.luau) · [Uncached readback](siege-readback.luau) · [Client observations](field-ui.luau)
 
 The expansion guide sets the E5 gate on page 144. Pages 74–80 describe the attack sequence. Pages 91–92 describe the local repair route. The following five Studio Play sessions exercise the E5 requirements on one saved build. Later campaign and mythical scenarios from page 147 remain outside E5.

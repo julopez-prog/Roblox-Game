@@ -1,0 +1,13 @@
+{
+  "worldSeed": "c1017ede12345678",
+  "mapSize": 72,
+  "islandShapeFalloff": 2.8,
+  "seaLevel": 0.32,
+  "elevationOctaves": 5,
+  "domainWarpStrength": 0.136,
+  "erosionIterations": 3,
+  "moistureBias": 0.04,
+  "tempGradient": 0.48,
+  "mineralRichness": 1,
+  "biomeContrast": 1.3
+}

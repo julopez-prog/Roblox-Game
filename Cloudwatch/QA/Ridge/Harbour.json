@@ -1,0 +1,371 @@
+{
+  "localPlaceSHA256": "d1b2cdb5dea6b29fb3f3d5bf2ab94ae4fe34e5fd17909120def307fde6864969",
+  "teamCreate": {
+    "location": "TeamCreate",
+    "status": "Saved",
+    "version": 78,
+    "message": "Saved to Roblox."
+  },
+  "localSources": {
+    "RangeStage": "4275.3532229791",
+    "FrontierAtlas": "149024.1968624057",
+    "Marchlands": "17619.1144198695",
+    "AtlasDesk": "21076.1148344571",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Compass": "18008.179858709",
+    "FieldArmy": "20543.1279299319",
+    "Bastion": "13188.2600746607",
+    "Fronts": "13919.1392235724",
+    "Expedition": "49724.900744377",
+    "MarchChart": "19606.3151880235",
+    "Labels": "3300.3757928427",
+    "VillageWorld": "36347.2982741263",
+    "Reach": "21653.663339059",
+    "Orders": "60124.3969774429",
+    "Islands": "14420.1444645112",
+    "Starfield": "13501.2356987444",
+    "Gestures": "3677.607378909",
+    "Siege": "14577.1508324338",
+    "SkyTerrain": "10265.3805601214",
+    "League": "2032.1787282680",
+    "Helm": "5755.1977468494",
+    "FieldDesk": "10122.2025471292",
+    "WreckAtlas": "125836.290536349",
+    "HarbourService": "6841.3486820929",
+    "CloudAudio": "6581.1915045220",
+    "AsterAtlas": "190532.2313362854",
+    "Astrolabe": "16680.459501412",
+    "E2Server": "9076.2654996411",
+    "Skyline": "8100.2117231259",
+    "VillageBook": "9310.1312532391",
+    "Watershed": "7764.3017227235"
+  },
+  "connectedSources": {
+    "RangeStage": "4275.3532229791",
+    "FrontierAtlas": "149024.1968624057",
+    "Marchlands": "17619.1144198695",
+    "AtlasDesk": "21076.1148344571",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Compass": "18008.179858709",
+    "FieldArmy": "20543.1279299319",
+    "Bastion": "13188.2600746607",
+    "Fronts": "13919.1392235724",
+    "Expedition": "49724.900744377",
+    "MarchChart": "19606.3151880235",
+    "Labels": "3300.3757928427",
+    "VillageWorld": "36347.2982741263",
+    "Reach": "21653.663339059",
+    "Orders": "60124.3969774429",
+    "Islands": "14420.1444645112",
+    "Starfield": "13501.2356987444",
+    "Gestures": "3677.607378909",
+    "Siege": "14577.1508324338",
+    "SkyTerrain": "10265.3805601214",
+    "League": "2032.1787282680",
+    "Helm": "5755.1977468494",
+    "FieldDesk": "10122.2025471292",
+    "WreckAtlas": "125836.290536349",
+    "HarbourService": "6841.3486820929",
+    "CloudAudio": "6581.1915045220",
+    "AsterAtlas": "190532.2313362854",
+    "Astrolabe": "16680.459501412",
+    "E2Server": "9076.2654996411",
+    "Skyline": "8100.2117231259",
+    "VillageBook": "9310.1312532391",
+    "Watershed": "7764.3017227235"
+  },
+  "afterTesting": {
+    "RangeStage": "4275.3532229791",
+    "FrontierAtlas": "149024.1968624057",
+    "Marchlands": "17619.1144198695",
+    "AtlasDesk": "21076.1148344571",
+    "Instruments": "6893.717207666",
+    "EventFXService": "12465.976661500",
+    "Compass": "18008.179858709",
+    "FieldArmy": "20543.1279299319",
+    "Bastion": "13188.2600746607",
+    "Fronts": "13919.1392235724",
+    "Expedition": "49724.900744377",
+    "MarchChart": "19606.3151880235",
+    "Labels": "3300.3757928427",
+    "VillageWorld": "36347.2982741263",
+    "Reach": "21653.663339059",
+    "Orders": "60124.3969774429",
+    "Islands": "14420.1444645112",
+    "Starfield": "13501.2356987444",
+    "Gestures": "3677.607378909",
+    "Siege": "14577.1508324338",
+    "SkyTerrain": "10265.3805601214",
+    "League": "2032.1787282680",
+    "Helm": "5755.1977468494",
+    "FieldDesk": "10122.2025471292",
+    "WreckAtlas": "125836.290536349",
+    "HarbourService": "6841.3486820929",
+    "CloudAudio": "6581.1915045220",
+    "AsterAtlas": "190532.2313362854",
+    "Astrolabe": "16680.459501412",
+    "E2Server": "9076.2654996411",
+    "Skyline": "8100.2117231259",
+    "VillageBook": "9310.1312532391",
+    "Watershed": "7764.3017227235"
+  },
+  "terrain": {
+    "Seeds": 1000,
+    "Biomes": "225088,820447,651344,299584,195009,433303,1911225",
+    "Worst": 0.0771707999992941,
+    "Time": 33.142502999999124,
+    "Outcome": "PASS",
+    "Tiles": 4536000
+  },
+  "duel": {
+    "ok": true,
+    "value": "Player2 true 2 played, upgraded, conceded, verified protection / Player1 true 1 played, upgraded and won +40"
+  },
+  "rules": {
+    "upgrades": 40,
+    "sizes": {
+      "1": 48,
+      "2": 60,
+      "3": 72,
+      "4": 84
+    },
+    "captures": 4,
+    "invader": 3,
+    "invasionTurn": 12,
+    "actions": 148,
+    "checks": 367
+  },
+  "current": {
+    "level": true,
+    "moved": 0.334991455078125
+  },
+  "fpsDesktop": {
+    "models": 463,
+    "p95": 18.008874729275703,
+    "samples": 240,
+    "instances": 2642,
+    "fps": 60.04234928881733
+  },
+  "island2Continue": {
+    "games": 0,
+    "revision": 1,
+    "score": 0,
+    "avatar": false,
+    "era": 3,
+    "result": "",
+    "valid": true
+  },
+  "savedAccess": {
+    "simple": true,
+    "still": true,
+    "static": true
+  },
+  "ratingProbe": {
+    "games": 1,
+    "verified": 40,
+    "wins": 1,
+    "rankScore": 40
+  },
+  "harbourRuns": [
+    {
+      "name": "WorldAtlas",
+      "client": {
+        "notes": "",
+        "rev": 1,
+        "prev": false,
+        "mode": "Lesson",
+        "info": {
+          "Goal": "Conquer",
+          "Active": 1,
+          "MapSize": 72,
+          "Match": "Sandbox",
+          "Page": "Battle",
+          "Turn": 2
+        }
+      },
+      "server": "",
+      "save": {
+        "games": 0,
+        "revision": 1,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      },
+      "audio": {
+        "March": {
+          "1": true,
+          "2": 1
+        },
+        "Sky": {
+          "1": true,
+          "2": 1
+        },
+        "Tension": {
+          "1": true,
+          "2": 1
+        }
+      },
+      "shot": "WorldAtlas"
+    },
+    {
+      "name": "RatedQueue",
+      "client": {
+        "notes": "",
+        "rev": 1,
+        "prev": false,
+        "mode": "Lesson",
+        "info": {
+          "Page": "Battle"
+        }
+      },
+      "server": "",
+      "save": {
+        "games": 0,
+        "revision": 1,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      },
+      "audio": {
+        "March": {
+          "1": true,
+          "2": 1
+        },
+        "Sky": {
+          "1": true,
+          "2": 1
+        },
+        "Tension": {
+          "1": true,
+          "2": 1
+        }
+      },
+      "shot": "RatedQueue"
+    },
+    {
+      "name": "Continental",
+      "client": {
+        "notes": "",
+        "rev": 1,
+        "prev": false,
+        "mode": "Lesson",
+        "info": {
+          "Turn": 1,
+          "Goal": "Defend",
+          "Active": 1,
+          "MapSize": 84,
+          "Selected": 1784,
+          "Page": "Battle",
+          "Match": "Sandbox"
+        }
+      },
+      "server": "",
+      "save": {
+        "games": 0,
+        "revision": 1,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      },
+      "audio": {
+        "March": {
+          "1": true,
+          "2": 1
+        },
+        "Sky": {
+          "1": true,
+          "2": 1
+        },
+        "Tension": {
+          "1": true,
+          "2": 1
+        }
+      },
+      "shot": "Continental"
+    },
+    {
+      "name": "ResearchLanding",
+      "client": {
+        "mode": "Research",
+        "notes": "",
+        "rev": 1,
+        "prev": true
+      },
+      "server": "",
+      "save": {
+        "games": 0,
+        "revision": 1,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      },
+      "audio": {
+        "March": {
+          "1": true,
+          "2": 1
+        },
+        "Sky": {
+          "1": true,
+          "2": 1
+        },
+        "Tension": {
+          "1": true,
+          "2": 1
+        }
+      },
+      "shot": "ResearchLanding"
+    },
+    {
+      "name": "Dominion",
+      "client": {
+        "notes": "",
+        "rev": 1,
+        "prev": false,
+        "mode": "Lesson",
+        "info": {
+          "Goal": "Conquer",
+          "Active": 1,
+          "MapSize": 60,
+          "Match": "Dominion",
+          "Page": "Battle",
+          "Turn": 2
+        }
+      },
+      "server": "",
+      "save": {
+        "games": 0,
+        "revision": 1,
+        "score": 0,
+        "avatar": false,
+        "era": 3,
+        "result": "",
+        "valid": true
+      },
+      "audio": {
+        "March": {
+          "1": true,
+          "2": 1
+        },
+        "Sky": {
+          "1": true,
+          "2": 1
+        },
+        "Tension": {
+          "1": true,
+          "2": 1
+        }
+      },
+      "shot": "Dominion"
+    }
+  ]
+}

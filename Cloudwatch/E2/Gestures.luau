@@ -5,6 +5,7 @@ return function(ui,gui,view,board,zoom,refresh,bind,controls,audioStart)
  local pointer,origin,last,moved,scale
  local function point(o) return xy(o.Position.X,o.Position.Y) end
  local function inside(z)
+  if ui.harbour then return false end
   local q=z-view.AbsolutePosition local size=view.AbsoluteSize
   if q.X<0 or q.Y<0 or q.X>size.X or q.Y>size.Y then return false end
   if ui.chartZoom then return false end

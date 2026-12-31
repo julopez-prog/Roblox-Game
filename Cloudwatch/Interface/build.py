@@ -17,6 +17,8 @@ models.update(read(src/'Ridge'/'Wrecks.json'))
 models.update(read(src/'Ridge'/'PassageModels.json'))
 models.update(read(src/'Ridge'/'FieldService.json'))
 models.update(read(src/'Ridge'/'Bastion.json'))
+models.update(read(src/'Ridge'/'Biomes.json'))
+models.update(read(src/'Ridge'/'Regalia.json'))
 boards=[]
 def unit(v):
  return np.asarray(v)/np.linalg.norm(v)
@@ -50,7 +52,7 @@ def medal(name,x,y,d,c):
   values=" ".join(f"{u:.2f},{v:.2f}" for u,v in pt)
   g.append(f'<polygon fill="#{color}" stroke="#{color}" stroke-width=".32" points="{values}"/>')
  g.append('</g>')
-for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Yards','PRODUCTION YARDS',''],['Ownership','CONTROL OF THE GOLD MINE',''],['Wheel','RESEARCH   /   FIELD TRADES',''],['Train','MILITARY BASE   /   TRAIN',''],['Field','FIELD STRUCTURES',''],['Tasks','TASKS   /   AVAILABLE NOW',''],['Queue','WORK QUEUE   /   RESERVATIONS',''],['Mira','MIRA   /   ONE STEP AT A TIME',''],['Crossing','IRIS   /   TIMBER ROAD',''],['Vaults','IRIS   /   TREASURY',''],['Routes','REGIONAL ECONOMY',''],['FieldArmy','IRIS   /   FIELD ARMY',''],['Exchange','TACTICAL FORECAST',''],['Care','HOSPITAL   /   RESCUE CLOCK',''],['EastGate','SAFFRON   /   EAST GATE',''],['Garrison','RAINVALE   /   GARRISON',''],['Rebuild','PALACE CREW   /   REPAIRS','']]):
+for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Yards','PRODUCTION YARDS',''],['Ownership','CONTROL OF THE GOLD MINE',''],['Wheel','RESEARCH   /   FIELD TRADES',''],['Train','MILITARY BASE   /   TRAIN',''],['Field','FIELD STRUCTURES',''],['Tasks','TASKS   /   AVAILABLE NOW',''],['Queue','WORK QUEUE   /   RESERVATIONS',''],['Mira','MIRA   /   ONE STEP AT A TIME',''],['Crossing','IRIS   /   TIMBER ROAD',''],['Vaults','IRIS   /   TREASURY',''],['Routes','REGIONAL ECONOMY',''],['FieldArmy','IRIS   /   FIELD ARMY',''],['Exchange','TACTICAL FORECAST',''],['Care','HOSPITAL   /   RESCUE CLOCK',''],['EastGate','SAFFRON   /   EAST GATE',''],['Garrison','RAINVALE   /   GARRISON',''],['Rebuild','PALACE CREW   /   REPAIRS',''],['Skyport','CLOUDMARCH   /   PLAY',''],['NewWorld','WORLD   /   12 VILLAGES',''],['Leagues','SEASON LEAGUES   /   RATING','']]):
  text=[]
  g=['<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">']
  rect(1,1,918,518,ink,K['line'],18)
@@ -173,14 +175,22 @@ for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Y
    label(tag,x,119,13,mint);medal(asset,x,194,105,gold);label(head,x,268,21,K['paper'])
    for row,t in enumerate(lines):label(t,x,309+row*25,13,faint)
    rect(x-111,389,222,49,K['tile'],gold,6);label(cta,x,414,16,gold)
- elif i in (15,16,17,18,19,20):
+ elif i==23:
+  for j,(name,score) in enumerate(zip(['Driftwood','Bronze','Slate','Sunbrass','Prism','Vanguard','Sovereign','Mythos'],['0','400','800','1,400','2,000','2,600','3,200','4,000 + top 500'])):
+   x=148+j%4*209;y=150+j//4*195
+   medal('Insignia'+str(j+1),x,y,117,gold)
+   label(name,x,y+78,17,gold)
+   label(score,x,y+99,14,mint)
+ elif i in (15,16,17,18,19,20,21,22):
   rows=[
    ('18 active   +   2 booked   /   20 spaces',[('Pavise','Defender','2 slots   /   8 gold'),('Lancer','Rider','2 slots   /   9 gold'),('FieldRifle','Rifle','2 slots   /   14 gold')],'Rider #08 is booked. Upgrade the outpost to recruit again.','Field roster','Inspect outpost'),
    ('Iris road   /   clear line   /   range 1',[('SunwardGuard','Warrior #04','10 → 5 HP'),('Pavise','Exchange','5 hit   /   5 reply'),('Harrier','Rival warrior','10 → 5 HP')],'One Palace bed is open. A fallen soldier risks permanent loss.','Retreat','Strike'),
    ('World turn 14   /   last rescue turn',[('BayClosed','Damaged bay','1 of 1 beds used'),('Infirmary','Repair bay','2 wood   /   1 turn'),('BayActive','Admitted','Out on turn 16')],'Finish repairs before the rescue check. Patients already in care stay.','View patients','Repair bay'),
    ('Timber buys two turns against a battering ram',[('BastionGate','Timber gate','8 HP   /   two hits'),('IronGate','Stone gate','14 HP   /   three hits'),('Ram','Siege ram','5 damage per hit')],'Six stone buys an extra turn to protect the ward.','Keep timber','Upgrade gate'),
    ('Round 2 of 3   /   one order per soldier',[('Vigil','Twin towers','3 each   /   turn'),('Pavise','Hold the gate','4 soldiers'),('Infirmary','Guard ward','Warrior #01')],'Warrior #01 will protect the patients and leave the gate formation.','Undo guard','Resolve turn'),
-   ('Bridge cut   /   no outside supplies',[('GateGap','Salvage','2 wood   /   once'),('WallTurn','Patch trail','Costs 2 stone'),('BastionGate','Rebuild gate','Costs 10 wood')],'Use the side path to the ward. Salvage enough timber for one bay.','Inspect ward','Send crew')]
+   ('Bridge cut   /   no outside supplies',[('GateGap','Salvage','2 wood   /   once'),('WallTurn','Patch trail','Costs 2 stone'),('BastionGate','Rebuild gate','Costs 10 wood')],'Use the side path to the ward. Salvage enough timber for one bay.','Inspect ward','Send crew'),
+   ('Islands 1 + 2 secured',[('Aureole','Islands','Continue to Island 3'),('SunwardGuard','Dominion','Ranked duels or AI'),('Alpine','Sandbox','Conquer or defend')],'Select a mode. Only Dominion duels affect your rating.','Settings','Play'),
+   ('72 × 72   /   12 villages   /   100 turns',[('Aurum2','Gold mine · Lv 2','4 gold per turn'),('StoneSpan','Crossing','Reach the east bank'),('Bore1','Rock extractor','2 stone per turn')],'Move a troop onto a palace to capture its village and workshops.','World','End turn')]
   sub,cards,hint,left,right=rows[i-15];label(sub,460,96,17,mint)
   for j,(asset,tag,detail) in enumerate(cards):
    x=181+279*j
@@ -244,7 +254,7 @@ async function main() {
   const center=figma.viewport.center;
   const sheet=figma.createFrame();
   sheet.name="Cloudmarch / Crown Passage";
-  sheet.resize(2880,3878);
+  sheet.resize(2880,4430);
   sheet.x=center.x-1440; sheet.y=center.y-1115;
   sheet.fills=[{type:'SOLID',color:{r:.02,g:.045,b:.105}}];
   for(let j=0;j<boards.length;j++) {

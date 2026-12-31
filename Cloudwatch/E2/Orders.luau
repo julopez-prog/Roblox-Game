@@ -985,7 +985,7 @@ function M.show(ui)
   else
    advice("Cloudmarch","Save mode   /   "..ui.save.."    •    Revision "..s.revision)
    nav("Access","Settings","Display & guide") nav("Sound","Sound","Mix & effects")
-   nav("Guide","Field manual","How to play") nav("Title","Main menu","Save & legacy")
+   nav("Guide","Field manual","How to play") add("Title","Main menu","Modes & leagues",function() ui:openHarbour() end)
   end
  elseif p=="Sound" then
   advice("Sound and music","Set your preferred mix.")

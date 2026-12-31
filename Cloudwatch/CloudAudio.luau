@@ -44,6 +44,8 @@ function Audio.siegeCue(n)
  Audio.cue(n)
 end
 local scoreStart
+local modal=false
+function Audio.modal(open) modal=open end
 local yard,stage,zoom,industrial,lastYard,pulse,weather=0,1,1,0,0,0,0
 function Audio.industry(site,level,depth,scale)
  yard=site or 0 stage=level or 1 industrial=math.min(1,depth/10) zoom=math.clamp(scale,.4,1.3)
@@ -91,6 +93,7 @@ local link=run.Heartbeat:Connect(function(dt)
    if n=="March" then level=ceremony and .48 or 1
    elseif n=="Sky" then level=ceremony and 1 or 0
    else level=math.max(danger,industrial*.36) end
+   if modal then level*=.62 end
    if now<duck then level*=.82 end
   elseif active then
    level=n==zone and 1 or n=="Rain" and danger*.87 or 0
