@@ -47,7 +47,7 @@ def medal(name,x,y,d,c):
   values=" ".join(f"{u:.2f},{v:.2f}" for u,v in pt)
   g.append(f'<polygon fill="#{color}" stroke="#{color}" stroke-width=".32" points="{values}"/>')
  g.append('</g>')
-for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Yards','PRODUCTION YARDS',''],['Ownership','CONTROL OF THE GOLD MINE',''],['Wheel','RESEARCH   /   FIELD TRADES',''],['Train','MILITARY BASE   /   TRAIN',''],['Field','FIELD STRUCTURES',''],['Tasks','TASKS   /   AVAILABLE NOW',''],['Queue','WORK QUEUE   /   RESERVATIONS',''],['Mira','MIRA   /   ONE STEP AT A TIME','']]):
+for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Yards','PRODUCTION YARDS',''],['Ownership','CONTROL OF THE GOLD MINE',''],['Wheel','RESEARCH   /   FIELD TRADES',''],['Train','MILITARY BASE   /   TRAIN',''],['Field','FIELD STRUCTURES',''],['Tasks','TASKS   /   AVAILABLE NOW',''],['Queue','WORK QUEUE   /   RESERVATIONS',''],['Mira','MIRA   /   ONE STEP AT A TIME',''],['Crossing','IRIS   /   TIMBER ROAD','']]):
  text=[]
  g=['<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">']
  rect(1,1,918,518,ink,K['line'],18)
@@ -170,6 +170,18 @@ for i,(key,title,_) in enumerate(D['panels']+[['Instruments','RIDGELINE',''],['Y
    label(tag,x,119,13,mint);medal(asset,x,194,105,gold);label(head,x,268,21,K['paper'])
    for row,t in enumerate(lines):label(t,x,309+row*25,13,faint)
    rect(x-111,389,222,49,K['tile'],gold,6);label(cta,x,414,16,gold)
+ elif i==12:
+  label('Turn 7     /     Shipment 1     /     6 wood held at the crossing',460,95,17,mint)
+  for j,(asset,tag,detail) in enumerate([('Haven2','Iris','6 wood reserved'),('Starbridge','Bridge down','Cart paused'),('Aureole','Saffron','4 of 10 wood')]):
+   x=189+271*j
+   medal(asset,x,210,136,gold)
+   label(tag,x,304,20,gold)
+   label(detail,x,335,15,K['paper'])
+  for j,(tag,detail) in enumerate([('Repair bridge','2 stone'),('Port detour','+2 turns')]):
+   x=282+j*356
+   rect(x-157,383,314,84,K['tile'],K['line'])
+   label(tag,x,410,19,gold)
+   label(detail,x,443,16,mint)
  elif i==11:
   label('04 / 10     •     Forestry',460,99,17,mint)
   for j,(asset,tag) in enumerate([('Bore1','Mining'),('Forestbank','Forestry'),('Lode','Geology')]):
@@ -198,7 +210,7 @@ async function main() {
   const center=figma.viewport.center;
   const sheet=figma.createFrame();
   sheet.name="Cloudmarch / Crown Passage";
-  sheet.resize(2880,2230);
+  sheet.resize(2880,2780);
   sheet.x=center.x-1440; sheet.y=center.y-1115;
   sheet.fills=[{type:'SOLID',color:{r:.02,g:.045,b:.105}}];
   for(let j=0;j<boards.length;j++) {

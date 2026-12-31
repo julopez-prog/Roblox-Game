@@ -1,8 +1,8 @@
 # Cloudmarch · Local Figma kit
 
-Start with [Tasks](Tasks.svg), [the work queue and troop slots](Queue.svg), [Mira’s correction](Mira.svg), the [research wheel](Wheel.svg), [training cards](Train.svg) and [field structures](Field.svg). The kit also contains Instruments, Yards, Ownership, Eras, Crests and Record. Each SVG can be dragged onto a Figma canvas.
+Start with [the Iris route](Crossing.svg), [Tasks](Tasks.svg), [the work queue and troop slots](Queue.svg), [Mira’s correction](Mira.svg), the [research wheel](Wheel.svg), [training cards](Train.svg) and [field structures](Field.svg). The kit also contains Instruments, Yards, Ownership, Eras, Crests and Record. Each SVG can be dragged onto a Figma canvas.
 
-To edit the 182 text labels individually, open Figma Desktop and use Plugins → Development → Import plugin from manifest. Select [manifest.json](manifest.json). Run Cloudmarch • Crown Passage on an empty area of your chosen file. The importer creates one sheet containing twelve 920 × 520 frames. It loads Inter Bold and makes no network requests. Only run it in the file where you want the art.
+To edit the 194 text labels individually, open Figma Desktop and use Plugins → Development → Import plugin from manifest. Select [manifest.json](manifest.json). Run Cloudmarch • Crown Passage on an empty area of your chosen file. The importer creates one sheet containing thirteen 920 × 520 frames. It loads Inter Bold and makes no network requests. Only run it in the file where you want the art.
 
 The local generator projects Blender geometry into the SVG illustrations. Studio renders the same meshes with ViewportFrames, using the shared design tokens in design.json. The interface also adjusts to the player’s screen and actual campaign state. The mockups use sample values.
 

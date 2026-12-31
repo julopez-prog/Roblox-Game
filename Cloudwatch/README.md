@@ -4,6 +4,16 @@
 
 [M2 rendering specification](LookDev/M2.md) · [Blender light rig](LookDev/FirstLight.blend) · [Studio test record](QA/Ridge/studio.json)
 
+## E3 opening · The Iris crossing
+
+Finish Mira’s opening, then go to **Orders → Trade routes**. Start a Storehouse for 4 gold and 6 wood and finish its turn. Connect Iris. Its timber yard holds 12 wood, protects six for local use and replenishes one per world turn. Ship up to six spare wood to your Palace. The cart carries the smaller of the surplus, requested load and free storage after refunds.
+
+To try a disruption, select **Simulate raid** before arrival. The road closes and the cart waits. Repair for two stone, or use the port for a two-turn detour. If storage fills while the cart is away, free enough space and select **Unload cart**. The shipment travels under one ID. The map uses the world turn, while the battlefield counter shows progress within the current island.
+
+[Before repair](QA/Ridge/Screens/Reloaded.jpg) · [After repair](QA/Ridge/Screens/Delivered.jpg) · [Blender route study](LookDev/Passage.blend) · [Local Figma layout](Interface/Crossing.svg)
+
+This first route uses a fixed chart. Iris supplies timber. A full second settlement economy, seeded regional terrain, fog of war, banking and standing orders remain in E3. The road raid is a player-triggered exercise. The port handles diverted timber only. Music shifts between the existing March and Sky stems. The crossing reuses the original Latch, Impact and Bloom cues.
+
 ![Mira explains an early End turn](QA/Ridge/Screens/MissTurn.jpg)
 
 ## Choose a next action

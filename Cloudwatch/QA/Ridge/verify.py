@@ -97,7 +97,15 @@ assert len(report['captures'])>=5
 qa=json.loads(Path(__file__).with_name('studio.json').read_bytes())
 latest=json.loads(Path(__file__).with_name('current.json').read_bytes())['release']
 qa.update(json.loads(Path(__file__).with_name(latest+'.json').read_bytes()))
-assert len(qa['tests'])==5
+assert len(qa['tests'])>=5
+if latest=='E3-Passage':
+ sessions={r['session']:r for r in qa['tests']}
+ before=sessions[8]['save']
+ after=sessions[9]['save']
+ assert before['wood']==4 and before['route']['cart']['qty']==6 and not before['route']['open']
+ assert before['turn']==after['turn']==7 and after['wood']==10 and not after['route'].get('cart')
+ assert sessions[10]['save']['wood']==10 and sessions[14]['save']['route']['cart']['port']
+ for i in range(7,15):assert sessions[i]['trade']['checks']==20
 for i,row in enumerate(qa['tests']):
  assert not row['errors'] and row['avatar']['absent'] and row['features']['checks']==327 and row['legacy']['activeWins']==5 and row['guidance']['checks']>=30
  assert row['play']['info']['Save']=='Studio'

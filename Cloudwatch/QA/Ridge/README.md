@@ -1,3 +1,22 @@
+## E2 close and E3 opening
+
+[E2](E2-Prospecting.json) covers sessions 1–5 on the E2 commit. Sessions 1 and 2 fund Forestry and cancel a Storehouse. Sessions 3–5 force high rolls in an isolated Studio trial. The first two miss, the third awards one Mythos. [E3](E3-Passage.json) covers sessions 6–14 on the same isolated key. Each start checks the saved revision and each exit reads DataStore with the cache disabled. No live player save was used.
+
+6. Build Storehouse and charter Iris.
+7. Harvest four timber at home, send six and close the bridge.
+8. Rejoin and advance a turn. The shipment remains stranded.
+
+After these sessions the route HUD was adjusted to hide battlefield zoom and retain focus on the chart. Sessions 9–14 used the final UI.
+
+9. Reload at four, repair for two stone and see ten.
+10. Reopen Stores and return. Cargo remains empty.
+11. Send the single surplus wood in Iris.
+12. Simulate another raid.
+13. Book a port detour.
+14. Verify the reservation survives restart and sample March and Sky playback before, during and after the map.
+
+[Rule tests](route.luau) cover port arrival, retrying receipts, storage pressure and repair. Tests in studio.json and its device and long audio measurements are historical. The latest source checks and binary hash are selected by current.json.
+
 # Cloudmarch • Field guide verification
 
 [Play the place](../../Cloudwatch.rbxl) · [13 connected runs](studio.json) · [Binary audit](binary.json) · [Map sweep](sweep.json) · [Controls](../../README.md) · [Look development](../../LookDev/M2.md)

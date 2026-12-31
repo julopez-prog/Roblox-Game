@@ -448,6 +448,33 @@ function M.show(ui)
   nav("Supplies","Resources","Workers & stores")
   nav("Develop","Develop","Build & research")
   if b then nav("Record","Campaign","Islands & scores") else nav("Gate","East gate","Forecast") end
+  if s.era then nav("Crossing","Trade routes",s.route and (s.route.open and "Iris" or "Bridge down") or "Connect Iris") icon("Starbridge")
+  else nav("Reports","Intel","Reports & guide") end
+ elseif p=="Crossing" then
+  local r=s.route
+  if not r then
+   advice("Iris crossing","Build a Storehouse for 24 wood capacity, then connect the village across the river.")
+   if s.store then cmd("CharterIris","Connect Iris","Open road","Iris keeps 6 wood for repairs and grows 1 per turn up to 12.")
+   else
+    add("Expand","Storehouse","4 gold · 6 wood",function() ui.kind="Store" ui.plot=B.free(s,"Store") ui.rot=0 go("Plot") end)
+    nav("Queue","Work queue")
+   end
+  else
+   local c=r.cart
+   local qty=W.loadOffer(s)
+   local eta=c and math.max(0,c.due-s.turn)
+   local paused=c and not c.port and not r.open
+   local status=c and ("#"..c.id.." · "..c.qty.." wood · "..(paused and "stranded" or eta==0 and "storage full" or (c.port and "port" or "road").." · "..B.time(eta))) or "Cart empty"
+   advice("Iris → "..s.village.." · T"..s.turn,"Iris "..r.stock.."/12 (keep 6) · Home "..s.wood.."/"..B.limit(s,"wood").." wood. "..status)
+   if not r.open then
+    cmd("MendRoad","Repair bridge","2 stone","Spend 2 stone at home. Due cargo unloads immediately if it fits.")
+    if paused then cmd("UsePort","Port detour","+2 turns","Keep this load and travel by sea. No extra wood charged.") end
+   elseif not c then
+    cmd("SendTimber","Send timber",qty.." wood","Move "..qty.." wood from Iris in one turn. Six stay in reserve.")
+   elseif not c.port and eta>0 then cmd("CloseRoad","Simulate raid","Break bridge","Close the crossing and hold the load until repair or detour.") end
+   if c and eta==0 and not paused then cmd("UnloadCart","Unload cart",c.qty.." wood","Transfer to home storage.") end
+  end
+  nav("Ledger","Stores","Home stock")
   nav("Reports","Intel","Reports & guide")
  elseif p=="Supplies" then
   advice("Resources","Choose a crew or check deliveries.")
@@ -455,6 +482,7 @@ function M.show(ui)
   nav("Ledger","Stores","Inventory") nav("Queue","Work queue",#s.queues.." booked")
  elseif p=="Develop" then
   advice("Develop","Choose what to improve.")
+  nav("Reports","Intel","Reports & guide")
   nav("Build","Construction","Plots & palace") nav("Works","Production","Upgrade sites")
   nav("Research","Tech tree",s.study~="" and s.study or "Research") nav("Invest","Compare plans","Costs & benefits")
  elseif p=="Reports" then

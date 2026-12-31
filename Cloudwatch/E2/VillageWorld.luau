@@ -79,6 +79,14 @@ function W.valid(s)
  if type(s)~="table" or s.schema~=2 or type(s.mini)~="boolean" or s.tribe~="Sunward" then return false end
  for _,name in {"queues","tasks","log","tech","receipts","plots","cargo"} do if type(s[name])~="table" then return false end end
  local function whole(n) return type(n)=="number" and n>=0 and n%1==0 end
+ if s.route~=nil then
+  local t=s.route
+  if type(t)~="table" or type(t.open)~="boolean" or not whole(t.stock) or not whole(t.id) or t.stock>12 or t.stock<6 then return false end
+  if t.cart~=nil then
+   local c=t.cart
+   if type(c)~="table" or c.id~=t.id or not whole(c.qty) or c.qty<1 or c.qty>6 or not whole(c.due) or type(c.port)~="boolean" or c.from~="Iris" or c.to~="Home" then return false end
+  end
+ end
  for _,k in B.resources do
   if not whole(s[k]) or not whole(s.cargo[k] or 0) or s[k]>B.limit(s,k) then return false end
  end
@@ -168,6 +176,24 @@ end
 local function note(s,msg,site)
  table.insert(s.log,1,{turn=s.turn,text=msg,site=site or "Palace"})
  if #s.log>60 then table.remove(s.log) end
+end
+local function room(s)
+ return math.max(0,B.limit(s,"wood")-s.wood-(W.reserved(s).wood or 0))
+end
+function W.loadOffer(s)
+ local r=s.route
+ if not r or r.cart then return 0 end
+ return math.min(6,8,r.stock-6,room(s))
+end
+local function unload(s)
+ local r=s.route
+ local c=r and r.cart
+ if not c or c.due>s.turn or not (r.open or c.port) or room(s)<c.qty then return end
+ s.wood+=c.qty
+ r.cart=nil
+ local msg="Iris #"..c.id.." delivered "..c.qty.." wood to "..s.village
+ note(s,msg,"Palace")
+ return msg
 end
 local function settle(s,roll,away)
  local function log(msg,site) note(s,msg,site) end
@@ -266,6 +292,7 @@ local function settle(s,roll,away)
   end
  end
  s.turn+=1
+ if s.route then s.route.stock=math.min(12,s.route.stock+1) unload(s) end
  return "Turn "..before.." complete"
 end
 local function recordFinds(s)
@@ -356,6 +383,42 @@ local function apply(s,op,roll)
   return "Lantern Reach restarted"
  end
  if s.mini and s.battle.result~="" then return nil,"Campaign finished" end
+ if k=="CharterIris" then
+  if not s.era or s.route then return nil,"One Iris charter per campaign cycle" end
+  if not s.store then return nil,"Build a Storehouse at the Palace first" end
+  s.route={stock=12,open=true,id=0}
+  return "Iris joined · 6 of 12 wood reserved locally"
+ end
+ if k=="SendTimber" or k=="CloseRoad" or k=="MendRoad" or k=="UsePort" or k=="UnloadCart" then
+  local r=s.route
+  if not r then return nil,"Charter Iris at the Storehouse first" end
+  local c=r.cart
+  if k=="SendTimber" then
+   if c then return nil,"Cart #"..c.id.." is still out" end
+   if not r.open then return nil,"Repair the bridge before dispatch" end
+   local qty=W.loadOffer(s)
+   if qty<1 then return nil,room(s)==0 and "Free wood storage at home" or "Iris keeps 6 wood. End turn for +1 wood." end
+   r.stock-=qty r.id+=1
+   r.cart={id=r.id,from="Iris",to="Home",qty=qty,due=s.turn+1,port=false}
+   return "Cart #"..r.id.." · "..qty.." wood · arrives next turn"
+  elseif k=="CloseRoad" then
+   if not r.open or not c or c.port or c.due<=s.turn then return nil,"Send a road cart first" end
+   r.open=false
+   return "Bridge down · cargo held at Iris crossing"
+  elseif k=="MendRoad" then
+   if r.open then return nil,"Bridge already open" end
+   if s.stone<2 then return nil,"Need "..(2-s.stone).." more stone at home" end
+   s.stone-=2 r.open=true
+   return unload(s) or "Bridge repaired · check cart arrival"
+  elseif k=="UsePort" then
+   if r.open or not c or c.port then return nil,"Only stranded carts can use the port" end
+   c.port=true c.due=math.max(s.turn,c.due)+2
+   return "Port booked · arrival on turn "..c.due
+  end
+  local result=unload(s)
+  if result then return result end
+  return nil,"Wait for arrival and clear space for the whole load"
+ end
  local f=s.battle and s.battle.field
  if k=="Place" or k=="Train" or k=="HireJob" or k=="Walk" or k=="Wall" or k=="Reap" then
   if not f then return nil,"Enter a campaign first" end
